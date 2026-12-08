@@ -75,6 +75,14 @@ function checkCourseScriptOrder(relFile, html) {
   if (!(courseIdx < ctxIdx && ctxIdx < storageIdx && storageIdx < initIdx)) {
     reportError(relFile, 'Head script order invalid: window.COURSE must precede course-context.js -> storage.js -> init.js');
   }
+  const subSimMatch = html.match(/\/js\/simulators-[^"']+\.js/);
+  if (subSimMatch) {
+    const baseSimIdx = html.indexOf('/js/simulators.js');
+    const subSimIdx = html.indexOf(subSimMatch[0]);
+    if (baseSimIdx === -1 || baseSimIdx > subSimIdx) {
+      reportError(relFile, `Simulator sub-bundle (${subSimMatch[0]}) loaded without base /js/simulators.js before it`);
+    }
+  }
 }
 
 function checkDuplicateParagraphs(relFile, html) {

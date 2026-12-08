@@ -220,6 +220,9 @@ function buildDeferredScripts({ course, courseSrcDir, pageType, neededSimFile })
   const simFiles = Array.isArray(course.simulators) ? course.simulators : [];
   if (pageType === 'topic') {
     if (neededSimFile) {
+      if (neededSimFile !== 'js/simulators.js' && fs.existsSync(path.join(courseSrcDir, 'js/simulators.js'))) {
+        scripts.push(`${bp}/js/simulators.js`);
+      }
       scripts.push(`${bp}/${neededSimFile}`);
     }
   } else if (pageType !== 'build') {
