@@ -248,10 +248,13 @@ function buildDeferredScripts({ course, courseSrcDir, pageType, neededSimFile })
     );
   }
 
-  // 6. Shared View Modules + Sandbox + Orchestrator
+  // 6. Shared View Modules + Per-Course Landing + Sandbox + Orchestrator
+  const courseLandingPath = fs.existsSync(path.join(courseSrcDir, 'js/landing.js'))
+    ? `${bp}/js/landing.js`
+    : '/shared/js/landing.js';
   scripts.push(
     '/shared/js/renderer.js',
-    '/shared/js/landing.js',
+    courseLandingPath,
     '/shared/js/quiz.js',
     '/shared/js/roadmap.js',
     '/shared/js/challenges.js',
@@ -399,7 +402,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar__left">
-      <button type="button" class="topbar__btn topbar__menu-btn" id="hamburger-btn" aria-label="Toggle navigation" title="Toggle navigation">
+      <button type="button" class="topbar__btn topbar__hamburger topbar__menu-btn" id="hamburger-btn" aria-label="Toggle navigation" title="Toggle navigation">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <a href="${bp}/" class="topbar__brand" data-nav="home">
@@ -407,6 +410,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <span class="topbar__brand-text">${escapeHtml(course.shortTitle)}</span>
         <span class="topbar__track-badge">In Depth</span>
       </a>
+      <div id="course-switcher-slot"></div>
     </div>
 
     <div class="topbar__search">
@@ -694,21 +698,27 @@ function createCourseVm(root, distDir, siteConfig, course) {
     }
   }
 
-  // Load shared rendering engines
+  // Load shared rendering engines + per-course landing page module
   const sharedRenderScripts = [
     'shared/js/markdown.js',
     'shared/js/diagrams.js',
     'shared/js/audio-player.js',
     'shared/js/exercises.js',
     'shared/js/quiz.js',
-    'shared/js/renderer.js',
-    'shared/js/landing.js'
+    'shared/js/renderer.js'
   ];
   for (const rel of sharedRenderScripts) {
     const abs = path.join(root, rel);
     if (fs.existsSync(abs)) {
       vm.runInNewContext(fs.readFileSync(abs, 'utf8'), context);
     }
+  }
+  const courseLandingAbs = path.join(courseSrcDir, 'js/landing.js');
+  const landingAbs = fs.existsSync(courseLandingAbs)
+    ? courseLandingAbs
+    : path.join(root, 'shared/js/landing.js');
+  if (fs.existsSync(landingAbs)) {
+    vm.runInNewContext(fs.readFileSync(landingAbs, 'utf8'), context);
   }
 
   return { context, slugToSimFile };
@@ -878,7 +888,7 @@ function generateCourseStatic(root, distDir, siteConfig, allCourses, courseEntry
     topicsCount: units.length,
     readerAttrs: '',
     readerHtml: `<!-- landing:start -->\n${landingHtml}\n<!-- landing:end -->`,
-    bodyClass: '',
+    bodyClass: 'view-landing',
     htmlClass: '',
     pageType: 'home',
     neededSimFile: null

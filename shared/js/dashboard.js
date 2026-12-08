@@ -22,7 +22,7 @@
     _cardFlipped: false,
     _srsCategoryFilter: 'all',
     _reviewedTodayCount: 0,
-    _selectedNoteSlug: 'ram-model-vs-modern-cpu',
+    _selectedNoteSlug: '',
     _importFeedback: null,
     _abortController: null,
     _latencyScaleMode: 'actual', // actual | humanized
@@ -392,13 +392,13 @@
       }
       if (units.length === 0) {
         units = [
-          { slug: 'ram-model-vs-modern-cpu', title: 'RAM Model vs Modern CPU Cache Hierarchy' },
-          { slug: 'robin-hood-cuckoo-hashing', title: 'Robin Hood & Cuckoo Hashing' },
-          { slug: 'red-black-llrb-isomorphism', title: 'Left-Leaning Red-Black (LLRB) Trees' }
+          { slug: 'overview', title: 'Course Overview' }
         ];
       }
-
       var self = this;
+      if (!self._selectedNoteSlug || !units.some(function(u) { return u.slug === self._selectedNoteSlug; })) {
+        self._selectedNoteSlug = units[0].slug;
+      }
       var unitOptions = units.slice(0, 60).map(function(u) {
         return '<option value="' + escapeHtml(u.slug) + '" ' + (self._selectedNoteSlug === u.slug ? 'selected' : '') + '>' + escapeHtml(u.title) + '</option>';
       }).join('');

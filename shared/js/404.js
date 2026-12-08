@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — 404 Page Helper
+ * In-Depth Engineering Series — 404 Page Helper
  */
 document.addEventListener('DOMContentLoaded', () => {
   const syncThemeIcons = (theme) => {

@@ -288,8 +288,8 @@ window.Renderer = (() => {
 
     let html = `
       <div class="hero">
-        <div class="hero__eyebrow">DSA Curriculum</div>
-        <h1 class="hero__title">DSA In Depth</h1>
+        <div class="hero__eyebrow">${escapeHtml((window.COURSE && window.COURSE.shortTitle) || 'Engineering')} Curriculum</div>
+        <h1 class="hero__title">${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}</h1>
         <p class="hero__subtitle">Deep notes, case studies, YouTube tutorials, and from-scratch implementations for senior engineering practice.</p>
         <div class="hero__stats">
           <div><div class="hero__stat-value">${stats.tracks || 6}</div><div class="hero__stat-label">Tracks</div></div>
@@ -565,7 +565,7 @@ window.Renderer = (() => {
           <div class="topic-quick-jump__pills">
             <span class="topic-quick-jump__label">Jump to:</span>
             <a class="topic-quick-jump__pill topic-quick-jump__pill--primary" href="#guided-coding-practice-${safeSlug}" data-action="quick-jump" data-target="guided-coding-practice-${safeSlug}">
-              <span>C++20 coding lab</span>
+              <span>${window.COURSE?.id === 'dsa' ? 'C++20 coding lab' : 'Interactive coding lab'}</span>
             </a>
             ${opts.hasSim ? `
               <a class="topic-quick-jump__pill" href="#topic-simulator-${safeSlug}" data-action="quick-jump" data-target="topic-simulator-${safeSlug}">
@@ -616,17 +616,20 @@ window.Renderer = (() => {
     if (!lab) return '';
 
     const steps = Array.isArray(lab.steps) ? lab.steps : [];
-    const labTitle = lab.title || `${unit?.title || 'Interactive'} — Guided Algorithm Coding Practice`;
-    const labSummary = lab.summary || 'Hands-on algorithm implementation with step-by-step progressive hints and automated C++20 verification.';
+    const isDsa = window.COURSE?.id === 'dsa';
+    const labTitle = lab.title || `${unit?.title || 'Interactive'} — Guided Coding Practice`;
+    const labSummary = lab.summary || (isDsa
+      ? 'Hands-on algorithm implementation with step-by-step progressive hints and automated C++20 verification.'
+      : 'Hands-on implementation with step-by-step progressive hints and automated verification.');
     const totalSteps = steps.length || 3;
-    const comp = lab.complexity || { time: 'O(N log N)', space: 'O(N)', pattern: mod?.title || 'Algorithmic Invariants' };
+    const comp = lab.complexity || { time: 'O(N log N)', space: 'O(N)', pattern: mod?.title || 'Engineering Invariants' };
 
     return `
-      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-${escapeHtml(slug)}" aria-label="Guided Algorithm Coding Practice">
+      <section class="build-lab-card topic-codelab-hero" id="guided-coding-practice-${escapeHtml(slug)}" aria-label="Guided Coding Practice">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
             <div class="build-lab-card__eyebrow">
-              <span>Guided C++20 lab · 3 steps · runs in your browser</span>
+              <span>${isDsa ? 'Guided C++20 lab' : 'Guided coding lab'} · ${totalSteps} steps · runs in your browser</span>
               <span class="build-lab-card__progress">${totalSteps} Guided Steps + Progressive Hints</span>
               ${steps.length ? `
                 <button type="button" class="build-lab-card__collapse-btn" data-action="toggle-lab-steps" aria-expanded="true" title="Collapse or expand guided coding steps">
@@ -785,13 +788,13 @@ window.Renderer = (() => {
           <button class="completion-toggle${isCompleted ? ' completed' : ''}" data-action="toggle-complete" data-slug="${slug}">
             ${isCompleted ? icons.check + ' Completed' : icons.circle + ' Mark Complete'}
           </button>
-          <button type="button" class="btn btn--secondary btn--sm" data-action="open-topic-codelab" data-slug="${slug}" data-mode="guided" title="Launch C++20 Coding Lab">
-            ▶ Run C++20 Lab
-          </button>
+          ${window.COURSE?.features?.codelab !== false ? `<button type="button" class="btn btn--secondary btn--sm" data-action="open-topic-codelab" data-slug="${slug}" data-mode="guided" title="${window.COURSE?.id === 'dsa' ? 'Launch C++20 Coding Lab' : 'Launch Interactive Coding Lab'}">
+            ▶ ${window.COURSE?.id === 'dsa' ? 'Run C++20 Lab' : 'Run Coding Lab'}
+          </button>` : ''}
           <a href="#cheatsheet/${mod.id}" class="btn btn--secondary btn--sm" title="View printable cheat sheet for this module">
             Cheat Sheet
           </a>
-          <button type="button" class="ds-share-btn" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — DSA In Depth" title="Share link to this lesson">
+          <button type="button" class="ds-share-btn" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}" title="Share link to this lesson">
             ${shareIconSvg}
             <span class="ds-share-btn__label">Share</span>
           </button>
@@ -943,7 +946,9 @@ window.Renderer = (() => {
     headings.forEach(h => {
       tocEntries.push({ id: h.id, label: h.title.replace(/^\d+\.\s*/, '') });
     });
-    tocEntries.push({ id: `guided-coding-practice-${slug}`, label: '3-Step C++20 Lab' });
+    if (window.COURSE?.features?.codelab !== false) {
+      tocEntries.push({ id: `guided-coding-practice-${slug}`, label: window.COURSE?.id === 'dsa' ? '3-Step C++20 Lab' : 'Guided Coding Lab' });
+    }
     if (hasQuiz) tocEntries.push({ id: `check-slider-${slug}`, label: 'Self-Check Quiz' });
     if (hasTakeaways) tocEntries.push({ id: `topic-takeaways-${slug}`, label: 'Recap & Takeaways' });
 
@@ -1009,7 +1014,7 @@ window.Renderer = (() => {
     if (!builds.length) return '';
     return `
       <div class="lesson-builds">
-        <h2 class="lesson-builds__title">${icons.code} Multi-File Capstone Algorithm Lab — Guided Implementation</h2>
+        <h2 class="lesson-builds__title">${icons.code} Multi-File Capstone Build Lab — Guided Implementation</h2>
         ${builds.map(([id, b]) => {
           const prog = window.Progress?.getBuildProgress ? window.Progress.getBuildProgress(id) : null;
           const stepCount = prog?.completedSteps?.length || 0;
@@ -1025,7 +1030,7 @@ window.Renderer = (() => {
               ${badgeHtml}
             </div>
             ${b.summary ? `<span class="lesson-builds__summary">${escapeHtml(b.summary)}</span>` : ''}
-            <span class="lesson-builds__cta">${icons.terminal} Open Guided Algorithm Lab (C++20, TypeScript &amp; JS) →</span>
+            <span class="lesson-builds__cta">${icons.terminal} ${window.COURSE?.id === 'dsa' ? 'Open Guided Algorithm Lab (C++20, TypeScript &amp; JS)' : 'Open Guided Build Lab'} →</span>
           </a>`;
         }).join('')}
       </div>`;
@@ -1133,16 +1138,18 @@ window.Renderer = (() => {
         </div>
       </div>
 
-      <section class="build-lab-card" aria-label="Guided Algorithm Lab Overview">
+      <section class="build-lab-card" aria-label="Guided Build Lab Overview">
         <div class="build-lab-card__top">
           <div class="build-lab-card__intro">
             <div class="build-lab-card__eyebrow">
-              <span>Guided Algorithm Coding Lab</span>
+              <span>${window.COURSE?.id === 'dsa' ? 'Guided Algorithm Coding Lab' : 'Guided Interactive Build Lab'}</span>
               <span class="build-lab-card__progress" id="build-lab-progress-badge">${completedIds.length}/${totalSteps} Steps Completed</span>
             </div>
-            <h2 class="build-lab-card__title">Code &amp; Verify Algorithm Invariants in the Browser Workbench</h2>
+            <h2 class="build-lab-card__title">${window.COURSE?.id === 'dsa' ? 'Code &amp; Verify Algorithm Invariants in the Browser Workbench' : 'Build &amp; Verify From Scratch in the Browser Workbench'}</h2>
             <p class="build-lab-card__desc">
-              Complete ${totalSteps} progressive algorithmic steps with guided hints in <strong>C++20 (WebAssembly)</strong>, <strong>TypeScript</strong>, or <strong>JavaScript</strong> against automated unit test assertions — zero local setup required.
+              ${window.COURSE?.id === 'dsa'
+                ? `Complete ${totalSteps} progressive algorithmic steps with guided hints in <strong>C++20 (WebAssembly)</strong>, <strong>TypeScript</strong>, or <strong>JavaScript</strong> against automated unit test assertions — zero local setup required.`
+                : `Complete ${totalSteps} progressive implementation steps with guided hints and automated unit test assertions directly in your browser — zero local setup required.`}
             </p>
             <div class="build-lab-progress-track" aria-hidden="true">
               <div class="build-lab-progress-track__fill" style="width:${progressPct}%"></div>
@@ -1929,7 +1936,12 @@ window.Renderer = (() => {
         <h1 class="lesson-header__title">${escapeHtml(courseLabel)} Glossary</h1>
         <p class="hero__subtitle" style="margin-top:0.5rem;">Concise first-principles engineering definitions across all 18 modules.</p>
         <div style="margin-top:1rem;">
-          <input type="text" id="glossary-filter" data-action="filter-glossary" placeholder="Filter terms (e.g. amortized, Red-Black, Dijkstra, suffix)..." style="width:100%; max-width:400px; padding:0.5rem 0.75rem; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--fg); font-size:13px;">
+          <input type="text" id="glossary-filter" data-action="filter-glossary" placeholder="${
+            window.COURSE?.id === 'system-design' ? 'Filter terms (e.g. Raft, quorum, MVCC, LSM, sharding)...' :
+            window.COURSE?.id === 'sql' ? 'Filter terms (e.g. B+Tree, MVCC, WAL, hash join, ACID)...' :
+            window.COURSE?.id === 'cmdline' ? 'Filter terms (e.g. pipe, inode, fork, SIGPIPE, dup2)...' :
+            'Filter terms (e.g. amortized, Red-Black, Dijkstra, suffix)...'
+          }" style="width:100%; max-width:400px; padding:0.5rem 0.75rem; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--fg); font-size:13px;">
         </div>
       </div>
 

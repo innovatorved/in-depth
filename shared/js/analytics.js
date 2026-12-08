@@ -799,8 +799,8 @@ window.Analytics = (() => {
 
   function trackRepoClick(placement) {
     trackEvent('click_github_repo', {
-      repo_name: 'dsa-in-depth',
-      repo_url: 'https://github.com/innovatorved/dsa-in-depth',
+      repo_name: 'in-depth',
+      repo_url: 'https://github.com/innovatorved/in-depth',
       placement: placement || 'unknown',
       current_slug: activeTopicSlug
     });
@@ -942,7 +942,7 @@ window.Analytics = (() => {
       }
 
       // Check if it's the repository link
-      if (href.includes('dsa-in-depth')) {
+      if (href.includes('github.com/innovatorved/in-depth') || href.includes('-in-depth')) {
         const placement = anchor.dataset.repoPlacement ||
                           (anchor.closest('.topbar') ? 'topbar' :
                            anchor.closest('.hero') ? 'hero' : 'body');
