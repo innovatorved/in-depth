@@ -1,0 +1,36 @@
+{
+  "id": "dsa",
+  "slug": "dsa",
+  "product": "dsa",
+  "basePath": "/dsa",
+  "sharedPath": "/shared",
+  "legacyHost": "dsa-in-depth.vedgupta.in",
+  "title": "DSA In Depth",
+  "shortTitle": "DSA",
+  "tagline": "Data structures and algorithms from first principles with 69 step-by-step visualizers, KaTeX proofs, and browser-native C++20/TypeScript coding labs.",
+  "runtimeBadge": "Algorithm Visualizers + KaTeX",
+  "gaId": "G-SZ26BQZCQ7",
+  "mediaBase": "https://media.in-depth.vedgupta.in",
+  "storagePrefix": "indepth:dsa:",
+  "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects"],
+  "features": {
+    "codelab": true,
+    "katex": true,
+    "sql": false,
+    "pglite": false,
+    "linux": false,
+    "extraHubs": []
+  },
+  "extraCss": [
+    "css/simulators.css"
+  ],
+  "simulators": [
+    "js/simulators.js",
+    "js/simulators-dp-adv.js",
+    "js/simulators-graphs.js",
+    "js/simulators-hashing.js",
+    "js/simulators-linear.js",
+    "js/simulators-strings.js",
+    "js/simulators-trees.js"
+  ]
+}

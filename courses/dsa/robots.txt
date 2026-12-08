@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dsa-in-depth.vedgupta.in/sitemap.xml

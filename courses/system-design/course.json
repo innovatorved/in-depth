@@ -1,0 +1,34 @@
+{
+  "id": "system-design",
+  "slug": "system-design",
+  "product": "system-design",
+  "basePath": "/system-design",
+  "sharedPath": "/shared",
+  "legacyHost": "system-design-in-depth.vedgupta.in",
+  "title": "System Design In Depth",
+  "shortTitle": "System Design",
+  "tagline": "Distributed systems, storage engines, consensus, and high-scale architecture with interactive visual simulators and browser-native build labs.",
+  "runtimeBadge": "Node/JS Sandbox",
+  "gaId": "G-SZ26BQZCQ7",
+  "mediaBase": "https://media.in-depth.vedgupta.in",
+  "storagePrefix": "indepth:system-design:",
+  "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects"],
+  "features": {
+    "codelab": true,
+    "katex": false,
+    "sql": false,
+    "pglite": false,
+    "linux": false,
+    "extraHubs": []
+  },
+  "extraCss": [],
+  "simulators": [
+    "js/simulators.js",
+    "js/simulators-advanced.js",
+    "js/simulators-data.js",
+    "js/simulators-distributed.js",
+    "js/simulators-edge.js",
+    "js/simulators-extra.js",
+    "js/simulators-ops.js"
+  ]
+}

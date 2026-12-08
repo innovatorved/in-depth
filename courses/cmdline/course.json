@@ -1,0 +1,37 @@
+{
+  "id": "cmdline",
+  "slug": "cmdline",
+  "product": "cmdline",
+  "basePath": "/cmdline",
+  "sharedPath": "/shared",
+  "legacyHost": "cmdline-in-depth.vedgupta.in",
+  "title": "Command Line In Depth",
+  "shortTitle": "Command Line",
+  "tagline": "Linux command line, POSIX shells, processes, and systems mechanics powered by a real Linux kernel running in the browser.",
+  "runtimeBadge": "Real Linux Kernel EROFS",
+  "gaId": "G-SZ26BQZCQ7",
+  "mediaBase": "https://media.in-depth.vedgupta.in",
+  "storagePrefix": "indepth:cmdline:",
+  "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects", "linux"],
+  "features": {
+    "codelab": false,
+    "katex": false,
+    "sql": false,
+    "pglite": false,
+    "linux": true,
+    "extraHubs": ["linux"]
+  },
+  "extraCss": [
+    "css/simulators.css",
+    "css/components.css"
+  ],
+  "simulators": [
+    "js/simulators.js",
+    "js/simulators-files.js",
+    "js/simulators-foundations.js",
+    "js/simulators-internals.js",
+    "js/simulators-mechanics.js",
+    "js/simulators-processes.js",
+    "js/simulators-scripting.js"
+  ]
+}

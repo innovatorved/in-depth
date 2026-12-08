@@ -1,0 +1,110 @@
+{
+  "site": {
+    "name": "In-Depth Engineering Series",
+    "origin": "https://in-depth.vedgupta.in",
+    "mediaBase": "https://media.in-depth.vedgupta.in",
+    "sharedPath": "/shared",
+    "gaId": "G-SZ26BQZCQ7",
+    "author": "Ved Gupta",
+    "repo": "https://github.com/innovatorved/in-depth",
+    "legacyRepo": "https://github.com/innovatorved/system-design-in-depth"
+  },
+  "courses": [
+    {
+      "id": "system-design",
+      "slug": "system-design",
+      "product": "system-design",
+      "basePath": "/system-design",
+      "legacyHost": "system-design-in-depth.vedgupta.in",
+      "title": "System Design In Depth",
+      "shortTitle": "System Design",
+      "tagline": "Distributed systems, storage engines, consensus, and high-scale architecture with interactive visual simulators and browser-native build labs.",
+      "runtimeBadge": "Node/JS Sandbox",
+      "gaId": "G-SZ26BQZCQ7",
+      "mediaBase": "https://media.in-depth.vedgupta.in",
+      "storagePrefix": "indepth:system-design:",
+      "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects"],
+      "features": {
+        "codelab": true,
+        "katex": false,
+        "sql": false,
+        "pglite": false,
+        "linux": false,
+        "extraHubs": []
+      },
+      "configPath": "courses/system-design/course.json"
+    },
+    {
+      "id": "dsa",
+      "slug": "dsa",
+      "product": "dsa",
+      "basePath": "/dsa",
+      "legacyHost": "dsa-in-depth.vedgupta.in",
+      "title": "DSA In Depth",
+      "shortTitle": "DSA",
+      "tagline": "Data structures and algorithms from first principles with 69 step-by-step visualizers, KaTeX proofs, and browser-native C++20/TypeScript coding labs.",
+      "runtimeBadge": "Algorithm Visualizers + KaTeX",
+      "gaId": "G-SZ26BQZCQ7",
+      "mediaBase": "https://media.in-depth.vedgupta.in",
+      "storagePrefix": "indepth:dsa:",
+      "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects"],
+      "features": {
+        "codelab": true,
+        "katex": true,
+        "sql": false,
+        "pglite": false,
+        "linux": false,
+        "extraHubs": []
+      },
+      "configPath": "courses/dsa/course.json"
+    },
+    {
+      "id": "sql",
+      "slug": "sql",
+      "product": "sql",
+      "basePath": "/sql",
+      "legacyHost": "sql-in-depth.vedgupta.in",
+      "title": "SQL & Database Internals In Depth",
+      "shortTitle": "SQL",
+      "tagline": "Relational databases, SQL query execution, B+Tree storage engines, and MVCC concurrency with browser-native SQLite 3 and PostgreSQL 18 WebAssembly labs.",
+      "runtimeBadge": "PostgreSQL 18 + SQLite WASM",
+      "gaId": "G-SZ26BQZCQ7",
+      "mediaBase": "https://media.in-depth.vedgupta.in",
+      "storagePrefix": "indepth:sql:",
+      "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects", "postgres"],
+      "features": {
+        "codelab": false,
+        "katex": true,
+        "sql": true,
+        "pglite": true,
+        "linux": false,
+        "extraHubs": ["postgres"]
+      },
+      "configPath": "courses/sql/course.json"
+    },
+    {
+      "id": "cmdline",
+      "slug": "cmdline",
+      "product": "cmdline",
+      "basePath": "/cmdline",
+      "legacyHost": "cmdline-in-depth.vedgupta.in",
+      "title": "Command Line In Depth",
+      "shortTitle": "Command Line",
+      "tagline": "Linux command line, POSIX shells, processes, and systems mechanics powered by a real Linux kernel running in the browser.",
+      "runtimeBadge": "Real Linux Kernel EROFS",
+      "gaId": "G-SZ26BQZCQ7",
+      "mediaBase": "https://media.in-depth.vedgupta.in",
+      "storagePrefix": "indepth:cmdline:",
+      "hubs": ["roadmap", "challenges", "sandbox", "dashboard", "glossary", "projects", "linux"],
+      "features": {
+        "codelab": false,
+        "katex": false,
+        "sql": false,
+        "pglite": false,
+        "linux": true,
+        "extraHubs": ["linux"]
+      },
+      "configPath": "courses/cmdline/course.json"
+    }
+  ]
+}

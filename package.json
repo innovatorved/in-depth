@@ -1,19 +1,25 @@
 {
-  "name": "system-design-in-depth",
-  "version": "1.0.0",
-  "description": "Open-source interactive platform for learning system design, storage engines, and distributed systems engineering with 33 visual simulators and 20 browser-native build labs.",
-  "homepage": "https://system-design-in-depth.vedgupta.in",
+  "name": "in-depth",
+  "version": "2.0.0",
+  "description": "In-Depth Engineering Series — Unified open-source interactive platform covering System Design, Data Structures & Algorithms, SQL & Database Internals, and the Linux Command Line.",
+  "homepage": "https://in-depth.vedgupta.in",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "sync:vendor": "node tools/sync-vendor.js",
     "build": "node tools/build.js",
     "validate": "node tools/validate.js",
     "check:rendered": "node tools/check-rendered.js",
     "test": "node tools/validate.js && node tools/check-rendered.js",
-    "e2e": "node tests/e2e/run-all.js",
     "stamp": "node tools/stamp-assets.js",
     "stamp:check": "node tools/stamp-assets.js --check",
     "prerender": "node tools/generate-static.js",
     "og": "node tools/generate-og.js",
-    "serve": "python3 -m http.server 8000"
+    "serve": "node tools/dev-server.js",
+    "e2e:system-design": "node tests/system-design/e2e/run-all.js",
+    "e2e:sql": "node tests/sql/e2e-test.js",
+    "e2e:cmdline": "node tests/cmdline/e2e/visualizers.mjs && node tests/cmdline/e2e/a11y.mjs && node tests/cmdline/e2e/labs.mjs live && node tests/cmdline/e2e/labs.mjs challenges && node tests/cmdline/e2e/labs.mjs guided"
   },
   "repository": {
     "type": "git",
@@ -24,15 +30,39 @@
   },
   "keywords": [
     "system-design",
+    "algorithms",
+    "data-structures",
+    "sql",
+    "postgresql",
+    "linux",
+    "bash",
     "distributed-systems",
-    "storage-engines",
-    "consensus",
+    "database-internals",
+    "interactive-learning",
     "interactive-simulators",
+    "wasm",
     "code-lab"
   ],
   "author": "Ved Gupta (https://vedgupta.in)",
   "license": "MIT AND CC-BY-4.0",
   "dependencies": {
-    "@innovatorved/code-lab": "^0.7.4"
+    "@electric-sql/pglite": "^0.5.12",
+    "@innovatorved/code-lab": "^0.8.0",
+    "katex": "^0.19.1",
+    "sql.js": "^1.15.2"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/search": "^6.7.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@lezer/highlight": "^1.2.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^24.43.1"
   }
 }

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   In-Depth Engineering Series — Portable Shared Design Tokens (v1.2)
-   Compatible with: sql-in-depth · system-design-in-depth · dsa-in-depth
+   In-Depth Engineering Series — Portable Shared Design Tokens (v1.3)
+   Compatible with: portal · sql-in-depth · system-design-in-depth · dsa-in-depth · cmdline-in-depth
    Unified Brand Palette: Monochrome Ink & Charcoal (#18181B light / #F4F4F5 dark)
    License: MIT
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -178,14 +178,18 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Product-Family Consistency Lock (Monochrome Ink across all 3 repositories)
+   Product-Family Consistency Lock (Monochrome Ink across portal & all 4 courses)
    ═══════════════════════════════════════════════════════════════════════════ */
+[data-product="portal"]:root,
 [data-product="sql"]:root,
 [data-product="dsa"]:root,
 [data-product="system-design"]:root,
+[data-product="cmdline"]:root,
+[data-product="portal"][data-theme="light"],
 [data-product="sql"][data-theme="light"],
 [data-product="dsa"][data-theme="light"],
-[data-product="system-design"][data-theme="light"] {
+[data-product="system-design"][data-theme="light"],
+[data-product="cmdline"][data-theme="light"] {
   --brand-accent:        #18181B;
   --brand-accent-hover:  #27272A;
   --brand-accent-soft:   rgba(24, 24, 27, 0.08);
@@ -193,9 +197,11 @@
   --brand-accent-ink:    #FFFFFF;
 }
 
+[data-product="portal"][data-theme="dark"],
 [data-product="sql"][data-theme="dark"],
 [data-product="dsa"][data-theme="dark"],
-[data-product="system-design"][data-theme="dark"] {
+[data-product="system-design"][data-theme="dark"],
+[data-product="cmdline"][data-theme="dark"] {
   --brand-accent:        #F4F4F5;
   --brand-accent-hover:  #FFFFFF;
   --brand-accent-soft:   rgba(244, 244, 245, 0.10);

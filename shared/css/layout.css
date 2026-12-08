@@ -152,6 +152,10 @@ ul, ol { list-style: none; }
   color: var(--fg);
 }
 
+.topbar__search-kbd::after {
+  content: attr(data-kbd);
+}
+
 .topbar__search-kbd {
   margin-left: auto;
   font-family: var(--font-mono);
@@ -500,7 +504,7 @@ a.topbar__progress-pill:focus-visible {
 
 /* Desktop & all-route collapsed sidebar state (never in navbar) */
 body.view-landing .sidebar:not(.open) ~ .main .sidebar-reopen-btn,
-body.view-ecosystem .sidebar:not(.open) ~ .main .sidebar-reopen-btn {
+body.view-ecosystem:not(:has(.studio-app)) .sidebar:not(.open) ~ .main .sidebar-reopen-btn {
   display: inline-flex;
 }
 
