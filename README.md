@@ -1,51 +1,30 @@
-# In-Depth Engineering Series
+# In-Depth
 
-An open-source, interactive computer science & systems engineering platform — **4 complete courses**, **741 deep-dive topics**, **78 guided from-scratch builds**, **64 incident & engineering challenges**, and **real browser-native runtimes** (PostgreSQL 18 WASM, SQLite WASM, a real Linux kernel, Node/TypeScript, and C++20) running statically in the browser with zero servers and zero signups.
-
----
+Open-source interactive guides for computer science and systems engineering, hosted at [in-depth.vedgupta.in](https://in-depth.vedgupta.in/).
 
 ## Courses
 
-| Course | Path | Scope & Interactive Runtimes |
-|---|---|---|
-| **System Design In Depth** | [`/system-design/`](https://in-depth.vedgupta.in/system-design/) | **201 topics · 20 builds · 12 SEV-1 incidents · 33 simulators** — Storage engines, Raft consensus, caching, queues, capacity workbench, architecture whiteboard & Code-Lab runtimes. |
-| **DSA In Depth** | [`/dsa/`](https://in-depth.vedgupta.in/dsa/) | **180 topics · 22 builds · 18 challenges** — Algorithms, data structures, C++20 invariant traces, KaTeX proofs, graph/DP visualizers, and interactive multi-language coding labs. |
-| **SQL & Database Internals** | [`/sql/`](https://in-depth.vedgupta.in/sql/) | **180 topics · 18 builds · 18 challenges** — Relational algebra, MVCC, query planners, B-Tree/WAL internals, **PostgreSQL 18 (PGlite WASM)** (`/sql/postgres/`) and **SQLite WASM + EXPLAIN** studio. |
-| **Command Line In Depth** | [`/cmdline/`](https://in-depth.vedgupta.in/cmdline/) | **180 topics · 18 builds · 16 challenges** — POSIX shell internals, pipes, redirection, processes, signals, networking, stepped shell traces, and a **real Linux kernel** (`/cmdline/linux/`). |
+- [System Design](https://in-depth.vedgupta.in/system-design/) - 201 topics, 20 builds, 12 incident challenges, and architecture simulators.
+- [Data Structures & Algorithms](https://in-depth.vedgupta.in/dsa/) - 180 topics, 22 builds, 18 challenges, visualizers, and C++20/JS coding labs.
+- [SQL & Database Internals](https://in-depth.vedgupta.in/sql/) - 180 topics, 18 builds, 18 challenges, SQLite WASM playground, and PostgreSQL 18 (PGlite) labs.
+- [Command Line](https://in-depth.vedgupta.in/cmdline/) - 180 topics, 18 builds, 16 challenges, shell traces, and a browser Linux environment.
 
-Powered by [`@innovatorved/code-lab`](https://github.com/innovatorved/code-lab) (`v0.8.0`, [live Cloud IDE](https://code-lab.vedgupta.in/)) for browser-native Web Worker execution (Node.js, Bun, C++20 Clang/WASI, POSIX shell, and Linux VM).
+The browser sandboxes are powered by [@innovatorved/code-lab](https://github.com/innovatorved/code-lab).
 
----
-
-## Highlights
-
-- **Unified portal & cross-course search (`⌘K`)** — Instant search across all 741 topics and 78 build labs, unified light/dark Monochrome Ink & Charcoal design system, cross-course progress tracking, and JSON export/import.
-- **Static & zero-backend** — Pre-rendered static HTML with client-side progressive enhancement; deployed to Cloudflare Pages with immutable media (741 narrated MP3 lessons + Linux EROFS image) served from Cloudflare R2 (`media.in-depth.vedgupta.in`).
-- **Permissively open source** — Code under MIT, educational content under CC BY 4.0. No accounts, paywalls, or telemetry walls.
-
----
-
-## Monorepo Architecture
+## Repository Layout
 
 ```text
-in-depth/
-├── portal/            # Root landing portal (/) and unified 404
-├── courses/
-│   ├── system-design/ # Course data, simulators, landing, assets
-│   ├── dsa/           # Course data, simulators, landing, assets
-│   ├── sql/           # Course data, simulators, PG18 labs, landing, assets
-│   └── cmdline/       # Course data, simulators, Linux image metadata, landing, assets
-├── shared/            # Shared engine (JS), Monochrome design system (CSS), vendored runtimes
-├── tools/             # Unified SSG build, vendor sync, search index, sitemap, validation
-├── tests/             # Course & monorepo E2E / lab verification suites
-└── dist/              # Generated static output deployed to Cloudflare Pages
+portal/     Root landing page and 404 page
+courses/    Course content, simulators, and assets (system-design, dsa, sql, cmdline)
+shared/     Shared client scripts, styles, design tokens, and vendored runtimes
+tools/      Static site generator, asset stamping, search index, and validation scripts
+tests/      Test suites
+dist/       Build output (generated)
 ```
 
----
+## Local Development
 
-## Running Locally
-
-Requires Node.js 20+:
+Requires Node.js 20 or later.
 
 ```bash
 git clone https://github.com/innovatorved/in-depth.git
@@ -55,31 +34,15 @@ npm run build
 npm run dev
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000` in your browser.
 
-### Maintainer Scripts
+### Scripts
 
-```bash
-# Sync vendored runtimes (code-lab, KaTeX, PGlite, sql.js, CodeMirror 6)
-npm run sync-vendor
-
-# Full production build into dist/ (vendor sync, SSG, search index, sitemap, asset stamps)
-npm run build
-
-# Validate curriculum schema, rendered HTML, links, and asset stamps
-npm test
-npm run stamp:check
-```
-
----
-
-## Companion Project
-
-- **[`@innovatorved/code-lab`](https://code-lab.vedgupta.in/)** ([GitHub](https://github.com/innovatorved/code-lab)) — Standalone browser IDE, POSIX shell, and WebAssembly runtime powering the build labs.
-
----
+- `npm run build` - Sync vendored packages and build the static site into `dist/`.
+- `npm run dev` - Serve `dist/` locally on port 8000.
+- `npm test` - Validate course data and prerendered HTML output.
+- `npm run stamp:check` - Verify asset cache-busting hashes are up to date.
 
 ## License
 
-- **Code, Simulators, Build Labs & Tooling:** [MIT License](LICENSE) © 2024–2026 [Ved Gupta](https://vedgupta.in).
-- **Curriculum Prose, Diagrams & Educational Content:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) © 2024–2026 [Ved Gupta](https://vedgupta.in).
+Code and tooling are licensed under the [MIT License](LICENSE). Educational prose and diagrams are licensed under [CC BY 4.0](LICENSE).

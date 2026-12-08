@@ -50,7 +50,7 @@
   "license": "MIT AND CC-BY-4.0",
   "dependencies": {
     "@electric-sql/pglite": "^0.5.12",
-    "@innovatorved/code-lab": "^0.8.0",
+    "@innovatorved/code-lab": "^0.8.1",
     "katex": "^0.19.1",
     "sql.js": "^1.15.2"
   },
