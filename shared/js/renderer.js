@@ -965,7 +965,7 @@ window.Renderer = (() => {
           <div class="ds-toc__progress-bar" aria-hidden="true">
             <div class="ds-toc__progress-fill" style="width:${modPct}%"></div>
           </div>
-          <button type="button" class="ds-share-btn" style="width:100%;justify-content:center;margin-top:4px;" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — DSA In Depth">
+          <button type="button" class="ds-share-btn" style="width:100%;justify-content:center;margin-top:4px;" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}">
             ${shareIconSvg}
             <span class="ds-share-btn__label">Copy lesson link</span>
           </button>
@@ -978,7 +978,11 @@ window.Renderer = (() => {
         ${tocAside}
       </div>`;
 
-    return renderMathInHtml(shellHtml);
+    const bp = (window.COURSE && window.COURSE.basePath) || '';
+    const normalized = bp
+      ? shellHtml.replace(/\bhref="\/(topic|build|roadmap|challenges|sandbox|dashboard|glossary|projects|postgres|linux)(\/[^"]*|")/gi, (_, seg, rest) => `href="${bp}/${seg}${rest}`)
+      : shellHtml;
+    return renderMathInHtml(normalized);
   }
 
   // Order build files: README first, then implementation, demo, tests
@@ -1198,7 +1202,10 @@ window.Renderer = (() => {
       <div class="build-lab-overlay" id="build-lab-overlay" aria-hidden="true">
         <div id="codelab-mount-${escapeHtml(buildId)}" class="build-lab-overlay__mount" data-build-id="${escapeHtml(buildId)}"></div>
       </div>`;
-    return html;
+    const bp = (window.COURSE && window.COURSE.basePath) || '';
+    return bp
+      ? html.replace(/\bhref="\/(topic|build|roadmap|challenges|sandbox|dashboard|glossary|projects|postgres|linux)(\/[^"]*|")/gi, (_, seg, rest) => `href="${bp}/${seg}${rest}`)
+      : html;
   }
 
 
@@ -1904,6 +1911,8 @@ window.Renderer = (() => {
    * Render System Design Glossary
    */
   function renderGlossary() {
+    const cu = (p) => (typeof window.courseUrl === 'function' ? window.courseUrl(p) : p);
+    const courseLabel = (window.COURSE && window.COURSE.shortTitle) || 'Engineering';
     const glossary = window.GLOSSARY_DATA || window.GLOSSARY || [];
     let html = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1917,8 +1926,8 @@ window.Renderer = (() => {
           <span class="lesson-header__kind lesson-header__kind--lesson">Reference</span>
           <span class="tag">${glossary.length} Terms</span>
         </div>
-        <h1 class="lesson-header__title">Data Structures &amp; Algorithms Glossary</h1>
-        <p class="hero__subtitle" style="margin-top:0.5rem;">Rigorous mathematical, asymptotic, and mechanical definitions across all 18 modules.</p>
+        <h1 class="lesson-header__title">${escapeHtml(courseLabel)} Glossary</h1>
+        <p class="hero__subtitle" style="margin-top:0.5rem;">Concise first-principles engineering definitions across all 18 modules.</p>
         <div style="margin-top:1rem;">
           <input type="text" id="glossary-filter" data-action="filter-glossary" placeholder="Filter terms (e.g. amortized, Red-Black, Dijkstra, suffix)..." style="width:100%; max-width:400px; padding:0.5rem 0.75rem; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--fg); font-size:13px;">
         </div>

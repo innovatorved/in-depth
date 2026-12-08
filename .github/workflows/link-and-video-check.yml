@@ -5,18 +5,22 @@ on:
     - cron: '0 0 * * 0'  # Runs every Sunday at 00:00 UTC
   workflow_dispatch:     # Allows manual trigger from GitHub Actions tab
 
+permissions:
+  contents: read
+
 jobs:
   check-links-and-videos:
-    name: Check Links and Video Embeds
+    name: Check Links and Video Embeds Across All Courses
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22.x'
+          cache: 'npm'
 
       - name: Run link and video verification script
         run: node tools/check-links-and-videos.js

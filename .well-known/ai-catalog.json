@@ -1,20 +1,64 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "System Design In Depth",
-    "identifier": "did:web:system-design-in-depth.vedgupta.in",
-    "documentationUrl": "https://system-design-in-depth.vedgupta.in/llms.txt"
+    "displayName": "In-Depth Engineering Series",
+    "identifier": "did:web:in-depth.vedgupta.in",
+    "documentationUrl": "https://in-depth.vedgupta.in/llms.txt"
   },
   "entries": [
     {
-      "identifier": "urn:air:system-design-in-depth.vedgupta.in:docs:curriculum",
-      "displayName": "System Design In Depth Curriculum",
+      "identifier": "urn:air:in-depth.vedgupta.in:docs:series-index",
+      "displayName": "In-Depth Engineering Series Catalog",
       "type": "text/markdown",
-      "url": "https://system-design-in-depth.vedgupta.in/llms.txt",
-      "description": "A free system design curriculum with lessons, diagrams, exercises, and implementation projects.",
+      "url": "https://in-depth.vedgupta.in/llms.txt",
+      "description": "Unified open-source interactive engineering curriculum covering System Design, Data Structures & Algorithms, SQL & Database Internals, and the Linux Command Line.",
+      "representativeQueries": [
+        "in-depth engineering series courses",
+        "interactive system design dsa sql linux curriculum"
+      ]
+    },
+    {
+      "identifier": "urn:air:in-depth.vedgupta.in:docs:system-design",
+      "displayName": "System Design In Depth",
+      "type": "text/markdown",
+      "url": "https://in-depth.vedgupta.in/system-design/llms.txt",
+      "description": "Distributed systems, storage engines, consensus, and high-scale architecture with interactive visual simulators and browser-native build labs.",
       "representativeQueries": [
         "learn system design in depth",
-        "find system design lessons and architecture exercises"
+        "distributed systems architecture exercises and simulators"
+      ]
+    },
+    {
+      "identifier": "urn:air:in-depth.vedgupta.in:docs:dsa",
+      "displayName": "DSA In Depth",
+      "type": "text/markdown",
+      "url": "https://in-depth.vedgupta.in/dsa/llms.txt",
+      "description": "Data structures and algorithms from first principles with step-by-step visualizers, KaTeX proofs, and browser-native C++20/TypeScript coding labs.",
+      "representativeQueries": [
+        "learn data structures and algorithms in depth",
+        "interactive algorithm visualizers and proofs"
+      ]
+    },
+    {
+      "identifier": "urn:air:in-depth.vedgupta.in:docs:sql",
+      "displayName": "SQL & Database Internals In Depth",
+      "type": "text/markdown",
+      "url": "https://in-depth.vedgupta.in/sql/llms.txt",
+      "description": "Relational databases, SQL query execution, B+Tree storage engines, and MVCC concurrency with browser-native SQLite 3 and PostgreSQL 18 WebAssembly labs.",
+      "representativeQueries": [
+        "learn sql and database internals in depth",
+        "postgresql 18 wasm interactive labs and b-tree internals"
+      ]
+    },
+    {
+      "identifier": "urn:air:in-depth.vedgupta.in:docs:cmdline",
+      "displayName": "Command Line In Depth",
+      "type": "text/markdown",
+      "url": "https://in-depth.vedgupta.in/cmdline/llms.txt",
+      "description": "Linux command line, POSIX shells, processes, and systems mechanics powered by a real Linux kernel running in the browser.",
+      "representativeQueries": [
+        "learn linux command line and bash in depth",
+        "interactive browser linux terminal labs"
       ]
     }
   ]

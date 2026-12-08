@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-product="portal" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | In-Depth Engineering Series</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f7f7f5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318181B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='14' font-weight='700' fill='%23FFFFFF'%3EID%3C/text%3E%3C/svg%3E">
+
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/geist-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/geist-mono-latin.woff2" crossorigin>
+
+  <!-- FOUC-free theme & GA4 initialization -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.setAttribute('data-product', 'portal');
+      let dark = false;
+      try {
+        const stored = localStorage.getItem('indepth:theme') || localStorage.getItem('sd-theme');
+        dark = stored === 'dark';
+      } catch {}
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', dark ? '#0f0f10' : '#f7f7f5');
+
+      window.GA_MEASUREMENT_ID = 'G-SZ26BQZCQ7';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      let consentGranted = true;
+      try {
+        const c = localStorage.getItem('indepth:consent') || localStorage.getItem('sd-consent');
+        if (c === 'denied') consentGranted = false;
+      } catch {}
+
+      gtag('consent', 'default', {
+        analytics_storage: consentGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-SZ26BQZCQ7', { course_id: 'portal' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SZ26BQZCQ7"></script>
+
+  <link rel="stylesheet" href="/shared/design-system/tokens.css">
+  <link rel="stylesheet" href="/shared/design-system/components.css">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="portal-topbar">
+    <div class="portal-topbar__inner">
+      <a class="portal-brand" href="/" aria-label="In-Depth Engineering Series Home">
+        <span class="portal-brand__mark" aria-hidden="true">ID</span>
+        <span class="portal-brand__text">In-Depth Engineering Series</span>
+      </a>
+
+      <div class="portal-topbar__actions">
+        <button
+          type="button"
+          class="topbar-search-btn"
+          id="topbar-search-trigger"
+          data-open-search
+          aria-label="Search all 741 topics"
+          aria-keyshortcuts="Meta+K Control+K /"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="topbar-search-btn__label">Search topics…</span>
+          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <a
+          class="icon-btn"
+          href="https://github.com/innovatorved/in-depth"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source on GitHub"
+          title="GitHub Repository"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main not-found-main">
+    <span class="not-found-code">HTTP 404</span>
+    <h1 class="not-found-title">This page doesn't exist.</h1>
+    <div>
+      <code class="not-found-path" id="not-found-path">/</code>
+    </div>
+    <p class="not-found-desc">
+      The topic or route may have moved into one of the four unified course paths. Search across all 741 topics or jump to one of the suggested matches below.
+    </p>
+
+    <form class="not-found-search" id="not-found-search-form" role="search">
+      <label for="not-found-search-input" class="sr-only">Search topics across all courses</label>
+      <input
+        type="search"
+        id="not-found-search-input"
+        class="not-found-search__input"
+        placeholder="Search topics across System Design, DSA, SQL, and Command Line…"
+        autocomplete="off"
+      >
+      <button type="submit" class="btn btn--primary">Search</button>
+      <a class="btn btn--secondary" href="/">Portal Home</a>
+    </form>
+
+    <!-- Smart Closest Matches (hydrated by portal.js from /shared/search-index.json) -->
+    <section class="suggestions-box" id="not-found-suggestions" aria-labelledby="suggestions-heading" hidden>
+      <h2 id="suggestions-heading" class="suggestions-box__title">Closest topic matches</h2>
+      <div class="suggestions-list" id="not-found-suggestions-list"></div>
+    </section>
+
+    <section aria-labelledby="explore-courses-heading">
+      <h2 id="explore-courses-heading" class="section-header__title">Browse all 4 courses</h2>
+      <div class="not-found-courses">
+        <a class="not-found-course-link" href="/system-design/">
+          <span class="not-found-course-link__title">System Design</span>
+          <span class="not-found-course-link__meta">201 topics · /system-design/</span>
+        </a>
+        <a class="not-found-course-link" href="/dsa/">
+          <span class="not-found-course-link__title">DSA In Depth</span>
+          <span class="not-found-course-link__meta">180 topics · /dsa/</span>
+        </a>
+        <a class="not-found-course-link" href="/sql/">
+          <span class="not-found-course-link__title">SQL &amp; Databases</span>
+          <span class="not-found-course-link__meta">180 topics · /sql/</span>
+        </a>
+        <a class="not-found-course-link" href="/cmdline/">
+          <span class="not-found-course-link__title">Command Line</span>
+          <span class="not-found-course-link__meta">180 topics · /cmdline/</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="ds-footer__inner">
+      <div class="ds-footer__family">
+        <span class="ds-footer__label">In-Depth Engineering Series</span>
+        <a class="ds-footer__product" href="/">All Courses</a>
+        <a class="ds-footer__product" href="/system-design/">System Design</a>
+        <a class="ds-footer__product" href="/dsa/">DSA</a>
+        <a class="ds-footer__product" href="/sql/">SQL &amp; Databases</a>
+        <a class="ds-footer__product" href="/cmdline/">Command Line</a>
+      </div>
+
+      <div class="ds-footer__links">
+        <a href="https://code-lab.vedgupta.in" target="_blank" rel="noopener noreferrer">Code-Lab Runtime ↗</a>
+        <a href="https://github.com/innovatorved/in-depth" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="ds-footer__meta">
+        Built by <a href="https://github.com/innovatorved" target="_blank" rel="noopener noreferrer">Ved Gupta</a> · Open-source under MIT License.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal (Cmd+K / /) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="modal-dialog">
+      <h2 id="search-modal-label" class="sr-only">Search across all courses</h2>
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="search-modal-input"
+          class="search-input"
+          placeholder="Search 741 topics across all 4 courses…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-autocomplete="list"
+          aria-controls="search-results-list"
+        >
+        <button type="button" class="modal-close" data-close-modal="search-modal" aria-label="Close search">
+          <kbd class="kbd">Esc</kbd>
+        </button>
+      </div>
+
+      <div class="search-filters" role="tablist" aria-label="Filter by course">
+        <button type="button" class="filter-chip is-active" data-search-course="all" role="tab" aria-selected="true">All (741)</button>
+        <button type="button" class="filter-chip" data-search-course="system-design" role="tab" aria-selected="false">System Design</button>
+        <button type="button" class="filter-chip" data-search-course="dsa" role="tab" aria-selected="false">DSA</button>
+        <button type="button" class="filter-chip" data-search-course="sql" role="tab" aria-selected="false">SQL</button>
+        <button type="button" class="filter-chip" data-search-course="cmdline" role="tab" aria-selected="false">Command Line</button>
+      </div>
+
+      <div class="search-results" id="search-results-list" role="listbox" aria-label="Search results">
+        <div class="search-empty">Type to search topics across all 4 courses.</div>
+      </div>
+
+      <div class="search-footer">
+        <div class="search-footer__hints">
+          <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> navigate</span>
+          <span><kbd class="kbd">↵</kbd> open</span>
+          <span><kbd class="kbd">Esc</kbd> close</span>
+        </div>
+        <span id="search-result-count" class="tabular-nums"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-toast" id="portal-toast" role="status" aria-live="polite"></div>
+
+  <script src="/portal.js" defer></script>
+</body>
+</html>

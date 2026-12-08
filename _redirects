@@ -1,25 +1,55 @@
-# Redirect Cloudflare Pages default domain and variations to custom canonical domain
-https://system-design-in-depth.pages.dev/*  https://system-design-in-depth.vedgupta.in/:splat  301
-http://system-design-in-depth.vedgupta.in/*  https://system-design-in-depth.vedgupta.in/:splat  301
-https://www.system-design-in-depth.vedgupta.in/*  https://system-design-in-depth.vedgupta.in/:splat  301
-http://www.system-design-in-depth.vedgupta.in/*  https://system-design-in-depth.vedgupta.in/:splat  301
+# Canonical host enforcement
+https://in-depth.pages.dev/*              https://in-depth.vedgupta.in/:splat 301
+http://in-depth.vedgupta.in/*             https://in-depth.vedgupta.in/:splat 301
+https://www.in-depth.vedgupta.in/*        https://in-depth.vedgupta.in/:splat 301
+http://www.in-depth.vedgupta.in/*         https://in-depth.vedgupta.in/:splat 301
 
 # Explicit 404 rules for internal paths
-/tools/*  /404  404
-/scratch/*  /404  404
+/tools/*                                  /404 404
+/scratch/*                                /404 404
 
-# Canonical redirects for renamed/aliased topics
-/topic/write-ahead-log/   /topic/database-wal-and-recovery/   301
-/topic/write-ahead-log    /topic/database-wal-and-recovery/   301
-
-# Hub sub-route SPA rewrites (root hub directories serve prerendered index.html directly)
-/projects/*    /projects/     200
-/roadmap/*     /roadmap/      200
-/challenges/*  /challenges/   200
-/dashboard/*   /dashboard/    200
-/sandbox/*     /sandbox/      200
-/glossary/*    /glossary/     200
+# Legacy topic & wiki aliases
+/system-design/topic/write-ahead-log/     /system-design/topic/database-wal-and-recovery/ 301
+/system-design/topic/write-ahead-log      /system-design/topic/database-wal-and-recovery/ 301
+/sql/wiki/:slug                           /sql/topic/:slug/ 301
+/sql/wiki/:slug/                          /sql/topic/:slug/ 301
+/cmdline/wiki/:slug                       /cmdline/topic/:slug/ 301
+/cmdline/wiki/:slug/                      /cmdline/topic/:slug/ 301
 
 # Default build index redirect
-/build   /build/load-balancer-from-scratch/   302
-/build/  /build/load-balancer-from-scratch/   302
+/system-design/build                      /system-design/build/load-balancer-from-scratch/ 302
+/system-design/build/                     /system-design/build/load-balancer-from-scratch/ 302
+
+# SPA Hub rewrites — System Design (6)
+/system-design/roadmap/*                  /system-design/roadmap/ 200
+/system-design/challenges/*               /system-design/challenges/ 200
+/system-design/sandbox/*                  /system-design/sandbox/ 200
+/system-design/dashboard/*                /system-design/dashboard/ 200
+/system-design/glossary/*                 /system-design/glossary/ 200
+/system-design/projects/*                 /system-design/projects/ 200
+
+# SPA Hub rewrites — DSA (6)
+/dsa/roadmap/*                            /dsa/roadmap/ 200
+/dsa/challenges/*                         /dsa/challenges/ 200
+/dsa/sandbox/*                            /dsa/sandbox/ 200
+/dsa/dashboard/*                          /dsa/dashboard/ 200
+/dsa/glossary/*                           /dsa/glossary/ 200
+/dsa/projects/*                           /dsa/projects/ 200
+
+# SPA Hub rewrites — SQL & Database Internals (7)
+/sql/roadmap/*                            /sql/roadmap/ 200
+/sql/challenges/*                         /sql/challenges/ 200
+/sql/sandbox/*                            /sql/sandbox/ 200
+/sql/dashboard/*                          /sql/dashboard/ 200
+/sql/glossary/*                           /sql/glossary/ 200
+/sql/projects/*                           /sql/projects/ 200
+/sql/postgres/*                           /sql/postgres/ 200
+
+# SPA Hub rewrites — Command Line (7)
+/cmdline/roadmap/*                        /cmdline/roadmap/ 200
+/cmdline/challenges/*                     /cmdline/challenges/ 200
+/cmdline/sandbox/*                        /cmdline/sandbox/ 200
+/cmdline/dashboard/*                      /cmdline/dashboard/ 200
+/cmdline/glossary/*                       /cmdline/glossary/ 200
+/cmdline/projects/*                       /cmdline/projects/ 200
+/cmdline/linux/*                          /cmdline/linux/ 200

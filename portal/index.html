@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-product="portal" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In-Depth Engineering Series — System Design, DSA, SQL &amp; Linux</title>
+  <meta name="description" content="Four open-source interactive engineering courses from first principles: 741 deep-dive topics, 78 guided builds, 64 challenges, and real browser-native runtimes.">
+  <meta name="theme-color" content="#f7f7f5">
+  <link rel="canonical" href="https://in-depth.vedgupta.in/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318181B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,monospace' font-size='14' font-weight='700' fill='%23FFFFFF'%3EID%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="In-Depth Engineering Series">
+  <meta property="og:title" content="In-Depth Engineering Series — System Design, DSA, SQL &amp; Linux">
+  <meta property="og:description" content="4 Courses · 741 Deep-Dive Topics · 78 Guided Builds · 64 Challenges · Real Browser Runtimes.">
+  <meta property="og:url" content="https://in-depth.vedgupta.in/">
+  <meta property="og:image" content="https://in-depth.vedgupta.in/assets/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="In-Depth Engineering Series">
+  <meta name="twitter:description" content="Interactive first-principles courses for System Design, DSA, SQL &amp; Database Internals, and Command Line.">
+  <meta name="twitter:image" content="https://in-depth.vedgupta.in/assets/og/home.png">
+
+  <!-- Self-hosted Geist + Geist Mono preloads -->
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/geist-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/geist-mono-latin.woff2" crossorigin>
+
+  <!-- FOUC-free theme & GA4 initialization -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.setAttribute('data-product', 'portal');
+      let dark = false;
+      try {
+        const stored = localStorage.getItem('indepth:theme') || localStorage.getItem('sd-theme');
+        dark = stored === 'dark';
+      } catch {}
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', dark ? '#0f0f10' : '#f7f7f5');
+
+      window.GA_MEASUREMENT_ID = 'G-SZ26BQZCQ7';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+
+      let consentGranted = true;
+      try {
+        const c = localStorage.getItem('indepth:consent') || localStorage.getItem('sd-consent');
+        if (c === 'denied') consentGranted = false;
+      } catch {}
+
+      gtag('consent', 'default', {
+        analytics_storage: consentGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-SZ26BQZCQ7', { course_id: 'portal' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SZ26BQZCQ7"></script>
+
+  <!-- Shared Design System + Portal Styles -->
+  <link rel="stylesheet" href="/shared/design-system/tokens.css">
+  <link rel="stylesheet" href="/shared/design-system/components.css">
+  <link rel="stylesheet" href="/portal.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "In-Depth Engineering Series",
+    "url": "https://in-depth.vedgupta.in/",
+    "author": { "@type": "Person", "name": "Ved Gupta" },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://in-depth.vedgupta.in/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Topbar -->
+  <header class="portal-topbar">
+    <div class="portal-topbar__inner">
+      <a class="portal-brand" href="/" aria-label="In-Depth Engineering Series Home">
+        <span class="portal-brand__mark" aria-hidden="true">ID</span>
+        <span class="portal-brand__text">In-Depth Engineering Series</span>
+      </a>
+
+      <div class="portal-topbar__actions">
+        <button
+          type="button"
+          class="topbar-search-btn"
+          id="topbar-search-trigger"
+          data-open-search
+          aria-label="Search all 741 topics"
+          aria-keyshortcuts="Meta+K Control+K /"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="topbar-search-btn__label">Search topics…</span>
+          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <a
+          class="icon-btn"
+          href="https://github.com/innovatorved/in-depth"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View source on GitHub"
+          title="GitHub Repository"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark and light theme"
+          aria-pressed="false"
+          title="Toggle theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <!-- Hero -->
+    <section class="portal-hero" aria-labelledby="hero-title">
+      <div class="portal-hero__eyebrow">
+        <span class="portal-hero__eyebrow-dot" aria-hidden="true"></span>
+        <span>Open Source · Zero Framework · Browser-Native Runtimes</span>
+      </div>
+
+      <h1 id="hero-title" class="portal-hero__title">In-Depth Engineering Series</h1>
+      <p class="portal-hero__subtitle">
+        Master distributed systems, algorithms, relational database internals, and the Linux command line from first principles — with interactive visualizers, guided builds, and real execution runtimes directly in your browser.
+      </p>
+
+      <div class="portal-hero__stats tabular-nums" aria-label="Series statistics">
+        <span><strong>4</strong> Courses</span>
+        <span class="portal-hero__sep" aria-hidden="true">·</span>
+        <span><strong>741</strong> Deep-Dive Topics</span>
+        <span class="portal-hero__sep" aria-hidden="true">·</span>
+        <span><strong>78</strong> Guided Builds</span>
+        <span class="portal-hero__sep" aria-hidden="true">·</span>
+        <span><strong>64</strong> Challenges</span>
+        <span class="portal-hero__sep" aria-hidden="true">·</span>
+        <span><strong>Real Browser Runtimes</strong></span>
+      </div>
+
+      <div class="portal-hero__search-row">
+        <button
+          type="button"
+          class="hero-search-trigger"
+          id="hero-search-trigger"
+          data-open-search
+          aria-label="Search all 741 topics across 4 courses"
+        >
+          <span class="hero-search-trigger__left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hero-search-trigger__placeholder">Search all 741 topics across 4 courses…</span>
+          </span>
+          <span class="hero-search-trigger__keys" aria-hidden="true">
+            <kbd class="kbd">⌘K</kbd>
+            <kbd class="kbd">/</kbd>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dynamic Resume Banner (hydrated from indepth:last-active) -->
+    <section class="resume-banner" id="resume-banner" aria-label="Continue learning" hidden>
+      <a class="resume-banner__card" id="resume-link" href="/system-design/">
+        <div class="resume-banner__left">
+          <div class="resume-banner__meta">
+            <span class="resume-banner__eyebrow">Continue where you left off</span>
+            <span aria-hidden="true">·</span>
+            <span class="ds-pill" id="resume-course-badge">Course</span>
+            <span id="resume-time"></span>
+          </div>
+          <div class="resume-banner__title" id="resume-topic-title">Topic Title</div>
+        </div>
+        <span class="resume-banner__cta">Continue →</span>
+      </a>
+    </section>
+
+    <!-- 4 Course Selector Cards -->
+    <section class="courses-section" aria-labelledby="courses-heading">
+      <div class="section-header">
+        <h2 id="courses-heading" class="section-header__title">Choose a Course</h2>
+        <span class="section-header__meta tabular-nums">4 curricula · 100% static &amp; client-side</span>
+      </div>
+
+      <div class="course-grid">
+        <!-- 1. System Design -->
+        <article class="course-card" data-course="system-design" data-total="201">
+          <div class="course-card__top">
+            <div class="course-card__badges">
+              <span class="course-card__index">01 / SYSTEM DESIGN</span>
+              <span class="runtime-badge">Code-Lab Node/JS</span>
+            </div>
+            <h3 class="course-card__title">
+              <a href="/system-design/">System Design In Depth</a>
+            </h3>
+            <p class="course-card__pitch">
+              Distributed systems, storage engines, consensus, and high-scale architecture with interactive visual simulators and browser-native build labs.
+            </p>
+            <div class="course-card__counts tabular-nums">
+              <span><strong>201</strong> Topics</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>20</strong> Guided Builds</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>12</strong> Challenges</span>
+            </div>
+          </div>
+
+          <div class="course-card__bottom">
+            <div class="course-progress" aria-label="System Design progress">
+              <div class="course-progress__row tabular-nums">
+                <span data-course-progress-text="system-design">0 / 201 topics completed</span>
+                <span data-course-progress-pct="system-design">0%</span>
+              </div>
+              <div class="course-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="201" aria-valuenow="0" data-course-progressbar="system-design">
+                <div class="course-progress__fill" data-course-progress-fill="system-design"></div>
+              </div>
+            </div>
+
+            <div class="course-card__actions">
+              <a class="btn btn--primary" href="/system-design/" data-course-cta="system-design">Start →</a>
+              <a class="btn btn--secondary" href="/system-design/roadmap/">Roadmap</a>
+              <a class="btn btn--secondary" href="/system-design/sandbox/">Sandbox</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. DSA -->
+        <article class="course-card" data-course="dsa" data-total="180">
+          <div class="course-card__top">
+            <div class="course-card__badges">
+              <span class="course-card__index">02 / ALGORITHMS</span>
+              <span class="runtime-badge">Visualizers + KaTeX</span>
+            </div>
+            <h3 class="course-card__title">
+              <a href="/dsa/">DSA In Depth</a>
+            </h3>
+            <p class="course-card__pitch">
+              Data structures and algorithms from first principles with 69 step-by-step visualizers, KaTeX proofs, and browser-native C++20/TypeScript coding labs.
+            </p>
+            <div class="course-card__counts tabular-nums">
+              <span><strong>180</strong> Topics</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>22</strong> Guided Builds</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>12</strong> Challenges</span>
+            </div>
+          </div>
+
+          <div class="course-card__bottom">
+            <div class="course-progress" aria-label="DSA progress">
+              <div class="course-progress__row tabular-nums">
+                <span data-course-progress-text="dsa">0 / 180 topics completed</span>
+                <span data-course-progress-pct="dsa">0%</span>
+              </div>
+              <div class="course-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" data-course-progressbar="dsa">
+                <div class="course-progress__fill" data-course-progress-fill="dsa"></div>
+              </div>
+            </div>
+
+            <div class="course-card__actions">
+              <a class="btn btn--primary" href="/dsa/" data-course-cta="dsa">Start →</a>
+              <a class="btn btn--secondary" href="/dsa/roadmap/">Roadmap</a>
+              <a class="btn btn--secondary" href="/dsa/sandbox/">Sandbox</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. SQL & Database Internals -->
+        <article class="course-card" data-course="sql" data-total="180">
+          <div class="course-card__top">
+            <div class="course-card__badges">
+              <span class="course-card__index">03 / DATABASES</span>
+              <span class="runtime-badge">PostgreSQL 18 + SQLite WASM</span>
+            </div>
+            <h3 class="course-card__title">
+              <a href="/sql/">SQL &amp; Database Internals In Depth</a>
+            </h3>
+            <p class="course-card__pitch">
+              Relational databases, SQL query execution, B+Tree storage engines, and MVCC concurrency with browser-native SQLite 3 and PostgreSQL 18 WebAssembly labs.
+            </p>
+            <div class="course-card__counts tabular-nums">
+              <span><strong>180</strong> Topics</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>18</strong> Guided Builds</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>20</strong> Challenges</span>
+            </div>
+          </div>
+
+          <div class="course-card__bottom">
+            <div class="course-progress" aria-label="SQL progress">
+              <div class="course-progress__row tabular-nums">
+                <span data-course-progress-text="sql">0 / 180 topics completed</span>
+                <span data-course-progress-pct="sql">0%</span>
+              </div>
+              <div class="course-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" data-course-progressbar="sql">
+                <div class="course-progress__fill" data-course-progress-fill="sql"></div>
+              </div>
+            </div>
+
+            <div class="course-card__actions">
+              <a class="btn btn--primary" href="/sql/" data-course-cta="sql">Start →</a>
+              <a class="btn btn--secondary" href="/sql/roadmap/">Roadmap</a>
+              <a class="btn btn--secondary" href="/sql/sandbox/">Sandbox</a>
+              <a class="btn btn--hub-badge" href="/sql/postgres/">PostgreSQL 18 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Command Line -->
+        <article class="course-card" data-course="cmdline" data-total="180">
+          <div class="course-card__top">
+            <div class="course-card__badges">
+              <span class="course-card__index">04 / LINUX &amp; SHELL</span>
+              <span class="runtime-badge">Real Linux Kernel</span>
+            </div>
+            <h3 class="course-card__title">
+              <a href="/cmdline/">Command Line In Depth</a>
+            </h3>
+            <p class="course-card__pitch">
+              Linux command line, POSIX shells, processes, and systems mechanics powered by a real Linux kernel running directly in your browser.
+            </p>
+            <div class="course-card__counts tabular-nums">
+              <span><strong>180</strong> Topics</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>18</strong> Guided Builds</span>
+              <span aria-hidden="true">·</span>
+              <span><strong>20</strong> Challenges</span>
+            </div>
+          </div>
+
+          <div class="course-card__bottom">
+            <div class="course-progress" aria-label="Command Line progress">
+              <div class="course-progress__row tabular-nums">
+                <span data-course-progress-text="cmdline">0 / 180 topics completed</span>
+                <span data-course-progress-pct="cmdline">0%</span>
+              </div>
+              <div class="course-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" data-course-progressbar="cmdline">
+                <div class="course-progress__fill" data-course-progress-fill="cmdline"></div>
+              </div>
+            </div>
+
+            <div class="course-card__actions">
+              <a class="btn btn--primary" href="/cmdline/" data-course-cta="cmdline">Start →</a>
+              <a class="btn btn--secondary" href="/cmdline/roadmap/">Roadmap</a>
+              <a class="btn btn--secondary" href="/cmdline/sandbox/">Sandbox</a>
+              <a class="btn btn--hub-badge" href="/cmdline/linux/">Linux Kernel ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cross-Course Progress Strip -->
+    <section class="progress-strip" aria-labelledby="progress-strip-title">
+      <div class="progress-strip__top">
+        <div>
+          <h2 id="progress-strip-title" class="progress-strip__title">Cross-Course Progress</h2>
+          <p class="progress-strip__desc">
+            Stored locally in your browser. Export a unified backup or import legacy progress from individual subdomains.
+          </p>
+        </div>
+
+        <div class="progress-strip__controls">
+          <button type="button" class="btn btn--secondary" id="open-progress-modal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span>Export / Import JSON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-strip__bar-wrap">
+        <div class="progress-strip__metrics tabular-nums">
+          <span>
+            <strong id="total-completed-count">0</strong> / 741 topics completed
+            <span id="total-extra-meta"></span>
+          </span>
+          <span id="total-completed-pct">0%</span>
+        </div>
+        <div class="progress-strip__bar" role="progressbar" aria-valuemin="0" aria-valuemax="741" aria-valuenow="0" id="total-progressbar">
+          <div class="progress-strip__fill" id="total-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="progress-strip__dashboards">
+        <span>Course dashboards:</span>
+        <a class="progress-strip__dash-link" href="/system-design/dashboard/">System Design</a>
+        <a class="progress-strip__dash-link" href="/dsa/dashboard/">DSA</a>
+        <a class="progress-strip__dash-link" href="/sql/dashboard/">SQL</a>
+        <a class="progress-strip__dash-link" href="/cmdline/dashboard/">Command Line</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product-Family Footer -->
+  <footer class="ds-footer">
+    <div class="ds-footer__inner">
+      <div class="ds-footer__family">
+        <span class="ds-footer__label">In-Depth Engineering Series</span>
+        <a class="ds-footer__product is-current" href="/" aria-current="page">All Courses</a>
+        <a class="ds-footer__product" href="/system-design/">System Design</a>
+        <a class="ds-footer__product" href="/dsa/">DSA</a>
+        <a class="ds-footer__product" href="/sql/">SQL &amp; Databases</a>
+        <a class="ds-footer__product" href="/cmdline/">Command Line</a>
+      </div>
+
+      <div class="ds-footer__links">
+        <a href="https://code-lab.vedgupta.in" target="_blank" rel="noopener noreferrer">Code-Lab Runtime ↗</a>
+        <a href="https://github.com/innovatorved/in-depth" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+
+      <div class="ds-footer__meta">
+        Built by <a href="https://github.com/innovatorved" target="_blank" rel="noopener noreferrer">Ved Gupta</a> · Open-source under MIT License · Zero backend, zero tracking paywalls — progress stays in your browser.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal (Cmd+K / /) -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="modal-dialog">
+      <h2 id="search-modal-label" class="sr-only">Search across all courses</h2>
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="search-modal-input"
+          class="search-input"
+          placeholder="Search 741 topics (e.g. consistent hashing, MVCC, red-black tree, epoll)…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-autocomplete="list"
+          aria-controls="search-results-list"
+        >
+        <button type="button" class="modal-close" data-close-modal="search-modal" aria-label="Close search">
+          <kbd class="kbd">Esc</kbd>
+        </button>
+      </div>
+
+      <div class="search-filters" role="tablist" aria-label="Filter by course">
+        <button type="button" class="filter-chip is-active" data-search-course="all" role="tab" aria-selected="true">All (741)</button>
+        <button type="button" class="filter-chip" data-search-course="system-design" role="tab" aria-selected="false">System Design</button>
+        <button type="button" class="filter-chip" data-search-course="dsa" role="tab" aria-selected="false">DSA</button>
+        <button type="button" class="filter-chip" data-search-course="sql" role="tab" aria-selected="false">SQL</button>
+        <button type="button" class="filter-chip" data-search-course="cmdline" role="tab" aria-selected="false">Command Line</button>
+      </div>
+
+      <div class="search-results" id="search-results-list" role="listbox" aria-label="Search results">
+        <div class="search-empty">Type to search topics across all 4 courses.</div>
+      </div>
+
+      <div class="search-footer">
+        <div class="search-footer__hints">
+          <span><kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> navigate</span>
+          <span><kbd class="kbd">↵</kbd> open</span>
+          <span><kbd class="kbd">Esc</kbd> close</span>
+        </div>
+        <span id="search-result-count" class="tabular-nums"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import Progress Modal -->
+  <div class="modal-backdrop" id="progress-modal" role="dialog" aria-modal="true" aria-labelledby="progress-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="progress-modal-title" class="modal-title">Export / Import Progress JSON</h2>
+        <button type="button" class="modal-close" data-close-modal="progress-modal" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3 class="modal-section__title">Export Unified Backup</h3>
+          <p class="modal-section__desc">
+            Downloads a single JSON bundle containing your completion progress across System Design, DSA, SQL, and Command Line.
+          </p>
+          <div class="modal-actions-row">
+            <button type="button" class="btn btn--primary" id="export-download-btn">Download JSON</button>
+            <button type="button" class="btn btn--secondary" id="export-copy-btn">Copy to Clipboard</button>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3 class="modal-section__title">Import Progress (Unified or Legacy Subdomain JSON)</h3>
+          <p class="modal-section__desc">
+            Supports unified portal backups (<code>indepth-portal-v1</code>) as well as legacy single-course exports (<code>sd-progress-v2</code> / <code>sd-progress</code>) from old <code>*-in-depth.vedgupta.in</code> subdomains.
+          </p>
+
+          <label class="file-drop" for="import-file-input">
+            <span id="import-file-label">Choose a .json backup file or paste JSON below</span>
+            <span class="btn btn--secondary">Browse…</span>
+            <input type="file" id="import-file-input" accept=".json,application/json" class="sr-only">
+          </label>
+
+          <textarea
+            id="import-json-input"
+            class="import-textarea"
+            placeholder='Paste exported JSON here (e.g. {"schema":"indepth-portal-v1","courses":{...}} or legacy {"version":2,"completed":[...]})'
+            spellcheck="false"
+            aria-label="Progress JSON to import"
+          ></textarea>
+
+          <div class="import-options" id="import-options" hidden>
+            <div class="import-field" id="legacy-course-field" hidden>
+              <label for="import-target-course">Legacy course target:</label>
+              <select id="import-target-course" class="import-select">
+                <option value="system-design">System Design</option>
+                <option value="dsa">DSA</option>
+                <option value="sql">SQL &amp; Databases</option>
+                <option value="cmdline">Command Line</option>
+              </select>
+            </div>
+            <div class="import-field">
+              <label for="import-mode">Mode:</label>
+              <select id="import-mode" class="import-select">
+                <option value="merge">Merge with existing</option>
+                <option value="replace">Replace existing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="import-status" id="import-status" role="status" aria-live="polite" hidden></div>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn btn--primary" id="import-apply-btn" disabled>Import Progress</button>
+            <button type="button" class="btn btn--ghost" id="import-clear-btn">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="ds-toast" id="portal-toast" role="status" aria-live="polite"></div>
+
+  <script src="/portal.js" defer></script>
+</body>
+</html>

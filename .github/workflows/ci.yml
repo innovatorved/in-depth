@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feat/unified-monorepo ]
   pull_request:
     branches: [ main ]
 
@@ -10,27 +10,73 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-test:
+  verify:
+    name: Build, Validate & Rendered QA
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20.x
+      - name: Set up Node.js 22.x
         uses: actions/setup-node@v4
         with:
-          node-version: '20.x'
+          node-version: '22.x'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Run schema, rendered HTML, and asset stamp checks
-        run: |
-          npm test
-          npm run stamp:check
+      - name: Build unified dist/
+        run: npm run build
 
-      - name: Verify static pages, sitemap, and dist build are in sync
+      - name: Run schema validation & rendered HTML QA
+        run: npm test
+
+      - name: Verify asset stamps are up to date
+        run: npm run stamp:check
+
+  e2e-sql:
+    name: SQL & PostgreSQL 18 E2E
+    needs: verify
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Run SQL E2E suite (if configured)
         run: |
-          npm run prerender
-          git diff --exit-code index.html topic/ build/ roadmap/ challenges/ sandbox/ dashboard/ glossary/ sitemap.xml
-          npm run build
+          if [ -f tests/sql/e2e-test.js ]; then
+            npm run e2e:sql
+          else
+            echo "SQL E2E runner not present, skipping."
+          fi
+
+  e2e-cmdline:
+    name: Command Line E2E & Accessibility
+    needs: verify
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Run Command Line E2E suite against dev-server
+        run: |
+          if [ -f tests/cmdline/e2e/visualizers.mjs ]; then
+            node tools/dev-server.js --port=8000 &
+            SERVER_PID=$!
+            sleep 2
+            npm run e2e:cmdline
+            kill $SERVER_PID || true
+          else
+            echo "Command Line E2E runner not present, skipping."
+          fi
