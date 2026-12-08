@@ -36,7 +36,8 @@ window.MarkdownRenderer = (() => {
       .replace(/```(\S+)?[^\n]*\n([\s\S]*?)```/g, (_, lang, code) => {
         const idx = codeBlocks.length;
         const cleanLang = (lang || 'text').toLowerCase();
-        const isRunnable = RUNNABLE_LANGS.has(cleanLang);
+        const codelabEnabled = !window.COURSE || !window.COURSE.features || window.COURSE.features.codelab !== false;
+        const isRunnable = codelabEnabled && RUNNABLE_LANGS.has(cleanLang);
         const runBtn = isRunnable
           ? `<button type="button" class="code-block__copy code-block__run-btn" data-action="run-snippet-codelab" data-lang="${escapeHtml(cleanLang)}" title="Execute this snippet in the in-browser CodeLab IDE (Node.js v22, TypeScript, C++20 WASI &amp; Python 3.12)"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run in CodeLab</span></button>`
           : '';
@@ -178,12 +179,37 @@ window.MarkdownRenderer = (() => {
     closeList();
 
     // Phase 4: Inline formatting & code restoration
+    const resolveCourseHref = (rawHref) => {
+      const href = String(rawHref || '').trim();
+      if (/^\/(?:topic|build|roadmap|challenges|sandbox|dashboard|glossary|projects|postgres|linux)(?:\/|$|\?|#)/.test(href)) {
+        return typeof window.courseUrl === 'function' ? window.courseUrl(href) : href;
+      }
+      return href;
+    };
+
     let out = processed.join('\n')
       .replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+?)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\[\[wiki\/([^\]|]+)\|([^\]]+)\]\]/g, '<a href="#" data-nav="topic" data-slug="$1">$2</a>')
-      .replace(/\[\[wiki\/([^\]]+)\]\]/g, (_, slug) => '<a href="#" data-nav="topic" data-slug="' + slug + '">' + slug.replace(/-/g, ' ') + '</a>');
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
+        const href = resolveCourseHref(rawHref);
+        const isInternal = href.startsWith('/') || href.startsWith('#');
+        if (isInternal) {
+          const topicMatch = href.match(/\/topic\/([^/?#]+)/);
+          if (topicMatch) {
+            return `<a href="${href}" data-nav="topic" data-slug="${topicMatch[1]}">${label}</a>`;
+          }
+          return `<a href="${href}">${label}</a>`;
+        }
+        return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+      })
+      .replace(/\[\[wiki\/([^\]|]+)\|([^\]]+)\]\]/g, (_, slug, label) => {
+        const href = resolveCourseHref('/topic/' + slug + '/');
+        return `<a href="${href}" data-nav="topic" data-slug="${slug}">${label}</a>`;
+      })
+      .replace(/\[\[wiki\/([^\]]+)\]\]/g, (_, slug) => {
+        const href = resolveCourseHref('/topic/' + slug + '/');
+        return `<a href="${href}" data-nav="topic" data-slug="${slug}">${slug.replace(/-/g, ' ')}</a>`;
+      });
 
     out = out
       .replace(/\x00CODEBLOCK_(\d+)\x00/g, (_, idx) => codeBlocks[parseInt(idx)])
@@ -207,11 +233,32 @@ window.MarkdownRenderer = (() => {
     }
   }
 
+  function renderMath(container) {
+    if (!container) return;
+    if (window.COURSE && window.COURSE.features && !window.COURSE.features.katex) return;
+    if (typeof window.renderMathInElement === 'function') {
+      try {
+        window.renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      } catch (_) {}
+    }
+  }
+
   window.copyCode = copyCode;
+  window.renderMath = renderMath;
 
   return {
     escapeHtml,
     convertMarkdownToHTML,
-    copyCode
+    copyCode,
+    renderMath
   };
 })();

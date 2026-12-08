@@ -1,2 +1,2 @@
-/* Algorithm Selection Decision Tree & Complexity Cheat Sheet alias */
-window.Blueprint = { open: () => window.App?.navigate?.("/sandbox") };
+/* Architecture & Algorithm Selection Blueprint alias */
+window.Blueprint = { open: () => window.App?.navigateToSandbox?.() || window.App?.navigate?.(typeof window.courseUrl === 'function' ? window.courseUrl('/sandbox/') : '/sandbox/') };

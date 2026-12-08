@@ -298,7 +298,7 @@ window.Renderer = (() => {
           <div><div class="hero__stat-value">${streak}</div><div class="hero__stat-label">Day Streak</div></div>
         </div>
         <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-          <a href="/glossary/" class="btn btn--sm btn--primary">Glossary</a>
+          <a href="${typeof window.courseUrl === 'function' ? window.courseUrl('/glossary/') : '/glossary/'}" class="btn btn--sm btn--primary">Glossary</a>
         </div>
       </div>`;
 
@@ -730,12 +730,15 @@ window.Renderer = (() => {
     // Trigger lazy-load of archive file if not yet loaded (only slugs that ship a data/archive file)
     if (!archiveContent && unit.archive && ARCHIVE_SLUGS.has(slug) && !window.ARCHIVE_CONTENT?.[slug]) {
       const archiveScript = document.createElement('script');
-      archiveScript.src = 'data/archive/' + slug + '.js' + (window.ASSET_VERSION ? '?v=' + window.ASSET_VERSION : '');
+      const archivePath = typeof window.courseUrl === 'function' ? window.courseUrl('/data/archive/' + slug + '.js') : ('/data/archive/' + slug + '.js');
+      archiveScript.src = archivePath + (window.ASSET_VERSION ? '?v=' + window.ASSET_VERSION : '');
       archiveScript.onload = () => {
         // Re-render once archive content is available (only if the learner is still on this lesson),
         // then restore what the first render wired up: simulator, diagrams, audio.
         const reader = document.getElementById('reader');
-        if (!reader || decodeURIComponent(location.hash) !== '#topic/' + slug) return;
+        const curRel = typeof window.stripBasePath === 'function' ? window.stripBasePath(location.pathname) : location.pathname;
+        const onThisLesson = decodeURIComponent(location.hash) === '#topic/' + slug || curRel === '/topic/' + slug || curRel === '/topic/' + slug + '/';
+        if (!reader || !onThisLesson) return;
         const sim = window.Simulators?.getSimulatorForUnit?.(slug)?.sim;
         sim?.unmount?.(reader);
         reader.innerHTML = renderLesson(slug);
@@ -748,13 +751,15 @@ window.Renderer = (() => {
 
     const reviewDate = formatReviewDate(unit.archive?.updated);
     const promiseText = moduleContent?.promise || unit.archive?.excerpt || '';
-    const canonicalLessonUrl = `https://dsa-in-depth.vedgupta.in/topic/${escapeHtml(slug)}/`;
+    const cu = (p) => (typeof window.courseUrl === 'function' ? window.courseUrl(p) : p);
+    const siteOrigin = (window.location && /^https?:/i.test(window.location.origin)) ? window.location.origin : 'https://in-depth.vedgupta.in';
+    const canonicalLessonUrl = `${siteOrigin}${cu('/topic/' + escapeHtml(slug) + '/')}`;
     const shareIconSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 
     // Build header & main article column
     let articleCol = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/" data-nav="home">Home</a>
+        <a href="${cu('/')}" data-nav="home">Home</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
         <a href="#" data-nav="module" data-module="${mod.id}">${mod.title}</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
@@ -825,7 +830,7 @@ window.Renderer = (() => {
           <div class="audio-player__progress" id="audio-bar-${slug}" style="width: 0%;"></div>
         </div>
         <button class="audio-player__speed-btn" data-action="cycle-audio-speed" data-slug="${slug}" id="audio-speed-${slug}" title="Playback speed">1x</button>
-        <audio id="audio-${slug}" data-src="audio/${slug}.mp3" preload="none"></audio>
+        <audio id="audio-${slug}" data-src="${typeof window.mediaUrl === 'function' ? window.mediaUrl('/audio/' + ((window.COURSE && window.COURSE.id) || 'system-design') + '/' + slug + '.mp3') : ('https://media.in-depth.vedgupta.in/audio/' + ((window.COURSE && window.COURSE.id) || 'system-design') + '/' + slug + '.mp3')}" preload="none"></audio>
       </div>`;
 
     // Content
@@ -1010,7 +1015,7 @@ window.Renderer = (() => {
               ? `<span class="badge" style="margin-left:auto;">${stepCount}/4 Steps</span>`
               : '';
           return `
-          <a class="lesson-builds__item" href="/build/${id}/" data-action="navigate-build" data-build-id="${id}">
+          <a class="lesson-builds__item" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/build/' + id + '/') : ('/build/' + id + '/')}" data-action="navigate-build" data-build-id="${id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span class="lesson-builds__name">${escapeHtml(b.title || id)}</span>
               ${badgeHtml}
@@ -1035,7 +1040,7 @@ window.Renderer = (() => {
       <div class="lesson-builds lesson-challenges">
         <h2 class="lesson-builds__title">${icons.target} Debug This in Production — Incident Simulator &amp; Code Hotfix</h2>
         ${challenges.map(c => `
-          <a class="lesson-builds__item" href="/challenges/${c.id}/" data-nav="challenges" data-challenge="${c.id}">
+          <a class="lesson-builds__item" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/challenges/' + c.id + '/') : ('/challenges/' + c.id + '/')}" data-nav="challenges" data-challenge="${c.id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span class="lesson-builds__name">${escapeHtml(c.title)}</span>
               <span class="badge">${escapeHtml(c.severity || 'SEV-1')} · ${escapeHtml(c.difficulty || 'Senior')}</span>
@@ -1057,7 +1062,7 @@ window.Renderer = (() => {
       <div class="lesson-builds lesson-blueprints">
         <h2 class="lesson-builds__title">${icons.globe} Interactive Architecture Blueprint — Capacity Sandbox</h2>
         ${bps.map(bp => `
-          <a class="lesson-builds__item" href="/sandbox/?blueprint=${bp.id}" data-nav="sandbox" data-blueprint="${bp.id}">
+          <a class="lesson-builds__item" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/sandbox/?blueprint=' + bp.id) : ('/sandbox/?blueprint=' + bp.id)}" data-nav="sandbox" data-blueprint="${bp.id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <span class="lesson-builds__name">${escapeHtml(bp.title)}</span>
               ${bp.targetQps ? `<span class="badge">${escapeHtml(String(bp.targetQps))} QPS</span>` : ''}
@@ -1088,7 +1093,9 @@ window.Renderer = (() => {
 
     let completedIds = [];
     try {
+      const courseId = (window.COURSE && window.COURSE.id) || 'system-design';
       const raw =
+        localStorage.getItem('indepth:' + courseId + ':codelab:' + buildId) ||
         localStorage.getItem('sd-codelab-v1:' + buildId) ||
         localStorage.getItem('codelab_progress_' + buildId) ||
         localStorage.getItem('sd_codelab_' + buildId);
@@ -1227,7 +1234,35 @@ window.Renderer = (() => {
   }
 
   // Units with a data/archive/<slug>.js file; requesting any other slug 404s. Keep in sync with data/archive/.
-  const ARCHIVE_SLUGS = new Set([]);
+  const ARCHIVE_SLUGS = new Set([
+    "adaptive-bitrate-and-cdn-decider",
+    "availability-durability-consistency-cost",
+    "back-of-the-envelope-capacity-planning",
+    "blocklist-versioned-file-metadata",
+    "boolean-tiered-search",
+    "byte-range-indexed-object-storage",
+    "caching-layers",
+    "clock-skew-and-id-ordering",
+    "concurrency-vs-parallelism",
+    "database-ticket-servers",
+    "file-backed-dictionary-storage-engine",
+    "logical-system-design",
+    "mergeable-sketches-for-analytics",
+    "newly-unread-indicator",
+    "non-functional-requirements",
+    "notification-system-design",
+    "parallel-monolith-read-drain",
+    "partition-manager-and-map-table",
+    "photo-tagging-coordinate-model",
+    "requirements-clarification",
+    "rule-engine-trigger-framework",
+    "social-graph-follows-and-flockdb",
+    "stop-words-and-champion-lists",
+    "system-design-tradeoffs",
+    "tcp-vs-udp",
+    "tdigest-quantile-sketch",
+    "when-not-to-add-infrastructure"
+  ]);
 
   const VIDEO_ROLE_LABELS = {
     primary: 'Main pick',
@@ -1505,9 +1540,11 @@ window.Renderer = (() => {
    * Render feedback and report issue bar
    */
   function renderLessonFeedback(slug, unit) {
-    const issueTitle = encodeURIComponent(`[Feedback] ${unit.title}`);
-    const issueBody = encodeURIComponent(`### Topic: ${unit.title}\n**URL:** https://dsa-in-depth.vedgupta.in/topic/${slug}/\n\n### Feedback / Correction:\n`);
-    const issueUrl = `https://github.com/innovatorved/dsa-in-depth/issues/new?title=${issueTitle}&labels=feedback,curriculum&body=${issueBody}`;
+    const courseId = (window.COURSE && window.COURSE.id) || 'system-design';
+    const topicPath = typeof window.courseUrl === 'function' ? window.courseUrl('/topic/' + slug + '/') : ('/topic/' + slug + '/');
+    const issueTitle = encodeURIComponent(`[Feedback][${courseId}] ${unit.title}`);
+    const issueBody = encodeURIComponent(`### Topic: ${unit.title}\n**URL:** https://in-depth.vedgupta.in${topicPath}\n\n### Feedback / Correction:\n`);
+    const issueUrl = `https://github.com/innovatorved/in-depth/issues/new?title=${issueTitle}&labels=feedback,curriculum&body=${issueBody}`;
 
     return `
       <div class="lesson-feedback" id="lesson-feedback-${slug}">
@@ -1557,7 +1594,7 @@ window.Renderer = (() => {
     let html = '<div class="lesson-nav">';
 
     if (prev) {
-      html += `<a class="lesson-nav__link" href="/topic/${prev.slug}/" data-nav="topic" data-slug="${prev.slug}">
+      html += `<a class="lesson-nav__link" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/topic/' + prev.slug + '/') : ('/topic/' + prev.slug + '/')}" data-nav="topic" data-slug="${prev.slug}">
         <span class="lesson-nav__label">← Previous</span>
         <span class="lesson-nav__title">${prev.title}</span>
       </a>`;
@@ -1566,7 +1603,7 @@ window.Renderer = (() => {
     }
 
     if (next) {
-      html += `<a class="lesson-nav__link lesson-nav__link--next" href="/topic/${next.slug}/" data-nav="topic" data-slug="${next.slug}">
+      html += `<a class="lesson-nav__link lesson-nav__link--next" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/topic/' + next.slug + '/') : ('/topic/' + next.slug + '/')}" data-nav="topic" data-slug="${next.slug}">
         <span class="lesson-nav__label">Next →</span>
         <span class="lesson-nav__title">${next.title}</span>
       </a>`;
@@ -1614,7 +1651,8 @@ window.Renderer = (() => {
       btn.textContent = vote === 'yes' ? '✓ Thanks for your feedback!' : '✓ We\'ll improve this!';
     }
     try {
-      localStorage.setItem('feedback_' + slug, vote);
+      const courseId = (window.COURSE && window.COURSE.id) || 'system-design';
+      localStorage.setItem('indepth:' + courseId + ':feedback:' + slug, vote);
     } catch (_) {}
     if (window.Analytics?.trackLessonFeedback) {
       window.Analytics.trackLessonFeedback({ slug, vote });
@@ -1833,7 +1871,7 @@ window.Renderer = (() => {
 
     let html = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/" data-nav="home">Home</a>
+        <a href="${cu('/')}" data-nav="home">Home</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
         <span class="breadcrumbs__current">Projects</span>
       </nav>
@@ -1869,7 +1907,7 @@ window.Renderer = (() => {
     const glossary = window.GLOSSARY_DATA || window.GLOSSARY || [];
     let html = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/" data-nav="home">Home</a>
+        <a href="${cu('/')}" data-nav="home">Home</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
         <span class="breadcrumbs__current">Glossary</span>
       </nav>
@@ -1933,7 +1971,7 @@ window.Renderer = (() => {
 
     let html = `
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/" data-nav="home">Home</a>
+        <a href="${cu('/')}" data-nav="home">Home</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
         <a href="#topic/${targetMod.units[0]?.slug}">Module ${targetMod.number}</a>
         <span class="breadcrumbs__sep">${icons.chevronRight}</span>
@@ -1964,7 +2002,7 @@ window.Renderer = (() => {
         <div style="padding:1.25rem; border:1px solid var(--border); border-radius:8px; background:var(--surface);">
           <h3 style="font-size:16px; margin:0 0 0.5rem; display:flex; justify-content:space-between;">
             <span>${unit.title}</span>
-            <a href="/topic/${unit.slug}/" style="font-size:12px; color:var(--link); text-decoration:none;">View Lesson →</a>
+            <a href="${typeof window.courseUrl === 'function' ? window.courseUrl('/topic/' + unit.slug + '/') : ('/topic/' + unit.slug + '/')}" style="font-size:12px; color:var(--link); text-decoration:none;">View Lesson →</a>
           </h3>
           ${takeaways.length ? `
             <div style="font-size:12px; font-weight:700; color:var(--fg-muted); margin-bottom:0.25rem;">KEY TAKEAWAYS:</div>

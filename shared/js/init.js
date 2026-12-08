@@ -1,11 +1,16 @@
 /**
- * DSA In Depth — Synchronous Head Initializer
- * Runs in <head> before paint to eliminate FOUC, enforce canonical host,
- * configure Google Consent Mode v2, and set up analytics foundations.
+ * In-Depth Engineering Series — Synchronous Head Initializer
+ * Runs in <head> right after `window.COURSE` + `course-context.js` + `storage.js`
+ * to eliminate FOUC, enforce canonical host, configure Google Consent Mode v2,
+ * and hydrate landing shell progress before first paint.
  */
 (() => {
-  // 1. Canonical domain enforcement
-  const targetHost = 'dsa-in-depth.vedgupta.in';
+  const course = window.COURSE || {};
+  const courseId = course.id || 'system-design';
+  const gaId = course.gaId || 'G-SZ26BQZCQ7';
+
+  // 1. Canonical domain enforcement (bypass localhost, LAN IPs, *.local, and *.pages.dev previews)
+  const targetHost = 'in-depth.vedgupta.in';
   const host = window.location.hostname;
   const isLocal = host === 'localhost' ||
     host === '127.0.0.1' ||
@@ -13,37 +18,41 @@
     host === '[::1]' ||
     host.endsWith('.local') ||
     host.endsWith('.internal') ||
+    host.endsWith('.pages.dev') ||
     /^192\.168\./.test(host) ||
     /^10\./.test(host);
 
-  if (!isLocal && (host !== targetHost || window.location.protocol !== 'https:')) {
+  if (!isLocal && host && (host !== targetHost || window.location.protocol !== 'https:')) {
     window.location.replace('https://' + targetHost + window.location.pathname + window.location.search + window.location.hash);
     return;
   }
 
   // 2. Route & Shell class (deep links skip prerendered landing hero)
-  const isDeepLink = location.hash.length > 1 || location.pathname !== '/';
+  const relPath = typeof window.stripBasePath === 'function'
+    ? window.stripBasePath(location.pathname)
+    : location.pathname;
+  const isDeepLink = location.hash.length > 1 || (relPath !== '/' && relPath !== '');
   if (isDeepLink) {
     document.documentElement.classList.add('no-shell');
   }
 
-  // 3. Theme initialization (prevent FOUC)
+  // 3. Theme initialization (prevent FOUC; unified key with legacy fallback)
   try {
-    const stored = localStorage.getItem('sd-theme');
+    const stored = localStorage.getItem('indepth:theme') || localStorage.getItem('sd-theme');
     const dark = stored === 'dark';
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f0f10' : '#f7f7f5');
   } catch {}
 
-  // 4. Google Analytics 4 & Consent Mode v2 (GDPR / DPDP compliant)
-  window.GA_MEASUREMENT_ID = 'G-GF7VK3LRPJ';
+  // 4. Google Analytics 4 & Consent Mode v2 (unified property G-SZ26BQZCQ7 + course_id)
+  window.GA_MEASUREMENT_ID = gaId;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
 
   let consentGranted = true;
   try {
-    const storedConsent = localStorage.getItem('sd-consent');
+    const storedConsent = localStorage.getItem('indepth:consent') || localStorage.getItem('sd-consent');
     if (storedConsent === 'denied') consentGranted = false;
   } catch {}
 
@@ -56,8 +65,9 @@
   });
 
   gtag('js', new Date());
-  gtag('config', 'G-GF7VK3LRPJ', {
-    send_page_view: false
+  gtag('config', gaId, {
+    send_page_view: false,
+    course_id: courseId
   });
 
   // 5. DOM-dependent initializations before first paint
@@ -69,7 +79,12 @@
     const shell = document.querySelector('.landing-shell');
     if (shell) {
       try {
-        const p = JSON.parse(localStorage.getItem('sd-progress-v2') || localStorage.getItem('sd-progress') || '{}') || {};
+        const progressKey = 'indepth:' + courseId + ':progress-v2';
+        const raw = localStorage.getItem(progressKey)
+          || localStorage.getItem('sd-progress-v2')
+          || localStorage.getItem('sd-progress')
+          || '{}';
+        const p = JSON.parse(raw) || {};
         const completed = Array.isArray(p.completed) ? p.completed : [];
         const done = new Set(completed);
         const cards = [...shell.querySelectorAll('.landing-module[data-units]')];
@@ -78,7 +93,10 @@
         const cta = shell.querySelector('.landing-hero__actions .btn--primary');
         if (cta && last) {
           cta.textContent = 'Continue learning →';
-          cta.setAttribute('href', '/topic/' + last + '/');
+          const href = typeof window.courseUrl === 'function'
+            ? window.courseUrl('/topic/' + last + '/')
+            : ('/topic/' + last + '/');
+          cta.setAttribute('href', href);
         }
         for (const card of cards) {
           const units = card.dataset.units.split(' ');

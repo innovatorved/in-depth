@@ -9,8 +9,8 @@
 (function (root) {
   'use strict';
 
-  var PROGRESS_STORAGE_KEY = 'sql_in_depth_pg_mastery_v1';
-  var DRAFTS_STORAGE_KEY = 'sql_in_depth_pg_lab_drafts_v1';
+  var PROGRESS_STORAGE_KEY = 'indepth:sql:pg-mastery';
+  var DRAFTS_STORAGE_KEY = 'indepth:sql:pg-lab-drafts';
 
   root.PG_LAB_MODULES = root.PG_LAB_MODULES || {};
   var _loadingModules = {};
@@ -209,9 +209,10 @@
     var relPath = (modMeta && modMeta.dataFile) ? modMeta.dataFile : ('data/pg-labs/' + moduleId + '.js');
 
     if (typeof window !== 'undefined' && typeof document !== 'undefined' && typeof process === 'undefined') {
-      var url = '/' + relPath.replace(/^\/+/, '');
+      var cleanRel = relPath.replace(/^\/+/, '');
+      var url = typeof root.courseUrl === 'function' ? root.courseUrl('/' + cleanRel) : ('/sql/' + cleanRel);
       var loader = (root.Lazy && typeof root.Lazy.load === 'function')
-        ? root.Lazy.load(relPath)
+        ? root.Lazy.load(cleanRel)
         : (root.LazyLoader && typeof root.LazyLoader.loadScript === 'function')
           ? root.LazyLoader.loadScript(url)
           : new Promise(function (resolve, reject) {
@@ -237,8 +238,13 @@
     if (typeof require === 'function') {
       try {
         var pathMod = require('path');
-        var baseDir = (typeof __dirname !== 'undefined') ? pathMod.resolve(__dirname, '..') : process.cwd();
-        var fullPath = pathMod.resolve(baseDir, relPath);
+        var fsMod = require('fs');
+        var candidates = [
+          pathMod.resolve(process.cwd(), 'courses', 'sql', relPath),
+          pathMod.resolve((typeof __dirname !== 'undefined') ? pathMod.resolve(__dirname, '../../../..') : process.cwd(), 'courses', 'sql', relPath),
+          pathMod.resolve((typeof __dirname !== 'undefined') ? pathMod.resolve(__dirname, '..') : process.cwd(), relPath)
+        ];
+        var fullPath = candidates.find(function (p) { return fsMod.existsSync(p); }) || candidates[0];
         require(fullPath);
         var loadedMod = (root.PG_LAB_MODULES && root.PG_LAB_MODULES[moduleId]) ||
           (typeof global !== 'undefined' && global.PG_LAB_MODULES && global.PG_LAB_MODULES[moduleId]) || [];
@@ -821,7 +827,7 @@
       '  <span class="chal-row__num" aria-hidden="true">' + (isDone ? '✓' : String(topic.globalOrder).padStart(2, '0')) + '</span>',
       '  <div class="chal-row__main">',
       '    <div class="chal-row__title">',
-      '      <a href="/sandbox/' + escapeHtml(studioSearch) + '" data-nav="sandbox" data-search="' + escapeHtml(studioSearch) + '">' + escapeHtml(topic.title) + '</a>',
+      '      <a href="' + (typeof root.courseUrl === 'function' ? root.courseUrl('/sandbox/' + studioSearch) : ('/sql/sandbox/' + studioSearch)) + '" data-nav="sandbox" data-search="' + escapeHtml(studioSearch) + '">' + escapeHtml(topic.title) + '</a>',
       '    </div>',
       '    <p class="chal-row__desc">' + escapeHtml(topic.summary) + '</p>',
       '    <div class="chal-row__meta">',
@@ -831,7 +837,7 @@
       (clauseChips ? '      <span class="pg-row-clauses">' + clauseChips + '</span>' : ''),
       '    </div>',
       '  </div>',
-      '  <a class="chal-row__cta" href="/sandbox/' + escapeHtml(studioSearch) + '" data-nav="sandbox" data-search="' + escapeHtml(studioSearch) + '">' + ctaLabel + '</a>',
+      '  <a class="chal-row__cta" href="' + (typeof root.courseUrl === 'function' ? root.courseUrl('/sandbox/' + studioSearch) : ('/sql/sandbox/' + studioSearch)) + '" data-nav="sandbox" data-search="' + escapeHtml(studioSearch) + '">' + ctaLabel + '</a>',
       '</li>'
     ].filter(Boolean).join('\n');
   }

@@ -8,39 +8,65 @@ window.Lazy = (() => {
   const manifest = () => window.LAZY_MANIFEST || {};
   const pending = new Map();
 
+  function resolveScriptUrl(rawPath) {
+    const p = String(rawPath || '');
+    if (/^(?:https?:)?\/\//i.test(p)) return p;
+    const clean = p.replace(/^\/+/, '');
+    if (clean.startsWith('shared/')) {
+      return '/' + clean;
+    }
+    if (clean.startsWith('vendor/')) {
+      return typeof window.sharedUrl === 'function' ? window.sharedUrl('/' + clean) : ('/shared/' + clean);
+    }
+    // Course-scoped assets: data/*, js/simulators*.js, etc.
+    if (typeof window.courseUrl === 'function') {
+      return window.courseUrl('/' + clean);
+    }
+    return '/' + clean;
+  }
+
+  function lookupHash(rawPath) {
+    const m = manifest();
+    const clean = String(rawPath || '').replace(/^\/+/, '');
+    return m[rawPath] || m[clean] || m['/' + clean] || '';
+  }
+
   function load(path, fallbackPath) {
-    if (pending.has(path)) return pending.get(path);
+    const key = String(path || '');
+    if (pending.has(key)) return pending.get(key);
+    const resolvedSrc = resolveScriptUrl(key);
+    const hash = lookupHash(key);
     const resolvedFallback = fallbackPath || (
-      path.startsWith('https://cdn.jsdelivr.net/npm/@innovatorved/code-lab')
-        ? path.replace('https://cdn.jsdelivr.net/npm/', 'https://unpkg.com/')
-        : path.startsWith('https://unpkg.com/@innovatorved/code-lab')
-          ? path.replace('https://unpkg.com/', 'https://cdn.jsdelivr.net/npm/')
+      key.startsWith('https://cdn.jsdelivr.net/npm/@innovatorved/code-lab')
+        ? key.replace('https://cdn.jsdelivr.net/npm/', 'https://unpkg.com/')
+        : key.startsWith('https://unpkg.com/@innovatorved/code-lab')
+          ? key.replace('https://unpkg.com/', 'https://cdn.jsdelivr.net/npm/')
           : null
     );
     const p = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = path + (manifest()[path] ? '?v=' + manifest()[path] : '');
-      if (/^https?:\/\//.test(path)) s.crossOrigin = 'anonymous';
+      s.src = resolvedSrc + (hash ? (resolvedSrc.includes('?') ? '&v=' : '?v=') + hash : '');
+      if (/^https?:\/\//.test(resolvedSrc)) s.crossOrigin = 'anonymous';
       s.onload = () => resolve();
       s.onerror = () => {
         if (resolvedFallback) {
           const fb = document.createElement('script');
-          fb.src = resolvedFallback;
-          if (/^https?:\/\//.test(resolvedFallback)) fb.crossOrigin = 'anonymous';
+          fb.src = resolveScriptUrl(resolvedFallback);
+          if (/^https?:\/\//.test(fb.src)) fb.crossOrigin = 'anonymous';
           fb.onload = () => resolve();
           fb.onerror = () => {
-            pending.delete(path);
-            reject(new Error('Failed to load ' + path + ' (and fallback ' + resolvedFallback + ')'));
+            pending.delete(key);
+            reject(new Error('Failed to load ' + resolvedSrc + ' (and fallback ' + resolvedFallback + ')'));
           };
           document.head.appendChild(fb);
           return;
         }
-        pending.delete(path);
-        reject(new Error('Failed to load ' + path));
+        pending.delete(key);
+        reject(new Error('Failed to load ' + resolvedSrc));
       };
       document.head.appendChild(s);
     });
-    pending.set(path, p);
+    pending.set(key, p);
     return p;
   }
 

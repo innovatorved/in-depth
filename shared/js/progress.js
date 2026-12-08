@@ -4,8 +4,16 @@
    ═══════════════════════════════════════════════════════════════ */
 
 window.Progress = (() => {
-  const V1_KEY = 'sd-progress';
-  const V2_KEY = 'sd-progress-v2';
+  const LEGACY_V1_KEY = 'sd-progress';
+  const LEGACY_V2_KEY = 'sd-progress-v2';
+
+  function getCourseId() {
+    return (typeof window !== 'undefined' && window.COURSE && window.COURSE.id) || 'system-design';
+  }
+
+  function getStorageKey() {
+    return 'indepth:' + getCourseId() + ':progress-v2';
+  }
 
   function defaultState() {
     return {
@@ -120,12 +128,12 @@ window.Progress = (() => {
 
   function load() {
     try {
-      const raw = localStorage.getItem(V2_KEY);
+      const raw = localStorage.getItem(getStorageKey());
       if (raw) {
         const parsed = JSON.parse(raw);
         state = validateAndSanitize(parsed);
       } else {
-        // Migrate from v1 if it exists
+        // Migrate from legacy v2/v1 if present on same origin
         migrateFromV1();
       }
     } catch {
@@ -135,22 +143,28 @@ window.Progress = (() => {
 
   function migrateFromV1() {
     try {
-      const raw = localStorage.getItem(V1_KEY);
+      const rawV2 = localStorage.getItem(LEGACY_V2_KEY);
+      if (rawV2) {
+        state = validateAndSanitize(JSON.parse(rawV2));
+        save();
+        return;
+      }
+      const raw = localStorage.getItem(LEGACY_V1_KEY);
       if (!raw) return;
       const v1 = JSON.parse(raw);
       state.completed = Array.isArray(v1.completed) ? v1.completed.filter(item => typeof item === 'string') : [];
       state.lastVisited = typeof v1.lastVisited === 'string' ? v1.lastVisited : null;
       state.startedAt = typeof v1.startedAt === 'string' ? v1.startedAt : null;
       save();
-      // Never delete v1 — keep it as a backup
+      // Never delete legacy keys — keep as backup
     } catch {
-      // v1 data is corrupt, start fresh
+      // legacy data is corrupt, start fresh
     }
   }
 
   function save() {
     try {
-      localStorage.setItem(V2_KEY, JSON.stringify(state));
+      localStorage.setItem(getStorageKey(), JSON.stringify(state));
     } catch {}
   }
 
@@ -216,7 +230,9 @@ window.Progress = (() => {
       : [];
     try {
       if (typeof localStorage !== 'undefined') {
+        const prefix = 'indepth:' + getCourseId() + ':codelab:';
         const raw =
+          localStorage.getItem(prefix + buildId) ||
           localStorage.getItem('sd-codelab-v1:' + buildId) ||
           localStorage.getItem('sd_codelab_' + buildId) ||
           localStorage.getItem('codelab_progress_' + buildId);
@@ -349,10 +365,40 @@ window.Progress = (() => {
 
   // ── Navigation ───────────────────────────────────────────
 
-  function setLastVisited(slug) {
+  function findUnitTitle(slug) {
+    try {
+      const parts = window.CURRICULUM_DATA && window.CURRICULUM_DATA.parts;
+      if (!Array.isArray(parts)) return slug;
+      for (const part of parts) {
+        for (const mod of part.modules || []) {
+          for (const u of mod.units || []) {
+            if (u.slug === slug) return u.title || slug;
+          }
+        }
+      }
+    } catch {}
+    return slug;
+  }
+
+  function setLastVisited(slug, title) {
     state.lastVisited = slug;
     if (!state.startedAt) state.startedAt = new Date().toISOString();
     save();
+    if (slug && typeof localStorage !== 'undefined') {
+      try {
+        const payload = {
+          course: getCourseId(),
+          slug: String(slug),
+          title: String(title || findUnitTitle(slug)),
+          ts: Date.now()
+        };
+        if (window.InDepthStorage && typeof window.InDepthStorage.recordLastActive === 'function') {
+          window.InDepthStorage.recordLastActive(payload);
+        } else {
+          localStorage.setItem('indepth:last-active', JSON.stringify(payload));
+        }
+      } catch {}
+    }
   }
 
   function getLastVisited() {

@@ -10,14 +10,22 @@
 (function(root) {
   'use strict';
 
-  var STORAGE_KEY = 'dsa_sandbox_boards_v1';
+  function getStorageKey() {
+    if (root.InDepthStorage && typeof root.InDepthStorage.sandboxBoardsKey === 'function') {
+      return root.InDepthStorage.sandboxBoardsKey();
+    }
+    var courseId = (root.COURSE && root.COURSE.id) || 'system-design';
+    return 'indepth:' + courseId + ':sandbox:boards';
+  }
 
-  var BLUEPRINT_ALIASES = {
-    'url-shortener': 'array-subarray-window-selector',
-    'payment-system': 'dp-paradigm-state-space-selector',
-    'uber-dispatch': 'shortest-path-routing-selector',
-    'kafka-event-pipeline': 'top-k-streaming-order-selector'
-  };
+  var BLUEPRINT_ALIASES = (root.COURSE && root.COURSE.id === 'dsa')
+    ? {
+        'url-shortener': 'array-subarray-window-selector',
+        'payment-system': 'dp-paradigm-state-space-selector',
+        'uber-dispatch': 'shortest-path-routing-selector',
+        'kafka-event-pipeline': 'top-k-streaming-order-selector'
+      }
+    : {};
 
   var NODE_TYPE_TO_CODELAB = {
     'input-stream-parser': 'build-dynamic-circular-deque',
@@ -279,7 +287,7 @@
     _initBoards: function(defaultBpId, forceBlueprintLoad) {
       var loaded = null;
       try {
-        var raw = root.localStorage && root.localStorage.getItem(STORAGE_KEY);
+        var raw = root.localStorage && root.localStorage.getItem(getStorageKey());
         if (raw) loaded = JSON.parse(raw);
       } catch (e) {}
 
@@ -363,7 +371,7 @@
             };
           })
         };
-        root.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        root.localStorage.setItem(getStorageKey(), JSON.stringify(payload));
       } catch (e) {}
     },
 
@@ -1256,7 +1264,7 @@
         var blockMeta = (blocks || []).find(function(b) { return b.type === node.type; });
         var buildSlug = NODE_TYPE_TO_CODELAB[node.type] || NODE_TYPE_TO_CODELAB[String(node.type || '').toLowerCase()] || null;
         var codelabBtnHtml = buildSlug
-          ? '<a href="/build/' + escapeHtml(buildSlug) + '/?lab=open&amp;mode=guided" class="eco-btn eco-btn--sm eco-btn--primary" data-codelab-slug="' + escapeHtml(buildSlug) + '" title="Open ' + escapeHtml(buildSlug) + ' implementation in CodeLab">Inspect Internals in CodeLab →</a>'
+          ? '<a href="' + (typeof root.courseUrl === 'function' ? root.courseUrl('/build/' + buildSlug + '/?lab=open&amp;mode=guided') : ('/build/' + escapeHtml(buildSlug) + '/?lab=open&amp;mode=guided')) + '" class="eco-btn eco-btn--sm eco-btn--primary" data-codelab-slug="' + escapeHtml(buildSlug) + '" title="Open ' + escapeHtml(buildSlug) + ' implementation in CodeLab">Inspect Internals in CodeLab →</a>'
           : '';
         return (
           '<div class="wb-inspector-bar" id="wb-inspector-bar">' +
@@ -1646,7 +1654,7 @@
           }
           if (buildSlug && root.App && typeof root.App.navigate === 'function') {
             e.preventDefault();
-            root.App.navigate('/build/' + buildSlug + '?lab=open&mode=guided');
+            root.App.navigate(typeof root.courseUrl === 'function' ? root.courseUrl('/build/' + buildSlug + '?lab=open&mode=guided') : ('/build/' + buildSlug + '?lab=open&mode=guided'));
           }
           return;
         }

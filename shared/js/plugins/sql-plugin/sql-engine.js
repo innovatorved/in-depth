@@ -15,10 +15,11 @@
     && typeof window.location !== 'undefined'
     && /^https?:$/i.test(window.location.protocol);
 
+  var ENGINE_MODE_KEY = 'indepth:sql:engine-mode';
   var _savedEngineMode = null;
   try {
     if (isBrowserEnv && typeof localStorage !== 'undefined' && localStorage) {
-      _savedEngineMode = localStorage.getItem('sql-in-depth-engine-mode');
+      _savedEngineMode = localStorage.getItem(ENGINE_MODE_KEY) || localStorage.getItem('sql-in-depth-engine-mode');
     }
   } catch (e) {}
   var _engineMode = (_savedEngineMode === 'postgres' || _savedEngineMode === 'sqlite')
@@ -57,13 +58,25 @@
     return 'pg186-v2';
   }
 
+  function getSharedBase() {
+    if (root && root.COURSE && root.COURSE.sharedPath) return String(root.COURSE.sharedPath).replace(/\/+$/, '');
+    if (root && root._SHARED_BASE) return String(root._SHARED_BASE).replace(/\/+$/, '');
+    return '/shared';
+  }
+
+  function getCourseBase() {
+    if (root && root.COURSE && root.COURSE.basePath) return String(root.COURSE.basePath).replace(/\/+$/, '');
+    if (root && root._COURSE_BASE) return String(root._COURSE_BASE).replace(/\/+$/, '');
+    return '/sql';
+  }
+
   function getWorker() {
     if (!canUseWorker || _workerFailed) return null;
     if (_worker) return _worker;
     try {
-      var workerHash = getAssetHash('js/sql-worker.js');
+      var workerHash = getAssetHash('shared/js/plugins/sql-plugin/sql-worker.js');
       var ver = workerHash ? ('?v=' + encodeURIComponent(workerHash)) : '';
-      _worker = new Worker('/js/sql-worker.js' + ver);
+      _worker = new Worker(getSharedBase() + '/js/plugins/sql-plugin/sql-worker.js' + ver);
       _worker.onmessage = function (ev) {
         var msg = ev && ev.data ? ev.data : {};
         if (msg.type === 'engineChange') {
@@ -139,7 +152,9 @@
         id: id,
         action: action,
         payload: payload || {},
-        assetVersion: (typeof window !== 'undefined' && window.ASSET_VERSION) ? window.ASSET_VERSION : getAssetHash('js/sql-engine.js'),
+        sharedBase: getSharedBase(),
+        courseBase: getCourseBase(),
+        assetVersion: (typeof window !== 'undefined' && window.ASSET_VERSION) ? window.ASSET_VERSION : getAssetHash('shared/js/plugins/sql-plugin/sql-engine.js'),
         lazyManifest: (typeof window !== 'undefined' && window.LAZY_MANIFEST) ? window.LAZY_MANIFEST : null
       });
     });
@@ -219,8 +234,8 @@
 
     PG_CONTRIB_NAMES.forEach(function (extName) {
       if ((isBrowserEnv || isWorkerEnv) && originUrl) {
-        var extHash = encodeURIComponent(getAssetHash('js/vendor/pglite/' + extName + '.tar.gz'));
-        var bundleUrl = new URL('/js/vendor/pglite/' + extName + '.tar.gz?v=' + extHash, originUrl);
+        var extHash = encodeURIComponent(getAssetHash('shared/vendor/pglite/' + extName + '.tar.gz'));
+        var bundleUrl = new URL(getSharedBase() + '/vendor/pglite/' + extName + '.tar.gz?v=' + extHash, originUrl);
         extMap[extName] = {
           name: extName,
           setup: function () {
@@ -241,10 +256,10 @@
 
   function resolveWasmUrl(file) {
     if ((typeof window !== 'undefined' && window.location) || isWorkerEnv) {
-      var wasmVer = getAssetHash('js/vendor/' + file);
-      return '/js/vendor/' + file + (wasmVer ? ('?v=' + encodeURIComponent(wasmVer)) : '');
+      var wasmVer = getAssetHash('shared/vendor/' + file);
+      return getSharedBase() + '/vendor/' + file + (wasmVer ? ('?v=' + encodeURIComponent(wasmVer)) : '');
     }
-    return 'js/vendor/' + file;
+    return 'shared/vendor/' + file;
   }
 
   function notifyEngineListeners() {
@@ -287,7 +302,7 @@
     _engineMode = normalized;
     try {
       if (typeof localStorage !== 'undefined' && localStorage) {
-        localStorage.setItem('sql-in-depth-engine-mode', _engineMode);
+        localStorage.setItem(ENGINE_MODE_KEY, _engineMode);
       }
     } catch (e) {}
     if (changed) {
@@ -528,9 +543,10 @@
     if (_pglitePromise) return _pglitePromise;
 
     var loaderPromise;
-    var pgEntryHash = encodeURIComponent(getAssetHash('js/vendor/pglite/index.js'));
+    var pgEntryHash = encodeURIComponent(getAssetHash('shared/vendor/pglite/index.js'));
+    var pgEntryUrl = getSharedBase() + '/vendor/pglite/index.js?v=' + pgEntryHash;
     if (isBrowserEnv || isWorkerEnv) {
-      loaderPromise = import('/js/vendor/pglite/index.js?v=' + pgEntryHash);
+      loaderPromise = import(pgEntryUrl);
     } else if (typeof require === 'function') {
       try {
         loaderPromise = Promise.resolve(require('@electric-sql/pglite'));
@@ -538,7 +554,7 @@
         loaderPromise = import('@electric-sql/pglite');
       }
     } else {
-      loaderPromise = import('/js/vendor/pglite/index.js?v=' + pgEntryHash);
+      loaderPromise = import(pgEntryUrl);
     }
 
     _pglitePromise = loaderPromise.then(function (mod) {

@@ -559,8 +559,8 @@
     }
 
     // --- Saved Queries & Query History Persistence ---
-    var SAVED_QUERIES_KEY = 'sql_in_depth_saved_queries_v1';
-    var QUERY_HISTORY_KEY = 'sql_in_depth_query_history_v1';
+    var SAVED_QUERIES_KEY = 'indepth:sql:saved-queries';
+    var QUERY_HISTORY_KEY = 'indepth:sql:query-history';
     var _memStore = {};
 
     function readStorageJson(key, fallback) {
@@ -870,8 +870,9 @@
         });
         var origin = (root.location && root.location.origin && root.location.origin !== 'null')
             ? root.location.origin
-            : 'https://sql-in-depth.vedgupta.in';
-        return origin + '/sandbox/?q=' + token;
+            : 'https://in-depth.vedgupta.in';
+        var sandboxPath = typeof root.courseUrl === 'function' ? root.courseUrl('/sandbox/?q=' + token) : ('/sql/sandbox/?q=' + token);
+        return origin + sandboxPath;
     }
 
     function shareSqlQueryLink(opts, buttonEl) {

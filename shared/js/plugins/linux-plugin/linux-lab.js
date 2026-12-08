@@ -1,51 +1,55 @@
 /* ═══════════════════════════════════════════════════════════════
    Linux lab adapter: mounts @innovatorved/code-lab with the Linux
-   extension so a real kernel (unkernel) boots /linux/cmdline.erofs.
+   extension so a real kernel (unkernel) boots the EROFS rootfs
+   served from Cloudflare R2 with native HTTP 206 Range support.
    Guided steps carry `setup` / `check` shell scripts run as root in
    the guest; exit status 0 on `check` passes the step.
-
-   The image is served by /sw.js, which turns Range requests into 206
-   slices (Cloudflare Pages ignores Range). The kernel must not start
-   until that worker controls the page.
    ═══════════════════════════════════════════════════════════════ */
 
 window.LinuxLab = (() => {
   const CDN = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/';
-  const image = () => window.LINUX_IMAGE || { path: '/linux/cmdline.erofs', version: 'dev' };
+  const DEFAULT_IMAGE_URL = 'https://media.in-depth.vedgupta.in/linux/cmdline-9b07604598c1.erofs';
+  const image = () => window.LINUX_IMAGE || { url: DEFAULT_IMAGE_URL, path: DEFAULT_IMAGE_URL, version: '9b07604598c1' };
 
-  let workerPromise = null;
+  let swCleanupPromise = null;
   let loadPromise = null;
   let overlayInstance = null;
 
-  function asset(p) {
-    const hash = window.LAZY_MANIFEST?.[p] || window.ASSET_VERSION || '';
-    return '/' + p + (hash ? '?v=' + hash : '');
+  function sharedAsset(subpath) {
+    const clean = String(subpath || '').replace(/^\/+/, '');
+    const manifestKey = clean.startsWith('shared/') ? clean : ('shared/' + clean);
+    const hash = window.LAZY_MANIFEST?.[manifestKey] || window.LAZY_MANIFEST?.[clean] || window.ASSET_VERSION || '';
+    const baseUrl = typeof window.sharedUrl === 'function'
+      ? window.sharedUrl('/' + clean.replace(/^shared\//, ''))
+      : ('/shared/' + clean.replace(/^shared\//, ''));
+    return baseUrl + (hash ? '?v=' + hash : '');
   }
 
-  function rangeWorkerReady() {
-    if (workerPromise) return workerPromise;
-    workerPromise = (async () => {
-      if (!('serviceWorker' in navigator)) return false;
-      await navigator.serviceWorker.register('/sw.js?v=' + encodeURIComponent(image().version), { scope: '/' });
-      await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) {
-        await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+  // R2 serves native HTTP 206 Range requests; unregister any legacy /sw.js
+  // without touching /preview-sw.js (used by Code-Lab preview iframes).
+  function unregisterLegacyRangeWorker() {
+    if (swCleanupPromise) return swCleanupPromise;
+    swCleanupPromise = (async () => {
+      if (!('serviceWorker' in navigator)) return true;
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        const scriptUrl = reg.active?.scriptURL || reg.installing?.scriptURL || reg.waiting?.scriptURL || '';
+        if (/\/sw\.js(\?|$)/.test(scriptUrl)) {
+          await reg.unregister().catch(() => {});
+        }
       }
       return true;
-    })().catch((err) => {
-      console.warn('[linux-lab] image worker unavailable:', err);
-      return false;
-    });
-    return workerPromise;
+    })().catch(() => true);
+    return swCleanupPromise;
   }
 
   function loadCodeLab() {
     if (loadPromise) return loadPromise;
-    if (!document.querySelector('link[data-codelab-css]')) {
+    if (!document.querySelector('link[data-codelab-css], link[href*="code-lab.css"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.dataset.codelabCss = '';
-      link.href = asset('css/vendor/code-lab.css');
+      link.href = sharedAsset('vendor/code-lab.css');
       link.onerror = function () {
         this.onerror = null;
         this.crossOrigin = 'anonymous';
@@ -60,9 +64,11 @@ window.LinuxLab = (() => {
       s.onerror = reject;
       document.head.appendChild(s);
     }));
+    const codeLabJs = typeof window.sharedUrl === 'function' ? window.sharedUrl('/vendor/code-lab.js') : '/shared/vendor/code-lab.js';
+    const linuxExtJs = typeof window.sharedUrl === 'function' ? window.sharedUrl('/vendor/code-lab-linux.js') : '/shared/vendor/code-lab-linux.js';
     loadPromise = Promise.resolve()
-      .then(() => (window.CodeLab ? null : load('js/vendor/code-lab.js', CDN + 'code-lab.js')))
-      .then(() => (window.CodeLabLinux ? null : load('js/vendor/code-lab-linux.js', CDN + 'extensions/linux.js')))
+      .then(() => (window.CodeLab ? null : load(codeLabJs, CDN + 'code-lab.js')))
+      .then(() => (window.CodeLabLinux ? null : load(linuxExtJs, CDN + 'extensions/linux.js')))
       .then(() => {
         if (!window.CodeLab || !window.CodeLabLinux) throw new Error('code-lab failed to load');
         return window.CodeLab;
@@ -91,15 +97,16 @@ window.LinuxLab = (() => {
    * opts: { labId, title, summary, steps, files, stepIndex, mounts, onLabComplete, onClose }
    */
   async function mount(el, opts = {}) {
-    const [CodeLab] = await Promise.all([loadCodeLab(), rangeWorkerReady()]);
+    const [CodeLab] = await Promise.all([loadCodeLab(), unregisterLegacyRangeWorker()]);
     const steps = (Array.isArray(opts.steps) ? opts.steps : []).map(s => (s.setup ? { ...s, setup: setupAsUser(s.setup) } : s));
     const files = opts.files && Object.keys(opts.files).length ? opts.files : { 'notes.txt': '' };
     let wb = null;
     const showTerminal = () => {
       if (wb && typeof wb.switchDrawerTab === 'function') wb.switchDrawerTab('terminal', { ensureVisible: true, focus: true });
     };
+    const img = image();
     const linux = window.CodeLabLinux.linuxExtension({
-      distroUrl: image().path,
+      distroUrl: img.url || img.path || DEFAULT_IMAGE_URL,
       distroName: 'Command Line In Depth',
       lessonMounts: opts.mounts,
       onStatus: (ev) => {
@@ -227,5 +234,12 @@ window.LinuxLab = (() => {
     });
   }
 
-  return { mount, open, close: closeOverlay, openTopic, runSnippet, hasLab: (slug) => Boolean(topicLab(slug)), ready: rangeWorkerReady };
+  function mountHub(el, opts = {}) {
+    if (window.SandboxController && typeof window.SandboxController.mount === 'function') {
+      return window.SandboxController.mount(el, opts);
+    }
+    return mount(el, { labId: opts.slug || 'linux-hub', title: 'Linux Kernel Lab' });
+  }
+
+  return { mount, mountHub, open, close: closeOverlay, openTopic, runSnippet, hasLab: (slug) => Boolean(topicLab(slug)), ready: unregisterLegacyRangeWorker };
 })();

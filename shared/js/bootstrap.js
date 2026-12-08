@@ -31,7 +31,8 @@
     // Load GA4 library by default unless user explicitly opted out
     let consentGranted = true;
     try {
-      if (localStorage.getItem('sd-consent') === 'denied') consentGranted = false;
+      const storedConsent = localStorage.getItem('indepth:consent') || localStorage.getItem('sd-consent');
+      if (storedConsent === 'denied') consentGranted = false;
     } catch {}
     if (consentGranted) {
       loadGA4();
@@ -116,7 +117,7 @@
   // 3. Privacy & Cookie Consent Banner (GDPR / DPDP)
   function initConsentBanner() {
     try {
-      if (localStorage.getItem('sd-consent') !== null) {
+      if (localStorage.getItem('indepth:consent') !== null || localStorage.getItem('sd-consent') !== null) {
         return; // User has already chosen
       }
     } catch {
@@ -149,7 +150,7 @@
     banner.addEventListener('click', (e) => {
       const target = e.target;
       if (target.id === 'consent-btn-accept') {
-        try { localStorage.setItem('sd-consent', 'granted'); } catch {}
+        try { localStorage.setItem('indepth:consent', 'granted'); } catch {}
         if (typeof window.gtag === 'function') {
           window.gtag('consent', 'update', {
             'analytics_storage': 'granted'
@@ -161,7 +162,7 @@
         }
         closeBanner();
       } else if (target.id === 'consent-btn-decline') {
-        try { localStorage.setItem('sd-consent', 'denied'); } catch {}
+        try { localStorage.setItem('indepth:consent', 'denied'); } catch {}
         if (typeof window.gtag === 'function') {
           window.gtag('consent', 'update', {
             'analytics_storage': 'denied'

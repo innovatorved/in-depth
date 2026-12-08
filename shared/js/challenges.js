@@ -550,7 +550,8 @@
             });
           }
           if (root.history && root.history.pushState) {
-            root.history.pushState(null, '', '/challenges/' + chId);
+            var chUrl = typeof root.courseUrl === 'function' ? root.courseUrl('/challenges/' + chId) : ('/challenges/' + chId);
+            root.history.pushState(null, '', chUrl);
           }
           self.render();
           return;
@@ -561,7 +562,8 @@
           self._activeChallengeId = null;
           self._lastVerifyResult = null;
           if (root.history && root.history.pushState) {
-            root.history.pushState(null, '', '/challenges');
+            var listUrl = typeof root.courseUrl === 'function' ? root.courseUrl('/challenges/') : '/challenges/';
+            root.history.pushState(null, '', listUrl);
           }
           self.render();
           return;

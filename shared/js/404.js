@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('sd-theme', next); } catch {}
+      try { localStorage.setItem('indepth:theme', next); } catch {}
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0f0f10' : '#f7f7f5');
       syncThemeIcons(next);
     });
@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Hydrate topbar progress pill from saved progress
   try {
-    const p = JSON.parse(localStorage.getItem('sd-progress-v2') || localStorage.getItem('sd-progress') || '{}') || {};
+    const courseId = (window.COURSE && window.COURSE.id) || 'system-design';
+    const p = JSON.parse(localStorage.getItem('indepth:' + courseId + ':progress-v2') || localStorage.getItem('sd-progress-v2') || localStorage.getItem('sd-progress') || '{}') || {};
     const completed = Array.isArray(p.completed) ? p.completed : [];
     const total = (window.SITE_COUNTS && window.SITE_COUNTS.topics) || 180;
     const pct = Math.round((completed.length / total) * 100);
@@ -61,10 +62,11 @@ document.addEventListener('DOMContentLoaded', () => {
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = searchInput?.value.trim();
+      const homeHref = typeof window.courseUrl === 'function' ? window.courseUrl('/') : '/';
       if (!q) {
-        window.location.href = '/';
+        window.location.href = homeHref;
       } else {
-        window.location.href = '/?q=' + encodeURIComponent(q);
+        window.location.href = homeHref + '?q=' + encodeURIComponent(q);
       }
     });
   }

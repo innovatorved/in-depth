@@ -4,8 +4,12 @@
    ═══════════════════════════════════════════════════════════════ */
 
 window.Analytics = (() => {
-  // Config: Active GA4 Measurement ID
-  const DEFAULT_ID = 'G-GF7VK3LRPJ';
+  // Config: Active GA4 Measurement ID (unified across In-Depth Engineering Series)
+  const DEFAULT_ID = 'G-SZ26BQZCQ7';
+
+  function getCourseId() {
+    return (window.COURSE && window.COURSE.id) || 'system-design';
+  }
 
   // State
   let activeTopicSlug = null;
@@ -187,26 +191,26 @@ window.Analytics = (() => {
     let visitCount = 1;
     let firstSeenAt = new Date().toISOString();
     try {
-      const storedVisitor = localStorage.getItem('sd-visitor-id');
+      const storedVisitor = localStorage.getItem('indepth:visitor-id') || localStorage.getItem('sd-visitor-id');
       if (storedVisitor) {
         visitorId = storedVisitor;
       } else {
         visitorId = `${fingerprintId}_${Date.now().toString(36)}`;
-        localStorage.setItem('sd-visitor-id', visitorId);
+        localStorage.setItem('indepth:visitor-id', visitorId);
       }
 
-      const storedFirstSeen = localStorage.getItem('sd-first-seen');
+      const storedFirstSeen = localStorage.getItem('indepth:first-seen') || localStorage.getItem('sd-first-seen');
       if (storedFirstSeen) {
         firstSeenAt = storedFirstSeen;
       } else {
-        localStorage.setItem('sd-first-seen', firstSeenAt);
+        localStorage.setItem('indepth:first-seen', firstSeenAt);
       }
 
-      const prevCount = parseInt(localStorage.getItem('sd-visit-count') || '0', 10) || 0;
-      if (!sessionStorage.getItem('sd-session-counted')) {
+      const prevCount = parseInt(localStorage.getItem('indepth:visit-count') || localStorage.getItem('sd-visit-count') || '0', 10) || 0;
+      if (!sessionStorage.getItem('indepth:session-counted')) {
         visitCount = prevCount + 1;
-        localStorage.setItem('sd-visit-count', String(visitCount));
-        sessionStorage.setItem('sd-session-counted', '1');
+        localStorage.setItem('indepth:visit-count', String(visitCount));
+        sessionStorage.setItem('indepth:session-counted', '1');
       } else {
         visitCount = Math.max(1, prevCount);
       }
@@ -215,11 +219,11 @@ window.Analytics = (() => {
     // Session ID in sessionStorage
     let sessionId = 'ses_' + cyrb64Hex(fingerprintId + ':' + Date.now(), 42).slice(0, 12);
     try {
-      const existingSes = sessionStorage.getItem('sd-session-id');
+      const existingSes = sessionStorage.getItem('indepth:session-id');
       if (existingSes) {
         sessionId = existingSes;
       } else {
-        sessionStorage.setItem('sd-session-id', sessionId);
+        sessionStorage.setItem('indepth:session-id', sessionId);
       }
     } catch {}
 
@@ -260,7 +264,8 @@ window.Analytics = (() => {
     let completedCount = 0;
     let bookmarksCount = 0;
     try {
-      const p = JSON.parse(localStorage.getItem('sd-progress-v2') || localStorage.getItem('sd-progress') || '{}') || {};
+      const progressKey = 'indepth:' + getCourseId() + ':progress-v2';
+      const p = JSON.parse(localStorage.getItem(progressKey) || localStorage.getItem('sd-progress-v2') || localStorage.getItem('sd-progress') || '{}') || {};
       if (Array.isArray(p.completed)) completedCount = p.completed.length;
       if (Array.isArray(p.bookmarks)) bookmarksCount = p.bookmarks.length;
     } catch {}
@@ -286,6 +291,7 @@ window.Analytics = (() => {
       if (typeof window.gtag === 'function') {
         window.gtag('config', measurementId, {
           user_id: ctx.fingerprint_id,
+          course_id: getCourseId(),
           send_page_view: false
         });
         window.gtag('set', 'user_properties', {
@@ -320,6 +326,7 @@ window.Analytics = (() => {
 
       const enhancedParams = {
         ...params,
+        course_id: params.course_id || getCourseId(),
         user_id: ctx.fingerprint_id,
         fingerprint_id: ctx.fingerprint_id,
         visitor_id: ctx.visitor_id,

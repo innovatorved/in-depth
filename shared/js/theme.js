@@ -77,7 +77,7 @@ window.ThemeManager = (() => {
       }
     }
 
-    try { localStorage.setItem('sd-theme', next); } catch {}
+    try { localStorage.setItem('indepth:theme', next); } catch {}
     if (window.Analytics?.trackThemeChange) {
       window.Analytics.trackThemeChange(next);
     }

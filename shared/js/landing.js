@@ -177,6 +177,8 @@ window.Landing = (() => {
       ${planHtml}`;
   }
 
+  const cu = (p) => (typeof window.courseUrl === 'function' ? window.courseUrl(p) : p);
+
   function renderHero(c) {
     const first = allUnits()[0];
     const preset0 = ALGO_PRESETS[0];
@@ -189,7 +191,7 @@ window.Landing = (() => {
             <p class="landing-hero__subtitle">An open-source, hardware-grounded guide to algorithms. Trace loop invariants, 64-byte cache locality, balanced trees, and network flows — and run C++20 and TypeScript implementations directly in your browser.</p>
 
             <div class="landing-resume" id="landing-resume" hidden>
-              <a class="landing-resume__link" id="landing-resume-link" href="/topic/${esc(first?.slug || 'ram-model-vs-modern-cpu')}/">
+              <a class="landing-resume__link" id="landing-resume-link" href="${cu('/topic/' + esc(first?.slug || 'ram-model-vs-modern-cpu') + '/')}">
                 <span class="landing-resume__label">Continue where you left off</span>
                 <strong class="landing-resume__unit" id="landing-resume-title">${esc(first?.title || 'The RAM Model vs Modern CPU Cache Hierarchy')}</strong>
                 <span class="landing-resume__meta" id="landing-resume-meta">Resume →</span>
@@ -197,7 +199,7 @@ window.Landing = (() => {
             </div>
 
             <div class="landing-hero__actions">
-              <a class="btn btn--primary landing-btn" id="landing-primary-cta" href="/topic/${esc(first?.slug || 'ram-model-vs-modern-cpu')}/">Start learning →</a>
+              <a class="btn btn--primary landing-btn" id="landing-primary-cta" href="${cu('/topic/' + esc(first?.slug || 'ram-model-vs-modern-cpu') + '/')}">Start learning →</a>
               <button class="btn btn--outline landing-btn" type="button" data-landing-scroll="landing-demos">Explore Simulators</button>
               <button class="landing-search" type="button" data-landing-search>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -226,7 +228,7 @@ window.Landing = (() => {
               <span class="landing-pg__status" id="landing-algo-meta" role="status" aria-live="polite">Step ${preset0.steps.length} of ${preset0.steps.length} · Verified</span>
               <div class="landing-pg__links">
                 <button type="button" class="landing-pg__link-btn" id="landing-algo-reset">Reset</button>
-                <a class="landing-pg__open" id="landing-algo-open" href="/topic/${esc(preset0.lesson)}/">Open Lesson ↗</a>
+                <a class="landing-pg__open" id="landing-algo-open" href="${cu('/topic/' + esc(preset0.lesson) + '/')}">Open Lesson ↗</a>
               </div>
             </div>
 
@@ -247,7 +249,7 @@ window.Landing = (() => {
         </div>
         <div class="landing-videos">
           ${FLAGSHIP_CASES.map(v => `
-            <a class="landing-video-card" href="/topic/${esc(v.slug)}/">
+            <a class="landing-video-card" href="${cu('/topic/' + esc(v.slug) + '/')}">
               <div class="landing-video-card__top">
                 <span class="landing-video-card__mod">${esc(v.badge)}</span>
                 <span class="landing-video-card__dur">Case Study</span>
@@ -272,7 +274,7 @@ window.Landing = (() => {
           ${demos.map((d, i) => `<button type="button" class="landing-tab${i ? '' : ' is-active'}" role="tab" aria-selected="${i ? 'false' : 'true'}" data-demo="${i}">${esc(d.label)}</button>`).join('')}
         </div>
         <div class="landing-demo" id="landing-demo-stage">${typeof window.SIMULATORS?.[demos[0].sim]?.render === 'function' ? window.SIMULATORS[demos[0].sim].render() : ''}</div>
-        <a class="landing-link" id="landing-demo-lesson" href="/topic/${esc(demos[0].lesson)}/">Open full lesson &amp; C++20 lab →</a>
+        <a class="landing-link" id="landing-demo-lesson" href="${cu('/topic/' + esc(demos[0].lesson) + '/')}">Open full lesson &amp; interactive lab →</a>
       </section>`;
   }
 
@@ -292,7 +294,7 @@ window.Landing = (() => {
         const pct = prog.total ? Math.round((prog.completed / prog.total) * 100) : 0;
         const firstUnitSlug = mod.units[0]?.slug || '';
         html += `
-          <a class="landing-module" href="/topic/${esc(firstUnitSlug)}/" data-module="${esc(mod.id)}" data-units="${mod.units.map(u => esc(u.slug)).join(' ')}">
+          <a class="landing-module" href="${cu('/topic/' + esc(firstUnitSlug) + '/')}" data-module="${esc(mod.id)}" data-units="${mod.units.map(u => esc(u.slug)).join(' ')}">
             <span class="landing-module__num">${esc(mod.number)}</span>
             <span class="landing-module__title">${esc(mod.title)}</span>
             <span class="landing-module__meta" data-module-meta="${esc(mod.id)}">${mod.units.length} topics</span>
@@ -314,7 +316,7 @@ window.Landing = (() => {
           <p class="landing-section__desc">Implement Robin Hood hash maps, LLRB trees, lazy segment trees, Aho-Corasick scanners, and Dinic flow solvers step by step.</p>
         </div>
         <div class="landing-builds">
-          ${builds.map(([id, b]) => `<a class="landing-build" href="/build/${esc(id)}/" data-action="navigate-build" data-build-id="${esc(id)}">${esc(shortTitle(b.title) || id)}<span aria-hidden="true">→</span></a>`).join('')}
+          ${builds.map(([id, b]) => `<a class="landing-build" href="${cu('/build/' + esc(id) + '/')}" data-action="navigate-build" data-build-id="${esc(id)}">${esc(shortTitle(b.title) || id)}<span aria-hidden="true">→</span></a>`).join('')}
         </div>
       </section>`;
   }
@@ -326,8 +328,8 @@ window.Landing = (() => {
         <h2 class="landing-closing__title">Ready to trace how algorithms actually run on hardware?</h2>
         <p class="landing-closing__desc">Start at Module 1.1 with zero setup, or explore the prerequisite dependency roadmap.</p>
         <div class="landing-closing__actions">
-          <a class="btn btn--primary landing-btn" href="/topic/${esc(first?.slug || 'ram-model-vs-modern-cpu')}/">Start Module 1.1 →</a>
-          <a class="btn btn--outline landing-btn" href="/roadmap/" data-nav="roadmap">View Topic Roadmap</a>
+          <a class="btn btn--primary landing-btn" href="${cu('/topic/' + esc(first?.slug || 'ram-model-vs-modern-cpu') + '/')}">Start Module 1.1 →</a>
+          <a class="btn btn--outline landing-btn" href="${cu('/roadmap/')}" data-nav="roadmap">View Topic Roadmap</a>
         </div>
       </section>`;
   }
@@ -348,7 +350,7 @@ window.Landing = (() => {
     const primaryCta = root.querySelector('#landing-primary-cta');
 
     if (lastUnit && resumeWrap && resumeLink && resumeTitle) {
-      const href = `/topic/${last}/`;
+      const href = cu(`/topic/${last}/`);
       resumeLink.setAttribute('href', href);
       resumeTitle.textContent = lastUnit.title;
       const pct = window.Progress?.getPercentage ? window.Progress.getPercentage() : 0;
@@ -402,7 +404,7 @@ window.Landing = (() => {
       if (codeEl) codeEl.value = p.code;
       if (outEl) outEl.innerHTML = renderTraceOutput(p, activeStepCount);
       if (metaEl) metaEl.textContent = `Step ${activeStepCount} of ${p.steps.length}${activeStepCount === p.steps.length ? ' · Verified' : ''}`;
-      if (openEl) openEl.setAttribute('href', `/topic/${p.lesson}/`);
+      if (openEl) openEl.setAttribute('href', cu(`/topic/${p.lesson}/`));
       root.querySelectorAll('[data-algo-preset]').forEach((btn, idx) => {
         const active = idx === activePresetIdx;
         btn.classList.toggle('is-active', active);
@@ -452,7 +454,7 @@ window.Landing = (() => {
         t.classList.toggle('is-active', j === i);
         t.setAttribute('aria-selected', String(j === i));
       });
-      root.querySelector('#landing-demo-lesson')?.setAttribute('href', '/topic/' + demos[i].lesson + '/');
+      root.querySelector('#landing-demo-lesson')?.setAttribute('href', cu('/topic/' + demos[i].lesson + '/'));
     };
 
     on(root.querySelector('.landing-tabs'), 'click', e => {

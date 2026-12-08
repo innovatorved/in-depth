@@ -406,7 +406,7 @@
       var bookmarksHtml = bookmarks.length > 0 ? bookmarks.map(function(slug) {
         return (
           '<div class="bookmark-item" data-bookmark-item="' + escapeHtml(slug) + '">' +
-            '<a href="/topic/' + escapeHtml(slug) + '/" class="bookmark-link" data-open-topic="' + escapeHtml(slug) + '">' + escapeHtml(slug.replace(/-/g, ' ')) + '</a>' +
+            '<a href="' + (typeof root.courseUrl === 'function' ? root.courseUrl('/topic/' + slug + '/') : ('/topic/' + slug + '/')) + '" class="bookmark-link" data-open-topic="' + escapeHtml(slug) + '">' + escapeHtml(slug.replace(/-/g, ' ')) + '</a>' +
             '<button class="eco-btn eco-btn--sm" data-remove-bookmark="' + escapeHtml(slug) + '">Remove</button>' +
           '</div>'
         );

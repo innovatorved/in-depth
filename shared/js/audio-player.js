@@ -3,6 +3,15 @@
    ═══════════════════════════════════════════════════════════════ */
 
 window.AudioPlayer = (() => {
+  function getAudioUrl(slug) {
+    const courseId = (window.COURSE && window.COURSE.id) || 'system-design';
+    if (typeof window.mediaUrl === 'function') {
+      return window.mediaUrl('/audio/' + courseId + '/' + slug + '.mp3');
+    }
+    const base = (window.COURSE && window.COURSE.mediaBase) || 'https://media.in-depth.vedgupta.in';
+    return base.replace(/\/+$/, '') + '/audio/' + courseId + '/' + slug + '.mp3';
+  }
+
   function formatTime(secs) {
     if (isNaN(secs) || !isFinite(secs)) return '0:00';
     const m = Math.floor(secs / 60);
@@ -69,7 +78,10 @@ window.AudioPlayer = (() => {
           if (otherPause) otherPause.style.display = 'none';
         }
       });
-      setupAudioListeners(slug);
+      if (audio && !audio.getAttribute('src')) {
+      audio.src = getAudioUrl(slug);
+    }
+    setupAudioListeners(slug);
       audio.play().then(() => {
         if (playIcon) playIcon.style.display = 'none';
         if (pauseIcon) pauseIcon.style.display = 'block';
@@ -125,7 +137,10 @@ window.AudioPlayer = (() => {
   window.cycleAudioSpeed = cycleAudioSpeed;
   window.setupAudioListeners = setupAudioListeners;
 
+  window.getAudioUrl = getAudioUrl;
+
   return {
+    getAudioUrl,
     toggleAudio,
     seekAudio,
     cycleAudioSpeed,

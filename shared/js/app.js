@@ -118,15 +118,35 @@ window.App = (() => {
     });
   }
 
+  // ── Course-aware URL & context helpers ────────────────────
+  function cu(subpath) {
+    return typeof window.courseUrl === 'function' ? window.courseUrl(subpath) : subpath;
+  }
+  function su(subpath) {
+    return typeof window.sharedUrl === 'function' ? window.sharedUrl(subpath) : ('/shared' + subpath);
+  }
+  function relPathname() {
+    const raw = typeof window.stripBasePath === 'function'
+      ? window.stripBasePath(window.location.pathname)
+      : window.location.pathname;
+    return raw.replace(/^\/|\/$/g, '');
+  }
+  function courseTitle() {
+    return (window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series';
+  }
+  function codelabStoragePrefix() {
+    return 'indepth:' + ((window.COURSE && window.COURSE.id) || 'system-design') + ':codelab:';
+  }
+
   // ── Routing ───────────────────────────────────────────────
   function parseRoute() {
-    const path = window.location.pathname.replace(/^\/|\/$/g, '');
+    const path = relPathname();
     const hash = window.location.hash.slice(1);
 
     // Clean up legacy #projects hash to /projects
     if (hash === 'projects' || hash.startsWith('projects/') || hash.startsWith('project/')) {
       const slug = hash.startsWith('project/') ? hash.slice(8) : null;
-      history.replaceState(null, '', '/projects' + (slug ? ('#project-' + slug) : ''));
+      history.replaceState(null, '', cu('/projects') + (slug ? ('#project-' + slug) : ''));
       currentView = 'projects';
       currentSlug = slug;
       activeTab = 'curriculum';
@@ -142,13 +162,37 @@ window.App = (() => {
       return;
     }
 
-    // Redirect legacy #build/<slug> or /build/<slug>/ routes to the unified C++20 curriculum topic view
+    // PostgreSQL 18 Mastery Hub (/sql/postgres/)
+    if (path === 'postgres' || path.startsWith('postgres/') || hash === 'postgres' || hash.startsWith('postgres/')) {
+      const sub = path.startsWith('postgres/')
+        ? path.slice(9).replace(/\/+$/, '')
+        : (hash.startsWith('postgres/') ? hash.slice(9).replace(/\/+$/, '') : null);
+      currentView = 'postgres';
+      currentSlug = sub || null;
+      activeTab = 'curriculum';
+      syncSidebarTabs();
+      return;
+    }
+
+    // Linux Kernel Hub (/cmdline/linux/)
+    if (path === 'linux' || path.startsWith('linux/') || hash === 'linux' || hash.startsWith('linux/')) {
+      const sub = path.startsWith('linux/')
+        ? path.slice(6).replace(/\/+$/, '')
+        : (hash.startsWith('linux/') ? hash.slice(6).replace(/\/+$/, '') : null);
+      currentView = 'linux';
+      currentSlug = sub || null;
+      activeTab = 'curriculum';
+      syncSidebarTabs();
+      return;
+    }
+
+    // Redirect legacy #build/<slug> or /build/<slug>/ routes to the unified curriculum topic view
     if (hash.startsWith('build/') || path.startsWith('build/')) {
       const rawPart = hash.startsWith('build/') ? hash.slice(6) : path.slice(6);
       const [rawBuildSlug, queryStr] = rawPart.split('?');
       currentSlug = rawBuildSlug.replace(/\/+$/, '');
       currentBuildParams = new URLSearchParams(queryStr || window.location.search);
-      history.replaceState(null, '', '/topic/' + currentSlug + '/');
+      history.replaceState(null, '', cu('/topic/' + currentSlug + '/'));
       currentView = 'topic';
       activeTab = 'curriculum';
       syncSidebarTabs();
@@ -305,7 +349,7 @@ window.App = (() => {
     if (event && event.preventDefault) event.preventDefault();
     if (!slug) return;
     loadModuleContent(slug);
-    history.pushState(null, '', '/topic/' + slug + '/');
+    history.pushState(null, '', cu('/topic/' + slug + '/'));
     parseRoute();
     renderCurrentView();
     window.Progress.setLastVisited(slug);
@@ -317,7 +361,8 @@ window.App = (() => {
   function navigateToBuild(buildId, event) {
     if (event && event.preventDefault) event.preventDefault();
     if (!buildId) return;
-    const [rawSlug, queryStr] = String(buildId).replace(/^\/build\//, '').split('?');
+    const stripped = typeof window.stripBasePath === 'function' ? window.stripBasePath(String(buildId)) : String(buildId);
+    const [rawSlug, queryStr] = stripped.replace(/^\/?build\//, '').split('?');
     const cleanId = rawSlug.replace(/\/+$/, '');
     const params = new URLSearchParams(queryStr || '');
     const requestedMode = params.get('mode');
@@ -332,7 +377,8 @@ window.App = (() => {
   function navigate(pathOrUrl, event) {
     if (event && event.preventDefault) event.preventDefault();
     if (!pathOrUrl) return;
-    const str = String(pathOrUrl);
+    const rawStr = String(pathOrUrl);
+    const str = typeof window.stripBasePath === 'function' ? window.stripBasePath(rawStr) : rawStr;
     if (str.startsWith('/build/')) {
       navigateToBuild(str.slice(7), event);
       return;
@@ -353,7 +399,17 @@ window.App = (() => {
       navigateToSandbox(sub || params?.get('blueprint') || null, event);
       return;
     }
-    history.pushState(null, '', str);
+    if (str.startsWith('/postgres')) {
+      const sub = str.replace(/^\/postgres\/?/, '').replace(/\/+$/, '');
+      navigateToPostgres(sub || null, event);
+      return;
+    }
+    if (str.startsWith('/linux')) {
+      const sub = str.replace(/^\/linux\/?/, '').replace(/\/+$/, '');
+      navigateToLinux(sub || null, event);
+      return;
+    }
+    history.pushState(null, '', cu(str));
     parseRoute();
     renderCurrentView();
     window.scrollTo(0, 0);
@@ -361,8 +417,10 @@ window.App = (() => {
 
   function navigateToProject(projectId, event) {
     if (event && event.preventDefault) event.preventDefault();
-    const targetUrl = '/projects' + (projectId ? ('#project-' + projectId) : '');
-    if (window.location.pathname !== '/projects' || window.location.hash !== (projectId ? ('#project-' + projectId) : '')) {
+    const targetPath = cu('/projects/');
+    const targetHash = projectId ? ('#project-' + projectId) : '';
+    const targetUrl = targetPath + targetHash;
+    if (window.location.pathname !== targetPath || window.location.hash !== targetHash) {
       history.pushState(null, '', targetUrl);
     }
     currentView = 'projects';
@@ -396,8 +454,9 @@ window.App = (() => {
   function navigateToGlossary(event) {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     if (event) event.preventDefault();
-    if (window.location.pathname !== '/glossary/' || window.location.hash) {
-      history.pushState(null, '', '/glossary/');
+    const targetPath = cu('/glossary/');
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      history.pushState(null, '', targetPath);
     }
     currentView = 'glossary';
     currentSlug = null;
@@ -409,7 +468,7 @@ window.App = (() => {
   function navigateToRoadmap(tab, event) {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     if (event) event.preventDefault();
-    const targetPath = tab && tab !== 'graph' ? `/roadmap/${tab}/` : '/roadmap/';
+    const targetPath = cu(tab && tab !== 'graph' ? `/roadmap/${tab}/` : '/roadmap/');
     if (window.location.pathname !== targetPath || window.location.hash) {
       history.pushState(null, '', targetPath);
     }
@@ -423,7 +482,7 @@ window.App = (() => {
   function navigateToChallenges(challengeId, event) {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     if (event) event.preventDefault();
-    const targetPath = challengeId ? `/challenges/${challengeId}/` : '/challenges/';
+    const targetPath = cu(challengeId ? `/challenges/${challengeId}/` : '/challenges/');
     if (window.location.pathname !== targetPath || window.location.hash) {
       history.pushState(null, '', targetPath);
     }
@@ -437,7 +496,7 @@ window.App = (() => {
   function navigateToDashboard(tab, event) {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     if (event) event.preventDefault();
-    const targetPath = tab && tab !== 'overview' ? `/dashboard/${tab}/` : '/dashboard/';
+    const targetPath = cu(tab && tab !== 'overview' ? `/dashboard/${tab}/` : '/dashboard/');
     if (window.location.pathname !== targetPath || window.location.hash) {
       history.pushState(null, '', targetPath);
     }
@@ -451,7 +510,7 @@ window.App = (() => {
   function navigateToSandbox(blueprintId, event) {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     if (event) event.preventDefault();
-    const targetPath = blueprintId ? `/sandbox/${blueprintId}/` : '/sandbox/';
+    const targetPath = cu(blueprintId ? `/sandbox/${blueprintId}/` : '/sandbox/');
     if (window.location.pathname !== targetPath || window.location.hash) {
       history.pushState(null, '', targetPath);
     }
@@ -462,9 +521,38 @@ window.App = (() => {
     window.scrollTo(0, 0);
   }
 
+  function navigateToPostgres(labId, event) {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    if (event) event.preventDefault();
+    const targetPath = cu(labId ? `/postgres/${labId}/` : '/postgres/');
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      history.pushState(null, '', targetPath);
+    }
+    currentView = 'postgres';
+    currentSlug = labId || null;
+    closeSidebar();
+    renderCurrentView();
+    window.scrollTo(0, 0);
+  }
+
+  function navigateToLinux(slug, event) {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
+    if (event) event.preventDefault();
+    const targetPath = cu(slug ? `/linux/${slug}/` : '/linux/');
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      history.pushState(null, '', targetPath);
+    }
+    currentView = 'linux';
+    currentSlug = slug || null;
+    closeSidebar();
+    renderCurrentView();
+    window.scrollTo(0, 0);
+  }
+
   function navigateHome() {
-    if (window.location.pathname !== '/' || window.location.hash) {
-      history.pushState(null, '', '/');
+    const homePath = cu('/');
+    if (window.location.pathname !== homePath || window.location.hash) {
+      history.pushState(null, '', homePath);
     }
     currentView = 'home';
     currentSlug = null;
@@ -518,7 +606,7 @@ window.App = (() => {
     }
 
     // Landing page & ecosystem hubs are full-width
-    const isEcosystemView = ['roadmap', 'challenges', 'dashboard', 'sandbox'].includes(currentView);
+    const isEcosystemView = ['roadmap', 'challenges', 'dashboard', 'sandbox', 'postgres', 'linux'].includes(currentView);
     document.body.classList.toggle('view-landing', currentView === 'home' && !!window.Landing);
     document.body.classList.toggle('view-build', currentView === 'build');
     document.body.classList.toggle('view-ecosystem', isEcosystemView);
@@ -540,7 +628,7 @@ window.App = (() => {
           reader.innerHTML = window.Renderer.renderOverview();
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('DSA In Depth - Home', '/', window.location.href);
+          window.Analytics.trackPageView(courseTitle() + ' - Home', cu('/'), window.location.href);
         }
         break;
 
@@ -550,7 +638,7 @@ window.App = (() => {
           activeRoadmap = true;
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Interactive DSA Roadmap | DSA In Depth', '/roadmap', window.location.href);
+          window.Analytics.trackPageView('Interactive Roadmap | ' + courseTitle(), cu('/roadmap/'), window.location.href);
         }
         break;
 
@@ -560,7 +648,7 @@ window.App = (() => {
           activeChallenge = true;
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Production Incident Challenges | DSA In Depth', '/challenges', window.location.href);
+          window.Analytics.trackPageView('Production Incident Challenges | ' + courseTitle(), cu('/challenges/'), window.location.href);
         }
         break;
 
@@ -570,24 +658,56 @@ window.App = (() => {
           activeDashboard = true;
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Learner Study Hub & SRS Flashcards | DSA In Depth', '/dashboard', window.location.href);
+          window.Analytics.trackPageView('Learner Study Hub & SRS Flashcards | ' + courseTitle(), cu('/dashboard/'), window.location.href);
         }
         break;
 
       case 'sandbox':
         if (window.SandboxController) {
-          window.SandboxController.mount(reader, { blueprintId: currentSlug || 'array-subarray-window-selector' });
+          const defaultBp = (window.COURSE && window.COURSE.id === 'dsa') ? 'array-subarray-window-selector' : undefined;
+          window.SandboxController.mount(reader, { blueprintId: currentSlug || defaultBp });
           activeSandbox = true;
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Architecture Whiteboard & Capacity Sandbox | DSA In Depth', '/sandbox', window.location.href);
+          window.Analytics.trackPageView('Interactive Sandbox | ' + courseTitle(), cu('/sandbox/'), window.location.href);
+        }
+        break;
+
+      case 'postgres': {
+        const mountPg = () => {
+          if (window.PgTutorials && typeof window.PgTutorials.mount === 'function') {
+            window.PgTutorials.mount(reader, { labId: currentSlug });
+          } else if (window.PgMasteryHub && typeof window.PgMasteryHub.mount === 'function') {
+            window.PgMasteryHub.mount(reader, { labId: currentSlug });
+          }
+        };
+        if ((!window.PgTutorials || !window.PG_MASTERY_CURRICULUM) && window.Lazy) {
+          const toLoad = [];
+          if (!window.PG_MASTERY_CURRICULUM) toLoad.push('data/pg_mastery_curriculum.js');
+          if (!window.PgTutorials) toLoad.push('shared/js/plugins/sql-plugin/pg-tutorials.js');
+          Promise.all(toLoad.map(s => window.Lazy.load(s).catch(() => null))).then(mountPg);
+        } else {
+          mountPg();
+        }
+        if (window.Analytics) {
+          window.Analytics.trackPageView('PostgreSQL 18 Mastery Hub | ' + courseTitle(), cu('/postgres/'), window.location.href);
+        }
+        break;
+      }
+
+      case 'linux':
+        if (window.LinuxLab && typeof window.LinuxLab.mountHub === 'function') {
+          window.LinuxLab.mountHub(reader, { slug: currentSlug });
+        }
+        if (window.Analytics) {
+          window.Analytics.trackPageView('Interactive Linux Kernel Lab | ' + courseTitle(), cu('/linux/'), window.location.href);
         }
         break;
 
       case 'glossary':
         reader.innerHTML = window.Renderer.renderGlossary();
         if (window.Analytics) {
-          window.Analytics.trackPageView('DSA Glossary | DSA In Depth', '/glossary/', window.location.href);
+          window.Analytics.trackPageView('Glossary | ' + courseTitle(), cu('/glossary/'), window.location.href);
         }
         break;
       case 'cheatsheet':
@@ -708,7 +828,7 @@ window.App = (() => {
             }
           }
           const title = foundUnit?.title || currentSlug;
-          window.Analytics.trackPageView(title + ' | DSA In Depth', '/topic/' + currentSlug + '/', window.location.href);
+          window.Analytics.trackPageView(title + ' | ' + courseTitle(), cu('/topic/' + currentSlug + '/'), window.location.href);
           window.Analytics.trackTopicView({
             slug: currentSlug,
             title: title,
@@ -730,7 +850,7 @@ window.App = (() => {
           }, 80);
         }
         if (window.Analytics) {
-          window.Analytics.trackPageView('Top Projects | @innovatorved', '/projects/', window.location.href);
+          window.Analytics.trackPageView('Top Projects | @innovatorved', cu('/projects/'), window.location.href);
         }
         break;
       case 'build':
@@ -761,7 +881,7 @@ window.App = (() => {
             if (activeTab === 'builds' && sb) renderBuildsSidebar(sb);
             let completedIds = [];
             try {
-              const raw = localStorage.getItem('sd-codelab-v1:' + currentSlug) || localStorage.getItem('sd_codelab_' + currentSlug);
+              const raw = localStorage.getItem(codelabStoragePrefix() + currentSlug) || localStorage.getItem('sd-codelab-v1:' + currentSlug) || localStorage.getItem('sd_codelab_' + currentSlug);
               const saved = JSON.parse(raw || 'null');
               if (Array.isArray(saved?.completedSteps)) {
                 completedIds = saved.completedSteps;
@@ -931,7 +1051,7 @@ window.App = (() => {
 
           if (window.Analytics) {
             const title = build?.title || currentSlug;
-            window.Analytics.trackPageView(title + ' — Interactive Build Lab | DSA In Depth', '/build/' + currentSlug + '/', window.location.href);
+            window.Analytics.trackPageView(title + ' — Interactive Build Lab | ' + courseTitle(), cu('/build/' + currentSlug + '/'), window.location.href);
             window.Analytics.trackBuildView({ buildId: currentSlug, title });
           }
         };
@@ -946,17 +1066,17 @@ window.App = (() => {
         if (!document.querySelector('link[href*="code-lab.css"], link[href*="@innovatorved/code-lab"]')) {
           const link = document.createElement('link');
           link.rel = 'stylesheet';
-          const cssHash = window.LAZY_MANIFEST?.['css/vendor/code-lab.css'] || window.ASSET_VERSION || '';
-          link.href = 'css/vendor/code-lab.css' + (cssHash ? '?v=' + cssHash : '');
+          const cssHash = window.LAZY_MANIFEST?.['shared/vendor/code-lab.css'] || window.ASSET_VERSION || '';
+          link.href = su('/vendor/code-lab.css') + (cssHash ? '?v=' + cssHash : '');
           link.onerror = function () {
             this.onerror = null;
             this.crossOrigin = 'anonymous';
-            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.css';
+            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
           };
           document.head.appendChild(link);
         }
         if (!window.CodeLab) {
-          neededBuildScripts.push(['js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.js']);
+          neededBuildScripts.push([su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js']);
         }
 
         if (neededBuildScripts.length > 0 && window.loadScript) {
@@ -987,6 +1107,8 @@ window.App = (() => {
         else if (nav === 'challenges') navigateToChallenges(el.dataset.challenge);
         else if (nav === 'dashboard') navigateToDashboard(el.dataset.tab);
         else if (nav === 'sandbox') navigateToSandbox(el.dataset.blueprint);
+        else if (nav === 'postgres') navigateToPostgres(el.dataset.lab);
+        else if (nav === 'linux') navigateToLinux(el.dataset.slug);
         else if (nav === 'glossary') navigateToGlossary();
       });
     });
@@ -1075,7 +1197,7 @@ window.App = (() => {
           const statusClass = completed ? 'completed' : active ? 'active' : 'pending';
           const statusIcon = completed ? window.Renderer.icons.check : active ? window.Renderer.icons.circle : window.Renderer.icons.dot;
 
-          html += `<a class="unit-item${active ? ' active' : ''}" data-slug="${unit.slug}" href="/topic/${unit.slug}/">
+          html += `<a class="unit-item${active ? ' active' : ''}" data-slug="${unit.slug}" href="${cu('/topic/' + unit.slug + '/')}">
             <span class="unit-item__status unit-item__status--${statusClass}">${statusIcon}</span>
             <span class="unit-item__title">${unit.title}</span>
           </a>`;
@@ -1213,7 +1335,7 @@ window.App = (() => {
       initMermaid();
     }
 
-    try { localStorage.setItem('sd-theme', next); } catch {}
+    try { localStorage.setItem('indepth:theme', next); } catch {}
     if (window.Analytics?.trackThemeChange) {
       window.Analytics.trackThemeChange(next);
     }
@@ -1762,6 +1884,8 @@ window.App = (() => {
         else if (nav === 'challenges') navigateToChallenges(navEl.dataset.challenge);
         else if (nav === 'dashboard') navigateToDashboard(navEl.dataset.tab);
         else if (nav === 'sandbox') navigateToSandbox(navEl.dataset.blueprint);
+        else if (nav === 'postgres') navigateToPostgres(navEl.dataset.lab);
+        else if (nav === 'linux') navigateToLinux(navEl.dataset.slug);
         else if (nav === 'glossary') navigateToGlossary();
         return;
       }
@@ -2024,33 +2148,50 @@ window.App = (() => {
         return;
       }
 
-      // 9. Intercept internal /build/<slug>/, /topic/<slug>/, /challenges/<id>, /sandbox?blueprint=<id> links for SPA navigation
+      // 9. Intercept internal course links for SPA navigation (never intercept cross-course links)
       const anchor = target.closest('a[href]');
       if (anchor && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || anchor.target === '_blank')) {
-        const href = anchor.getAttribute('href') || '';
-        const buildMatch = href.match(/^\/build\/([^/#?]+)\/?(\?.*)?$/);
-        if (buildMatch) {
-          e.preventDefault();
-          navigateToBuild(buildMatch[1] + (buildMatch[2] || ''), e);
-          return;
-        }
-        const topicMatch = href.match(/^\/topic\/([^/#?]+)\/?$/);
-        if (topicMatch) {
-          e.preventDefault();
-          navigateTo(topicMatch[1], e);
-          return;
-        }
-        const challengeMatch = href.match(/^\/challenges\/([^/#?]+)\/?$/);
-        if (challengeMatch) {
-          e.preventDefault();
-          navigateToChallenges(challengeMatch[1], e);
-          return;
-        }
-        const sandboxBpMatch = href.match(/^\/sandbox\/?\?blueprint=([^&#]+)/);
-        if (sandboxBpMatch) {
-          e.preventDefault();
-          navigateToSandbox(decodeURIComponent(sandboxBpMatch[1]), e);
-          return;
+        const rawHref = anchor.getAttribute('href') || '';
+        const bp = (window.COURSE && window.COURSE.basePath) || '';
+        const isOtherCourseLink = bp && /^\/(system-design|dsa|sql|cmdline)(?:\/|$)/.test(rawHref) && !rawHref.startsWith(bp + '/') && rawHref !== bp;
+        if (!isOtherCourseLink && rawHref.startsWith('/')) {
+          const href = typeof window.stripBasePath === 'function' ? window.stripBasePath(rawHref) : rawHref;
+          const buildMatch = href.match(/^\/build\/([^/#?]+)\/?(\?.*)?$/);
+          if (buildMatch) {
+            e.preventDefault();
+            navigateToBuild(buildMatch[1] + (buildMatch[2] || ''), e);
+            return;
+          }
+          const topicMatch = href.match(/^\/topic\/([^/#?]+)\/?$/);
+          if (topicMatch) {
+            e.preventDefault();
+            navigateTo(topicMatch[1], e);
+            return;
+          }
+          const challengeMatch = href.match(/^\/challenges\/([^/#?]+)\/?$/);
+          if (challengeMatch) {
+            e.preventDefault();
+            navigateToChallenges(challengeMatch[1], e);
+            return;
+          }
+          const sandboxBpMatch = href.match(/^\/sandbox\/?\?blueprint=([^&#]+)/);
+          if (sandboxBpMatch) {
+            e.preventDefault();
+            navigateToSandbox(decodeURIComponent(sandboxBpMatch[1]), e);
+            return;
+          }
+          const pgMatch = href.match(/^\/postgres(?:\/([^/#?]+))?\/?$/);
+          if (pgMatch) {
+            e.preventDefault();
+            navigateToPostgres(pgMatch[1] || null, e);
+            return;
+          }
+          const linuxMatch = href.match(/^\/linux(?:\/([^/#?]+))?\/?$/);
+          if (linuxMatch) {
+            e.preventDefault();
+            navigateToLinux(linuxMatch[1] || null, e);
+            return;
+          }
         }
       }
     });
@@ -2076,18 +2217,18 @@ window.App = (() => {
     if (!document.querySelector('link[href*="code-lab.css"], link[href*="@innovatorved/code-lab"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      const cssHash = window.LAZY_MANIFEST?.['css/vendor/code-lab.css'] || window.ASSET_VERSION || '';
-      link.href = 'css/vendor/code-lab.css' + (cssHash ? '?v=' + cssHash : '');
+      const cssHash = window.LAZY_MANIFEST?.['shared/vendor/code-lab.css'] || window.ASSET_VERSION || '';
+      link.href = su('/vendor/code-lab.css') + (cssHash ? '?v=' + cssHash : '');
       link.onerror = function () {
         this.onerror = null;
         this.crossOrigin = 'anonymous';
-        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.css';
+        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
       };
       document.head.appendChild(link);
     }
     if (window.CodeLab) return Promise.resolve(window.CodeLab);
     if (window.loadScript) {
-      return window.loadScript('js/vendor/code-lab.js', 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.7.4/dist/code-lab.js')
+      return window.loadScript(su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js')
         .then(() => window.CodeLab);
     }
     return Promise.resolve(null);
@@ -3202,6 +3343,9 @@ window.App = (() => {
       } catch (_) {}
     }
 
+    if (!mountOpts.storagePrefix) {
+      mountOpts.storagePrefix = codelabStoragePrefix();
+    }
     const wb = CodeLab.mount(mountEl, mountOpts);
     const ext = CodeLab.extensions || {};
     if (wb && typeof wb.use === 'function') {
@@ -3368,6 +3512,9 @@ window.App = (() => {
   }
 
   function openTopicCodeLab(slug, mode = 'guided', stepIndex) {
+    if (window.COURSE?.features?.linux && window.LinuxLab?.openTopic) {
+      return window.LinuxLab.openTopic(slug, stepIndex);
+    }
     const curLab = window.TopicGuidedLabs?.getLab ? window.TopicGuidedLabs.getLab(slug) : null;
     const unitTitle = document.querySelector('.lesson__title, h1')?.textContent?.trim() || slug;
     const title = curLab?.title || `${unitTitle} — C++20 Guided Lab`;
@@ -3439,6 +3586,9 @@ window.App = (() => {
   }
 
   function openSnippetInCodeLab(code, lang, title) {
+    if (window.COURSE?.features?.linux && window.LinuxLab?.runSnippet) {
+      return window.LinuxLab.runSnippet(code, title);
+    }
     const norm = (lang || 'cpp').toLowerCase();
     let fileName = 'src/main.cpp';
     let entryFile = 'src/main.cpp';
@@ -3767,6 +3917,8 @@ window.App = (() => {
     navigateToChallenges,
     navigateToDashboard,
     navigateToSandbox,
+    navigateToPostgres,
+    navigateToLinux,
     navigateToGlossary,
     navigateHome,
     toggleModule,

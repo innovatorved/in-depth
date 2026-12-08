@@ -4,8 +4,95 @@
 
 window.Search = (() => {
   let index = [];
+  let globalIndex = null;
+  let globalIndexLoading = null;
+  let searchScope = 'course'; // 'course' | 'all'
   let isOpen = false;
   let focusedIdx = -1;
+
+  function getCourseShortTitle() {
+    return (window.COURSE && window.COURSE.shortTitle) || 'This Course';
+  }
+
+  function loadGlobalIndex() {
+    if (globalIndex) return Promise.resolve(globalIndex);
+    if (globalIndexLoading) return globalIndexLoading;
+    const url = typeof window.sharedUrl === 'function'
+      ? window.sharedUrl('/search-index.json')
+      : '/shared/search-index.json';
+    globalIndexLoading = fetch(url)
+      .then(r => (r.ok ? r.json() : []))
+      .then(data => {
+        const items = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
+        globalIndex = items.map(item => ({
+          course: item.course || item.courseId || 'system-design',
+          courseTitle: item.courseTitle || item.course || '',
+          slug: item.slug || '',
+          title: item.title || item.slug || '',
+          kind: item.kind || 'lesson',
+          moduleTitle: item.moduleTitle || item.track || '',
+          moduleNumber: item.moduleNumber || '',
+          url: item.url || ('/' + (item.course || 'system-design') + '/topic/' + (item.slug || '') + '/'),
+          tags: Array.isArray(item.tags) ? item.tags : [],
+          searchText: [
+            item.title,
+            item.slug,
+            item.courseTitle,
+            item.moduleTitle,
+            item.track,
+            ...(Array.isArray(item.tags) ? item.tags : [])
+          ].filter(Boolean).join(' ').toLowerCase()
+        }));
+        return globalIndex;
+      })
+      .catch(() => {
+        globalIndexLoading = null;
+        return [];
+      });
+    return globalIndexLoading;
+  }
+
+  function ensureScopeToggle() {
+    const modal = document.getElementById('search-modal');
+    if (!modal || modal.querySelector('.search-scope-bar')) return;
+    const box = modal.querySelector('.search-modal__box') || modal.querySelector('.search-modal__content') || modal;
+    const resultsEl = document.getElementById('search-results');
+    if (!resultsEl || !resultsEl.parentNode) return;
+    const bar = document.createElement('div');
+    bar.className = 'search-scope-bar';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Search scope');
+    bar.style.cssText = 'display:flex;align-items:center;gap:6px;padding:6px 14px;border-bottom:1px solid var(--border, #e5e5e5);font-size:12px;';
+    bar.innerHTML = `
+      <button type="button" class="search-scope-btn active" data-scope="course" role="tab" aria-selected="true" style="padding:3px 10px;border-radius:999px;border:1px solid var(--border, #d4d4d4);background:var(--text, #141413);color:var(--bg, #fff);cursor:pointer;font-size:12px;font-weight:500;">${getCourseShortTitle()}</button>
+      <button type="button" class="search-scope-btn" data-scope="all" role="tab" aria-selected="false" style="padding:3px 10px;border-radius:999px;border:1px solid var(--border, #d4d4d4);background:transparent;color:var(--text-muted, #666);cursor:pointer;font-size:12px;font-weight:500;">All Courses</button>
+    `;
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.search-scope-btn');
+      if (!btn) return;
+      const next = btn.dataset.scope;
+      if (next === searchScope) return;
+      searchScope = next;
+      bar.querySelectorAll('.search-scope-btn').forEach(b => {
+        const active = b.dataset.scope === searchScope;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+        b.style.background = active ? 'var(--text, #141413)' : 'transparent';
+        b.style.color = active ? 'var(--bg, #fff)' : 'var(--text-muted, #666)';
+      });
+      const input = document.getElementById('search-input');
+      const q = input ? input.value : '';
+      focusedIdx = -1;
+      if (searchScope === 'all') {
+        loadGlobalIndex().then(() => {
+          if (isOpen) renderResults(search(q), q);
+        });
+      } else {
+        renderResults(search(q), q);
+      }
+    });
+    resultsEl.parentNode.insertBefore(bar, resultsEl);
+  }
 
   function buildIndex() {
     if (!window.CURRICULUM_DATA) return;
@@ -56,14 +143,15 @@ window.Search = (() => {
     }
 
     // Ecosystem views
+    const courseLabel = getCourseShortTitle();
     const ecosystemViews = [
-      { slug: 'graph', title: 'Interactive Visual DSA Roadmap', kind: 'roadmap', moduleTitle: 'Interactive Dependency DAG & Career Paths', tags: ['roadmap', 'dag', 'graph', 'career', 'paths'] },
-      { slug: 'paths', title: 'Career Learning Paths & Tracks', kind: 'roadmap', moduleTitle: '5 Curated Engineering Tracks', tags: ['roadmap', 'career', 'paths', 'tracks', 'faang'] },
-      { slug: '', title: 'Production Incident & Troubleshooting Challenges', kind: 'challenge', moduleTitle: '12 Hands-On Outage Simulators', tags: ['challenges', 'incidents', 'outage', 'troubleshooting', 'sre'] },
+      { slug: 'graph', title: `Interactive Visual ${courseLabel} Roadmap`, kind: 'roadmap', moduleTitle: 'Interactive Dependency DAG & Career Paths', tags: ['roadmap', 'dag', 'graph', 'career', 'paths'] },
+      { slug: 'paths', title: 'Career Learning Paths & Tracks', kind: 'roadmap', moduleTitle: 'Curated Engineering Tracks', tags: ['roadmap', 'career', 'paths', 'tracks', 'faang'] },
+      { slug: '', title: 'Production Incident & Troubleshooting Challenges', kind: 'challenge', moduleTitle: 'Hands-On Outage Simulators', tags: ['challenges', 'incidents', 'outage', 'troubleshooting', 'sre'] },
       { slug: 'overview', title: 'Learner Dashboard, XP & Streak Hub', kind: 'dashboard', moduleTitle: 'Gamified Progress & Study Hub', tags: ['dashboard', 'xp', 'streak', 'progress'] },
-      { slug: 'srs', title: 'Spaced Repetition (SRS) Flashcard Deck', kind: 'dashboard', moduleTitle: '500+ SM-2 Active Recall Flashcards', tags: ['srs', 'flashcards', 'spaced', 'repetition', 'review', 'dashboard'] },
-      { slug: 'toolkit', title: 'Reference & Capacity Toolkit (Latency Numbers, Napkin Math & Trade-Off Matrix)', kind: 'dashboard', moduleTitle: 'Back-of-the-Envelope Calculator, 1ns=1s Latency Explorer & Staff Decision Matrix', tags: ['toolkit', 'latency', 'numbers', 'capacity', 'calculator', 'napkin', 'math', 'tradeoff', 'matrix', 'dashboard'] },
-      { slug: '', title: 'Architecture Whiteboard & Capacity Estimator Sandbox', kind: 'sandbox', moduleTitle: 'Interactive Topology Canvas & Back-of-Envelope Math', tags: ['sandbox', 'whiteboard', 'capacity', 'estimator', 'qps', 'excalidraw'] }
+      { slug: 'srs', title: 'Spaced Repetition (SRS) Flashcard Deck', kind: 'dashboard', moduleTitle: 'SM-2 Active Recall Flashcards', tags: ['srs', 'flashcards', 'spaced', 'repetition', 'review', 'dashboard'] },
+      { slug: 'toolkit', title: 'Reference & Capacity Toolkit', kind: 'dashboard', moduleTitle: 'Back-of-the-Envelope Calculator & Decision Matrix', tags: ['toolkit', 'latency', 'numbers', 'capacity', 'calculator', 'napkin', 'math', 'tradeoff', 'matrix', 'dashboard'] },
+      { slug: '', title: 'Interactive Sandbox & Workbench', kind: 'sandbox', moduleTitle: 'Interactive Sandbox & Estimator', tags: ['sandbox', 'whiteboard', 'capacity', 'estimator', 'studio'] }
     ];
     for (const v of ecosystemViews) {
       index.push({
@@ -132,10 +220,11 @@ window.Search = (() => {
   }
 
   function search(query) {
-    if (!query.trim()) return index.slice(0, 20);
+    const pool = (searchScope === 'all' && Array.isArray(globalIndex) && globalIndex.length) ? globalIndex : index;
+    if (!query.trim()) return pool.slice(0, 20);
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     const results = [];
-    for (const item of index) {
+    for (const item of pool) {
       let score = 0;
       let matched = true;
       for (const term of terms) {
@@ -171,7 +260,12 @@ window.Search = (() => {
     return result;
   }
 
-  function navigateResult(kind, slug) {
+  function navigateResult(kind, slug, externalUrl, itemCourse) {
+    const currentCourseId = (window.COURSE && window.COURSE.id) || 'system-design';
+    if (externalUrl && itemCourse && itemCourse !== currentCourseId) {
+      window.location.href = externalUrl;
+      return;
+    }
     if (kind === 'build-lab' && window.App?.navigateToBuild) {
       window.App.navigateToBuild(slug);
     } else if (kind === 'roadmap' && window.App?.navigateToRoadmap) {
@@ -184,6 +278,8 @@ window.Search = (() => {
       window.App.navigateToSandbox(slug || null);
     } else if (window.App?.navigateTo) {
       window.App.navigateTo(slug);
+    } else if (externalUrl) {
+      window.location.href = externalUrl;
     }
   }
 
@@ -211,14 +307,17 @@ window.Search = (() => {
 
     container.innerHTML = results.map((r, i) => {
       const icon = kindIcons[r.kind] || kindIcons.lesson;
-      const metaLabel = customMetaKinds.has(r.kind) ? r.moduleTitle : `Module ${r.moduleNumber}: ${r.moduleTitle}`;
-      return `<div class="search-result${i === focusedIdx ? ' focused' : ''}" data-slug="${r.slug}" data-kind="${r.kind}" data-idx="${i}">
+      const metaLabel = r.course
+        ? `${r.courseTitle || r.course}${r.moduleTitle ? ' · ' + r.moduleTitle : ''}`
+        : (customMetaKinds.has(r.kind) ? r.moduleTitle : `Module ${r.moduleNumber}: ${r.moduleTitle}`);
+      const badgeLabel = r.course ? r.course : (r.kind === 'build-lab' ? 'build' : r.kind);
+      return `<div class="search-result${i === focusedIdx ? ' focused' : ''}" data-slug="${r.slug}" data-kind="${r.kind}" data-course="${r.course || ''}" data-url="${r.url || ''}" data-idx="${i}">
         <div class="search-result__icon">${icon}</div>
         <div class="search-result__info">
           <div class="search-result__title">${highlightText(r.title, query)}</div>
           <div class="search-result__module">${metaLabel}</div>
         </div>
-        <span class="search-result__kind">${r.kind === 'build-lab' ? 'build' : r.kind}</span>
+        <span class="search-result__kind">${badgeLabel}</span>
       </div>`;
     }).join('');
 
@@ -227,6 +326,8 @@ window.Search = (() => {
       el.addEventListener('click', () => {
         const slug = el.dataset.slug;
         const kind = el.dataset.kind;
+        const url = el.dataset.url;
+        const itemCourse = el.dataset.course;
         const input = document.getElementById('search-input');
         const query = input ? input.value : '';
         const title = el.querySelector('.search-result__title')?.textContent || slug;
@@ -242,7 +343,7 @@ window.Search = (() => {
         }
 
         close();
-        navigateResult(kind, slug);
+        navigateResult(kind, slug, url, itemCourse);
       });
     });
   }
@@ -252,6 +353,7 @@ window.Search = (() => {
     const input = document.getElementById('search-input');
     if (!modal || !input) return;
     buildIndex();
+    ensureScopeToggle();
     isOpen = true;
     focusedIdx = -1;
     modal.classList.add('open');
@@ -321,7 +423,7 @@ window.Search = (() => {
           }
 
           close();
-          navigateResult(kind, slug);
+          navigateResult(kind, slug, el?.dataset.url, el?.dataset.course);
         }
       } else {
         const input = document.getElementById('search-input');
