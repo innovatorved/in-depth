@@ -1,55 +1,43 @@
-# Contributing to System Design In Depth
+# Contributing to In-Depth
 
-Thank you for helping improve **System Design In Depth**! Whether you are fixing a formula, clarifying a distributed protocol edge case, improving simulator accessibility, or adding a primary-source citation, contributions are very welcome.
-
----
+Thank you for helping improve the **In-Depth Engineering Series**! Whether you are fixing a technical inaccuracy, improving a visualizer or simulator, refining a guided build lab, or improving accessibility, contributions are welcome across all four courses (`system-design`, `dsa`, `sql`, `cmdline`).
 
 ## Ways to Contribute
 
-1. **Fix factual inaccuracies or typos** in `data/content/*.js`, `data/archive/*.js`, or `data/questions/*.js`.
-2. **Improve visual simulators or exercises** in `js/simulators*.js` and `js/exercises.js`.
-3. **Refine from-scratch build labs** in `data/implementations_code.js` and `data/guided_labs.js`.
-4. **Enhance UI/UX, performance, and keyboard/screen-reader accessibility** following [`DESIGN.md`](DESIGN.md).
-
-Please read [`docs/editorial-policy.md`](docs/editorial-policy.md) before submitting curriculum prose: all technical claims must be grounded in primary papers, RFCs, textbooks, or public engineering postmortems.
-
----
+1. **Fix factual inaccuracies or typos** in `courses/<course>/data/`.
+2. **Improve visualizers, simulators, or exercises** in `courses/<course>/js/` and `courses/<course>/css/`.
+3. **Improve shared UI, design tokens, or portal pages** in `shared/` and `portal/`.
+4. **Add primary-source citations** backed by academic papers, RFCs, official documentation, or engineering postmortems.
 
 ## Local Workflow
 
-1. **Fork and clone** the repository:
+Requires [Bun](https://bun.sh) (and Node.js 20+ if running scripts directly).
+
+1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/system-design-in-depth.git
-   cd system-design-in-depth
+   git clone https://github.com/<your-username>/in-depth.git
+   cd in-depth
+   bun install
    ```
-2. **Preview locally** with any static server:
+2. Build and preview locally:
    ```bash
-   npm run serve
+   bun run build
+   bun run dev
    # Open http://localhost:8000
    ```
-3. **Regenerate static pages and asset hashes** whenever you edit HTML, CSS, JS, or curriculum data:
+3. Run quality gates before opening a pull request:
    ```bash
-   npm run prerender
-   npm run build
-   ```
-   *(Note: `npm run prerender` automatically re-runs `tools/stamp-assets.js` so all `?v=` hashes stay synchronized.)*
-4. **Run the quality gates** before opening a pull request:
-   ```bash
-   npm test
-   npm run stamp:check
+   bun run test
+   bun run stamp:check
    ```
 
-Both commands must exit with `0 errors` and `0 stale files`.
+Both commands must pass with `0 errors` and `0 stale files`.
 
----
+## UI & Accessibility Standards
 
-## Design & Accessibility Standards
-
-- Use semantic design tokens from `design-system/tokens.css` and `css/variables.css` — never hardcode `#000000` dark surfaces or raw hex colors inside components.
-- Verify layouts in both **Light (`Warm Neutral Paper #F7F7F5`)** and **Dark (`Neutral Charcoal #0F0F10`)** themes at desktop (`1440px`) and mobile (`390px`) widths.
-- Do not use decorative emojis as UI chrome; use crisp inline SVG icons with `aria-hidden="true"` and explicit accessible labels on interactive controls.
-
----
+- Use semantic design tokens from `shared/design-system/tokens.css` rather than hardcoding raw colors.
+- Verify changes in both **Light (`#F7F7F5`)** and **Dark (`#0F0F10`)** themes on desktop and mobile widths.
+- Keep interactive controls keyboard-accessible with clear labels.
 
 ## Licensing of Contributions
 

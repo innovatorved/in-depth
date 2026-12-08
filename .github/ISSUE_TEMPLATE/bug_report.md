@@ -9,7 +9,7 @@ labels: bug
 A concise description of the bug.
 
 ## Steps to reproduce
-1. Go to `https://system-design-in-depth.vedgupta.in/...`
+1. Go to `https://in-depth.vedgupta.in/...`
 2. Click / adjust ...
 3. Observe ...
 

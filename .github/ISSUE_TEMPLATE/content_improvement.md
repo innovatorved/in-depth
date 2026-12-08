@@ -6,7 +6,7 @@ labels: curriculum
 ---
 
 ## Unit, simulator, or build lab URL
-Example: `https://system-design-in-depth.vedgupta.in/topic/consensus/`
+Example: `https://in-depth.vedgupta.in/system-design/topic/consensus/`
 
 ## Suggested improvement
 Describe what is unclear, incomplete, or inaccurate.

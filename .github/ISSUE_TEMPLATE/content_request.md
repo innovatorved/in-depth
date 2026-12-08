@@ -7,11 +7,11 @@ assignees: ''
 
 ---
 
-**Proposed Content Topic**
-A clear and concise description of the system design topic (e.g., "Consistent Hashing", "Message Queues").
+**Course & Proposed Content Topic**
+Specify the course (`system-design`, `dsa`, `sql`, or `cmdline`) and a clear, concise description of the topic.
 
 **Why should this be added?**
-Explain why this topic is important for system design and how it fits into the current curriculum.
+Explain why this topic is important and how it fits into the curriculum.
 
 **Proposed Structure (Optional)**
 If possible, suggest:

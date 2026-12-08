@@ -26,10 +26,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/innovatorved/system-design-in-depth.git"
+    "url": "https://github.com/innovatorved/in-depth.git"
   },
   "bugs": {
-    "url": "https://github.com/innovatorved/system-design-in-depth/issues"
+    "url": "https://github.com/innovatorved/in-depth/issues"
   },
   "keywords": [
     "system-design",

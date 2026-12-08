@@ -21,19 +21,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Set up Node.js 22.x
         uses: actions/setup-node@v4
         with:
           node-version: '22.x'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: bun install
 
       - name: Build unified dist/
-        run: npm run build
+        run: bun run build
 
       - name: Run schema validation & rendered HTML QA
-        run: npm test
+        run: bun run test
 
       - name: Verify asset stamps are up to date
-        run: npm run stamp:check
+        run: bun run stamp:check
