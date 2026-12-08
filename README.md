@@ -2,10 +2,6 @@
 
 An open-source, interactive computer science & systems engineering platform — **4 complete courses**, **741 deep-dive topics**, **78 guided from-scratch builds**, **64 incident & engineering challenges**, and **real browser-native runtimes** (PostgreSQL 18 WASM, SQLite WASM, a real Linux kernel, Node/TypeScript, and C++20) running statically in the browser with zero servers and zero signups.
 
-**Live platform:** [https://in-depth.vedgupta.in](https://in-depth.vedgupta.in)  
-**Repository:** [https://github.com/innovatorved/in-depth](https://github.com/innovatorved/in-depth)  
-**License:** [MIT](LICENSE) (code, simulators, labs & tooling) · [CC BY 4.0](LICENSE) (curriculum prose, diagrams & exercises)
-
 ---
 
 ## Courses
