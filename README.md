@@ -1,99 +1,85 @@
-# System Design In Depth
+# In-Depth Engineering Series
 
-An open-source, interactive curriculum for learning system design, storage engines, and distributed systems engineering from first principles — running statically in the browser with zero servers, zero signups, and zero build bundlers.
+An open-source, interactive computer science & systems engineering platform — **4 complete courses**, **741 deep-dive topics**, **78 guided from-scratch builds**, **64 incident & engineering challenges**, and **real browser-native runtimes** (PostgreSQL 18 WASM, SQLite WASM, a real Linux kernel, Node/TypeScript, and C++20) running statically in the browser with zero servers and zero signups.
 
-**Live site:** [https://system-design-in-depth.vedgupta.in](https://system-design-in-depth.vedgupta.in)  
+**Live platform:** [https://in-depth.vedgupta.in](https://in-depth.vedgupta.in)  
+**Repository:** [https://github.com/innovatorved/in-depth](https://github.com/innovatorved/in-depth)  
 **License:** [MIT](LICENSE) (code, simulators, labs & tooling) · [CC BY 4.0](LICENSE) (curriculum prose, diagrams & exercises)
 
 ---
 
-## Why This Exists
+## Courses
 
-System design resources often fall into two extremes: surface-level interview templates ("put Redis in front of Postgres, add Kafka") or dense primary papers scattered across conference proceedings.
+| Course | Path | Scope & Interactive Runtimes |
+|---|---|---|
+| **System Design In Depth** | [`/system-design/`](https://in-depth.vedgupta.in/system-design/) | **201 topics · 20 builds · 12 SEV-1 incidents · 33 simulators** — Storage engines, Raft consensus, caching, queues, capacity workbench, architecture whiteboard & Code-Lab runtimes. |
+| **DSA In Depth** | [`/dsa/`](https://in-depth.vedgupta.in/dsa/) | **180 topics · 22 builds · 18 challenges** — Algorithms, data structures, C++20 invariant traces, KaTeX proofs, graph/DP visualizers, and interactive multi-language coding labs. |
+| **SQL & Database Internals** | [`/sql/`](https://in-depth.vedgupta.in/sql/) | **180 topics · 18 builds · 18 challenges** — Relational algebra, MVCC, query planners, B-Tree/WAL internals, **PostgreSQL 18 (PGlite WASM)** (`/sql/postgres/`) and **SQLite WASM + EXPLAIN** studio. |
+| **Command Line In Depth** | [`/cmdline/`](https://in-depth.vedgupta.in/cmdline/) | **180 topics · 18 builds · 16 challenges** — POSIX shell internals, pipes, redirection, processes, signals, networking, stepped shell traces, and a **real Linux kernel** (`/cmdline/linux/`). |
 
-**System Design In Depth** connects those two worlds. Every unit starts from system invariants and hardware constraints, pairs prose and 201 architecture diagrams with 470 curated YouTube videos and audio narration, and lets you test your mental model directly in 33 interactive visual simulators, 12 production incident war-rooms, and 20 browser-native from-scratch builds.
-
-- **Static & dependency-free shell** — Plain HTML, CSS, and vanilla JavaScript. Serve the repo folder with any static file server and everything works.
-- **Interactive systems labs in the browser** — Powered by [`@innovatorved/code-lab`](https://github.com/innovatorved/code-lab) (`v0.7.4`, [live Cloud IDE](https://code-lab.vedgupta.in/)), giving every `/build/<slug>/` lab and incident hotfix a local Web Worker runtime (Node.js v22, Bun v1.1, C++20 Clang/WASI, and POSIX shell).
-- **Permissively open source** — Code under MIT, educational content under CC BY 4.0. No accounts, telemetry walls, or paywalls.
-
----
-
-## What's Inside
-
-| Surface | Scope |
-|---|---|
-| **Curriculum (`/topic/<slug>/`)** | **6 tracks · 18 modules · 201 units** with intuition primers, 201 architecture diagrams, 470 curated YouTube videos, precomputed MP3 narration, and 1,005 practice questions (Concept MCQs, Napkin Math, and Staff Trade-Off Matrices). |
-| **Visual Simulators** | **33 interactive sandboxes** covering edge caching & page load times, Raft elections, `(N, R, W)` quorums, LSM vs B-Tree amplification, MVCC snapshot isolation, XFetch cache stampedes, consistent hashing rings, circuit breakers, and SLO burn rates. |
-| **From-Scratch Builds (`/build/<id>/`)** | **20 guided implementations** in JavaScript, TypeScript, and C++20 — including an L7 Load Balancer, Raft Consensus, LSM-Tree KV Store, Write-Ahead Log, Mini-Kafka Log, Outbox CDC Relay, Singleflight Coalescer, and SWIM Gossip. |
-| **Incident Challenges (`/challenges/`)** | **12 SEV-1 production outages** where you inspect telemetry, tune live system knobs to restore SLOs, and verify a code-level hotfix in CodeLab. |
-| **Architecture Sandbox (`/sandbox/`)** | Multi-tab topology whiteboard with **11 reference blueprints**, live read/write QPS & storage envelope math, and automated Architecture Rubric Audits. |
-| **Roadmap & Study Hub (`/roadmap/`, `/dashboard/`)** | **34-node prerequisite DAG**, **5 role learning paths**, SM-2 spaced-repetition flashcards, local notes, and a `1 ns = 1 s` humanized latency & capacity toolkit. |
+Powered by [`@innovatorved/code-lab`](https://github.com/innovatorved/code-lab) (`v0.8.0`, [live Cloud IDE](https://code-lab.vedgupta.in/)) for browser-native Web Worker execution (Node.js, Bun, C++20 Clang/WASI, POSIX shell, and Linux VM).
 
 ---
 
-## Curriculum Tracks (6 Tracks · 18 Modules · 201 Units)
+## Highlights
 
-1. **Architectural Foundations & Workload Modeling (13 units)** — Requirements clarification, invariants, back-of-the-envelope capacity planning, event loops vs thread pools, and monolith boundaries.
-2. **Data Architecture, Storage Engines & State Persistence (47 units)** — B-Trees, LSM-Trees, Bitcask, WAL & ARIES crash recovery, MVCC isolation anomalies, sharding, consistent hashing, Snowflake IDs, and S3-style blob storage.
-3. **Distributed Systems, Consensus & Coordination (26 units)** — TCP/UDP/gRPC, physical & logical clocks, replication, CAP & PACELC, Raft consensus, leases, fencing tokens, and SWIM gossip.
-4. **Asynchronous Execution, Queues & Real-Time Processing (40 units)** — Caching tiers, edge caching & page load times, XFetch stampede defense, task queues, partitioned logs (Kafka internals), HyperLogLog, Count-Min Sketch, t-digest, and WebSockets/SSE.
-5. **Production Operations, Resilience & System Hardening (49 units)** — Circuit breakers, load shedding, retry storms, SLO error budgets, zero-downtime migrations, geospatial indexing (Geohash/H3/S2), and BM25/vector search.
-6. **Systems Design Labs & Architectural Evolution (26 units)** — End-to-end service architectures and reconstructions of public postmortems (Amazon Dynamo, Discord, Stripe, Instagram, GitLab).
+- **Unified portal & cross-course search (`⌘K`)** — Instant search across all 741 topics and 78 build labs, unified light/dark Monochrome Ink & Charcoal design system, cross-course progress tracking, and JSON export/import.
+- **Static & zero-backend** — Pre-rendered static HTML with client-side progressive enhancement; deployed to Cloudflare Pages with immutable media (741 narrated MP3 lessons + Linux EROFS image) served from Cloudflare R2 (`media.in-depth.vedgupta.in`).
+- **Permissively open source** — Code under MIT, educational content under CC BY 4.0. No accounts, paywalls, or telemetry walls.
+
+---
+
+## Monorepo Architecture
+
+```text
+in-depth/
+├── portal/            # Root landing portal (/) and unified 404
+├── courses/
+│   ├── system-design/ # Course data, simulators, landing, assets
+│   ├── dsa/           # Course data, simulators, landing, assets
+│   ├── sql/           # Course data, simulators, PG18 labs, landing, assets
+│   └── cmdline/       # Course data, simulators, Linux image metadata, landing, assets
+├── shared/            # Shared engine (JS), Monochrome design system (CSS), vendored runtimes
+├── tools/             # Unified SSG build, vendor sync, search index, sitemap, validation
+├── tests/             # Course & monorepo E2E / lab verification suites
+└── dist/              # Generated static output deployed to Cloudflare Pages
+```
 
 ---
 
 ## Running Locally
 
-No build step is required to browse and work on the platform:
+Requires Node.js 20+:
 
 ```bash
-git clone https://github.com/innovatorved/system-design-in-depth.git
-cd system-design-in-depth
-python3 -m http.server 8000
+git clone https://github.com/innovatorved/in-depth.git
+cd in-depth
+npm install
+npm run build
+npm run dev
 ```
 
 Then open `http://localhost:8000`.
 
-### Maintainer & Contributor Scripts
-
-Node.js 20+ is used only for content validation, static pre-rendering, asset cache-busting, and tests:
+### Maintainer Scripts
 
 ```bash
-# Validate curriculum schema, links, question bank, and asset stamps
-npm test
+# Sync vendored runtimes (code-lab, KaTeX, PGlite, sql.js, CodeMirror 6)
+npm run sync-vendor
 
-# Re-stamp content hashes (?v=<sha1>) and manifest.js
-npm run stamp
-
-# Pre-render all static HTML pages (200 topics, 20 builds, hubs & challenges) + sitemap.xml
-npm run prerender
-
-# Assemble clean production directory in dist/
+# Full production build into dist/ (vendor sync, SSG, search index, sitemap, asset stamps)
 npm run build
 
-# Run full E2E browser & adversarial test suite
-npm run e2e
+# Validate curriculum schema, rendered HTML, links, and asset stamps
+npm test
+npm run stamp:check
 ```
 
 ---
 
-## Companion Projects in the In-Depth Series
+## Companion Project
 
-- **[SQL In Depth](https://sql-in-depth.vedgupta.in)** ([GitHub](https://github.com/innovatorved/sql-in-depth)) — Relational algebra, PostgreSQL & SQLite execution engines, MVCC, indexing, and clause-by-clause visualizers.
-- **[DSA In Depth](https://dsa-in-depth.vedgupta.in)** ([GitHub](https://github.com/innovatorved/dsa-in-depth)) — Data structures, graph & dynamic programming visualizers, and multi-language algorithmic labs.
-- **[`@innovatorved/code-lab`](https://code-lab.vedgupta.in/)** ([GitHub](https://github.com/innovatorved/code-lab)) — The standalone browser IDE, POSIX shell, and WebAssembly runtime powering the build labs.
-
----
-
-## Documentation & Governance
-
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Zero-framework routing, static pre-rendering pipeline, lazy data loading, and CSS design tokens.
-- [`DESIGN.md`](DESIGN.md) & [`PRODUCT.md`](PRODUCT.md) — Shared In-Depth design system specification and Distributed Teal palette tokens.
-- [`SOURCES.md`](SOURCES.md) — Primary research papers, RFCs, textbooks, and postmortems cited across units.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — How to report issues, edit lessons or simulators, and verify static builds.
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) & [`SECURITY.md`](SECURITY.md) — Community standards and vulnerability disclosure.
-- [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — Open-source attributions.
+- **[`@innovatorved/code-lab`](https://code-lab.vedgupta.in/)** ([GitHub](https://github.com/innovatorved/code-lab)) — Standalone browser IDE, POSIX shell, and WebAssembly runtime powering the build labs.
 
 ---
 
