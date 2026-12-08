@@ -1134,9 +1134,10 @@ window.App = (() => {
     const num = mod.legacyNumber || mod.number;
     const tasks = [window.Lazy.module(num)];
     if (window.loadScript) {
-      if (!window.IMPLEMENTATIONS_DATA) tasks.push(window.loadScript('data/implementations_code.js').catch(() => {}));
-      if (!window.CHALLENGES_DATA) tasks.push(window.loadScript('data/challenges.js').catch(() => {}));
-      if (!window.WHITEBOARD_DATA) tasks.push(window.loadScript('data/whiteboard-blueprints.js').catch(() => {}));
+      const hasFile = (f) => !window.LAZY_MANIFEST || Boolean(window.LAZY_MANIFEST[f]);
+      if (!window.IMPLEMENTATIONS_DATA && hasFile('data/implementations_code.js')) tasks.push(window.loadScript('data/implementations_code.js').catch(() => {}));
+      if (!window.CHALLENGES_DATA && hasFile('data/challenges.js')) tasks.push(window.loadScript('data/challenges.js').catch(() => {}));
+      if (!window.WHITEBOARD_DATA && hasFile('data/whiteboard-blueprints.js')) tasks.push(window.loadScript('data/whiteboard-blueprints.js').catch(() => {}));
     }
     Promise.all(tasks).then(() => {
       // Re-render if the learner is still on a view that needs this module

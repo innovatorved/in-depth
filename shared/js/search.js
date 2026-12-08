@@ -362,11 +362,12 @@ window.Search = (() => {
     renderResults(search(''), '');
 
     if (window.loadScript) {
+      const hasFile = (f) => !window.LAZY_MANIFEST || Boolean(window.LAZY_MANIFEST[f]);
       const lazyData = [];
-      if (!window.IMPLEMENTATIONS_DATA) lazyData.push('data/implementations_code.js');
-      if (!window.CHALLENGES_DATA) lazyData.push('data/challenges.js');
-      if (!window.WHITEBOARD_DATA) lazyData.push('data/whiteboard-blueprints.js');
-      if (!window.ROADMAP_DATA) lazyData.push('data/roadmap.js');
+      if (!window.IMPLEMENTATIONS_DATA && hasFile('data/implementations_code.js')) lazyData.push('data/implementations_code.js');
+      if (!window.CHALLENGES_DATA && hasFile('data/challenges.js')) lazyData.push('data/challenges.js');
+      if (!window.WHITEBOARD_DATA && hasFile('data/whiteboard-blueprints.js')) lazyData.push('data/whiteboard-blueprints.js');
+      if (!window.ROADMAP_DATA && hasFile('data/roadmap.js')) lazyData.push('data/roadmap.js');
       if (lazyData.length > 0) {
         Promise.all(lazyData.map(s => window.loadScript(s).catch(() => null))).then(() => {
           buildIndex();
