@@ -855,19 +855,73 @@ body.view-ecosystem:not(:has(.studio-app)) .sidebar:not(.open) ~ .main .sidebar-
   }
 
   .topbar {
-    padding: 0 var(--space-3);
-    gap: var(--space-2);
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .topbar__left {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .topbar__brand {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .topbar__brand-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .topbar__brand-text {
+    font-size: 13px;
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .topbar__track-badge {
     display: none;
   }
 
+  .topbar__btn,
+  .topbar__hamburger,
+  .topbar__menu-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar__btn--github {
+    display: none;
+  }
+
+  .topbar__actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
   .course-switcher__btn {
-    padding: 0 8px;
+    height: 28px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .course-switcher__menu {
+    position: fixed;
+    top: calc(var(--topbar-h) + 6px);
+    left: 12px;
+    right: 12px;
+    min-width: 0;
+    max-width: none;
+    width: auto;
   }
 
   .topbar__search {
+    flex: 0 0 auto;
     max-width: none;
   }
 
@@ -876,13 +930,20 @@ body.view-ecosystem:not(:has(.studio-app)) .sidebar:not(.open) ~ .main .sidebar-
   }
 
   .topbar__search-trigger {
-    width: 38px;
+    width: 32px;
+    min-height: 32px;
     padding: 0;
     justify-content: center;
   }
 
   .topbar__search-kbd {
     display: none;
+  }
+
+  .topbar__progress-pill {
+    padding: 0 7px;
+    min-height: 32px;
+    gap: 0;
   }
 
   .topbar__progress-pill span {

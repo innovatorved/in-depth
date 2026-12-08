@@ -30,6 +30,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -1267,7 +1268,24 @@ svg {
 /* ── Responsive Tweaks ───────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .portal-topbar__inner {
-    padding: 0 var(--ds-space-4);
+    padding: 0 var(--ds-space-3);
+    gap: var(--ds-space-2);
+  }
+
+  .portal-brand {
+    min-width: 0;
+  }
+
+  .portal-brand__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .portal-hero__eyebrow {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
   }
 
   .topbar-search-btn__label {
