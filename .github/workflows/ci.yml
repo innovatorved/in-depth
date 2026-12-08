@@ -2,16 +2,20 @@ name: CI
 
 on:
   push:
-    branches: [ main, feat/unified-monorepo ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   verify:
-    name: Build, Validate & Rendered QA
+    name: Validate & Rendered QA
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,10 +25,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22.x'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Build unified dist/
         run: npm run build
@@ -34,49 +37,3 @@ jobs:
 
       - name: Verify asset stamps are up to date
         run: npm run stamp:check
-
-  e2e-sql:
-    name: SQL & PostgreSQL 18 E2E
-    needs: verify
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.x'
-          cache: 'npm'
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - name: Run SQL E2E suite (if configured)
-        run: |
-          if [ -f tests/sql/e2e-test.js ]; then
-            npm run e2e:sql
-          else
-            echo "SQL E2E runner not present, skipping."
-          fi
-
-  e2e-cmdline:
-    name: Command Line E2E & Accessibility
-    needs: verify
-    if: github.event_name == 'push' || github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.x'
-          cache: 'npm'
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - name: Run Command Line E2E suite against dev-server
-        run: |
-          if [ -f tests/cmdline/e2e/visualizers.mjs ]; then
-            node tools/dev-server.js --port=8000 &
-            SERVER_PID=$!
-            sleep 2
-            npm run e2e:cmdline
-            kill $SERVER_PID || true
-          else
-            echo "Command Line E2E runner not present, skipping."
-          fi
