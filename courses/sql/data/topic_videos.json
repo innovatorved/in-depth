@@ -1,0 +1,866 @@
+{
+  "why-databases-exist": {
+    "primary": {
+      "youtubeId": "7NPIENPr-zk",
+      "title": "Course Introduction & The Relational Model (CMU 15-445/645)",
+      "channel": "CMU Database Group",
+      "duration": "1h 14m",
+      "start": 0,
+      "length": "74m",
+      "why": "Prof. Andy Pavlo derives why flat CSV/JSON files fail concurrency, integrity, and durability requirements, motivating Codd's relational model."
+    },
+    "companion": null
+  },
+  "tables-rows-columns-types": {
+    "primary": null,
+    "companion": null
+  },
+  "select-projection-aliases": {
+    "primary": null,
+    "companion": null
+  },
+  "where-filtering-predicates": {
+    "primary": null,
+    "companion": null
+  },
+  "boolean-logic-three-valued-null": {
+    "primary": null,
+    "companion": null
+  },
+  "null-semantics-coalesce-nullif": {
+    "primary": null,
+    "companion": null
+  },
+  "order-by-limit-offset-distinct": {
+    "primary": null,
+    "companion": null
+  },
+  "case-expressions-type-casting": {
+    "primary": null,
+    "companion": null
+  },
+  "case-stripe-ledger-precision": {
+    "primary": null,
+    "companion": null
+  },
+  "build-sql-query-interpreter": {
+    "primary": null,
+    "companion": null
+  },
+  "create-table-ddl-anatomy": {
+    "primary": null,
+    "companion": null
+  },
+  "primary-keys-surrogate-vs-natural": {
+    "primary": {
+      "youtubeId": "DHtf_46OxY8",
+      "title": "UUID vs INT: What Is Better For Your Primary Key?",
+      "channel": "Database Star",
+      "duration": "9m 40s",
+      "start": 0,
+      "length": "9m",
+      "why": "Compares 64-bit IDENTITY keys, random UUIDv4 page splits, and time-ordered UUIDv7 locality in B+Tree indexes."
+    },
+    "companion": null
+  },
+  "foreign-keys-referential-integrity": {
+    "primary": null,
+    "companion": null
+  },
+  "check-unique-not-null-defaults": {
+    "primary": null,
+    "companion": null
+  },
+  "insert-bulk-loading-returning": {
+    "primary": null,
+    "companion": null
+  },
+  "upsert-on-conflict-merge": {
+    "primary": null,
+    "companion": null
+  },
+  "update-delete-safe-mutations": {
+    "primary": null,
+    "companion": null
+  },
+  "views-temp-tables-ctas": {
+    "primary": null,
+    "companion": null
+  },
+  "case-github-zero-downtime-migrations": {
+    "primary": null,
+    "companion": null
+  },
+  "build-ecommerce-schema-ddl": {
+    "primary": null,
+    "companion": null
+  },
+  "relational-algebra-set-theory": {
+    "primary": null,
+    "companion": null
+  },
+  "inner-join-equi-joins": {
+    "primary": null,
+    "companion": null
+  },
+  "left-right-full-outer-joins": {
+    "primary": null,
+    "companion": null
+  },
+  "join-where-vs-on-filter-trap": {
+    "primary": null,
+    "companion": null
+  },
+  "self-joins-non-equi-joins": {
+    "primary": null,
+    "companion": null
+  },
+  "cross-join-cartesian-products": {
+    "primary": null,
+    "companion": null
+  },
+  "semi-joins-anti-joins": {
+    "primary": {
+      "youtubeId": "GWq-_R-pkzg",
+      "title": "SQL Semi Joins and Anti Joins: EXISTS, IN, NOT EXISTS, and NOT IN",
+      "channel": "Prateek Goel | GrowAsEngineers",
+      "duration": "10m 12s",
+      "start": 0,
+      "length": "10m",
+      "why": "Walks through semi-join short-circuiting and why NOT IN silently returns zero rows whenever a subquery contains NULL."
+    },
+    "companion": null
+  },
+  "set-operations-union-intersect-except": {
+    "primary": null,
+    "companion": null
+  },
+  "case-missing-null-notin-outage": {
+    "primary": null,
+    "companion": null
+  },
+  "build-multi-table-order-reconciler": {
+    "primary": null,
+    "companion": null
+  },
+  "aggregate-functions-internals": {
+    "primary": null,
+    "companion": null
+  },
+  "group-by-execution-mechanics": {
+    "primary": null,
+    "companion": null
+  },
+  "having-vs-where-pipeline": {
+    "primary": null,
+    "companion": null
+  },
+  "conditional-aggregation-filter": {
+    "primary": null,
+    "companion": null
+  },
+  "string-json-array-aggregation": {
+    "primary": null,
+    "companion": null
+  },
+  "grouping-sets-rollup-cube": {
+    "primary": null,
+    "companion": null
+  },
+  "join-fanout-chasm-traps": {
+    "primary": null,
+    "companion": null
+  },
+  "histograms-percentiles-medians": {
+    "primary": null,
+    "companion": null
+  },
+  "case-analytics-double-counting-bug": {
+    "primary": {
+      "youtubeId": "71MvNBJYQ84",
+      "title": "SQL Join Fan-Out: Why Joins Duplicate Rows and Inflate SUM",
+      "channel": "Prateek Goel | GrowAsEngineers",
+      "duration": "8m 18s",
+      "start": 0,
+      "length": "8m",
+      "why": "Demonstrates 1:N chasm traps inflating financial aggregates and fixes them with pre-aggregated CTEs."
+    },
+    "companion": null
+  },
+  "build-executive-kpi-aggregation-suite": {
+    "primary": null,
+    "companion": null
+  },
+  "scalar-row-table-subqueries": {
+    "primary": null,
+    "companion": null
+  },
+  "correlated-subqueries-mechanics": {
+    "primary": null,
+    "companion": null
+  },
+  "exists-not-exists-null-safety": {
+    "primary": null,
+    "companion": null
+  },
+  "lateral-joins-cross-apply": {
+    "primary": null,
+    "companion": null
+  },
+  "common-table-expressions-with": {
+    "primary": null,
+    "companion": null
+  },
+  "cte-materialization-optimization-fence": {
+    "primary": {
+      "youtubeId": "DzhmMwXYGME",
+      "title": "SQL Subqueries vs Joins vs CTEs: How the PostgreSQL Optimizer Rewrites Them",
+      "channel": "Prateek Goel | GrowAsEngineers",
+      "duration": "9m 05s",
+      "start": 0,
+      "length": "9m",
+      "why": "Explains PostgreSQL 12+ CTE inlining versus MATERIALIZED optimization fences and predicate pushdown."
+    },
+    "companion": null
+  },
+  "recursive-ctes-hierarchies": {
+    "primary": null,
+    "companion": null
+  },
+  "graph-traversal-cycle-detection-sql": {
+    "primary": null,
+    "companion": null
+  },
+  "case-recursive-org-permission-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "build-hierarchical-graph-query-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "window-functions-mental-model": {
+    "primary": {
+      "youtubeId": "rIcB4zMYMas",
+      "title": "SQL Window Functions Clearly Explained: PARTITION BY, ORDER BY & Ranking",
+      "channel": "Maven Analytics",
+      "duration": "7m 24s",
+      "start": 0,
+      "length": "7m",
+      "why": "Visualizes how OVER(PARTITION BY ... ORDER BY ...) computes analytical values without collapsing detail rows."
+    },
+    "companion": null
+  },
+  "partition-by-order-by-mechanics": {
+    "primary": null,
+    "companion": null
+  },
+  "ranking-functions-row-number-rank": {
+    "primary": null,
+    "companion": null
+  },
+  "top-n-per-group-deduplication": {
+    "primary": null,
+    "companion": null
+  },
+  "offset-functions-lag-lead-first-last": {
+    "primary": null,
+    "companion": null
+  },
+  "window-frames-rows-range-groups": {
+    "primary": null,
+    "companion": null
+  },
+  "running-totals-cumulative-shares": {
+    "primary": null,
+    "companion": null
+  },
+  "gaps-and-islands-sessionization": {
+    "primary": null,
+    "companion": null
+  },
+  "case-fintech-velocity-fraud-window": {
+    "primary": null,
+    "companion": null
+  },
+  "build-sessionization-retention-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "entity-relationship-modeling": {
+    "primary": null,
+    "companion": null
+  },
+  "functional-dependencies-keys": {
+    "primary": null,
+    "companion": null
+  },
+  "first-normal-form-atomicity": {
+    "primary": null,
+    "companion": null
+  },
+  "second-third-normal-form": {
+    "primary": null,
+    "companion": null
+  },
+  "boyce-codd-fourth-fifth-normal-form": {
+    "primary": null,
+    "companion": null
+  },
+  "update-insertion-deletion-anomalies": {
+    "primary": null,
+    "companion": null
+  },
+  "strategic-denormalization-tradeoffs": {
+    "primary": {
+      "youtubeId": "4bTq0GdSeQs",
+      "title": "Learn Database Denormalization & Normal Form Tradeoffs",
+      "channel": "Decomplexify",
+      "duration": "19m 10s",
+      "start": 0,
+      "length": "19m",
+      "why": "Contrasts normalized 3NF/BCNF write integrity against selective denormalization for read-heavy latency budgets."
+    },
+    "companion": null
+  },
+  "schema-anti-patterns-eav-god-tables": {
+    "primary": null,
+    "companion": null
+  },
+  "case-shopify-multi-tenant-schema": {
+    "primary": null,
+    "companion": null
+  },
+  "build-normalized-booking-schema": {
+    "primary": null,
+    "companion": null
+  },
+  "oltp-vs-olap-workload-physics": {
+    "primary": null,
+    "companion": null
+  },
+  "star-schema-facts-dimensions": {
+    "primary": {
+      "youtubeId": "gRE3E7VUzRU",
+      "title": "Data Modeling Tutorial: Kimball Star Schema, Facts & Dimensions",
+      "channel": "Kahan Data Solutions",
+      "duration": "16m 08s",
+      "start": 0,
+      "length": "16m",
+      "why": "Covers grain declaration, conformed dimensions, surrogate keys, and fact table design for analytical warehouses."
+    },
+    "companion": null
+  },
+  "snowflake-vs-star-vs-obt": {
+    "primary": null,
+    "companion": null
+  },
+  "slowly-changing-dimensions-scd": {
+    "primary": null,
+    "companion": null
+  },
+  "bridge-tables-junk-role-dimensions": {
+    "primary": null,
+    "companion": null
+  },
+  "temporal-tables-bitemporal-sql": {
+    "primary": null,
+    "companion": null
+  },
+  "json-semi-structured-hybrid-schemas": {
+    "primary": null,
+    "companion": null
+  },
+  "idempotency-audit-logs-event-tables": {
+    "primary": null,
+    "companion": null
+  },
+  "case-airbnb-minerva-metric-layer": {
+    "primary": null,
+    "companion": null
+  },
+  "build-scd-type2-warehouse-pipeline": {
+    "primary": null,
+    "companion": null
+  },
+  "calendar-tables-date-spines": {
+    "primary": {
+      "youtubeId": "0UCosrhH9uY",
+      "title": "SQL generate_series Explained: Calendar Tables & Filling Missing Dates",
+      "channel": "Prateek Goel | GrowAsEngineers",
+      "duration": "9m 15s",
+      "start": 0,
+      "length": "9m",
+      "why": "Shows how continuous date spines prevent missing zero-event days in time-series retention and revenue charts."
+    },
+    "companion": null
+  },
+  "cohort-retention-matrix-sql": {
+    "primary": null,
+    "companion": null
+  },
+  "funnel-conversion-attribution-sql": {
+    "primary": null,
+    "companion": null
+  },
+  "interval-overlap-allen-algebra": {
+    "primary": null,
+    "companion": null
+  },
+  "pivoting-unpivoting-cross-tabs": {
+    "primary": null,
+    "companion": null
+  },
+  "triggers-stored-procedures-udfs": {
+    "primary": null,
+    "companion": null
+  },
+  "materialized-views-incremental-refresh": {
+    "primary": null,
+    "companion": null
+  },
+  "sql-injection-parameterized-security": {
+    "primary": null,
+    "companion": null
+  },
+  "case-double-booking-hotel-inventory": {
+    "primary": null,
+    "companion": null
+  },
+  "build-saas-cohort-funnel-workbench": {
+    "primary": null,
+    "companion": null
+  },
+  "why-indexes-work-io-cost-model": {
+    "primary": null,
+    "companion": null
+  },
+  "btree-bplustree-internal-anatomy": {
+    "primary": {
+      "youtubeId": "aZjYr87r1b8",
+      "title": "B-Trees and B+Trees: How They Are Useful in Databases",
+      "channel": "Abdul Bari",
+      "duration": "39m 41s",
+      "start": 0,
+      "length": "39m",
+      "why": "Step-by-step derivation of high-fanout internal routing nodes, leaf-only tuple pointers, and sibling leaf range scans."
+    },
+    "companion": null
+  },
+  "clustered-vs-secondary-indexes": {
+    "primary": null,
+    "companion": null
+  },
+  "composite-indexes-leftmost-prefix": {
+    "primary": null,
+    "companion": null
+  },
+  "covering-indexes-index-only-scans": {
+    "primary": null,
+    "companion": null
+  },
+  "partial-filtered-expression-indexes": {
+    "primary": null,
+    "companion": null
+  },
+  "hash-gin-gist-brin-bloom-indexes": {
+    "primary": null,
+    "companion": null
+  },
+  "index-bloat-write-amplification-traps": {
+    "primary": null,
+    "companion": null
+  },
+  "case-slack-composite-index-incident": {
+    "primary": null,
+    "companion": null
+  },
+  "build-btree-index-advisor": {
+    "primary": null,
+    "companion": null
+  },
+  "life-of-a-sql-query-pipeline": {
+    "primary": null,
+    "companion": null
+  },
+  "reading-explain-and-explain-analyze": {
+    "primary": null,
+    "companion": null
+  },
+  "table-statistics-histograms-cardinality": {
+    "primary": null,
+    "companion": null
+  },
+  "selectivity-estimation-correlated-columns": {
+    "primary": null,
+    "companion": null
+  },
+  "scan-operators-seq-index-bitmap": {
+    "primary": null,
+    "companion": null
+  },
+  "sargability-functions-on-columns": {
+    "primary": {
+      "youtubeId": "So9ABjTqs4A",
+      "title": "Statistics, Scans, Seeks, and SARGability",
+      "channel": "Brent Ozar Unlimited",
+      "duration": "8m 22s",
+      "start": 0,
+      "length": "8m",
+      "why": "Shows why wrapping indexed columns in functions defeats B+Tree seeks and forces full scans."
+    },
+    "companion": null
+  },
+  "or-conditions-in-lists-union-rewrites": {
+    "primary": null,
+    "companion": null
+  },
+  "sorting-spill-to-disk-top-n-heapsort": {
+    "primary": null,
+    "companion": null
+  },
+  "case-stale-statistics-plan-flip": {
+    "primary": null,
+    "companion": null
+  },
+  "build-visual-explain-plan-analyzer": {
+    "primary": null,
+    "companion": null
+  },
+  "nested-loop-join-indexed-nlj": {
+    "primary": null,
+    "companion": null
+  },
+  "hash-join-build-probe-grace": {
+    "primary": null,
+    "companion": null
+  },
+  "sort-merge-join-zipper-mechanics": {
+    "primary": null,
+    "companion": null
+  },
+  "join-order-search-dynamic-programming": {
+    "primary": null,
+    "companion": null
+  },
+  "predicate-pushdown-projection-pruning": {
+    "primary": null,
+    "companion": null
+  },
+  "subquery-unnesting-semi-anti-physical": {
+    "primary": null,
+    "companion": null
+  },
+  "execution-models-volcano-vectorized": {
+    "primary": {
+      "youtubeId": "hGwa6_VXbZc",
+      "title": "Volcano Iterator Execution Model (open / next / close)",
+      "channel": "Database Systems Research Group at U Tübingen",
+      "duration": "31m 14s",
+      "start": 0,
+      "length": "31m",
+      "why": "University lecture tracing tuple-at-a-time Volcano iterators versus modern vectorized batch execution."
+    },
+    "companion": null
+  },
+  "parallel-query-execution-workers": {
+    "primary": null,
+    "companion": null
+  },
+  "case-hash-join-oom-work-mem-spill": {
+    "primary": null,
+    "companion": null
+  },
+  "build-physical-join-execution-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "acid-properties-under-the-hood": {
+    "primary": null,
+    "companion": null
+  },
+  "transaction-lifecycle-savepoints": {
+    "primary": null,
+    "companion": null
+  },
+  "read-phenomena-dirty-nonrepeatable-phantom": {
+    "primary": null,
+    "companion": null
+  },
+  "write-anomalies-lost-update-write-skew": {
+    "primary": null,
+    "companion": null
+  },
+  "read-uncommitted-read-committed": {
+    "primary": null,
+    "companion": null
+  },
+  "repeatable-read-snapshot-isolation": {
+    "primary": null,
+    "companion": null
+  },
+  "serializable-2pl-vs-ssi": {
+    "primary": null,
+    "companion": null
+  },
+  "optimistic-vs-pessimistic-concurrency": {
+    "primary": {
+      "youtubeId": "I8IlO0hCSgY",
+      "title": "Pessimistic vs Optimistic Concurrency Control in Database Systems",
+      "channel": "Hussein Nasser",
+      "duration": "16m 30s",
+      "start": 0,
+      "length": "16m",
+      "why": "Analyses lock contention, retry storms, and throughput crossovers between SELECT FOR UPDATE and version-checked OCC."
+    },
+    "companion": null
+  },
+  "case-fintech-double-spend-race-condition": {
+    "primary": null,
+    "companion": null
+  },
+  "build-transaction-anomaly-simulator": {
+    "primary": null,
+    "companion": null
+  },
+  "multi-version-concurrency-control-mvcc": {
+    "primary": null,
+    "companion": null
+  },
+  "tuple-headers-xmin-xmax-visibility": {
+    "primary": {
+      "youtubeId": "AveRgUrC7FM",
+      "title": "Postgres System Columns Explained (ctid, xmin, xmax)",
+      "channel": "Hussein Nasser",
+      "duration": "26m 12s",
+      "start": 0,
+      "length": "26m",
+      "why": "Live inspection of PostgreSQL physical tuple headers, MVCC version chains, and snapshot visibility rules."
+    },
+    "companion": null
+  },
+  "transaction-snapshots-visibility-rules": {
+    "primary": null,
+    "companion": null
+  },
+  "row-level-locks-for-update-skip-locked": {
+    "primary": null,
+    "companion": null
+  },
+  "table-locks-intention-locks-ddl-hazards": {
+    "primary": null,
+    "companion": null
+  },
+  "gap-locks-next-key-locks-innodb": {
+    "primary": null,
+    "companion": null
+  },
+  "deadlocks-wait-for-graphs-detection": {
+    "primary": null,
+    "companion": null
+  },
+  "dead-tuples-bloat-autovacuum-txid-wraparound": {
+    "primary": null,
+    "companion": null
+  },
+  "case-sentry-transaction-id-wraparound": {
+    "primary": null,
+    "companion": null
+  },
+  "build-mvcc-snapshot-storage-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "slotted-page-layout-8kb-anatomy": {
+    "primary": null,
+    "companion": null
+  },
+  "heap-files-hot-updates-fillfactor": {
+    "primary": null,
+    "companion": null
+  },
+  "buffer-pool-clock-sweep-lru-k": {
+    "primary": null,
+    "companion": null
+  },
+  "write-ahead-logging-wal-lsn": {
+    "primary": null,
+    "companion": null
+  },
+  "checkpoints-dirty-page-flushing": {
+    "primary": null,
+    "companion": null
+  },
+  "aries-crash-recovery-analysis-redo-undo": {
+    "primary": {
+      "youtubeId": "yVpzHdAP0TY",
+      "title": "Database Crash Recovery with ARIES (CMU 15-445/645)",
+      "channel": "CMU Database Group",
+      "duration": "1h 12m",
+      "start": 0,
+      "length": "72m",
+      "why": "Covers steal/no-force buffer management, LSNs, and the Analysis, Redo, and Undo phases of ARIES recovery."
+    },
+    "companion": null
+  },
+  "lsm-trees-memtable-sstable-compaction": {
+    "primary": null,
+    "companion": null
+  },
+  "btree-vs-lsm-read-write-space-amplification": {
+    "primary": null,
+    "companion": null
+  },
+  "case-uber-postgres-to-mysql-storage": {
+    "primary": null,
+    "companion": null
+  },
+  "build-slotted-page-wal-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "columnar-storage-layout-parquet": {
+    "primary": null,
+    "companion": null
+  },
+  "columnar-compression-rle-dictionary-delta": {
+    "primary": null,
+    "companion": null
+  },
+  "late-materialization-simd-vectorization": {
+    "primary": {
+      "youtubeId": "yU1S8gwjGEw",
+      "title": "Vectorized Query Execution Using SIMD (CMU Advanced Database Systems)",
+      "channel": "CMU Database Group",
+      "duration": "1h 18m",
+      "start": 0,
+      "length": "78m",
+      "why": "Deep dive into columnar selection vectors, late materialization, and SIMD predicate evaluation."
+    },
+    "companion": null
+  },
+  "zone-maps-min-max-pruning-bloom": {
+    "primary": null,
+    "companion": null
+  },
+  "embedded-olap-duckdb-architecture": {
+    "primary": null,
+    "companion": null
+  },
+  "realtime-olap-clickhouse-mergetree": {
+    "primary": null,
+    "companion": null
+  },
+  "cloud-warehouses-snowflake-bigquery": {
+    "primary": null,
+    "companion": null
+  },
+  "open-table-formats-iceberg-delta": {
+    "primary": null,
+    "companion": null
+  },
+  "case-cloudflare-clickhouse-log-analytics": {
+    "primary": null,
+    "companion": null
+  },
+  "build-columnar-compression-query-engine": {
+    "primary": null,
+    "companion": null
+  },
+  "single-leader-replication-sync-async": {
+    "primary": null,
+    "companion": null
+  },
+  "read-replicas-consistency-models": {
+    "primary": null,
+    "companion": null
+  },
+  "failover-split-brain-fencing-tokens": {
+    "primary": null,
+    "companion": null
+  },
+  "declarative-table-partitioning": {
+    "primary": null,
+    "companion": null
+  },
+  "horizontal-sharding-routing-keys": {
+    "primary": null,
+    "companion": null
+  },
+  "distributed-transactions-2pc-saga": {
+    "primary": {
+      "youtubeId": "DOFflggE_0Q",
+      "title": "Distributed Transactions Explained: Two-Phase Commit vs Saga Pattern",
+      "channel": "Hello Interview",
+      "duration": "14m 19s",
+      "start": 0,
+      "length": "14m",
+      "why": "Contrasts coordinator blocking in atomic 2PC against compensating transactions and idempotency in Sagas."
+    },
+    "companion": null
+  },
+  "distributed-sql-spanner-cockroachdb": {
+    "primary": null,
+    "companion": null
+  },
+  "connection-pooling-pgbouncer-proxies": {
+    "primary": null,
+    "companion": null
+  },
+  "case-figma-postgres-horizontal-sharding": {
+    "primary": null,
+    "companion": null
+  },
+  "build-sharded-query-router": {
+    "primary": null,
+    "companion": null
+  },
+  "keyset-cursor-pagination-vs-offset": {
+    "primary": null,
+    "companion": null
+  },
+  "solving-n-plus-one-orm-queries": {
+    "primary": null,
+    "companion": null
+  },
+  "full-text-search-trigrams-inverted-index": {
+    "primary": null,
+    "companion": null
+  },
+  "queue-processing-skip-locked-patterns": {
+    "primary": null,
+    "companion": null
+  },
+  "bulk-ingestion-batching-unlogged-tables": {
+    "primary": null,
+    "companion": null
+  },
+  "pg-stat-statements-slow-query-triage": {
+    "primary": {
+      "youtubeId": "U8UGTyJp-K4",
+      "title": "Deep Dive into pg_stat_statements for Production Slow Query Triage",
+      "channel": "pganalyze",
+      "duration": "10m 25s",
+      "start": 0,
+      "length": "10m",
+      "why": "Practical triage workflow ranking production SQL workload bottlenecks by total_exec_time, mean latency, and shared buffer misses."
+    },
+    "companion": null
+  },
+  "lock-contention-zero-downtime-ddl": {
+    "primary": null,
+    "companion": null
+  },
+  "backup-pitr-wal-archiving-drills": {
+    "primary": null,
+    "companion": null
+  },
+  "case-gitlab-database-incident-postmortem": {
+    "primary": null,
+    "companion": null
+  },
+  "build-production-sql-tuning-clinic": {
+    "primary": null,
+    "companion": null
+  }
+}

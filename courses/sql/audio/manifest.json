@@ -1,0 +1,1262 @@
+{
+  "why-databases-exist": {
+    "hash": "2cbf997ee5a7f6155d48ab07daff7f91af7b9f7ee665b07dce80565b3aa68314",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.8,
+    "size": 617040,
+    "chars": 1561
+  },
+  "tables-rows-columns-types": {
+    "hash": "1b6e3fd2e1c8e291f4f035b88b126fab7a30ee2aac35e051818bb373c9cde2c1",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 120.1,
+    "size": 720864,
+    "chars": 1785
+  },
+  "select-projection-aliases": {
+    "hash": "743d3cf42f56f9bcdb6a20d2f566daf935e32befc55c1bcb4644a57220df0155",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.8,
+    "size": 610992,
+    "chars": 1548
+  },
+  "where-filtering-predicates": {
+    "hash": "91c3145b0d37cad80020393144de75f5df706d5c186c3215225a1826f9bda4d8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.6,
+    "size": 705744,
+    "chars": 1795
+  },
+  "boolean-logic-three-valued-null": {
+    "hash": "a30b4bfe5a766e20e19a9e7857479504207665b453fabd6972da89d2c1e5af54",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 108.2,
+    "size": 649296,
+    "chars": 1655
+  },
+  "null-semantics-coalesce-nullif": {
+    "hash": "e3c792150a8ca5b251ca5517e7f13f80144face02c4a5071b40f9e76d0d7c066",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.9,
+    "size": 707328,
+    "chars": 1780
+  },
+  "order-by-limit-offset-distinct": {
+    "hash": "961eb9f3266fcf557cb842080efea06b3d41fafb0b72f1940c2ea3b39e2dfcf4",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.1,
+    "size": 708336,
+    "chars": 1791
+  },
+  "case-expressions-type-casting": {
+    "hash": "1aff2d724f9875bc1f040ae646367ef0218deb9371f2420799b026e77c8dd2ca",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.6,
+    "size": 693792,
+    "chars": 1774
+  },
+  "case-stripe-ledger-precision": {
+    "hash": "641bb8aa41cc4d9fe1e2394ed9fc1568ab712210cfd4857bccc92767345f7266",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.9,
+    "size": 611280,
+    "chars": 1554
+  },
+  "build-sql-query-interpreter": {
+    "hash": "b1b7c2a01587a27dff1bf73c1003b9f9b3351b74a1a23aa4605b799f17f09378",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.7,
+    "size": 694368,
+    "chars": 1778
+  },
+  "create-table-ddl-anatomy": {
+    "hash": "4c5617da8b31b8adc92f4ad20484c5f0ff1b324559dcbf018b2c8662dc6fed03",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 105.0,
+    "size": 630288,
+    "chars": 1570
+  },
+  "primary-keys-surrogate-vs-natural": {
+    "hash": "68dd5cba3add9fb85a8349694711c746e17c03b6a2f87ad4fd836c4eda26c7b8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.4,
+    "size": 620208,
+    "chars": 1551
+  },
+  "foreign-keys-referential-integrity": {
+    "hash": "f50415cb031d06394dfe490596ef09ccade3611e25c0f642898c191958c76d78",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.9,
+    "size": 707616,
+    "chars": 1800
+  },
+  "check-unique-not-null-defaults": {
+    "hash": "496289ecf5afebe9c107937fbbb4ba25cf2fec1417fc5481ba11719144e3a4b4",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.2,
+    "size": 613152,
+    "chars": 1554
+  },
+  "insert-bulk-loading-returning": {
+    "hash": "b9f7055fda567ad0da1f775f38cd3e4cd51bbbc799c4b3fbd82a13e145ad3dcb",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.6,
+    "size": 711792,
+    "chars": 1790
+  },
+  "upsert-on-conflict-merge": {
+    "hash": "8246be246873a70f731c3285b8069941fc23da87df9a46b8b59f0d0b091000a8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.0,
+    "size": 708048,
+    "chars": 1771
+  },
+  "update-delete-safe-mutations": {
+    "hash": "7d379e4a5887fd624c1127ad044ba7412cfa3500826bd487158c15d53995cf07",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.8,
+    "size": 706896,
+    "chars": 1789
+  },
+  "views-temp-tables-ctas": {
+    "hash": "e1cef40977d7c3f71bf3b19d773c3001695e856f35803de79a7007c81102df1a",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.3,
+    "size": 710064,
+    "chars": 1786
+  },
+  "case-github-zero-downtime-migrations": {
+    "hash": "c9bc2a9cec3a28c7a63ccc28084e1c098f8dcd394ec5d0d86ced8417400a4d66",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.3,
+    "size": 607680,
+    "chars": 1557
+  },
+  "build-ecommerce-schema-ddl": {
+    "hash": "4e7026344ea6c1d53b426aa7210d12f9e8ee73e11903ab154eb47ff0399f937f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.6,
+    "size": 705312,
+    "chars": 1791
+  },
+  "relational-algebra-set-theory": {
+    "hash": "ad8d697ee590dccbb7e7175a26da322a1a9be0d975d899e329844a12b9995bd9",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 120.0,
+    "size": 720000,
+    "chars": 1793
+  },
+  "inner-join-equi-joins": {
+    "hash": "328ae66390d3b3c6007c527d59c1fefe2476dca2684757da009dad243ce08940",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.1,
+    "size": 606672,
+    "chars": 1544
+  },
+  "left-right-full-outer-joins": {
+    "hash": "1c01207755c74acb91277c387b1ca8dcb47b70ccffe52272365b1bfd02b740f2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.2,
+    "size": 703296,
+    "chars": 1784
+  },
+  "join-where-vs-on-filter-trap": {
+    "hash": "114646eb0fae4b64bd321bf79b86b6201979f90dc4aad065201c103341773a92",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 99.9,
+    "size": 599184,
+    "chars": 1551
+  },
+  "self-joins-non-equi-joins": {
+    "hash": "e6ba9d7929d482003a3a13e682aa2a630f59dc99a44853eb9478c91dd4d3b284",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701280,
+    "chars": 1786
+  },
+  "cross-join-cartesian-products": {
+    "hash": "77f1ec322876e01d88c08ae90d08046f6b2335d4fde2045cbb006350b693863c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.2,
+    "size": 696960,
+    "chars": 1786
+  },
+  "semi-joins-anti-joins": {
+    "hash": "084bb336709cb5f87997dc179adb2cd0ccbd597159fb7b663b49982ef182c3de",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.7,
+    "size": 706176,
+    "chars": 1796
+  },
+  "set-operations-union-intersect-except": {
+    "hash": "cfb4a4656bd8bbd3ab91131d40d1e31683dc48180de84645d42a12f419ea18c2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.9,
+    "size": 707184,
+    "chars": 1764
+  },
+  "case-missing-null-notin-outage": {
+    "hash": "6dd37aae87d55fcc500cbe6c3a5d89dfd3fa42e1e8b2487efb2111cebeac1e72",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.2,
+    "size": 703296,
+    "chars": 1788
+  },
+  "build-multi-table-order-reconciler": {
+    "hash": "190f597352b37c48c06210bfcfa100a7626ee3981f1e6a6cc06a1b4f8e083c16",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.7,
+    "size": 706320,
+    "chars": 1796
+  },
+  "aggregate-functions-internals": {
+    "hash": "9edd65fd9c0452604119174d0b7c7595a75e704067897fa962f51519935a2656",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.9,
+    "size": 623520,
+    "chars": 1553
+  },
+  "group-by-execution-mechanics": {
+    "hash": "6bba97be609fda9e8588e675b30936b21335b147470c4bc51fd7063d603c7790",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.7,
+    "size": 604368,
+    "chars": 1574
+  },
+  "having-vs-where-pipeline": {
+    "hash": "3dcdc9068014f5ca3f9072c2f74c30d236b4ab7519ea578afcd27a0fc8120df2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.6,
+    "size": 603792,
+    "chars": 1543
+  },
+  "conditional-aggregation-filter": {
+    "hash": "0e0571222e5df0dc9c85f3191d2828e6e6c124c3a34d7667f282a7a1b25eb248",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.5,
+    "size": 705168,
+    "chars": 1769
+  },
+  "string-json-array-aggregation": {
+    "hash": "717b1557fb1c04dc86c2e2bd3b4e27fda56dc0fcf29dedf4bf283c981fae5726",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.8,
+    "size": 706752,
+    "chars": 1771
+  },
+  "grouping-sets-rollup-cube": {
+    "hash": "a11747ea8c7dea3432cd8f4bff211094e5aa3537b5dc0cfd53fc089817c2992d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701136,
+    "chars": 1778
+  },
+  "join-fanout-chasm-traps": {
+    "hash": "d3a04646e47e3bbaecc77f0efac46fee407be35013d1af2cb3f289f094d49252",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.0,
+    "size": 701712,
+    "chars": 1790
+  },
+  "histograms-percentiles-medians": {
+    "hash": "d56106d17480baad0fd5860c40893dfd92c8d2b3563581326f32fd6869e28455",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.3,
+    "size": 709920,
+    "chars": 1780
+  },
+  "case-analytics-double-counting-bug": {
+    "hash": "3f1d3e0b7e91dd1069075601f277f271eb3874cd3e0ab54fffaf1e44ba684fa7",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701136,
+    "chars": 1776
+  },
+  "build-executive-kpi-aggregation-suite": {
+    "hash": "f78c7e24533f44b63787476ed614d189b2af3965fa11ce38271f07702f1be40f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.8,
+    "size": 700704,
+    "chars": 1789
+  },
+  "scalar-row-table-subqueries": {
+    "hash": "760c522e0acb83975bbe5724c9490c6aab3881c7b056009e7b3a9f8d333c9db1",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.3,
+    "size": 613728,
+    "chars": 1544
+  },
+  "correlated-subqueries-mechanics": {
+    "hash": "7d8ac8e9ccd7af9614d52d67be78476be8a3e96677d3bed88971fe854b5029ee",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.7,
+    "size": 616176,
+    "chars": 1564
+  },
+  "exists-not-exists-null-safety": {
+    "hash": "d06f4f8f97c36bc05f681432b777fc293b51990ba20dfa9776270b15585819de",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.4,
+    "size": 602496,
+    "chars": 1547
+  },
+  "lateral-joins-cross-apply": {
+    "hash": "d234059be08befd425a32169192d2b01c361a37bad4b77e81e25744991537831",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.8,
+    "size": 694512,
+    "chars": 1773
+  },
+  "common-table-expressions-with": {
+    "hash": "57168b8ef78c9758cce9b0e50617da637c361168a62d7a846d67fe17fcdecbaa",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.8,
+    "size": 695088,
+    "chars": 1767
+  },
+  "cte-materialization-optimization-fence": {
+    "hash": "abd4cf23ae2896699d188220c66836e85b52aefec242e592fae2e283d2d2285d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.0,
+    "size": 623808,
+    "chars": 1575
+  },
+  "recursive-ctes-hierarchies": {
+    "hash": "ac442d72a1128428eee82c4407cdaf9e663c6f5ac5a1f0472dee9456e8d7056e",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.3,
+    "size": 703584,
+    "chars": 1787
+  },
+  "graph-traversal-cycle-detection-sql": {
+    "hash": "7f4b9e9ec70df51434be7c2fa6656b62d72500a11d9a9efc7e9c0ac4e1cf950f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.8,
+    "size": 700992,
+    "chars": 1789
+  },
+  "case-recursive-org-permission-engine": {
+    "hash": "35ae38d94b1f7d5e81db7a2f3347a84711e261864f6bf9a9a2a21d09bbabab46",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.7,
+    "size": 706320,
+    "chars": 1792
+  },
+  "build-hierarchical-graph-query-engine": {
+    "hash": "358eb94d8ff16f65f799d6392ae9be47c203476d3570219fef758195eff6573d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.1,
+    "size": 696528,
+    "chars": 1794
+  },
+  "window-functions-mental-model": {
+    "hash": "c940b3729a23ec77da38c3f58f0f9f03778dacffcd3ae7ece5e06b3ffa03984d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.1,
+    "size": 702576,
+    "chars": 1798
+  },
+  "partition-by-order-by-mechanics": {
+    "hash": "ba8f5d581adfc5db08696033812dce06416bb2a89db4641e6a1e8f6c7e061145",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.7,
+    "size": 700272,
+    "chars": 1798
+  },
+  "ranking-functions-row-number-rank": {
+    "hash": "2efd521bf5fa6a185a283af7d86f7bb636d083031c3fa01fc2ddd9cdae86b64f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 123.1,
+    "size": 738720,
+    "chars": 1780
+  },
+  "top-n-per-group-deduplication": {
+    "hash": "facb38a1044374453fc965b62d47e0f0833477adf923e84276b33fb09060a055",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.4,
+    "size": 698544,
+    "chars": 1763
+  },
+  "offset-functions-lag-lead-first-last": {
+    "hash": "47308ab50fdee48f2f217e187a0441e31dccad9b77d8342c7ab5dd38c0630b39",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.3,
+    "size": 619920,
+    "chars": 1555
+  },
+  "window-frames-rows-range-groups": {
+    "hash": "9ca4bd836224e4fdeeeb6d9042a5f72b4c2e317091f308c265f74fcb9e492ff8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701280,
+    "chars": 1786
+  },
+  "running-totals-cumulative-shares": {
+    "hash": "85d81e730c92c5883d6535a8651c9d66f0d89e8c9fdd5f186b4a27c15fe80833",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.5,
+    "size": 704736,
+    "chars": 1779
+  },
+  "gaps-and-islands-sessionization": {
+    "hash": "bf563845581a783a8b37045fe4bfb372024f3f47d0b07bd0f431c4b0f4b5c165",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.4,
+    "size": 698544,
+    "chars": 1798
+  },
+  "case-fintech-velocity-fraud-window": {
+    "hash": "d1ef76c4babc32bf678cf491fdeb0981df5321abf51392433e36ec934443b263",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.5,
+    "size": 699264,
+    "chars": 1792
+  },
+  "build-sessionization-retention-engine": {
+    "hash": "b88f6348dab766b1703a4a8e101f02eafc6ad97cc56194f10f73c89e2a56051d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.8,
+    "size": 604512,
+    "chars": 1547
+  },
+  "entity-relationship-modeling": {
+    "hash": "1fc60c7b339f36a4fadb98dfbac1282f38da1b7a9294c4875c746d490f828577",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.9,
+    "size": 617616,
+    "chars": 1544
+  },
+  "functional-dependencies-keys": {
+    "hash": "7b1bf7232981b25665f269fe6079c7ab4248dc1f84ac5cff1fa83aff8a7e27cf",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.6,
+    "size": 705744,
+    "chars": 1793
+  },
+  "first-normal-form-atomicity": {
+    "hash": "ebbb690d9368d36dc996c62d7e015d121491af03ffa6c1b5da4f57e497cf51c1",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.2,
+    "size": 619056,
+    "chars": 1561
+  },
+  "second-third-normal-form": {
+    "hash": "2ee724a804bf862a2704695a4800550c4b5abafca16430693affc2fb44e041f2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.6,
+    "size": 627408,
+    "chars": 1613
+  },
+  "boyce-codd-fourth-fifth-normal-form": {
+    "hash": "219e08b2a4f138cb4a84e2fc76d8a901bc0c9576a096dcd250618b54491ec7be",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.3,
+    "size": 625824,
+    "chars": 1617
+  },
+  "update-insertion-deletion-anomalies": {
+    "hash": "a66647c22302421ae9e548f2ab0bf06f3fda86500d93fa0ef2edc5371bfea8f2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.6,
+    "size": 705312,
+    "chars": 1788
+  },
+  "strategic-denormalization-tradeoffs": {
+    "hash": "3ca402ee4800a2b06447f8fa9ab90f4903a7b058c0b68795cada54c603ce6140",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.3,
+    "size": 703728,
+    "chars": 1798
+  },
+  "schema-anti-patterns-eav-god-tables": {
+    "hash": "ddbbae9ce48bffad2280e30fe79ea4ccce3cb410914637339f4baf000f427176",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 114.9,
+    "size": 689328,
+    "chars": 1747
+  },
+  "case-shopify-multi-tenant-schema": {
+    "hash": "21088b0fbec322f0f851e341d117374fc64cee757e9054ac69c7ef8838268f76",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.1,
+    "size": 708336,
+    "chars": 1781
+  },
+  "build-normalized-booking-schema": {
+    "hash": "c619cfe48456a394d91a48eca08fa01c1b9084f3a429e393d5286d809859f11c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.9,
+    "size": 617616,
+    "chars": 1572
+  },
+  "oltp-vs-olap-workload-physics": {
+    "hash": "0c1fa8a0e6a3d30aaa7e12bd93919ce5f595eec54f5b8d428efef241aa4dee5d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701280,
+    "chars": 1793
+  },
+  "star-schema-facts-dimensions": {
+    "hash": "c5b7250277fb8e1e0888b7c1eac2f7c9afcbfe337fc5f5014bf6f1c7c0e8dcd8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.2,
+    "size": 606960,
+    "chars": 1547
+  },
+  "snowflake-vs-star-vs-obt": {
+    "hash": "9586d610cb9ce36082e5d0232d9368c27c3bf853ccae6c18b7d3ca886d7d1b4e",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.3,
+    "size": 607968,
+    "chars": 1542
+  },
+  "slowly-changing-dimensions-scd": {
+    "hash": "075c1c220c7cbf42f15831ade8d6242d0d35bbba1b844a1e722ebe19fbdb06e2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 120.6,
+    "size": 723456,
+    "chars": 1788
+  },
+  "bridge-tables-junk-role-dimensions": {
+    "hash": "c448a8d22a8ad1450a969390b0fcb873814d3cc0012e72d506f407afad9f41fd",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 99.5,
+    "size": 597168,
+    "chars": 1544
+  },
+  "temporal-tables-bitemporal-sql": {
+    "hash": "6a08e16d3fbb01dada7c51a53495faad806e0ac097ff5346ce155e78b8ebf8ba",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.7,
+    "size": 700128,
+    "chars": 1793
+  },
+  "json-semi-structured-hybrid-schemas": {
+    "hash": "b8f55d5cd090be221ab45b5636cd4ca98ed25c44ccb1a83a7e15235b90dd07fd",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.5,
+    "size": 609120,
+    "chars": 1542
+  },
+  "idempotency-audit-logs-event-tables": {
+    "hash": "1738aa8acbe005b968a3143bfe1e1c5beec5222a1ef8bf2b88fa917e6277756c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.7,
+    "size": 700272,
+    "chars": 1789
+  },
+  "case-airbnb-minerva-metric-layer": {
+    "hash": "05b39175f8d42ba935c47fef90c73f2252f5cadb68a8bc42802f57e40cf66126",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.7,
+    "size": 604080,
+    "chars": 1556
+  },
+  "build-scd-type2-warehouse-pipeline": {
+    "hash": "4942be8045cdbb95732e482ea8a5180f1e09cceccb5ab843a647d435d92e60fb",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.6,
+    "size": 711648,
+    "chars": 1794
+  },
+  "calendar-tables-date-spines": {
+    "hash": "d9d99bfc0e1afc7bc967ecae8b69d17172bd68595ae6ff32e818e8bdfce0e26f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.1,
+    "size": 702432,
+    "chars": 1777
+  },
+  "cohort-retention-matrix-sql": {
+    "hash": "a3a68164929be21c2bbf39e72a59cd8cf65a6a141d1ac0c9768b9d4c94860ca2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.4,
+    "size": 710496,
+    "chars": 1786
+  },
+  "funnel-conversion-attribution-sql": {
+    "hash": "79481b0d2c8eab5628001361ce326ee0b0ea0875cc6120fcb6e9a51a913a0dc3",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.3,
+    "size": 601776,
+    "chars": 1542
+  },
+  "interval-overlap-allen-algebra": {
+    "hash": "889592befe987f496ceaff8503f76dd5ac7bf9cec711eb6f505653cb53dc9758",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.5,
+    "size": 693072,
+    "chars": 1780
+  },
+  "pivoting-unpivoting-cross-tabs": {
+    "hash": "e6548935911866270f88ee787fa81a2ddb818394c726092923691abd88c2ecbf",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.1,
+    "size": 702576,
+    "chars": 1778
+  },
+  "triggers-stored-procedures-udfs": {
+    "hash": "3a7ff09ca2cfbd9fb16f23a7ab6471f070abe86333fa8c03509b16cd453772f7",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.7,
+    "size": 610416,
+    "chars": 1555
+  },
+  "materialized-views-incremental-refresh": {
+    "hash": "2fbce3e31a65ce7804402f8a6df5d76f64a898f2078f97d9cc4649647bfd979f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701424,
+    "chars": 1789
+  },
+  "sql-injection-parameterized-security": {
+    "hash": "68761d979b0bac3617affbba24ffc3c4dccab2b8f2f8a5ab0bd45a42cbcda958",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 105.0,
+    "size": 629856,
+    "chars": 1571
+  },
+  "case-double-booking-hotel-inventory": {
+    "hash": "e84506aa34ca8dffc89260bad975c925a7f22a4f338d30687d68533b9e7f2233",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.1,
+    "size": 600480,
+    "chars": 1557
+  },
+  "build-saas-cohort-funnel-workbench": {
+    "hash": "87d4e0e6fb6ddbf80a1411a406eeadb68c89384d93d19201e7a1aabc770a7454",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.7,
+    "size": 610272,
+    "chars": 1543
+  },
+  "why-indexes-work-io-cost-model": {
+    "hash": "a97fd42824744a9bdc0cd75c876ab22b893af1a3f5a551faa1fcb7b92ea6ecd0",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 105.7,
+    "size": 634464,
+    "chars": 1553
+  },
+  "btree-bplustree-internal-anatomy": {
+    "hash": "e09043d275319c6894a05d5817d9cbb4ccfb1e29a0a6b25d2a06f0e17d57daf5",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.8,
+    "size": 628704,
+    "chars": 1585
+  },
+  "clustered-vs-secondary-indexes": {
+    "hash": "5875ae4a7c6415fdb28155804f395ba414e98f21017bb907167ac1faf34fb370",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.8,
+    "size": 622944,
+    "chars": 1557
+  },
+  "composite-indexes-leftmost-prefix": {
+    "hash": "d3f2293b82c84781424cd7ddbda6be62cc7b3ccc690a4299f8b03eefe01e8d0b",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.1,
+    "size": 618480,
+    "chars": 1573
+  },
+  "covering-indexes-index-only-scans": {
+    "hash": "c198a3def2068bdc32ff00554816dae87e67a1e381fdf5af66b43a0deab5f9d8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.8,
+    "size": 700992,
+    "chars": 1785
+  },
+  "partial-filtered-expression-indexes": {
+    "hash": "ce04139be1f37d29d2e4d62c980a1dbe131c038f8cb5acee39219da7c76012f3",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 117.6,
+    "size": 705312,
+    "chars": 1778
+  },
+  "hash-gin-gist-brin-bloom-indexes": {
+    "hash": "3b095493e4c42e75208084b1584f2a5e4425d3d0d2f78dacf686c2d96f2acd49",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.8,
+    "size": 628704,
+    "chars": 1560
+  },
+  "index-bloat-write-amplification-traps": {
+    "hash": "82f960a0f349135c2a326d3216cb4fcf65899dd7f9de3a3d5515aa50dd7700e0",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626688,
+    "chars": 1576
+  },
+  "case-slack-composite-index-incident": {
+    "hash": "c1e1b650d81e2ee0122690aa7fd581e161754cb254684e589178cecba95baf56",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.7,
+    "size": 621936,
+    "chars": 1552
+  },
+  "build-btree-index-advisor": {
+    "hash": "3aac93f095ed632b8c1044d8e22ce0e3bc5b2e2a438ff20e56b99cf01dc5bf35",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.5,
+    "size": 603072,
+    "chars": 1544
+  },
+  "life-of-a-sql-query-pipeline": {
+    "hash": "f9af9c97097d97b68531e507c0d5ba709ff715aa7cebec5b34a490a4c4308996",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.8,
+    "size": 616608,
+    "chars": 1549
+  },
+  "reading-explain-and-explain-analyze": {
+    "hash": "099f06671fa24a713a485d9f5a84594765af450fc43e8769b23ac66a4997c228",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.8,
+    "size": 617040,
+    "chars": 1556
+  },
+  "table-statistics-histograms-cardinality": {
+    "hash": "a3d053a184e359853f6b1c5a799b7ab95ac78f6ea632b8399887314710bf9ca3",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.6,
+    "size": 615312,
+    "chars": 1549
+  },
+  "selectivity-estimation-correlated-columns": {
+    "hash": "82ad75064263998f9a5f17b5eaba113c519a52631c86a83f95bcbc60ee4aa188",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 120.2,
+    "size": 721440,
+    "chars": 1798
+  },
+  "scan-operators-seq-index-bitmap": {
+    "hash": "b8ec10507b43323690cca9df011cbd2f5068b64086df418f9455d15e30e59334",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.7,
+    "size": 616464,
+    "chars": 1557
+  },
+  "sargability-functions-on-columns": {
+    "hash": "fe2c8a61e0d8e3ed7575a5b2f2e74ebee1b22f71e1fb0690b7ff9b873bc9b045",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 122.1,
+    "size": 732816,
+    "chars": 1799
+  },
+  "or-conditions-in-lists-union-rewrites": {
+    "hash": "0cac9e6dd234bd703acf13e87ad58788f937294abcf6700fae0edc9b9e814733",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.0,
+    "size": 617904,
+    "chars": 1545
+  },
+  "sorting-spill-to-disk-top-n-heapsort": {
+    "hash": "03d3d7bd206883817f5152390e8abf724486e73afe84dd88deede2df4acf4b8b",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.8,
+    "size": 628560,
+    "chars": 1576
+  },
+  "case-stale-statistics-plan-flip": {
+    "hash": "4b8345fd46ac2dce4ab53ee28136ff8e042a25f414b2793f3263839a1ced8fde",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.9,
+    "size": 617328,
+    "chars": 1568
+  },
+  "build-visual-explain-plan-analyzer": {
+    "hash": "60b7713728e3db8921d7ae7f36c66cf042b953bfc5df80a9214db6f0bb11943d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.4,
+    "size": 608688,
+    "chars": 1546
+  },
+  "nested-loop-join-indexed-nlj": {
+    "hash": "5b864cda99ed9c6a3eeda26d7fbd9c7e51defffbf0cf14d9343d97b657d86a88",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 106.2,
+    "size": 636912,
+    "chars": 1587
+  },
+  "hash-join-build-probe-grace": {
+    "hash": "cf4c308e8aa4d9ab3c3e98014b63186b0594228a5ffe86decce45fe9a60fc117",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.5,
+    "size": 615024,
+    "chars": 1563
+  },
+  "sort-merge-join-zipper-mechanics": {
+    "hash": "2e8122ae902e07fdae2916087db9711f7393654d2ab6fd5850cf6644820d672e",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.8,
+    "size": 713088,
+    "chars": 1799
+  },
+  "join-order-search-dynamic-programming": {
+    "hash": "0acd7109ade4164eabe835a9b3b81ef75be1da0cffa3f4c8ff8783d6cf857092",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.4,
+    "size": 608256,
+    "chars": 1562
+  },
+  "predicate-pushdown-projection-pruning": {
+    "hash": "64f144410126072e7a822c1bafbb7dd2c96be1fb04bb6a247b273b2ee0266ab1",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.8,
+    "size": 604944,
+    "chars": 1544
+  },
+  "subquery-unnesting-semi-anti-physical": {
+    "hash": "51d030274ed0d546f778532556db48d9df8e1cbf1a1b0af62ac1a5350ecb4968",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.0,
+    "size": 605808,
+    "chars": 1551
+  },
+  "execution-models-volcano-vectorized": {
+    "hash": "27b79640564da23902d19b0d68cb886746fbab0c65383279416c7dc65bd71bea",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.5,
+    "size": 621072,
+    "chars": 1551
+  },
+  "parallel-query-execution-workers": {
+    "hash": "6e64de98ae76e1f6e562ccfdbad352b3ab039d5719111dc0e21a8c8ac7e1ae3d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.5,
+    "size": 698976,
+    "chars": 1782
+  },
+  "case-hash-join-oom-work-mem-spill": {
+    "hash": "639334c6526051b1b60f70d2984e2d37cad6d9ec9839d92a42091f0f0836ab3a",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.2,
+    "size": 601488,
+    "chars": 1543
+  },
+  "build-physical-join-execution-engine": {
+    "hash": "a7c54575878f253da2aca02b91f76d21404e7612e911995cfd4bdd5bf63e5ddf",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.5,
+    "size": 602784,
+    "chars": 1544
+  },
+  "acid-properties-under-the-hood": {
+    "hash": "550ca1003c7efbd50c499377cbb252694a1727bf65222caa2bbb1515bc96114f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 115.8,
+    "size": 695088,
+    "chars": 1697
+  },
+  "transaction-lifecycle-savepoints": {
+    "hash": "b0d4d09ad7e1e42ce99b13db0e5277114ad1c5d94b47f0263d31f662f6c6bf72",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.8,
+    "size": 604800,
+    "chars": 1543
+  },
+  "read-phenomena-dirty-nonrepeatable-phantom": {
+    "hash": "46b120e068453454be580de32665b51a2cd4c42b4a756fe10676946ced916e0d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.6,
+    "size": 609552,
+    "chars": 1543
+  },
+  "write-anomalies-lost-update-write-skew": {
+    "hash": "3177adb0f93a6886eec39e13e8d73678ec07cd69f1713726d6f0b6814583464c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.7,
+    "size": 622224,
+    "chars": 1569
+  },
+  "read-uncommitted-read-committed": {
+    "hash": "edfc5050809bafa5b41e4c12cad1fe498242c1e7001a1c7d625e11b59d2097f2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.6,
+    "size": 603504,
+    "chars": 1559
+  },
+  "repeatable-read-snapshot-isolation": {
+    "hash": "41733092b5f654ea4d6f405059c86d75c01366700827475bb517cdca4c5631ab",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.2,
+    "size": 607248,
+    "chars": 1560
+  },
+  "serializable-2pl-vs-ssi": {
+    "hash": "d761620efd02a04b4191aadc158a14272c3a0f718d5d83cb03e56c8cdecd4564",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626688,
+    "chars": 1568
+  },
+  "optimistic-vs-pessimistic-concurrency": {
+    "hash": "a121409d953a26c94514c56e675e408fb37721c3760efbefad3f7ca7b3e58dac",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.0,
+    "size": 707904,
+    "chars": 1800
+  },
+  "case-fintech-double-spend-race-condition": {
+    "hash": "18b2d3369a6f44573928f082b4aac2a94d7694a13bd2356201e897dc478513cd",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.6,
+    "size": 699696,
+    "chars": 1792
+  },
+  "build-transaction-anomaly-simulator": {
+    "hash": "ec75d01b3515e028b35d7abc8478abc0168a0ad7c9a75e866c9d2956ad9e75de",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.3,
+    "size": 709776,
+    "chars": 1796
+  },
+  "multi-version-concurrency-control-mvcc": {
+    "hash": "0012c133e0a57fd22ff3513cd89d21d3f9c951744567764bb6d6c15db9808f7c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 119.9,
+    "size": 719136,
+    "chars": 1794
+  },
+  "tuple-headers-xmin-xmax-visibility": {
+    "hash": "6ddabd64594282f26c76aa3f344cdbfa2a58bdfe78857812a25fdf292ab6a6e9",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.0,
+    "size": 618192,
+    "chars": 1549
+  },
+  "transaction-snapshots-visibility-rules": {
+    "hash": "88263fbda81d5860d0ecd21c504b0a173315ada81d2692b0a8b3f1b72842ea80",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.0,
+    "size": 611712,
+    "chars": 1545
+  },
+  "row-level-locks-for-update-skip-locked": {
+    "hash": "b5df22c48547df8f525510a2c8ef24433e070e4b9b3727dd7951febe63af6cfd",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.2,
+    "size": 613152,
+    "chars": 1558
+  },
+  "table-locks-intention-locks-ddl-hazards": {
+    "hash": "a277ccf76dad5e91f979fe6993c0103ed8a951dd4f468d1939d31301ba8a6319",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.5,
+    "size": 608832,
+    "chars": 1558
+  },
+  "gap-locks-next-key-locks-innodb": {
+    "hash": "e873128599de6f8ec77b277e1fbab5bacceb3f4c78cb14cf3fdf6e89cf183a58",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.5,
+    "size": 614880,
+    "chars": 1563
+  },
+  "deadlocks-wait-for-graphs-detection": {
+    "hash": "884583eb15717921c9a4eb2a442b2706161d59881ecac1c1ea9dd52c72398313",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.0,
+    "size": 611712,
+    "chars": 1550
+  },
+  "dead-tuples-bloat-autovacuum-txid-wraparound": {
+    "hash": "f1bb48dee335574b6b46cf78b8bdee47e921d694d0ee446062f6d77393feaa6d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626688,
+    "chars": 1575
+  },
+  "case-sentry-transaction-id-wraparound": {
+    "hash": "a2288299528fe9a913cb20e5c044031f6d15222a55b9c19be080a306dc2856a8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.4,
+    "size": 614304,
+    "chars": 1546
+  },
+  "build-mvcc-snapshot-storage-engine": {
+    "hash": "e3ec373fd9068446d9a7d77290cde950ad88a9ab88aaceba59b85794641c1290",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.3,
+    "size": 614016,
+    "chars": 1559
+  },
+  "slotted-page-layout-8kb-anatomy": {
+    "hash": "4df150fa7ccfc1b060c3fb6351623b257398f4b7d1d0978f79f573ba587b84aa",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626112,
+    "chars": 1582
+  },
+  "heap-files-hot-updates-fillfactor": {
+    "hash": "d9fac5e496d2e668cb7bc50d2d48ac5e6250e286fe6aa4dd571d7c1a061e20d7",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626688,
+    "chars": 1576
+  },
+  "buffer-pool-clock-sweep-lru-k": {
+    "hash": "73d58f9352f1b59a8e4a1df5bebb5ccb240b2059d853d34a86e524e44b51dcc2",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.6,
+    "size": 615888,
+    "chars": 1543
+  },
+  "write-ahead-logging-wal-lsn": {
+    "hash": "d8d4e154dce0f8eff138b5d72cd4f81caad785a1d5633bbe783d95107975938e",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 109.6,
+    "size": 657648,
+    "chars": 1663
+  },
+  "checkpoints-dirty-page-flushing": {
+    "hash": "4515fe81438853078b1d6bb559dcd243c2c228d8efc64dbbc7afb17b42df6368",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.6,
+    "size": 603648,
+    "chars": 1548
+  },
+  "aries-crash-recovery-analysis-redo-undo": {
+    "hash": "976631f66a410f92d1108b6d9c10fa8053de692fbf71bf73bdf4da2bf401d479",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.9,
+    "size": 623520,
+    "chars": 1564
+  },
+  "lsm-trees-memtable-sstable-compaction": {
+    "hash": "6453dc000f1e12a99ecfff98a69106f346caa69ca2ffeb82760212143db2ff57",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.2,
+    "size": 625392,
+    "chars": 1569
+  },
+  "btree-vs-lsm-read-write-space-amplification": {
+    "hash": "dbd99068b137614d3a51ad995225c48ec8edbfb32d476713fc90431e00f7034d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.9,
+    "size": 623664,
+    "chars": 1566
+  },
+  "case-uber-postgres-to-mysql-storage": {
+    "hash": "11b3409f47a6984382d788209a9eac6642414793f1db960f84e1aab7f6f7929f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.5,
+    "size": 615168,
+    "chars": 1560
+  },
+  "build-slotted-page-wal-engine": {
+    "hash": "5e26c8f3398e00e1b0530131d51a00c5ec1ff1bf27343c37ab1a8188da19d598",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.5,
+    "size": 615168,
+    "chars": 1566
+  },
+  "columnar-storage-layout-parquet": {
+    "hash": "375e279d6717758d90706438972782b13077bac1ba6c80b561dc5868a2aa8f85",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 105.1,
+    "size": 630576,
+    "chars": 1570
+  },
+  "columnar-compression-rle-dictionary-delta": {
+    "hash": "e53497268e9d2cc6e1807ac7f8b16cc11ee34ac041dc7168a0440a055b4cff72",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.3,
+    "size": 613584,
+    "chars": 1557
+  },
+  "late-materialization-simd-vectorization": {
+    "hash": "fa5407eea4bfec865aa391047c2377ad3a6b7a2c2e26c5481c9d6498a0a60372",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 118.9,
+    "size": 713664,
+    "chars": 1796
+  },
+  "zone-maps-min-max-pruning-bloom": {
+    "hash": "8f46660c13100c3561a7854265207b735ef468d55bba7e895243cb357c688108",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.6,
+    "size": 615600,
+    "chars": 1559
+  },
+  "embedded-olap-duckdb-architecture": {
+    "hash": "cf71176f4c0ce72863bcfd49ff9a0496fc7cbc97417114898786f5430ff23d75",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.2,
+    "size": 613296,
+    "chars": 1575
+  },
+  "realtime-olap-clickhouse-mergetree": {
+    "hash": "3584c3b640d8d4a63aa1cb7e776969e8ec6c9d1ec7898a2fa4d5d400466604a7",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.9,
+    "size": 623664,
+    "chars": 1575
+  },
+  "cloud-warehouses-snowflake-bigquery": {
+    "hash": "4ceffb4a4a5e7ba4620a5362161183d0710297811fe96633266e9a36b9deee56",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.9,
+    "size": 617184,
+    "chars": 1556
+  },
+  "open-table-formats-iceberg-delta": {
+    "hash": "01c72b1a77a034af8acbc35d48c30ca76a0276ef810c91b06bcaeebffc22c3b8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.0,
+    "size": 612144,
+    "chars": 1551
+  },
+  "case-cloudflare-clickhouse-log-analytics": {
+    "hash": "2a56912cb6877d322e80d2d9b9ee43bd3feae7f4068d31c70d24930aa7040195",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.6,
+    "size": 621648,
+    "chars": 1582
+  },
+  "build-columnar-compression-query-engine": {
+    "hash": "bd5f8a78f215c7c5d2bad8f0cc9bc384631cf194b9962eb066ebbb5fdf7582e3",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.2,
+    "size": 607104,
+    "chars": 1552
+  },
+  "single-leader-replication-sync-async": {
+    "hash": "5eb1fd22804d136abec682e1227cad14cd566a449a65b616c65034006b983968",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.0,
+    "size": 618192,
+    "chars": 1559
+  },
+  "read-replicas-consistency-models": {
+    "hash": "e364006173845237cda9b1fbdbf7aacf1cfd4dd2f4aded965b8c148d5a2c0c7d",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.7,
+    "size": 616176,
+    "chars": 1574
+  },
+  "failover-split-brain-fencing-tokens": {
+    "hash": "fe812946d508858b203f87afefe3c739ab77e21f9a6f3062d3dc828e1110e988",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.4,
+    "size": 608688,
+    "chars": 1586
+  },
+  "declarative-table-partitioning": {
+    "hash": "2e68be59b16dcc36fa91abfd4756a9331715c63d533a3ed1fecb551f34026431",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 101.2,
+    "size": 607248,
+    "chars": 1565
+  },
+  "horizontal-sharding-routing-keys": {
+    "hash": "b44b00f298f440d6caa7271b49ff48b3751c71a2096a66db268480bf08135c26",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.3,
+    "size": 613872,
+    "chars": 1563
+  },
+  "distributed-transactions-2pc-saga": {
+    "hash": "af12f28d5fded7ecfdf0cf753939856b0a66d01f8c04be88e6118749fb5e9dd8",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 110.4,
+    "size": 662112,
+    "chars": 1708
+  },
+  "distributed-sql-spanner-cockroachdb": {
+    "hash": "7f98b34f90693f556fccda777e13cc99ce267538a0796d5d3c09164196a2bf93",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.8,
+    "size": 628848,
+    "chars": 1583
+  },
+  "connection-pooling-pgbouncer-proxies": {
+    "hash": "0744706d27ac742bf0853328feea32c1174b9d63e832545ecb91a9cb1582ef8c",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.2,
+    "size": 619344,
+    "chars": 1579
+  },
+  "case-figma-postgres-horizontal-sharding": {
+    "hash": "4536804d99a38be2cf2e774bda685c1fb9365ca4997d6f0cbdaad7bd879de03f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.0,
+    "size": 600192,
+    "chars": 1550
+  },
+  "build-sharded-query-router": {
+    "hash": "9da35577bb743c5c4199282fb6d22455da203f84c175ff2d10be8f4969e60ff4",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.3,
+    "size": 601776,
+    "chars": 1552
+  },
+  "keyset-cursor-pagination-vs-offset": {
+    "hash": "ff26eb37dc5a087ac73420348fa51de3af5113aaf7ee27f7ac9384e4a8c42c61",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 122.6,
+    "size": 735840,
+    "chars": 1727
+  },
+  "solving-n-plus-one-orm-queries": {
+    "hash": "7f09acd5859ea6d5148c01d8d09e1c1c1dd6df744535e0fe2f2dca58e3626eac",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.4,
+    "size": 626112,
+    "chars": 1551
+  },
+  "full-text-search-trigrams-inverted-index": {
+    "hash": "7e17520d8bad987f3337875510065863b4bef6cc61c6cdf18252338583c67063",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 107.9,
+    "size": 647136,
+    "chars": 1598
+  },
+  "queue-processing-skip-locked-patterns": {
+    "hash": "a19337c1606f38e809ff4657c94abb3ccc85ad90719eabb0e0355e21df2261a5",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 116.9,
+    "size": 701568,
+    "chars": 1797
+  },
+  "bulk-ingestion-batching-unlogged-tables": {
+    "hash": "ccc2a7031952d62bb8a7c52e5ec4e35be52b1c547438b590c5a4e769f94aa3b7",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 103.2,
+    "size": 619488,
+    "chars": 1553
+  },
+  "pg-stat-statements-slow-query-triage": {
+    "hash": "e318ff4337501ad119921504c64a4ff18fb8e79397a631c1a442804a7f97929f",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.2,
+    "size": 625104,
+    "chars": 1561
+  },
+  "lock-contention-zero-downtime-ddl": {
+    "hash": "c911f76eebed61353b706fc1d59c0c45218b206a5c395e25bf4b362178f1f787",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 102.4,
+    "size": 614592,
+    "chars": 1553
+  },
+  "backup-pitr-wal-archiving-drills": {
+    "hash": "5a0af4098fdede0bd72efbe9e77886e18bcef840c3faacfab8178c9adff76f00",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 120.3,
+    "size": 722016,
+    "chars": 1787
+  },
+  "case-gitlab-database-incident-postmortem": {
+    "hash": "7e87263d196433ac1e136ea4d58d1ec39456c7fd75d32f373efa08574188b509",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 100.9,
+    "size": 605520,
+    "chars": 1549
+  },
+  "build-production-sql-tuning-clinic": {
+    "hash": "fe6c1c21536a2cc7593f3464b0c3198508150b07175d70d61134193dcff832d1",
+    "voice": "en-US-AvaMultilingualNeural",
+    "duration": 104.9,
+    "size": 629280,
+    "chars": 1573
+  }
+}

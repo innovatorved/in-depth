@@ -1,0 +1,1986 @@
+/* ═══════════════════════════════════════════════════════════════
+   SQL & Database Architecture in Depth — Simulators, Complexity Badges & Callouts CSS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Complexity Badges */
+.badge-o1,
+.badge-ologn,
+.badge-on,
+.badge-onlogn,
+.badge-on2,
+.badge-oexp {
+  display: inline-block;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge-o1 {
+  background: var(--success-muted);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.badge-ologn {
+  background: var(--accent-muted);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.badge-on {
+  background: var(--accent-muted);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.badge-onlogn {
+  background: var(--warning-muted);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.badge-on2 {
+  background: var(--warning-muted);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.badge-oexp {
+  background: var(--error-muted);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+/* Complexity Matrix Table */
+.complexity-matrix {
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-subtle, #26262a);
+  border-radius: 10px;
+  overflow-x: auto;
+  background: var(--bg-secondary, #121215);
+}
+
+.complexity-matrix table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 13px;
+}
+
+.complexity-matrix th {
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted, #9ca3af);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle, #26262a);
+}
+
+.complexity-matrix td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle, #26262a);
+  vertical-align: middle;
+}
+
+.complexity-matrix tr:last-child td {
+  border-bottom: none;
+}
+
+/* Invariant & Hardware Reality Callout Boxes (1px Full Border) */
+.invariant-box,
+.hardware-box {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.invariant-box {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+}
+
+.hardware-box {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.invariant-box h4,
+.hardware-box h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.invariant-box h4 {
+  color: #818cf8;
+}
+
+.hardware-box h4 {
+  color: #34d399;
+}
+
+/* Interactive Visual Simulators */
+.simulator-mount {
+  margin: 1.75rem 0;
+}
+
+.dsa-sim {
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 12px;
+  background: var(--bg-secondary, #111114);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.dsa-sim__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.dsa-sim__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg-primary, #f4f4f5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dsa-sim__subtitle {
+  font-size: 13px;
+  color: var(--fg-muted, #a1a1aa);
+  margin: 0 0 1rem 0;
+  line-height: 1.5;
+}
+
+.dsa-sim__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.dsa-sim__stage {
+  background: var(--bg-primary, #09090b);
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+
+.dsa-sim__array {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 90px;
+  padding: 8px 4px;
+}
+
+.dsa-sim__cell {
+  min-width: 42px;
+  padding: 8px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle, #2e2e34);
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.dsa-sim__cell.is-active {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--fg);
+  transform: translateY(-3px);
+}
+
+.dsa-sim__cell.is-match,
+.dsa-sim__cell.is-hit {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+
+.dsa-sim__cell.is-warn,
+.dsa-sim__cell.is-miss {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.dsa-sim__cell.is-pivot {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.dsa-sim__cell-idx {
+  display: block;
+  font-size: 11px;
+  color: var(--fg-faint, #71717a);
+  margin-bottom: 2px;
+}
+
+.dsa-sim__cell-val {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dsa-sim__cell-tag {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+  color: #818cf8;
+}
+
+.dsa-sim__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dsa-sim__metric {
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 6px;
+}
+
+.dsa-sim__metric-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-faint, #71717a);
+}
+
+.dsa-sim__metric-value {
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-primary, #f4f4f5);
+  margin-top: 2px;
+}
+
+.dsa-sim__log {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: #070709;
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: #a1a1aa;
+  max-height: 125px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.dsa-sim__custom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(99, 102, 241, 0.05);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.dsa-sim__custom-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a5b4fc;
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+}
+
+.dsa-sim__custom-input {
+  flex: 1 1 220px;
+  min-width: 160px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  color: var(--fg-primary, #f4f4f5);
+  background: var(--bg-primary, #09090b);
+  border: 1px solid var(--border-subtle, #3f3f46);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dsa-sim__custom-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-muted);
+}
+
+.dsa-sim__scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem 0;
+  padding: 0 0.25rem;
+}
+
+.dsa-sim__scrubber {
+  flex: 1;
+  height: 28px;
+  accent-color: var(--accent, #18181B);
+  cursor: pointer;
+}
+
+.dsa-sim__audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: var(--font-mono, monospace);
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle, #3f3f46);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg-muted, #a1a1aa);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dsa-sim__audio-btn.is-on {
+  background: var(--success-muted);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+.dsa-sim__audio-btn:hover {
+  border-color: var(--accent);
+  color: var(--fg-primary, #f4f4f5);
+}
+
+.dsa-sim__visual-canvas {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 8px 10px;
+}
+
+.dsa-sim__visual-canvas svg {
+  width: 100%;
+  display: block;
+  font-family: var(--font-mono, monospace);
+}
+
+.dsa-sim__log {
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dsa-sim__log.is-speaking {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2);
+  color: #e4e4e7;
+}
+
+.dsa-sim__voice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  margin-right: 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SQL In Depth — Clause-by-Clause Table-Level Visualizer & WASM SQL Runner
+   ═══════════════════════════════════════════════════════════════ */
+
+.sql-tviz {
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.sql-tviz__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.sql-tviz__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg-primary, #f4f4f5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-tviz__badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Clause Pipeline Stepper */
+.sql-clause-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.sql-clause-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted, #a1a1aa);
+  background: var(--bg-primary, #09090b);
+  border: 1px solid var(--border-subtle, #2e2e34);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sql-clause-step:hover {
+  border-color: var(--accent);
+  color: var(--fg-primary, #f4f4f5);
+}
+
+.sql-clause-step.is-active {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--fg);
+  box-shadow: 0 0 0 2px var(--accent-muted);
+}
+
+.sql-clause-step.is-done {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.sql-clause-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sql-clause-arrow {
+  color: var(--fg-faint, #52525b);
+  font-size: 11px;
+  user-select: none;
+}
+
+/* Relational Table Grids */
+.sql-table-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sql-table-card {
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 8px;
+  background: var(--bg-primary, #09090b);
+  overflow: hidden;
+}
+
+.sql-table-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-primary, #f4f4f5);
+}
+
+.sql-table-card__meta {
+  font-size: 11px;
+  color: var(--fg-muted, #a1a1aa);
+  font-weight: 400;
+}
+
+.sql-table-scroll {
+  overflow-x: auto;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.sql-rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.sql-rel-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #141418;
+  color: #d4d4d8;
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle, #2e2e34);
+  white-space: nowrap;
+}
+
+.sql-rel-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--fg-primary, #e4e4e7);
+  white-space: nowrap;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.sql-rel-table tr.row-matched td {
+  background: rgba(16, 185, 129, 0.14);
+  color: #d1fae5;
+}
+
+.sql-rel-table tr.row-filtered td {
+  opacity: 0.35;
+  text-decoration: line-through;
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.sql-rel-table tr.row-window-frame td {
+  background: rgba(99, 102, 241, 0.16);
+  border-top: 1px dashed rgba(99, 102, 241, 0.5);
+  border-bottom: 1px dashed rgba(99, 102, 241, 0.5);
+}
+
+.sql-rel-table tr.row-current td {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+  font-weight: 600;
+}
+
+.sql-rel-table tr.group-bucket-0 td { border-left: 3px solid #6366f1; }
+.sql-rel-table tr.group-bucket-1 td { border-left: 3px solid #10b981; }
+.sql-rel-table tr.group-bucket-2 td { border-left: 3px solid #f59e0b; }
+.sql-rel-table tr.group-bucket-3 td { border-left: 3px solid #ec4899; }
+.sql-rel-table tr.group-bucket-4 td { border-left: 3px solid #06b6d4; }
+
+.sql-null-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-style: italic;
+}
+
+.sql-pk-badge,
+.sql-fk-badge,
+.sql-idx-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.sql-pk-badge {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.sql-fk-badge {
+  background: var(--accent-muted, rgba(244, 244, 245, 0.12));
+  color: var(--fg, #e4e4e7);
+  border: 1px solid var(--accent-border, rgba(244, 244, 245, 0.28));
+}
+
+.sql-idx-badge {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* EXPLAIN QUERY PLAN Visual Tree */
+.sql-explain-tree {
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.sql-explain-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  color: #e4e4e7;
+}
+
+.sql-explain-op {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sql-explain-op--seek {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.sql-explain-op--scan {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.sql-explain-op--temp {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* In-Lesson Interactive SQL Code Runner Widget */
+.sql-inline-workbench {
+  margin: 1rem 0 1.5rem 0;
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 10px;
+  background: var(--bg-secondary, #111114);
+  overflow: hidden;
+}
+
+.sql-inline-workbench__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+}
+
+.sql-inline-workbench__editor {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  background: #09090b;
+  color: #e4e4e7;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+.sql-inline-workbench__output,
+.sql-inline-output-slot {
+  padding: 10px 12px;
+}
+
+.invariant-box__title {
+  margin: 0 0 0.5rem 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.sql-tviz {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.studio-results .sql-tviz,
+.sql-vscode-workbench .sql-tviz,
+.sql-inline-output-wrap .sql-tviz,
+.sql-guided-visualizer-mount .sql-tviz,
+.sql-studio-modal-host .sql-tviz {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sql-tviz__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+}
+
+.sql-tviz__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg-primary, #f4f4f5);
+}
+
+.sql-tviz__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.16);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.sql-tviz__stage {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sql-clause-pipeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+}
+
+.sql-rel-table-card {
+  border: 1px solid var(--border-subtle, #27272a);
+  border-radius: 8px;
+  background: var(--bg-primary, #09090b);
+  overflow: hidden;
+}
+
+.sql-rel-table-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle, #27272a);
+  font-size: 12px;
+}
+
+.sql-rel-table-scroll {
+  overflow-x: auto;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.sql-rel-table tr.is-matched td {
+  background: rgba(16, 185, 129, 0.14);
+  color: #d1fae5;
+}
+
+.sql-rel-table tr.is-filtered td {
+  opacity: 0.38;
+  text-decoration: line-through;
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.sql-rel-table tr.is-window-frame td {
+  background: rgba(99, 102, 241, 0.16);
+}
+
+.sql-null-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  font-style: italic;
+}
+
+.col-badge--pk {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: 5px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.sql-explain-node__badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+}
+
+.sql-explain-node__badge.is-index {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.sql-explain-node__badge.is-scan {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+/* 9-Stage Table Visualizer & DML Diff Enhancements */
+.sql-viz-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sql-engine-switch {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.sql-engine-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-mono, monospace);
+  background: transparent;
+  color: var(--fg-muted);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sql-engine-btn:hover {
+  color: var(--fg);
+}
+
+.sql-engine-btn.is-active {
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.sql-engine-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.sql-engine-dot.is-ready {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+.sql-viz-reset-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.sql-viz-reset-btn:hover {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error);
+}
+
+.sql-subtables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.sql-subtable-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sql-subtable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.sql-subtable-name {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.sql-subtable-meta {
+  font-size: 11px;
+  color: var(--text-muted, #a1a1aa);
+}
+
+/* DML Row States & Cell Diffs */
+.sql-step-table tr.is-inserted td {
+  background: rgba(16, 185, 129, 0.14);
+  color: #d1fae5;
+}
+
+.sql-step-table tr.is-updated td {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.sql-step-table tr.is-deleted td {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.sql-row-badge.is-inserted {
+  background: rgba(16, 185, 129, 0.22);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.sql-row-badge.is-updated {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.sql-row-badge.is-deleted {
+  background: rgba(239, 68, 68, 0.22);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  text-decoration: none;
+}
+
+.sql-cell-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono, monospace);
+}
+
+.sql-cell-diff del {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.16);
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-decoration: line-through;
+}
+
+.sql-cell-diff ins {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+  padding: 1px 5px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sql-cell-diff-arrow {
+  color: var(--text-muted, #a1a1aa);
+  font-size: 11px;
+}
+
+.sql-explain-box.is-focused {
+  outline: 2px solid rgba(99, 102, 241, 0.7);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Interactive SQL Code Block Runner, Editable Query Box & Output Table
+   ═══════════════════════════════════════════════════════════════════ */
+
+.sql-executable-block {
+  margin: 12px 0 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.code-block .sql-executable-block {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sql-executable-block > pre {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Action Toolbar below every SQL snippet */
+.sql-exec-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.sql-executable-block > .sql-exec-toolbar:last-child,
+.sql-exec-toolbar:has(+ .sql-inline-editor-wrap[hidden] + .sql-inline-output-wrap:empty) {
+  border-bottom: 0;
+}
+
+.sql-exec-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sql-exec-ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-muted);
+  background: transparent;
+  border: 0;
+}
+
+.sql-exec-status-hint {
+  font-size: 12px;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.sql-exec-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sql-exec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.75);
+  color: #e2e8f0;
+  line-height: 1.2;
+}
+
+.sql-exec-btn:hover {
+  background: rgba(51, 65, 85, 0.9);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.sql-exec-btn.is-primary {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.sql-exec-btn.is-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sql-exec-btn.is-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.sql-exec-btn.is-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--fg-muted);
+  color: var(--fg);
+}
+
+.sql-exec-btn.is-studio {
+  background: var(--accent-muted);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.sql-exec-btn.is-studio:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sql-exec-btn.is-verify {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.sql-exec-btn.is-verify:hover {
+  background: rgba(16, 185, 129, 0.26);
+  color: #6ee7b7;
+}
+
+/* Editable SQL Query Editor Drawer */
+.sql-inline-editor-wrap {
+  padding: 12px 14px;
+  background: #070a12;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.sql-inline-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.sql-inline-editor-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  color: #f4f4f5;
+}
+
+.sql-inline-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background: #121213;
+  color: #f4f4f5;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.sql-inline-textarea:focus {
+  border-color: #a1a1aa;
+  box-shadow: 0 0 0 3px rgba(244, 244, 245, 0.12), inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.sql-inline-editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+/* Dedicated Query Output & Step-by-Step Visualizer Section */
+.sql-inline-output-wrap {
+  padding: 0;
+  background: #090d16;
+}
+
+.sql-output-section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(16, 185, 129, 0.08);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.22);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #34d399;
+}
+
+.sql-viz-loading {
+  padding: 16px 18px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--fg-muted);
+  background: var(--bg-alt);
+}
+
+.sql-viz-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.sql-viz-panel.is-error {
+  border-top: 2px solid var(--error-border);
+  background: var(--surface);
+}
+
+.sql-viz-error-msg {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  color: var(--error);
+  white-space: pre-wrap;
+  background: var(--error-bg);
+}
+
+.sql-viz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sql-viz-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sql-viz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sql-viz-badge.is-ok {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.sql-viz-badge.is-error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.sql-viz-dataset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--fg-muted);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+
+/* 9-Stage Clause Execution Stepper Bar */
+.sql-pipeline-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.sql-pipeline-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-faint);
+  margin-right: 4px;
+}
+
+.sql-pipeline-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sql-pipeline-step:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+  background: var(--surface-hover);
+}
+
+.sql-pipeline-step.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: none;
+}
+
+.sql-pipeline-clause {
+  font-weight: 600;
+}
+
+.sql-pipeline-count {
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-alt);
+  color: var(--fg-muted);
+}
+
+.sql-pipeline-step.is-active .sql-pipeline-count {
+  background: rgba(127, 127, 127, 0.22);
+  color: inherit;
+}
+
+.sql-pipeline-arrow {
+  color: var(--fg-faint);
+  font-size: 12px;
+  user-select: none;
+}
+
+/* Active Step Explanation Banner */
+.sql-step-explainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--fg-prose);
+}
+
+.sql-step-explainer-text strong {
+  color: var(--ember);
+  font-family: var(--font-mono, monospace);
+  margin-right: 4px;
+}
+
+.sql-step-code-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Output Result Table & Columns */
+.sql-step-table-container {
+  padding: 0;
+  background: var(--surface);
+}
+
+.sql-step-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.sql-step-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12px;
+  text-align: left;
+  color: var(--fg);
+}
+
+.sql-step-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  background: var(--bg-alt);
+  color: var(--fg-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.sql-step-table thead th.is-highlighted-col {
+  background: var(--ember-muted);
+  color: var(--ember);
+}
+
+.sql-th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sql-col-key-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sql-col-key-badge.is-pk {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.sql-col-key-badge.is-fk {
+  background: var(--info-muted);
+  color: var(--info);
+  border: 1px solid var(--info-border);
+}
+
+.sql-step-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.12s ease;
+}
+
+.sql-step-table tbody tr:nth-child(even) {
+  background: transparent;
+}
+
+.sql-step-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.sql-step-table td {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border-subtle);
+  white-space: nowrap;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sql-step-table td.is-highlighted-cell {
+  background: var(--ember-muted);
+}
+
+.sql-num-val {
+  color: var(--syn-fn);
+  font-variant-numeric: tabular-nums;
+}
+
+.sql-step-table tr.is-matched td {
+  background: color-mix(in srgb, var(--success) 5%, transparent);
+}
+
+.sql-step-table tr.is-filtered td {
+  background: var(--error-bg);
+  color: var(--fg-faint);
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.sql-step-table tr.is-null-padded td {
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.sql-row-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sql-row-badge.is-kept {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.sql-row-badge.is-pruned {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.sql-row-badge.is-null-padded {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.sql-row-badge.is-cte-anchor {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.sql-row-badge.is-cte-recursive {
+  background: var(--ember-muted);
+  color: var(--ember);
+}
+
+.sql-empty-row-cell,
+.sql-viz-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--fg-muted);
+  font-style: italic;
+}
+
+/* EXPLAIN QUERY PLAN Tree Footer */
+.sql-explain-box {
+  padding: 10px 14px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+}
+
+.sql-explain-title {
+  font-weight: 600;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sql-explain-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sql-explain-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg-prose);
+}
+
+.sql-explain-node.is-index {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.sql-explain-node.is-scan {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+}
+
+.sql-explain-node-id {
+  color: var(--fg-faint);
+  font-weight: 600;
+}
+
+/* Light theme overrides for SQL Runner & Output Table */
+[data-theme="light"] .sql-executable-block {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .sql-exec-toolbar {
+  background: var(--bg-alt);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .sql-exec-ds-tag {
+  background: var(--accent-muted);
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+[data-theme="light"] .sql-exec-btn.is-secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+[data-theme="light"] .sql-inline-editor-wrap {
+  background: var(--bg);
+  border-bottom-color: var(--border);
+}
+
+[data-theme="light"] .sql-inline-textarea {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .sql-inline-output-wrap {
+  background: #ffffff;
+}
+
+/* Additional SQL Table Output, Badges, Responsive Studio Layout & Light Theme Support */
+.sql-Output-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--fg);
+}
+
+.sql-Output-table th {
+  padding: 7px 10px;
+  background: var(--surface-hover);
+  color: var(--fg);
+  font-weight: 700;
+  text-align: left;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sql-Output-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.sql-null-pill {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--warning-muted);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.col-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  background: rgba(99, 102, 241, 0.16);
+  color: var(--info);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.col-badge--pk {
+  background: var(--warning-muted);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.col-badge--fk {
+  background: var(--info-muted);
+  color: var(--info);
+  border-color: var(--info-border);
+}
+
+@media (max-width: 960px) {
+  .wb-sql-studio-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+[data-theme="light"] .sql-step-count {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+[data-theme="light"] .sql-subtable-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .sql-subtable-header {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-bottom-color: #cbd5e1;
+}
+
+/* Light theme overrides for Interactive Simulators, Callout Boxes & SQL Visualizers (F13) */
+[data-theme="light"] .complexity-matrix {
+  background: var(--surface, #ffffff);
+  border-color: var(--border, #e2e8f0);
+}
+
+[data-theme="light"] .complexity-matrix th {
+  background: var(--bg-alt, #f8fafc);
+  color: var(--fg-muted, #475569);
+  border-bottom-color: var(--border, #e2e8f0);
+}
+
+[data-theme="light"] .complexity-matrix td {
+  border-bottom-color: var(--border, #e2e8f0);
+  color: var(--fg, #0f172a);
+}
+
+[data-theme="light"] .invariant-box {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--fg, #0f172a);
+}
+
+[data-theme="light"] .invariant-box h4 {
+  color: var(--info);
+}
+
+[data-theme="light"] .hardware-box {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--fg, #0f172a);
+}
+
+[data-theme="light"] .hardware-box h4 {
+  color: #047857;
+}
+
+[data-theme="light"] .dsa-sim {
+  background: var(--surface, #ffffff);
+  border-color: var(--border, #cbd5e1);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .dsa-sim__title,
+[data-theme="light"] .dsa-sim__metric-value {
+  color: var(--fg, #0f172a);
+}
+
+[data-theme="light"] .dsa-sim__subtitle,
+[data-theme="light"] .dsa-sim__metric-label,
+[data-theme="light"] .dsa-sim__cell-idx {
+  color: var(--fg-muted, #475569);
+}
+
+[data-theme="light"] .dsa-sim__controls,
+[data-theme="light"] .dsa-sim__metric {
+  background: var(--bg-alt, #f8fafc);
+  border-color: var(--border, #cbd5e1);
+}
+
+[data-theme="light"] .dsa-sim__stage {
+  background: var(--bg, #f8fafc);
+  border-color: var(--border, #cbd5e1);
+  color: var(--fg, #0f172a);
+}
+
+[data-theme="light"] .dsa-sim__cell {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+[data-theme="light"] .dsa-sim__cell.is-active {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+[data-theme="light"] .dsa-sim__cell-tag {
+  color: var(--accent, #18181B);
+}
+
+[data-theme="light"] .dsa-sim__cell.is-match,
+[data-theme="light"] .dsa-sim__cell.is-hit {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+[data-theme="light"] .dsa-sim__cell.is-warn,
+[data-theme="light"] .dsa-sim__cell.is-miss {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+[data-theme="light"] .dsa-sim__cell.is-pivot {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+[data-theme="light"] .dsa-sim__log {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+[data-theme="light"] .dsa-sim__custom-bar {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+[data-theme="light"] .dsa-sim__custom-label {
+  color: #3730a3;
+}
+
+[data-theme="light"] .dsa-sim__custom-input {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .dsa-sim__visual-canvas {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .sql-inline-workbench__editor,
+[data-theme="light"] .sql-tviz {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
