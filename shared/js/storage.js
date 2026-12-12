@@ -151,7 +151,7 @@
     };
     var ok = setJSON(GLOBAL_KEYS.LAST_ACTIVE, payload);
     if (ok) {
-      emitProgressChanged({ lastActiveOnly: true });
+      emitProgressChanged({ lastActiveOnly: true, priority: 'passive' });
     }
     return ok;
   }

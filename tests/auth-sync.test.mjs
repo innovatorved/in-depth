@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  HINT_COOKIE_NAME,
   OAUTH_TX_COOKIE_NAME,
   SESSION_COOKIE_NAME,
   computeCodeChallenge,
@@ -274,6 +275,7 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
   const env = createTestEnv();
   const fakeTurso = createFakeTurso();
   const originalFetch = globalThis.fetch;
+  let tursoPipelineCalls = 0;
 
   globalThis.fetch = async (url, init = {}) => {
     const sUrl = String(url);
@@ -298,18 +300,22 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
       );
     }
     if (sUrl === 'https://indepth-test.turso.io/v2/pipeline') {
+      tursoPipelineCalls += 1;
       return fakeTurso.handlePipeline(init.body);
     }
     throw new Error(`Unexpected fetch URL: ${sUrl}`);
   };
 
   try {
-    // 1. /api/auth/me before login
+    // 1. /api/auth/me before login (also clears stale hint cookie)
     const unauthMe = await meGet({
-      request: new Request('https://in-depth.vedgupta.in/api/auth/me'),
+      request: new Request('https://in-depth.vedgupta.in/api/auth/me', {
+        headers: { Cookie: `${HINT_COOKIE_NAME}=1` }
+      }),
       env
     });
     assert.equal(unauthMe.status, 200);
+    assert.equal(extractCookieValue(unauthMe.headers.getSetCookie(), HINT_COOKIE_NAME), '');
     assert.deepEqual(await unauthMe.json(), {
       authenticated: false,
       configured: true,
@@ -345,7 +351,9 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
     assert.equal(callbackRes.headers.get('location'), '/sql/?auth=signed_in');
 
     const sessionCookieVal = extractCookieValue(callbackRes.headers.getSetCookie(), SESSION_COOKIE_NAME);
+    const hintCookieVal = extractCookieValue(callbackRes.headers.getSetCookie(), HINT_COOKIE_NAME);
     assert.ok(sessionCookieVal);
+    assert.equal(hintCookieVal, '1');
     assert.equal(fakeTurso.users.get('ved-user-42')?.approved, 1);
 
     const sessionCookieHeader = `${SESSION_COOKIE_NAME}=${encodeURIComponent(sessionCookieVal)}`;
@@ -413,7 +421,8 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
     assert.deepEqual(post2Json.courses.sql.completed, ['mvcc-internals', 'btree-pages']);
     assert.equal(post2Json.courses.sql.xp, 100);
 
-    // Replace mode allows explicit uncheck/removal
+    // Replace mode allows explicit uncheck/removal in 1 single Turso pipeline call (no SELECTs)
+    const callsBeforeReplace = tursoPipelineCalls;
     const post3 = await progressPost({
       request: new Request('https://in-depth.vedgupta.in/api/progress', {
         method: 'POST',
@@ -432,8 +441,10 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
     });
     const post3Json = await post3.json();
     assert.deepEqual(post3Json.courses.sql.completed, ['btree-pages']);
+    assert.equal(tursoPipelineCalls - callsBeforeReplace, 1);
 
-    // GET returns persisted state
+    // GET returns persisted state in 1 single Turso pipeline call
+    const callsBeforeGet = tursoPipelineCalls;
     const getProg = await progressGet({
       request: new Request('https://in-depth.vedgupta.in/api/progress', {
         headers: { Cookie: sessionCookieHeader }
@@ -441,12 +452,13 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
       env
     });
     assert.equal(getProg.status, 200);
+    assert.equal(tursoPipelineCalls - callsBeforeGet, 1);
     const getProgJson = await getProg.json();
     assert.deepEqual(getProgJson.courses.sql.completed, ['btree-pages']);
     assert.equal(getProgJson.lastActive.slug, 'mvcc-internals');
     assert.equal(getProgJson.extras['indepth:sql:solved-challenges'], '["ch1"]');
 
-    // 7. Logout clears cookie
+    // 7. Logout clears both session and hint cookies
     const logoutRes = await logoutPost({
       request: new Request('https://in-depth.vedgupta.in/api/auth/logout', {
         method: 'POST',
@@ -456,6 +468,7 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
     });
     assert.equal(logoutRes.status, 200);
     assert.equal(extractCookieValue(logoutRes.headers.getSetCookie(), SESSION_COOKIE_NAME), '');
+    assert.equal(extractCookieValue(logoutRes.headers.getSetCookie(), HINT_COOKIE_NAME), '');
 
     const logoutGetRes = await logoutGet({
       request: new Request('https://in-depth.vedgupta.in/api/auth/logout?returnTo=%2Fdsa%2F', {
@@ -465,6 +478,7 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
     });
     assert.equal(logoutGetRes.status, 302);
     assert.equal(logoutGetRes.headers.get('location'), '/dsa/');
+    assert.equal(extractCookieValue(logoutGetRes.headers.getSetCookie(), HINT_COOKIE_NAME), '');
 
     assert.ok(parseCookies(new Request('https://x.test', { headers: { Cookie: 'a=1; b=two' } })).b === 'two');
   } finally {

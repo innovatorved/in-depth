@@ -1,32 +1,41 @@
 /**
- * Optional VedGupta SSO (sso.vedgupta.in) + Turso Cloud Progress Sync
- * - Zero forced login: anonymous localStorage mode always works out of the box.
- * - Gracefully no-ops on pure static servers where /api/auth/me is unavailable.
+ * Optional VedGupta SSO (sso.vedgupta.in) + Automatic Silent Cloud Sync
+ * - Zero forced login: anonymous localStorage mode works out of the box.
+ * - Zero worker calls for guests: only hits /api/* when `indepth_has_session` cookie
+ *   is present or returning from OAuth login (`?auth=signed_in`).
+ * - Silent, automatic sync with session caching, payload deduplication, and
+ *   two-tier debouncing (5s active changes, 30s passive navigation/timer updates).
  */
 (function (root) {
   'use strict';
 
   var COURSES = ['system-design', 'dsa', 'sql', 'cmdline'];
-  var SYNC_DEBOUNCE_MS = 1500;
+  var ACTIVE_DEBOUNCE_MS = 5000;
+  var PASSIVE_DEBOUNCE_MS = 30000;
+  var PROFILE_TTL_MS = 30 * 60 * 1000;
+  var PULL_TTL_MS = 15 * 60 * 1000;
+
+  var HINT_COOKIE_NAME = 'indepth_has_session';
+  var PROFILE_CACHE_KEY = 'indepth:auth-profile';
+  var LAST_PULL_KEY = 'indepth:last-cloud-pull';
+  var LAST_HASH_KEY = 'indepth:last-sync-hash';
+
   var CODELAB_PREFIXES = COURSES.map(function (c) {
     return 'indepth:' + c + ':codelab:';
   });
 
   var authState = {
     loaded: false,
-    available: false,
-    configured: false,
-    dbConfigured: false,
     authenticated: false,
+    dbConfigured: false,
     user: null,
-    syncStatus: 'idle', // idle | syncing | synced | error | local
-    lastSyncedAt: null,
     menuOpen: false
   };
 
   var dirtyCourses = new Set();
   var dirtyMeta = false;
   var pendingMode = 'replace';
+  var pendingPriority = 'passive';
   var debounceTimer = null;
   var inFlightSync = null;
   var toastTimer = null;
@@ -59,6 +68,30 @@
     }
   }
 
+  function safeSessionGet(key) {
+    try {
+      return root.sessionStorage ? root.sessionStorage.getItem(key) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeSessionSet(key, val) {
+    try {
+      if (!root.sessionStorage) return false;
+      root.sessionStorage.setItem(key, String(val));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function safeSessionRemove(key) {
+    try {
+      if (root.sessionStorage) root.sessionStorage.removeItem(key);
+    } catch (_) {}
+  }
+
   function safeParseJson(raw) {
     if (!raw || typeof raw !== 'string') return null;
     try {
@@ -68,8 +101,29 @@
     }
   }
 
-  function hashSub(sub) {
-    var str = String(sub || '');
+  function hasHintCookie() {
+    if (typeof document === 'undefined' || !document.cookie) return false;
+    return document.cookie.split(';').some(function (part) {
+      var idx = part.indexOf('=');
+      if (idx <= 0) return false;
+      return part.slice(0, idx).trim() === HINT_COOKIE_NAME && part.slice(idx + 1).trim() === '1';
+    });
+  }
+
+  function clearClientHintCookie() {
+    if (typeof document === 'undefined') return;
+    try {
+      document.cookie = HINT_COOKIE_NAME + '=; Path=/; Max-Age=0; SameSite=Lax';
+    } catch (_) {}
+  }
+
+  function clearSessionCaches() {
+    safeSessionRemove(PROFILE_CACHE_KEY);
+    safeSessionRemove(LAST_PULL_KEY);
+    safeSessionRemove(LAST_HASH_KEY);
+  }
+
+  function fnv1aHash(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) {
       h ^= str.charCodeAt(i);
@@ -100,7 +154,7 @@
           el.hidden = true;
         }, 200);
       }
-    }, 2800);
+    }, 2600);
   }
 
   function getInitials(user) {
@@ -118,18 +172,6 @@
     if (trimmed.length <= 16) return trimmed;
     var first = trimmed.split(/\s+/)[0];
     return first.length <= 16 ? first : first.slice(0, 15) + '…';
-  }
-
-  function formatRelativeTime(isoOrTs) {
-    if (!isoOrTs) return '';
-    var ts = typeof isoOrTs === 'number' ? isoOrTs : Date.parse(isoOrTs);
-    if (!Number.isFinite(ts)) return '';
-    var sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (sec < 10) return 'just now';
-    if (sec < 60) return sec + 's ago';
-    if (sec < 3600) return Math.floor(sec / 60) + 'm ago';
-    if (sec < 86400) return Math.floor(sec / 3600) + 'h ago';
-    return Math.floor(sec / 86400) + 'd ago';
   }
 
   function pickLaterIso(a, b) {
@@ -349,6 +391,11 @@
     return { courses: courses, lastActive: lastActive, extras: extras };
   }
 
+  function computeFullSnapshotHash() {
+    var full = collectLocalSnapshot(COURSES);
+    return fnv1aHash(JSON.stringify(full));
+  }
+
   function applyCloudPayloadToLocal(payload, overwriteCourses) {
     if (!payload || typeof payload !== 'object') return;
     root.__INDEPTH_HYDRATING__ = true;
@@ -386,14 +433,18 @@
       root.__INDEPTH_HYDRATING__ = false;
     }
 
+    safeSessionSet(LAST_HASH_KEY, computeFullSnapshotHash());
     if (typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
       root.dispatchEvent(new root.CustomEvent('indepth:progress-hydrated', { detail: { payload: payload } }));
     }
   }
 
-  function updateSyncStatus(status, updatedAt) {
-    authState.syncStatus = status;
-    if (updatedAt) authState.lastSyncedAt = updatedAt;
+  function handleUnauthorized() {
+    authState.authenticated = false;
+    authState.user = null;
+    authState.menuOpen = false;
+    clearSessionCaches();
+    clearClientHintCookie();
     renderAllSlots();
   }
 
@@ -405,9 +456,12 @@
       } catch (_) {}
     }
 
-    var snap = collectLocalSnapshot(courseList);
-    updateSyncStatus('syncing');
+    var currentHash = computeFullSnapshotHash();
+    if (mode !== 'merge' && safeSessionGet(LAST_HASH_KEY) === currentHash) {
+      return null;
+    }
 
+    var snap = collectLocalSnapshot(courseList);
     var task = (async function () {
       try {
         var res = await fetch('/api/progress', {
@@ -422,21 +476,19 @@
           })
         });
         if (res.status === 401) {
-          authState.authenticated = false;
-          authState.user = null;
-          updateSyncStatus('idle');
+          handleUnauthorized();
           return null;
         }
-        if (!res.ok) {
-          updateSyncStatus('error');
-          return null;
-        }
+        if (!res.ok) return null;
         var data = await res.json();
-        applyCloudPayloadToLocal(data, mode === 'merge');
-        updateSyncStatus('synced', data.updatedAt || new Date().toISOString());
+        if (mode === 'merge') {
+          applyCloudPayloadToLocal(data, true);
+          safeSessionSet(LAST_PULL_KEY, String(Date.now()));
+        } else {
+          safeSessionSet(LAST_HASH_KEY, currentHash);
+        }
         return data;
       } catch (_) {
-        updateSyncStatus('error');
         return null;
       } finally {
         inFlightSync = null;
@@ -449,7 +501,6 @@
 
   async function pullAndHydrate() {
     if (!authState.authenticated || !authState.dbConfigured) return null;
-    updateSyncStatus('syncing');
     try {
       var res = await fetch('/api/progress', {
         method: 'GET',
@@ -457,21 +508,15 @@
         headers: { Accept: 'application/json' }
       });
       if (res.status === 401) {
-        authState.authenticated = false;
-        authState.user = null;
-        updateSyncStatus('idle');
+        handleUnauthorized();
         return null;
       }
-      if (!res.ok) {
-        updateSyncStatus('error');
-        return null;
-      }
+      if (!res.ok) return null;
       var data = await res.json();
       applyCloudPayloadToLocal(data, false);
-      updateSyncStatus('synced', data.updatedAt || new Date().toISOString());
+      safeSessionSet(LAST_PULL_KEY, String(Date.now()));
       return data;
     } catch (_) {
-      updateSyncStatus('error');
       return null;
     }
   }
@@ -479,6 +524,7 @@
   function scheduleSync() {
     if (!authState.authenticated || !authState.dbConfigured) return;
     if (debounceTimer) clearTimeout(debounceTimer);
+    var delay = pendingPriority === 'active' ? ACTIVE_DEBOUNCE_MS : PASSIVE_DEBOUNCE_MS;
     debounceTimer = setTimeout(function () {
       debounceTimer = null;
       var coursesToSync = Array.from(dirtyCourses);
@@ -486,8 +532,9 @@
       dirtyCourses.clear();
       dirtyMeta = false;
       pendingMode = 'replace';
+      pendingPriority = 'passive';
       pushProgress(modeToUse, coursesToSync);
-    }, SYNC_DEBOUNCE_MS);
+    }, delay);
   }
 
   function flushDirtyKeepalive() {
@@ -502,6 +549,13 @@
     dirtyCourses.clear();
     dirtyMeta = false;
     pendingMode = 'replace';
+    pendingPriority = 'passive';
+
+    var currentHash = computeFullSnapshotHash();
+    if (modeToUse !== 'merge' && safeSessionGet(LAST_HASH_KEY) === currentHash) {
+      return;
+    }
+
     var snap = collectLocalSnapshot(coursesToSync);
     try {
       fetch('/api/progress', {
@@ -516,72 +570,34 @@
         }),
         keepalive: true
       }).catch(function () {});
+      safeSessionSet(LAST_HASH_KEY, currentHash);
     } catch (_) {}
   }
 
   function signIn() {
-    if (!authState.loaded) return;
-    if (!authState.available || !authState.configured) {
-      showToast('Cloud sync is not configured yet — your progress is saved locally in this browser.');
-      return;
-    }
+    if (typeof root.location === 'undefined' || root.location.protocol === 'file:') return;
     var returnTo = (root.location.pathname || '/') + (root.location.search || '') + (root.location.hash || '');
     root.location.href = '/api/auth/login?returnTo=' + encodeURIComponent(returnTo);
   }
 
   async function signOut() {
     authState.menuOpen = false;
-    try {
-      await fetch('/api/auth/logout', {
-        method: 'POST',
-        credentials: 'same-origin'
-      });
-    } catch (_) {}
-    try {
-      if (authState.user && authState.user.sub && root.sessionStorage) {
-        root.sessionStorage.removeItem('indepth:synced:' + hashSub(authState.user.sub));
-      }
-    } catch (_) {}
-    authState.authenticated = false;
-    authState.user = null;
-    authState.syncStatus = 'idle';
-    authState.lastSyncedAt = null;
-    renderAllSlots();
-    showToast('Signed out — local progress stays saved in this browser');
-  }
-
-  async function syncNow() {
-    if (!authState.authenticated) {
-      signIn();
-      return;
-    }
-    if (!authState.dbConfigured) {
-      showToast('Cloud database is not configured yet — progress stays saved locally.');
-      return;
-    }
     if (debounceTimer) {
       clearTimeout(debounceTimer);
       debounceTimer = null;
     }
     dirtyCourses.clear();
     dirtyMeta = false;
-    var res = await pushProgress('merge', COURSES);
-    if (res) {
-      showToast('Progress synced to cloud');
-    } else {
-      showToast('Sync failed — progress remains saved locally');
-    }
-  }
 
-  function getSyncStatusLabel() {
-    if (!authState.dbConfigured) return 'Saved locally (DB unconfigured)';
-    if (authState.syncStatus === 'syncing') return 'Syncing…';
-    if (authState.syncStatus === 'error') return 'Sync issue (saved locally)';
-    if (authState.syncStatus === 'synced') {
-      var rel = formatRelativeTime(authState.lastSyncedAt);
-      return rel ? 'Synced ' + rel : 'Synced';
-    }
-    return 'Ready to sync';
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin'
+      });
+    } catch (_) {}
+
+    handleUnauthorized();
+    showToast('Signed out — local progress kept in this browser');
   }
 
   function renderAvatarHtml(user) {
@@ -600,53 +616,50 @@
   function renderTopbarSlot() {
     var slot = document.getElementById('auth-slot');
     if (!slot) return;
-
-    if (!authState.loaded || !authState.available) {
+    if (typeof root.location !== 'undefined' && root.location.protocol === 'file:') {
       slot.innerHTML = '';
       return;
     }
 
     if (!authState.authenticated || !authState.user) {
       slot.innerHTML =
-        '<button type="button" class="auth-btn" data-auth-action="signin" aria-label="Sign in with VedGupta SSO (optional)" title="Optional sign in to sync progress across devices">' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-            '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>' +
-            '<polyline points="10 17 15 12 10 7"/>' +
-            '<line x1="15" y1="12" x2="3" y2="12"/>' +
+        '<button type="button" class="auth-btn" data-auth-action="signin" aria-label="Sign in with VedGupta SSO (optional)" title="Sign in to sync progress across devices">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>' +
+            '<circle cx="12" cy="7" r="4"/>' +
           '</svg>' +
           '<span class="auth-btn__label">Sign in</span>' +
         '</button>';
       return;
     }
 
-    var dotClass = 'auth-sync-dot';
-    if (authState.syncStatus === 'syncing') dotClass += ' is-syncing';
-    else if (authState.syncStatus === 'synced') dotClass += ' is-synced';
-    else if (authState.syncStatus === 'error') dotClass += ' is-error';
-
     var user = authState.user;
     var shortName = escapeHtml(getShortName(user));
     var fullName = escapeHtml(user.name || 'Signed in');
     var email = escapeHtml(user.email || '');
-    var statusLabel = escapeHtml(getSyncStatusLabel());
 
     slot.innerHTML =
       '<div class="auth-dropdown">' +
-        '<button type="button" class="auth-user-btn" data-auth-action="toggle-menu" aria-haspopup="menu" aria-expanded="' + (authState.menuOpen ? 'true' : 'false') + '" title="' + fullName + ' · ' + statusLabel + '">' +
+        '<button type="button" class="auth-user-btn" data-auth-action="toggle-menu" aria-haspopup="menu" aria-expanded="' + (authState.menuOpen ? 'true' : 'false') + '" title="' + fullName + '">' +
           renderAvatarHtml(user) +
           '<span class="auth-user-btn__name">' + shortName + '</span>' +
-          '<span class="' + dotClass + '" aria-hidden="true"></span>' +
+          '<svg class="auth-user-btn__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="m6 9 6 6 6-6"/>' +
+          '</svg>' +
         '</button>' +
         '<div class="auth-menu" role="menu" aria-label="Account menu"' + (authState.menuOpen ? '' : ' hidden') + '>' +
+          '<div class="auth-menu__eyebrow">Account</div>' +
           '<div class="auth-menu__header">' +
             '<div class="auth-menu__name">' + fullName + '</div>' +
             (email ? '<div class="auth-menu__email">' + email + '</div>' : '') +
-            '<div class="auth-menu__status"><span class="' + dotClass + '" aria-hidden="true"></span><span>' + statusLabel + '</span></div>' +
           '</div>' +
-          '<button type="button" class="auth-menu__item" role="menuitem" data-auth-action="sync-now">' +
-            '<span>Sync progress now</span>' +
-          '</button>' +
-          '<button type="button" class="auth-menu__item auth-menu__item--danger" role="menuitem" data-auth-action="signout">' +
+          '<div class="auth-menu__divider" role="separator"></div>' +
+          '<button type="button" class="auth-menu__item" role="menuitem" data-auth-action="signout">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
+              '<polyline points="16 17 21 12 16 7"/>' +
+              '<line x1="21" y1="12" x2="9" y2="12"/>' +
+            '</svg>' +
             '<span>Sign out</span>' +
           '</button>' +
         '</div>' +
@@ -662,40 +675,21 @@
     }
   }
 
-  function renderPortalInlineSlots() {
-    var nodes = document.querySelectorAll('[data-auth-portal-sync]');
-    if (!nodes.length) return;
-    nodes.forEach(function (el) {
-      if (!authState.loaded || !authState.available) {
-        el.innerHTML = '';
-        return;
-      }
-      if (!authState.authenticated || !authState.user) {
-        el.innerHTML =
-          '<button type="button" class="btn btn--primary" data-auth-action="signin">' +
-            '<span>Sign in to sync</span>' +
-          '</button>';
-        return;
-      }
-      var dotClass = 'auth-sync-dot';
-      if (authState.syncStatus === 'syncing') dotClass += ' is-syncing';
-      else if (authState.syncStatus === 'synced') dotClass += ' is-synced';
-      else if (authState.syncStatus === 'error') dotClass += ' is-error';
-
-      el.innerHTML =
-        '<div class="auth-sync-pill">' +
-          '<span class="' + dotClass + '" aria-hidden="true"></span>' +
-          '<span>' + escapeHtml(getShortName(authState.user)) + ' · ' + escapeHtml(getSyncStatusLabel()) + '</span>' +
-          '<button type="button" class="auth-sync-pill__btn" data-auth-action="sync-now">Sync</button>' +
-        '</div>';
-    });
+  function renderPortalCopy() {
+    var desc = document.getElementById('progress-strip-desc');
+    if (!desc) return;
+    if (authState.authenticated && authState.user) {
+      desc.textContent = 'Progress is synced automatically across your devices. Export or import JSON anytime.';
+    } else {
+      desc.textContent = 'Saved locally in your browser — sign in anytime to sync across devices, or export/import JSON.';
+    }
   }
 
   function renderDashboardSlots() {
     var nodes = document.querySelectorAll('[data-auth-dashboard-sync]');
     if (!nodes.length) return;
     nodes.forEach(function (el) {
-      if (!authState.loaded || !authState.available) {
+      if (typeof root.location !== 'undefined' && root.location.protocol === 'file:') {
         el.innerHTML = '';
         el.hidden = true;
         return;
@@ -704,43 +698,23 @@
       if (!authState.authenticated || !authState.user) {
         el.innerHTML =
           '<div class="auth-sync-card__body">' +
-            '<div>' +
-              '<div class="auth-sync-card__title">Optional Cloud Sync (VedGupta SSO)</div>' +
-              '<p class="auth-sync-card__desc">Progress is always saved locally in your browser. Sign in optionally to sync across devices — auto-approved immediately.</p>' +
-            '</div>' +
-            '<button type="button" class="eco-btn eco-btn--primary" data-auth-action="signin">Sign in with VedGupta SSO</button>' +
+            '<p class="auth-sync-card__desc">Progress is saved locally in this browser. Sign in to sync automatically across devices.</p>' +
+            '<button type="button" class="eco-btn eco-btn--sm" data-auth-action="signin">Sign in</button>' +
           '</div>';
         return;
       }
 
-      var dotClass = 'auth-sync-dot';
-      if (authState.syncStatus === 'syncing') dotClass += ' is-syncing';
-      else if (authState.syncStatus === 'synced') dotClass += ' is-synced';
-      else if (authState.syncStatus === 'error') dotClass += ' is-error';
-
       el.innerHTML =
         '<div class="auth-sync-card__body">' +
-          '<div>' +
-            '<div class="auth-sync-card__title">' +
-              '<span class="' + dotClass + '" aria-hidden="true"></span>' +
-              '<span>Cloud Sync Active · ' + escapeHtml(authState.user.name || 'Signed in') + '</span>' +
-            '</div>' +
-            '<p class="auth-sync-card__desc">' +
-              (authState.user.email ? escapeHtml(authState.user.email) + ' · ' : '') +
-              escapeHtml(getSyncStatusLabel()) +
-            '</p>' +
-          '</div>' +
-          '<div class="auth-sync-card__actions">' +
-            '<button type="button" class="eco-btn eco-btn--sm eco-btn--primary" data-auth-action="sync-now">Sync now</button>' +
-            '<button type="button" class="eco-btn eco-btn--sm" data-auth-action="signout">Sign out</button>' +
-          '</div>' +
+          '<p class="auth-sync-card__desc">Signed in as <strong>' + escapeHtml(authState.user.name || authState.user.email || 'Account') + '</strong> · Progress saves automatically.</p>' +
+          '<button type="button" class="eco-btn eco-btn--sm" data-auth-action="signout">Sign out</button>' +
         '</div>';
     });
   }
 
   function renderAllSlots() {
     renderTopbarSlot();
-    renderPortalInlineSlots();
+    renderPortalCopy();
     renderDashboardSlots();
   }
 
@@ -762,11 +736,7 @@
       }
 
       if (errParam) {
-        if (errParam === 'not_configured') {
-          showToast('Cloud sync is not configured yet — your progress is saved locally.');
-        } else {
-          showToast('Sign-in was not completed — your progress stays saved locally.');
-        }
+        showToast('Sign-in was not completed — your progress stays saved locally.');
       }
     } catch (_) {}
   }
@@ -782,9 +752,6 @@
           signIn();
         } else if (action === 'signout') {
           signOut();
-        } else if (action === 'sync-now') {
-          authState.menuOpen = false;
-          syncNow();
         } else if (action === 'toggle-menu') {
           e.stopPropagation();
           authState.menuOpen = !authState.menuOpen;
@@ -816,6 +783,9 @@
       if (detail.mode === 'merge') {
         pendingMode = 'merge';
       }
+      if (detail.priority === 'active' || detail.mode === 'merge') {
+        pendingPriority = 'active';
+      }
       if (Array.isArray(detail.courses)) {
         detail.courses.forEach(function (cid) { dirtyCourses.add(cid); });
       } else if (detail.courseId && COURSES.indexOf(detail.courseId) >= 0) {
@@ -839,6 +809,41 @@
     handleUrlAuthParams();
     bindGlobalEvents();
 
+    // Zero API calls for signed-out guests
+    if (!hasHintCookie() && !justSignedIn) {
+      authState.loaded = true;
+      authState.authenticated = false;
+      authState.user = null;
+      renderAllSlots();
+      return;
+    }
+
+    // Use session-cached profile across intra-session page loads
+    var cachedProfile = safeParseJson(safeSessionGet(PROFILE_CACHE_KEY));
+    var profileFresh = Boolean(
+      !justSignedIn &&
+      cachedProfile &&
+      cachedProfile.user &&
+      typeof cachedProfile.ts === 'number' &&
+      Date.now() - cachedProfile.ts < PROFILE_TTL_MS
+    );
+
+    if (profileFresh) {
+      authState.loaded = true;
+      authState.authenticated = true;
+      authState.dbConfigured = Boolean(cachedProfile.dbConfigured);
+      authState.user = cachedProfile.user;
+      renderAllSlots();
+
+      if (authState.dbConfigured) {
+        var lastPullTs = parseInt(safeSessionGet(LAST_PULL_KEY) || '0', 10) || 0;
+        if (Date.now() - lastPullTs >= PULL_TTL_MS) {
+          await pullAndHydrate();
+        }
+      }
+      return;
+    }
+
     try {
       var res = await fetch('/api/auth/me', {
         method: 'GET',
@@ -848,46 +853,44 @@
       var ct = (res.headers && res.headers.get && res.headers.get('content-type')) || '';
       if (!res.ok || ct.indexOf('application/json') === -1) {
         authState.loaded = true;
-        authState.available = false;
         renderAllSlots();
         return;
       }
       var data = await res.json();
       authState.loaded = true;
-      authState.available = true;
-      authState.configured = Boolean(data.configured);
       authState.dbConfigured = Boolean(data.dbConfigured);
       authState.authenticated = Boolean(data.authenticated && data.user);
       authState.user = data.user || null;
-      authState.syncStatus = authState.dbConfigured ? 'idle' : 'local';
+
+      if (!authState.authenticated) {
+        clearSessionCaches();
+        clearClientHintCookie();
+        renderAllSlots();
+        return;
+      }
+
+      safeSessionSet(PROFILE_CACHE_KEY, JSON.stringify({
+        user: authState.user,
+        dbConfigured: authState.dbConfigured,
+        ts: Date.now()
+      }));
       renderAllSlots();
 
-      if (authState.authenticated && authState.dbConfigured) {
-        var sessionSyncKey = 'indepth:synced:' + hashSub(authState.user.sub);
-        var alreadySynced = false;
-        try {
-          alreadySynced = root.sessionStorage && root.sessionStorage.getItem(sessionSyncKey) === '1';
-        } catch (_) {}
-
-        if (justSignedIn || !alreadySynced) {
-          var pushed = await pushProgress('merge', COURSES);
-          if (pushed) {
-            try {
-              if (root.sessionStorage) root.sessionStorage.setItem(sessionSyncKey, '1');
-            } catch (_) {}
-            if (justSignedIn) {
-              showToast('Signed in — progress synced across devices');
-            }
-          }
+      if (authState.dbConfigured) {
+        if (justSignedIn) {
+          await pushProgress('merge', COURSES);
+          showToast('Signed in as ' + getShortName(authState.user));
         } else {
-          await pullAndHydrate();
+          var lastPull = parseInt(safeSessionGet(LAST_PULL_KEY) || '0', 10) || 0;
+          if (Date.now() - lastPull >= PULL_TTL_MS) {
+            await pullAndHydrate();
+          }
         }
       } else if (justSignedIn) {
         showToast('Signed in as ' + getShortName(authState.user));
       }
     } catch (_) {
       authState.loaded = true;
-      authState.available = false;
       renderAllSlots();
     }
   }
@@ -895,7 +898,6 @@
   var api = {
     init: init,
     refreshSlots: renderAllSlots,
-    syncNow: syncNow,
     signIn: signIn,
     signOut: signOut,
     getState: function () {

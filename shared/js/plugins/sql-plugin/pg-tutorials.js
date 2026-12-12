@@ -79,7 +79,7 @@
         localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(state));
         if (typeof window !== 'undefined' && !window.__INDEPTH_HYDRATING__ && typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
           window.dispatchEvent(new CustomEvent('indepth:progress-changed', {
-            detail: { lastActiveOnly: true }
+            detail: { lastActiveOnly: true, priority: 'active' }
           }));
         }
       }

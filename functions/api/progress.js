@@ -19,6 +19,11 @@ function safeParseJson(text, fallback = null) {
   }
 }
 
+function isSchemaOrFkError(err) {
+  const msg = String(err?.message || '');
+  return /no such table|FOREIGN KEY constraint failed/i.test(msg);
+}
+
 async function ensureUserRow(env, session) {
   await tursoExecute(
     env,
@@ -80,9 +85,15 @@ export async function onRequestGet(context) {
     return jsonResponse({ error: 'database_not_configured' }, 503);
   }
 
-  await ensureSchema(env);
-  await ensureUserRow(env, session);
-  const cloud = await loadCloudProgress(env, session.sub);
+  let cloud;
+  try {
+    cloud = await loadCloudProgress(env, session.sub);
+  } catch (err) {
+    if (!isSchemaOrFkError(err)) throw err;
+    await ensureSchema(env);
+    await ensureUserRow(env, session);
+    cloud = await loadCloudProgress(env, session.sub);
+  }
 
   return jsonResponse({
     schema: 'indepth-sync-v1',
@@ -91,6 +102,18 @@ export async function onRequestGet(context) {
     extras: cloud.extras,
     updatedAt: cloud.updatedAt
   });
+}
+
+async function executeWriteWithRecovery(env, session, statements) {
+  if (!statements.length) return;
+  try {
+    await tursoBatch(env, statements);
+  } catch (err) {
+    if (!isSchemaOrFkError(err)) throw err;
+    await ensureSchema(env);
+    await ensureUserRow(env, session);
+    await tursoBatch(env, statements);
+  }
 }
 
 async function handleWrite(context) {
@@ -126,23 +149,105 @@ async function handleWrite(context) {
   }
 
   const mode = body.mode === 'replace' ? 'replace' : 'merge';
-
-  await ensureSchema(env);
-  await ensureUserRow(env, session);
-  const existing = await loadCloudProgress(env, session.sub);
-
   const nowIso = new Date().toISOString();
   const statements = [];
-  const nextCourses = { ...existing.courses };
 
+  if (mode === 'replace') {
+    const writtenCourses = {};
+    if (body.courses && typeof body.courses === 'object' && !Array.isArray(body.courses)) {
+      for (const courseId of ALLOWED_COURSES) {
+        if (!(courseId in body.courses)) continue;
+        const clean = sanitizeProgressState(body.courses[courseId]);
+        writtenCourses[courseId] = clean;
+        statements.push({
+          sql: `INSERT INTO user_progress (user_sub, course_id, data_json, updated_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(user_sub, course_id) DO UPDATE SET
+                  data_json = excluded.data_json,
+                  updated_at = excluded.updated_at`,
+          args: [session.sub, courseId, JSON.stringify(clean), nowIso]
+        });
+      }
+    }
+
+    const hasLastActive = 'lastActive' in body && body.lastActive !== undefined;
+    const hasExtras = 'extras' in body && body.extras !== undefined;
+    const nextLastActive = hasLastActive ? sanitizeLastActive(body.lastActive) : undefined;
+    const nextExtras = hasExtras ? sanitizeExtras(body.extras) : undefined;
+
+    if (hasExtras) {
+      const extrasBytes = new TextEncoder().encode(JSON.stringify(nextExtras)).byteLength;
+      if (extrasBytes > MAX_EXTRAS_BYTES) {
+        return jsonResponse({ error: 'extras_too_large' }, 413);
+      }
+    }
+
+    if (hasLastActive && hasExtras) {
+      statements.push({
+        sql: `INSERT INTO user_meta (user_sub, last_active_json, extras_json, updated_at)
+              VALUES (?, ?, ?, ?)
+              ON CONFLICT(user_sub) DO UPDATE SET
+                last_active_json = excluded.last_active_json,
+                extras_json = excluded.extras_json,
+                updated_at = excluded.updated_at`,
+        args: [
+          session.sub,
+          nextLastActive ? JSON.stringify(nextLastActive) : null,
+          JSON.stringify(nextExtras),
+          nowIso
+        ]
+      });
+    } else if (hasLastActive) {
+      statements.push({
+        sql: `INSERT INTO user_meta (user_sub, last_active_json, extras_json, updated_at)
+              VALUES (?, ?, '{}', ?)
+              ON CONFLICT(user_sub) DO UPDATE SET
+                last_active_json = excluded.last_active_json,
+                updated_at = excluded.updated_at`,
+        args: [session.sub, nextLastActive ? JSON.stringify(nextLastActive) : null, nowIso]
+      });
+    } else if (hasExtras) {
+      statements.push({
+        sql: `INSERT INTO user_meta (user_sub, last_active_json, extras_json, updated_at)
+              VALUES (?, NULL, ?, ?)
+              ON CONFLICT(user_sub) DO UPDATE SET
+                extras_json = excluded.extras_json,
+                updated_at = excluded.updated_at`,
+        args: [session.sub, JSON.stringify(nextExtras), nowIso]
+      });
+    }
+
+    await executeWriteWithRecovery(env, session, statements);
+
+    return jsonResponse({
+      ok: true,
+      schema: 'indepth-sync-v1',
+      courses: writtenCourses,
+      lastActive: nextLastActive,
+      extras: nextExtras,
+      updatedAt: nowIso
+    });
+  }
+
+  // Merge mode (initial sign-in merge or explicit import)
+  let existing;
+  try {
+    existing = await loadCloudProgress(env, session.sub);
+  } catch (err) {
+    if (!isSchemaOrFkError(err)) throw err;
+    await ensureSchema(env);
+    await ensureUserRow(env, session);
+    existing = await loadCloudProgress(env, session.sub);
+  }
+
+  const nextCourses = { ...existing.courses };
   if (body.courses && typeof body.courses === 'object' && !Array.isArray(body.courses)) {
     for (const courseId of ALLOWED_COURSES) {
       if (!(courseId in body.courses)) continue;
       const incoming = sanitizeProgressState(body.courses[courseId]);
-      const finalState =
-        mode === 'merge' && existing.courses[courseId]
-          ? mergeProgressStates(existing.courses[courseId], incoming)
-          : incoming;
+      const finalState = existing.courses[courseId]
+        ? mergeProgressStates(existing.courses[courseId], incoming)
+        : incoming;
       nextCourses[courseId] = finalState;
       statements.push({
         sql: `INSERT INTO user_progress (user_sub, course_id, data_json, updated_at)
@@ -159,25 +264,16 @@ async function handleWrite(context) {
   let metaDirty = false;
   if ('lastActive' in body && body.lastActive !== undefined) {
     const incomingLastActive = sanitizeLastActive(body.lastActive);
-    if (mode === 'replace') {
+    if (incomingLastActive && (!existing.lastActive || incomingLastActive.ts >= (existing.lastActive.ts || 0))) {
       nextLastActive = incomingLastActive;
-      metaDirty = true;
-    } else if (incomingLastActive) {
-      if (!existing.lastActive || incomingLastActive.ts >= (existing.lastActive.ts || 0)) {
-        nextLastActive = incomingLastActive;
-      }
-      metaDirty = true;
     }
+    metaDirty = true;
   }
 
   let nextExtras = { ...existing.extras };
   if ('extras' in body && body.extras !== undefined) {
     const incomingExtras = sanitizeExtras(body.extras);
-    if (mode === 'replace') {
-      nextExtras = incomingExtras;
-    } else {
-      nextExtras = sanitizeExtras({ ...existing.extras, ...incomingExtras });
-    }
+    nextExtras = sanitizeExtras({ ...existing.extras, ...incomingExtras });
     const extrasBytes = new TextEncoder().encode(JSON.stringify(nextExtras)).byteLength;
     if (extrasBytes > MAX_EXTRAS_BYTES) {
       return jsonResponse({ error: 'extras_too_large' }, 413);
@@ -202,9 +298,7 @@ async function handleWrite(context) {
     });
   }
 
-  if (statements.length > 0) {
-    await tursoBatch(env, statements);
-  }
+  await executeWriteWithRecovery(env, session, statements);
 
   return jsonResponse({
     ok: true,

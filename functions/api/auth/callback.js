@@ -3,6 +3,7 @@ import {
   SESSION_COOKIE_NAME,
   SESSION_TTL_SECONDS,
   appendQueryParam,
+  buildHintCookie,
   buildSetCookie,
   constantTimeEqual,
   decodeJwtPayload,
@@ -160,5 +161,9 @@ export async function onRequestGet(context) {
     secure
   });
 
-  return redirectResponse(appendQueryParam(returnTo, 'auth', 'signed_in'), 302, [clearTxCookie, sessionCookie]);
+  return redirectResponse(appendQueryParam(returnTo, 'auth', 'signed_in'), 302, [
+    clearTxCookie,
+    sessionCookie,
+    buildHintCookie(true, secure)
+  ]);
 }

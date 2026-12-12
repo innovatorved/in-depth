@@ -3,6 +3,7 @@
  */
 
 export const SESSION_COOKIE_NAME = 'indepth_session';
+export const HINT_COOKIE_NAME = 'indepth_has_session';
 export const OAUTH_TX_COOKIE_NAME = 'indepth_oauth_tx';
 export const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
 export const OAUTH_TX_TTL_SECONDS = 10 * 60; // 10 minutes
@@ -160,6 +161,16 @@ export function buildSetCookie(name, value, options = {}) {
     parts.push('Secure');
   }
   return parts.join('; ');
+}
+
+export function buildHintCookie(present, secure) {
+  return buildSetCookie(HINT_COOKIE_NAME, present ? '1' : '', {
+    maxAge: present ? SESSION_TTL_SECONDS : 0,
+    httpOnly: false,
+    sameSite: 'Lax',
+    path: '/',
+    secure
+  });
 }
 
 export function sanitizeReturnTo(raw) {

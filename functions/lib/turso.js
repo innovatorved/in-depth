@@ -3,7 +3,7 @@
  * Auto-provisions schema on first use per isolate.
  */
 
-const schemaInitialized = new WeakSet();
+const schemaInitializedUrls = new Set();
 
 export function isDbConfigured(env) {
   return Boolean(
@@ -150,15 +150,14 @@ export const SCHEMA_STATEMENTS = [
 
 export async function ensureSchema(env) {
   if (!isDbConfigured(env)) return false;
-  if (typeof env === 'object' && env !== null && schemaInitialized.has(env)) {
+  const key = env.TURSO_DATABASE_URL.trim();
+  if (schemaInitializedUrls.has(key)) {
     return true;
   }
   await tursoBatch(
     env,
     SCHEMA_STATEMENTS.map((sql) => ({ sql, args: [] }))
   );
-  if (typeof env === 'object' && env !== null) {
-    schemaInitialized.add(env);
-  }
+  schemaInitializedUrls.add(key);
   return true;
 }

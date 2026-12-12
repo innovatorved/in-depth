@@ -162,12 +162,16 @@ window.Progress = (() => {
     }
   }
 
-  function save() {
+  function save(options) {
     try {
       localStorage.setItem(getStorageKey(), JSON.stringify(state));
       if (typeof window !== 'undefined' && !window.__INDEPTH_HYDRATING__ && typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
         window.dispatchEvent(new CustomEvent('indepth:progress-changed', {
-          detail: { courseId: getCourseId(), mode: 'replace' }
+          detail: {
+            courseId: getCourseId(),
+            mode: 'replace',
+            priority: options && options.passive ? 'passive' : 'active'
+          }
         }));
       }
     } catch {}
@@ -388,7 +392,7 @@ window.Progress = (() => {
   function setLastVisited(slug, title) {
     state.lastVisited = slug;
     if (!state.startedAt) state.startedAt = new Date().toISOString();
-    save();
+    save({ passive: true });
     if (slug && typeof localStorage !== 'undefined') {
       try {
         const payload = {
@@ -457,7 +461,7 @@ window.Progress = (() => {
       const elapsed = Math.round((Date.now() - timerStart) / 1000);
       if (elapsed > 0 && elapsed < 7200) { // cap at 2 hours to avoid idle tabs
         state.timeOnUnit[timerSlug] = (state.timeOnUnit[timerSlug] || 0) + elapsed;
-        save();
+        save({ passive: true });
       }
     }
     timerSlug = null;
@@ -619,7 +623,7 @@ window.Progress = (() => {
         if (elapsed > 0 && elapsed < 7200) {
           state.timeOnUnit[timerSlug] = (state.timeOnUnit[timerSlug] || 0) + elapsed;
           timerStart = Date.now(); // reset so we don't double-count
-          save();
+          save({ passive: true });
         }
       }
     }, 60000); // flush every 60 seconds
