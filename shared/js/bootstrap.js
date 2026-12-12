@@ -1,5 +1,5 @@
 /**
- * System Design In Depth — Client Bootstrap & Deferred Asset Loader
+ * System Design In Depth - Client Bootstrap & Deferred Asset Loader
  * Fetches application scripts after first paint, initializes Mermaid on demand,
  * and manages user consent for privacy regulations (GDPR / DPDP).
  */

@@ -338,7 +338,7 @@ Object.assign(window.QUESTION_BANK, {
         "Bridge: low[u] > tin[v]; Articulation Point: low[u] >= tin[v]"
       ],
       answer: 0,
-      explanation: "If low[v] == tin[u], a back edge from v's subtree reaches u itself—this saves edge (u, v) from being a bridge, but deleting vertex u still disconnects v's subtree from the rest of the graph. Hence bridges require strict `low[v] > tin[u]`, while cut vertices require `low[v] >= tin[u]`."
+      explanation: "If low[v] == tin[u], a back edge from v's subtree reaches u itself, this saves edge (u, v) from being a bridge, but deleting vertex u still disconnects v's subtree from the rest of the graph. Hence bridges require strict `low[v] > tin[u]`, while cut vertices require `low[v] >= tin[u]`."
     },
     {
       id: "q12-bcc-2",

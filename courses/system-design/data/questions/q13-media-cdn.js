@@ -348,7 +348,7 @@ window.QUESTION_BANK["gravatar-style-avatar-service"] = [
       "reason": 1
     },
     "hint": "Can a server-side CDN purge invalidate an image already cached in a user's local browser with `max-age=2592000`?",
-    "explanation": "A CDN purge only clears CDN edge nodes—it cannot evict a file already cached in a user's browser under a long `max-age`. Putting a version number or content hash in the avatar URL path enables 1-year `immutable` browser/CDN caching with instant updates when the user changes their photo.",
+    "explanation": "A CDN purge only clears CDN edge nodes, it cannot evict a file already cached in a user's browser under a long `max-age`. Putting a version number or content hash in the avatar URL path enables 1-year `immutable` browser/CDN caching with instant updates when the user changes their photo.",
     "tags": [
       "gravatar-style-avatar-service",
       "tradeoff",
@@ -672,7 +672,7 @@ window.QUESTION_BANK["adaptive-bitrate-and-cdn-decider"] = [
     "answer": 2,
     "tolerance": 0.25,
     "hint": "Multiply 500,000 viewers × 4 Mbps = 2,000,000 Mbps = 2 Tbps.",
-    "explanation": "500,000 concurrent streams × 4 Mbps = 2,000,000 Mbps = 2 Tbps of edge delivery—all collapsed down to a single 4 Mbps origin fetch via request coalescing at the CDN edge and Origin Shield!",
+    "explanation": "500,000 concurrent streams × 4 Mbps = 2,000,000 Mbps = 2 Tbps of edge delivery, all collapsed down to a single 4 Mbps origin fetch via request coalescing at the CDN edge and Origin Shield!",
     "tags": [
       "adaptive-bitrate-and-cdn-decider",
       "numeric",

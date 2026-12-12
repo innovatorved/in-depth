@@ -597,7 +597,7 @@
     } catch (_) {}
 
     handleUnauthorized();
-    showToast('Signed out — local progress kept in this browser');
+    showToast('Signed out. Local progress kept in this browser.');
   }
 
   function renderAvatarHtml(user) {
@@ -683,7 +683,7 @@
     if (authState.authenticated && authState.user) {
       desc.textContent = 'Progress is synced automatically across your devices. Export or import JSON anytime.';
     } else {
-      desc.textContent = 'Saved locally in your browser — sign in anytime to sync across devices, or export/import JSON.';
+      desc.textContent = 'Saved locally in your browser. Sign in anytime to sync across devices, or export/import JSON.';
     }
   }
 
@@ -738,7 +738,7 @@
       }
 
       if (errParam) {
-        showToast('Sign-in was not completed — your progress stays saved locally.');
+        showToast('Sign-in was not completed. Your progress stays saved locally.');
       }
     } catch (_) {}
   }

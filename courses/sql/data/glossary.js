@@ -1,4 +1,4 @@
-// SQL In Depth — Comprehensive Glossary (200 Terms)
+// SQL In Depth - Comprehensive Glossary (200 Terms)
 window.GLOSSARY_DATA = [
   {
     "term": "ACID (Atomicity, Consistency, Isolation, Durability)",

@@ -824,7 +824,7 @@ window.QUESTION_BANK["mvcc"] = [
       "reason": 1
     },
     "hint": "What two conditions are required for a PostgreSQL HOT (Heap-Only Tuple) update?",
-    "explanation": "In PostgreSQL, updating a row writes a new tuple version. If no indexed column changed AND the new version fits on the same 8 KB heap page, PostgreSQL performs a HOT update—chaining the tuple inside the page and avoiding writes to the 4 secondary indexes.",
+    "explanation": "In PostgreSQL, updating a row writes a new tuple version. If no indexed column changed AND the new version fits on the same 8 KB heap page, PostgreSQL performs a HOT update, chaining the tuple inside the page and avoiding writes to the 4 secondary indexes.",
     "tags": [
       "mvcc",
       "tradeoff",

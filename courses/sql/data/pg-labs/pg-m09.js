@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 09 (`pg-m09`): PostgreSQL System Catalogs & Live DB Introspection
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m09'] = [
     /* ========================================================================
-       LAB 01: pg-m09-t01 — information_schema vs pg_catalog: Navigating pg_class & relkind
+       LAB 01: pg-m09-t01, information_schema vs pg_catalog: Navigating pg_class & relkind
        ======================================================================== */
     {
       id: 'pg-m09-t01',
@@ -23,7 +23,7 @@
       clauses: ['pg_catalog.pg_class', 'pg_namespace', 'relkind', 'reltuples', 'relpages'],
       tags: ['pg-catalog', 'pg-class', 'pg-namespace', 'relkind', 'introspection'],
       guide: {
-        mentalModel: 'Every relation-like object in PostgreSQL 18—ordinary heap tables (`\'r\'`), declarative partitioned parent tables (`\'p\'`), B-Tree/GIN/GiST indexes (`\'i\'`), partitioned indexes (`\'I\'`), sequences (`\'S\'`), views (`\'v\'`), materialized views (`\'m\'`), and out-of-line TOAST tables (`\'t\'`)—lives as a single row in `pg_catalog.pg_class`, scoped to a schema OID in `pg_catalog.pg_namespace`.\n\nWhile ANSI `information_schema` views are portable across engines, they intentionally omit PostgreSQL-specific objects (`MATERIALIZED VIEW`, indexes, sequences\' physical metadata, TOAST tables, and partition hierarchy flags) and wrap deep catalog joins with privilege checks that can slow down large-schema introspection. Production DBRE tooling queries `pg_class` and `pg_namespace` directly, reading `relpages` (8 KB blocks cached from the last `VACUUM`/`ANALYZE`) and `reltuples` (`float4` planner cardinality estimate; `-1` if never analyzed).',
+        mentalModel: 'Every relation-like object in PostgreSQL 18, ordinary heap tables (`\'r\'`), declarative partitioned parent tables (`\'p\'`), B-Tree/GIN/GiST indexes (`\'i\'`), partitioned indexes (`\'I\'`), sequences (`\'S\'`), views (`\'v\'`), materialized views (`\'m\'`), and out-of-line TOAST tables (`\'t\'`), lives as a single row in `pg_catalog.pg_class`, scoped to a schema OID in `pg_catalog.pg_namespace`.\n\nWhile ANSI `information_schema` views are portable across engines, they intentionally omit PostgreSQL-specific objects (`MATERIALIZED VIEW`, indexes, sequences\' physical metadata, TOAST tables, and partition hierarchy flags) and wrap deep catalog joins with privilege checks that can slow down large-schema introspection. Production DBRE tooling queries `pg_class` and `pg_namespace` directly, reading `relpages` (8 KB blocks cached from the last `VACUUM`/`ANALYZE`) and `reltuples` (`float4` planner cardinality estimate; `-1` if never analyzed).',
         syntaxAnatomy: [
           'SELECT n.nspname AS schema_name,',
           '       c.relname AS relation_name,',
@@ -39,7 +39,7 @@
         internalsAndGotchas: [
           '`pg_class.relkind` is stored as PostgreSQL\'s single-byte internal `"char"` type: `\'r\'` = ordinary heap table (including leaf partitions!), `\'p\'` = partitioned parent table (`0` physical heap pages), `\'i\'` = index, `\'I\'` = partitioned index, `\'S\'` = sequence, `\'v\'` = view, `\'m\'` = materialized view, and `\'t\'` = TOAST table.',
           '`information_schema.tables` completely hides materialized views (`relkind = \'m\'`), indexes, and TOAST relations because the SQL standard has no concept of them.',
-          '`c.reltuples` is an approximate `real` (`float4`) updated by `VACUUM`, `ANALYZE`, and `CREATE INDEX`—never mistake it for an exact transactional `COUNT(*)`, and watch out for `-1` on freshly created unanalyzed tables.',
+          '`c.reltuples` is an approximate `real` (`float4`) updated by `VACUUM`, `ANALYZE`, and `CREATE INDEX`, never mistake it for an exact transactional `COUNT(*)`, and watch out for `-1` on freshly created unanalyzed tables.',
           'Leaf partitions have `relkind = \'r\'` and `relispartition = true`, whereas declarative parent tables have `relkind = \'p\'` and `relhassubclass = true`.'
         ],
         whenToUse: 'Query `pg_catalog.pg_class` joined with `pg_catalog.pg_namespace` whenever building schema inventories, partition health checks, fast approximate row counts, or audit scripts that must see materialized views, indexes, and TOAST objects.'
@@ -52,7 +52,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Inventory Schema Objects by relkind in pg_class',
+          title: 'Step 1 - Inventory Schema Objects by relkind in pg_class',
           mission: 'Join `pg_catalog.pg_class c` and `pg_catalog.pg_namespace n` for schema `\'pg_ops\'`. Group by `c.relkind` and project 3 columns in exact order: `relkind`, `object_category` (mapped via `CASE c.relkind`: `\'r\'` -> `\'ordinary_table\'`, `\'p\'` -> `\'partitioned_table\'`, `\'i\'` -> `\'index\'`, `\'I\'` -> `\'partitioned_index\'`, `\'S\'` -> `\'sequence\'`, `\'v\'` -> `\'view\'`, `\'m\'` -> `\'matview\'`, `\'t\'` -> `\'toast_table\'`, `ELSE \'other\'`), and `object_count` (`COUNT(*)`). Sort by `object_count DESC, c.relkind ASC`.',
           setupSql: '',
           probeSql: '',
@@ -105,7 +105,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Partition Hierarchy Flags & Planner Cardinality in pg_class',
+          title: 'Step 2 - Partition Hierarchy Flags & Planner Cardinality in pg_class',
           mission: 'Inspect the declarative partition tree and archive table in `\'pg_ops\'` (`c.relname LIKE \'telemetry_%\'` and `c.relkind IN (\'r\', \'p\')`). Project 6 columns in exact order: `relname`, `relkind`, `has_child_partitions` (`c.relhassubclass`), `is_leaf_partition` (`c.relispartition`), `relpages`, and `est_tuples` (`c.reltuples::bigint`). Sort by `c.relkind DESC, c.relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -153,7 +153,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Exposing Materialized Views Hidden from information_schema.tables',
+          title: 'Step 3 - Exposing Materialized Views Hidden from information_schema.tables',
           mission: 'In this step\'s environment, both a view (`pg_ops.v_active_ledger`) and a materialized view (`pg_ops.mv_region_cpu`) exist alongside `pg_ops.telemetry_partitioned`. Query `pg_catalog.pg_class c` joined to `pg_catalog.pg_namespace n` (`n.nspname = \'pg_ops\'` and `c.relkind IN (\'p\', \'v\', \'m\')`), and `LEFT JOIN information_schema.tables ist` on `ist.table_schema = n.nspname AND ist.table_name = c.relname`. Project 4 columns in exact order: `relname`, `relkind`, `info_schema_type` (`COALESCE(ist.table_type, \'HIDDEN\')`), and `in_info_schema` (`ist.table_name IS NOT NULL`). Sort by `c.relname ASC`.',
           setupSql: [
             'CREATE VIEW pg_ops.v_active_ledger AS',
@@ -206,7 +206,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m09-t02 — Physical Column & Type Introspection: pg_attribute, pg_type & Alignment
+       LAB 02: pg-m09-t02 - Physical Column & Type Introspection: pg_attribute, pg_type & Alignment
        ======================================================================== */
     {
       id: 'pg-m09-t02',
@@ -219,7 +219,7 @@
       clauses: ['pg_attribute', 'pg_type', 'format_type', 'attnum', 'attalign'],
       tags: ['pg-attribute', 'pg-type', 'column-padding', 'alignment', 'pg-catalog'],
       guide: {
-        mentalModel: 'Every column of every relation in PostgreSQL is stored in `pg_catalog.pg_attribute` keyed by `(attrelid, attnum)`. System columns (`ctid`, `xmin`, `xmax`, `cmin`, `cmax`, `tableoid`) have **negative** `attnum` values (`-1` down to `-6`), while user-defined columns have `attnum >= 1` in exact physical on-disk tuple order.\n\nTwo catalog subtleties trip up engineers daily: first, `ALTER TABLE ... DROP COLUMN` does **not** rewrite the heap—it sets `attisdropped = true` and renames the slot to `........pg.dropped.N........`, leaving a permanent `attnum` gap until `VACUUM FULL`. Second, PostgreSQL aligns every fixed-width datum inside a heap tuple according to CPU struct alignment rules recorded in `attalign` (`\'d\'` = 8-byte double/int8/timestamptz, `\'i\'` = 4-byte int4/date, `\'s\'` = 2-byte int2, `\'c\'` = 1-byte bool/char; `attlen = -1` denotes variable-length `varlena` types like `TEXT`, `JSONB`, `NUMERIC`), meaning alternating `INTEGER` (`4B`) and `BIGINT` (`8B`) columns wastes 4 bytes of alignment padding per pair!',
+        mentalModel: 'Every column of every relation in PostgreSQL is stored in `pg_catalog.pg_attribute` keyed by `(attrelid, attnum)`. System columns (`ctid`, `xmin`, `xmax`, `cmin`, `cmax`, `tableoid`) have **negative** `attnum` values (`-1` down to `-6`), while user-defined columns have `attnum >= 1` in exact physical on-disk tuple order.\n\nTwo catalog subtleties trip up engineers daily: first, `ALTER TABLE ... DROP COLUMN` does **not** rewrite the heap, it sets `attisdropped = true` and renames the slot to `........pg.dropped.N........`, leaving a permanent `attnum` gap until `VACUUM FULL`. Second, PostgreSQL aligns every fixed-width datum inside a heap tuple according to CPU struct alignment rules recorded in `attalign` (`\'d\'` = 8-byte double/int8/timestamptz, `\'i\'` = 4-byte int4/date, `\'s\'` = 2-byte int2, `\'c\'` = 1-byte bool/char; `attlen = -1` denotes variable-length `varlena` types like `TEXT`, `JSONB`, `NUMERIC`), meaning alternating `INTEGER` (`4B`) and `BIGINT` (`8B`) columns wastes 4 bytes of alignment padding per pair!',
         syntaxAnatomy: [
           'SELECT a.attnum,',
           '       a.attname,',
@@ -237,7 +237,7 @@
         internalsAndGotchas: [
           'Always filter `a.attnum > 0 AND NOT a.attisdropped` when enumerating live user columns; omitting `attnum > 0` leaks hidden MVCC header attributes (`xmin`, `xmax`, `ctid`), and omitting `NOT a.attisdropped` leaks dropped-column tombstones.',
           'Prefer `pg_catalog.format_type(a.atttypid, a.atttypmod)` over raw `pg_type.typname`: `typname` shows `_text` or `numeric`, whereas `format_type` renders exact SQL modifiers like `text[]` and `numeric(12,2)`.',
-          'Ordering fixed-width columns from largest alignment to smallest (`8-byte \'d\'` -> `4-byte \'i\'` -> `2-byte \'s\'` -> `1-byte \'c\'`, followed by nullable/varlena columns) eliminates CPU struct padding—a technique known as **Column Tetris**.',
+          'Ordering fixed-width columns from largest alignment to smallest (`8-byte \'d\'` -> `4-byte \'i\'` -> `2-byte \'s\'` -> `1-byte \'c\'`, followed by nullable/varlena columns) eliminates CPU struct padding, a technique known as **Column Tetris**.',
           'In PostgreSQL 12+, `a.attgenerated = \'s\'` identifies `GENERATED ALWAYS AS (...) STORED` columns (and in PostgreSQL 18, `\'v\'` identifies virtual generated columns!).'
         ],
         whenToUse: 'Use `pg_attribute` + `pg_type` + `format_type()` when building schema diff tools, ORM code generators, struct-padding ("Column Tetris") optimizers, or auditing tables for accumulated dropped-column slots.'
@@ -250,7 +250,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Exact SQL Type Formatting vs Internal pg_type Names',
+          title: 'Step 1 - Exact SQL Type Formatting vs Internal pg_type Names',
           mission: 'Inspect the live user columns of `pg_ops.api_audit_events` (`a.attnum > 0 AND NOT a.attisdropped`) by joining `pg_catalog.pg_attribute a`, `pg_catalog.pg_class c`, `pg_catalog.pg_namespace n`, and `pg_catalog.pg_type t` (`t.oid = a.atttypid`). Project 5 columns in exact order: `attnum`, `attname`, `sql_type` (`pg_catalog.format_type(a.atttypid, a.atttypmod)`), `internal_typname` (`t.typname`), and `attnotnull`. Sort by `a.attnum ASC`.',
           setupSql: '',
           probeSql: '',
@@ -300,7 +300,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — CPU Alignment Boundaries & Varlena Storage Widths (Column Tetris)',
+          title: 'Step 2 - CPU Alignment Boundaries & Varlena Storage Widths (Column Tetris)',
           mission: 'Audit the physical column layout of `pg_ops.org_units` (`a.attnum > 0 AND NOT a.attisdropped`). Project 6 columns in exact order: `attnum`, `attname`, `sql_type` (`pg_catalog.format_type(a.atttypid, a.atttypmod)`), `attlen` (`-1` means variable-length `varlena`), `attalign`, and `align_bytes` (mapped via `CASE a.attalign`: `\'d\'` -> `8`, `\'i\'` -> `4`, `\'s\'` -> `2`, `\'c\'` -> `1`). Sort by `a.attnum ASC`.',
           setupSql: '',
           probeSql: '',
@@ -355,7 +355,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Auditing Dropped-Column Tombstones & Stored Generated Columns',
+          title: 'Step 3 - Auditing Dropped-Column Tombstones & Stored Generated Columns',
           mission: 'In this step, `pg_ops.search_documents` had a legacy column added and dropped via `ALTER TABLE ... DROP COLUMN`. Query **all** positive `attnum > 0` slots on `pg_ops.search_documents` (including dropped columns!) and project 5 columns in exact order: `attnum`, `slot_label` (`CASE WHEN a.attisdropped THEN \'[DROPPED_SLOT]\' ELSE a.attname END`), `attisdropped`, `is_stored_generated` (`a.attgenerated = \'s\'`), and `sql_type` (`CASE WHEN a.attisdropped THEN NULL ELSE pg_catalog.format_type(a.atttypid, a.atttypmod) END`). Sort by `a.attnum ASC`.',
           setupSql: [
             'ALTER TABLE pg_ops.search_documents ADD COLUMN legacy_rank_cache INTEGER;',
@@ -389,7 +389,7 @@
             'ORDER BY a.attnum ASC;'
           ].join('\n'),
           hints: [
-            'Do NOT filter `NOT a.attisdropped` here—we explicitly want to expose slot #8 left behind by `ALTER TABLE ... DROP COLUMN`.',
+            'Do NOT filter `NOT a.attisdropped` here, we explicitly want to expose slot #8 left behind by `ALTER TABLE ... DROP COLUMN`.',
             'Mask internal dropped names (`........pg.dropped.8........`) using `CASE WHEN a.attisdropped THEN \'[DROPPED_SLOT]\' ELSE a.attname END AS slot_label`.',
             'Check `(a.attgenerated = \'s\') AS is_stored_generated` and return `NULL` for `sql_type` when `a.attisdropped` is true (since dropped slots zero `atttypid = 0`).'
           ],
@@ -407,7 +407,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m09-t03 — Disk & TOAST Footprint Auditing: pg_total_relation_size & Forks
+       LAB 03: pg-m09-t03 - Disk & TOAST Footprint Auditing: pg_total_relation_size & Forks
        ======================================================================== */
     {
       id: 'pg-m09-t03',
@@ -434,7 +434,7 @@
           'ORDER BY total_bytes DESC, c.relname ASC;'
         ].join('\n'),
         internalsAndGotchas: [
-          'Never `ORDER BY pg_size_pretty(...) DESC`—that sorts alphabetically (`\'8192 bytes\'` > `\'64 kB\'` > `\'100 MB\'`)! Always sort by the raw `BIGINT` output of `pg_total_relation_size(c.oid)`.',
+          'Never `ORDER BY pg_size_pretty(...) DESC`, that sorts alphabetically (`\'8192 bytes\'` > `\'64 kB\'` > `\'100 MB\'`)! Always sort by the raw `BIGINT` output of `pg_total_relation_size(c.oid)`.',
           'Calling `pg_total_relation_size` on a declarative partitioned parent (`relkind = \'p\'`) returns **`0` bytes** because physical storage lives on its child leaf partitions (`pg_partition_tree()`).',
           'A table acquires a `pg_toast` companion (`c.reltoastrelid <> 0`) at `CREATE TABLE` time whenever any column has a TOAST-capable `typstorage` (`\'x\'` extended or `\'e\'` external, such as `TEXT`, `JSONB`, `NUMERIC`), even before any row exceeds the ~2 KB `TOAST_TUPLE_THRESHOLD`.',
           'Verify the identity `pg_total_relation_size(oid) = pg_table_size(oid) + pg_indexes_size(oid)`; `pg_relation_size(oid)` alone excludes FSM, VM, TOAST, and indexes.'
@@ -449,7 +449,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Ranking Ordinary Heap Tables by Total Footprint (Heap + TOAST + Indexes)',
+          title: 'Step 1 - Ranking Ordinary Heap Tables by Total Footprint (Heap + TOAST + Indexes)',
           mission: 'Rank the top 5 ordinary heap tables (`c.relkind = \'r\'` and `NOT c.relispartition`) in schema `\'pg_ops\'` by total disk footprint. Project 6 columns in exact order: `relname`, `total_bytes` (`pg_total_relation_size(c.oid)`), `total_pretty` (`pg_size_pretty(pg_total_relation_size(c.oid))`), `table_bytes` (`pg_table_size(c.oid)`), `indexes_bytes` (`pg_indexes_size(c.oid)`), and `index_share_pct` (`ROUND(pg_indexes_size(c.oid)::numeric * 100 / NULLIF(pg_total_relation_size(c.oid), 0), 2)`). Sort by `total_bytes DESC, c.relname ASC` and `LIMIT 5`.',
           setupSql: '',
           probeSql: '',
@@ -500,7 +500,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Fork-by-Fork Decomposition (main, fsm, vm & reltoastrelid)',
+          title: 'Step 2 - Fork-by-Fork Decomposition (main, fsm, vm & reltoastrelid)',
           mission: 'Decompose the exact byte forks for 4 representative `pg_ops` tables (`c.relname IN (\'api_audit_events\', \'job_queue\', \'booking_requests\', \'telemetry_partitioned\')`). Project 7 columns in exact order: `relname`, `relkind`, `main_bytes` (`pg_relation_size(c.oid, \'main\')`), `fsm_bytes` (`pg_relation_size(c.oid, \'fsm\')`), `vm_bytes` (`pg_relation_size(c.oid, \'vm\')`), `has_toast` (`c.reltoastrelid <> 0`), and `toast_total_bytes` (`CASE WHEN c.reltoastrelid = 0 THEN 0 ELSE pg_total_relation_size(c.reltoastrelid) END`). Sort by `c.relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -532,7 +532,7 @@
           ].join('\n'),
           hints: [
             'Call two-argument `pg_relation_size(c.oid, \'main\')`, `pg_relation_size(c.oid, \'fsm\')`, and `pg_relation_size(c.oid, \'vm\')`.',
-            'Check `(c.reltoastrelid <> 0) AS has_toast`—`telemetry_partitioned` (`relkind = \'p\'`) has `reltoastrelid = 0`.',
+            'Check `(c.reltoastrelid <> 0) AS has_toast` - `telemetry_partitioned` (`relkind = \'p\'`) has `reltoastrelid = 0`.',
             'Guard `pg_total_relation_size(c.reltoastrelid)` inside `CASE WHEN c.reltoastrelid = 0 THEN 0 ELSE ... END AS toast_total_bytes`.'
           ],
           assertions: {
@@ -547,7 +547,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Observing Out-of-Line TOAST Storage (`STORAGE EXTERNAL` > 2 KB)',
+          title: 'Step 3 - Observing Out-of-Line TOAST Storage (`STORAGE EXTERNAL` > 2 KB)',
           mission: 'In this step\'s setup, `pg_ops.incident_dump_audit` is created with an uncompressed `STORAGE EXTERNAL` column populated with a 12.5 KB stacktrace dump, forcing PostgreSQL to slice it into ~2 KB chunks inside `pg_toast`. Join `pg_catalog.pg_class c` (`n.nspname = \'pg_ops\' AND c.relname = \'incident_dump_audit\'`) to its TOAST table `pg_catalog.pg_class tc ON tc.oid = c.reltoastrelid` and TOAST namespace `pg_catalog.pg_namespace tn ON tn.oid = tc.relnamespace`. Project 5 columns in exact order: `table_name` (`c.relname`), `toast_schema` (`tn.nspname`), `main_heap_bytes` (`pg_relation_size(c.oid, \'main\')`), `toast_heap_bytes` (`pg_relation_size(tc.oid, \'main\')`), and `toast_index_bytes` (`pg_indexes_size(tc.oid)`).',
           setupSql: [
             'CREATE TABLE pg_ops.incident_dump_audit (',
@@ -599,7 +599,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m09-t04 — pg_constraint Introspection & Automated Unindexed Foreign Key Audit
+       LAB 04: pg-m09-t04, pg_constraint Introspection & Automated Unindexed Foreign Key Audit
        ======================================================================== */
     {
       id: 'pg-m09-t04',
@@ -612,7 +612,7 @@
       clauses: ['pg_constraint', 'contype', 'conkey', 'pg_index.indkey', 'pg_get_constraintdef'],
       tags: ['pg-constraint', 'unindexed-foreign-keys', 'audit', 'locks', 'pg-catalog'],
       guide: {
-        mentalModel: 'PostgreSQL automatically creates a B-Tree index for every `PRIMARY KEY` (`contype = \'p\'`) and `UNIQUE` constraint (`contype = \'u\'`)—and a GiST/SP-GiST index for every `EXCLUDE` constraint (`contype = \'x\'`)—but **never** automatically creates an index on the referencing child columns of a `FOREIGN KEY` (`contype = \'f\'`).\n\nWhen a parent row in `incident_warehouses` is `DELETE`d (or its PK is `UPDATE`d), PostgreSQL\'s referential-integrity trigger must verify or `ON DELETE CASCADE` child rows in `incident_shipments`. Without an index whose leftmost key prefix matches `pg_constraint.conkey`, every parent `DELETE` executes a full **Sequential Scan** on the child table—turning batch parent cleanups into quadratic CPU storms and prolonged row-lock contention. Auditing `pg_constraint.conkey` (`int2[]`, 1-based) against `(pg_index.indkey::int[])[1:cardinality(con.conkey)]` (casting `int2vector` from 0-based to 1-based `int[]`) is a mandatory DBRE CI gate.',
+        mentalModel: 'PostgreSQL automatically creates a B-Tree index for every `PRIMARY KEY` (`contype = \'p\'`) and `UNIQUE` constraint (`contype = \'u\'`), and a GiST/SP-GiST index for every `EXCLUDE` constraint (`contype = \'x\'`), but **never** automatically creates an index on the referencing child columns of a `FOREIGN KEY` (`contype = \'f\'`).\n\nWhen a parent row in `incident_warehouses` is `DELETE`d (or its PK is `UPDATE`d), PostgreSQL\'s referential-integrity trigger must verify or `ON DELETE CASCADE` child rows in `incident_shipments`. Without an index whose leftmost key prefix matches `pg_constraint.conkey`, every parent `DELETE` executes a full **Sequential Scan** on the child table, turning batch parent cleanups into quadratic CPU storms and prolonged row-lock contention. Auditing `pg_constraint.conkey` (`int2[]`, 1-based) against `(pg_index.indkey::int[])[1:cardinality(con.conkey)]` (casting `int2vector` from 0-based to 1-based `int[]`) is a mandatory DBRE CI gate.',
         syntaxAnatomy: [
           'SELECT n.nspname AS schema_name,',
           '       c.relname AS child_table,',
@@ -631,7 +631,7 @@
         internalsAndGotchas: [
           '`pg_index.indkey` is an internal **`int2vector`** with **0-based** subscripts (`indkey[0]`), whereas `pg_constraint.conkey` is a standard **`smallint[]`** (`int2[]`) with **1-based** subscripts (`conkey[1]`). Always cast `i.indkey::int[]` and `con.conkey::int[]` before slicing `[1:cardinality(con.conkey)]`!',
           'A composite index on `(account_id, created_at)` **does** cover a single-column FK on `(account_id)` because `account_id` is its leftmost prefix, whereas an index on `(created_at, account_id)` does **not** cleanly support `WHERE account_id = $1` trigger probes.',
-          'Exclude partial indexes (`i.indpred IS NULL`) and invalid indexes (`i.indisvalid = true`) from FK coverage checks—a partial index cannot guarantee coverage for arbitrary parent key deletions.',
+          'Exclude partial indexes (`i.indpred IS NULL`) and invalid indexes (`i.indisvalid = true`) from FK coverage checks, a partial index cannot guarantee coverage for arbitrary parent key deletions.',
           '`con.confdeltype` encodes `ON DELETE` behavior: `\'a\'` = `NO ACTION`, `\'r\'` = `RESTRICT`, `\'c\'` = `CASCADE`, `\'n\'` = `SET NULL`, `\'d\'` = `SET DEFAULT`.'
         ],
         whenToUse: 'Run `pg_constraint` + `pg_index` leftmost-prefix audits in CI migration pipelines and production health checks to catch unindexed foreign keys before parent `DELETE` or `ON DELETE CASCADE` jobs stall OLTP traffic.'
@@ -644,7 +644,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Classifying Constraints & Reconstructing DDL via pg_get_constraintdef',
+          title: 'Step 1 - Classifying Constraints & Reconstructing DDL via pg_get_constraintdef',
           mission: 'Inspect all table constraints on `pg_ops` tables `\'room_bookings\'`, `\'incident_warehouses\'`, and `\'incident_shipments\'`. Join `pg_catalog.pg_constraint con`, `pg_catalog.pg_class c` (`c.oid = con.conrelid`), and `pg_catalog.pg_namespace n` (`n.nspname = \'pg_ops\'`). Project 5 columns in exact order: `table_name` (`c.relname`), `conname`, `contype`, `constraint_kind` (`CASE con.contype`: `\'p\'` -> `\'PRIMARY_KEY\'`, `\'u\'` -> `\'UNIQUE\'`, `\'f\'` -> `\'FOREIGN_KEY\'`, `\'x\'` -> `\'EXCLUDE\'`, `\'c\'` -> `\'CHECK\'`, `ELSE \'OTHER\'`), and `constraint_def` (`pg_catalog.pg_get_constraintdef(con.oid)`). Sort by `c.relname ASC, con.contype ASC, con.conname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -694,11 +694,11 @@
               { pattern: '\\bpg_get_constraintdef\\s*\\(', flags: 'i', message: 'Use `pg_get_constraintdef(con.oid)` to decompile constraint definitions.' }
             ]
           },
-          solutionExplanation: '`pg_get_constraintdef(con.oid)` decompiles PostgreSQL\'s internal catalog representation back into canonical SQL—including `EXCLUDE USING gist (room_name WITH =, during WITH &&)` (`contype = \'x\'`) on `room_bookings` and `ON DELETE CASCADE` (`contype = \'f\'`) on `incident_shipments`.'
+          solutionExplanation: '`pg_get_constraintdef(con.oid)` decompiles PostgreSQL\'s internal catalog representation back into canonical SQL, including `EXCLUDE USING gist (room_name WITH =, during WITH &&)` (`contype = \'x\'`) on `room_bookings` and `ON DELETE CASCADE` (`contype = \'f\'`) on `incident_shipments`.'
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Tracing Foreign Key Parent-Child Graphs & ON DELETE Rules',
+          title: 'Step 2 - Tracing Foreign Key Parent-Child Graphs & ON DELETE Rules',
           mission: 'Inspect foreign key constraints (`con.contype = \'f\'`) on child tables `c.relname IN (\'incident_shipments\', \'journal_entries\', \'merchant_txns\', \'follows\')` across schemas `n.nspname IN (\'pg_ops\', \'public\')`. Join both the child table (`c.oid = con.conrelid`) and the referenced parent table (`pc.oid = con.confrelid`). Project 6 columns in exact order: `schema_name` (`n.nspname`), `child_table` (`c.relname`), `conname`, `parent_table` (`pc.relname`), `on_delete_action` (`CASE con.confdeltype WHEN \'c\' THEN \'CASCADE\' WHEN \'r\' THEN \'RESTRICT\' WHEN \'n\' THEN \'SET_NULL\' ELSE \'NO_ACTION\' END`), and `fk_attnums` (`con.conkey::int[]`). Sort by `n.nspname ASC, c.relname ASC, con.conname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -755,7 +755,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Automated Unindexed Foreign Key Detector (conkey vs indkey Prefix)',
+          title: 'Step 3 - Automated Unindexed Foreign Key Detector (conkey vs indkey Prefix)',
           mission: 'Write the canonical DBRE unindexed-FK detector across `n.nspname IN (\'pg_ops\', \'public\')` for child tables `c.relname IN (\'incident_shipments\', \'journal_entries\', \'merchant_txns\', \'follows\', \'cards\')`. Return **only** foreign keys (`con.contype = \'f\'`) that have **no** valid (`i.indisvalid`), non-partial (`i.indpred IS NULL`) index on `con.conrelid` whose leftmost key slice `(i.indkey::int[])[1:cardinality(con.conkey)]` equals `con.conkey::int[]`. Project 4 columns in exact order: `schema_name` (`n.nspname`), `child_table` (`c.relname`), `conname`, and `constraint_def` (`pg_catalog.pg_get_constraintdef(con.oid)`). Sort by `n.nspname ASC, c.relname ASC, con.conname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -808,13 +808,13 @@
               { pattern: '\\bindkey\\b', flags: 'i', message: 'Compare `pg_index.indkey` leftmost prefix against `con.conkey`.' }
             ]
           },
-          solutionExplanation: 'Out of 7 foreign keys across those 5 tables, 3 are safely covered by leftmost prefixes (`idx_journal_account` on `(account_id, created_at)`, `idx_mtxn_card_ts` on `(card_id, txn_ts)`, and `follows_pkey` on `(follower_id, followee_id)`), while the remaining 4—including `incident_shipments_warehouse_id_fkey` (`ON DELETE CASCADE`) and `follows_followee_id_fkey` (2nd column of composite PK)—are caught as unindexed!'
+          solutionExplanation: 'Out of 7 foreign keys across those 5 tables, 3 are safely covered by leftmost prefixes (`idx_journal_account` on `(account_id, created_at)`, `idx_mtxn_card_ts` on `(card_id, txn_ts)`, and `follows_pkey` on `(follower_id, followee_id)`), while the remaining 4, including `incident_shipments_warehouse_id_fkey` (`ON DELETE CASCADE`) and `follows_followee_id_fkey` (2nd column of composite PK), are caught as unindexed!'
         }
       ]
     },
 
     /* ========================================================================
-       LAB 05: pg-m09-t05 — Deep Index Catalog Audit: pg_index, indisvalid, Expressions & Predicates
+       LAB 05: pg-m09-t05 - Deep Index Catalog Audit: pg_index, indisvalid, Expressions & Predicates
        ======================================================================== */
     {
       id: 'pg-m09-t05',
@@ -827,7 +827,7 @@
       clauses: ['pg_index', 'pg_indexes', 'pg_am', 'indisvalid', 'pg_get_indexdef'],
       tags: ['pg-index', 'pg-am', 'indisvalid', 'partial-index', 'pg-catalog'],
       guide: {
-        mentalModel: 'Every index in PostgreSQL has **two** catalog rows: a relation entry in `pg_catalog.pg_class` (`relkind IN (\'i\', \'I\')`, whose `relam` points to `pg_catalog.pg_am`: `btree`, `gin`, `gist`, `brin`, `hash`, `spgist`) and a structural metadata row in `pg_catalog.pg_index` (`indexrelid` = index OID, `indrelid` = parent table OID).\n\n`pg_index` exposes critical internals that high-level `pg_indexes` text views hide: `indisvalid` (`false` when a `CREATE INDEX CONCURRENTLY` or `REINDEX CONCURRENTLY` failed mid-build—still maintained or holding catalog weight while ignored by the query planner!), `indnkeyatts` vs `indnatts` (separating searchable key columns from `INCLUDE (...)` non-key payload columns introduced for Index-Only Scans), `indpred` (serialized `WHERE` parse tree for partial indexes), and `indexprs` (serialized expression parse tree for functional indexes).',
+        mentalModel: 'Every index in PostgreSQL has **two** catalog rows: a relation entry in `pg_catalog.pg_class` (`relkind IN (\'i\', \'I\')`, whose `relam` points to `pg_catalog.pg_am`: `btree`, `gin`, `gist`, `brin`, `hash`, `spgist`) and a structural metadata row in `pg_catalog.pg_index` (`indexrelid` = index OID, `indrelid` = parent table OID).\n\n`pg_index` exposes critical internals that high-level `pg_indexes` text views hide: `indisvalid` (`false` when a `CREATE INDEX CONCURRENTLY` or `REINDEX CONCURRENTLY` failed mid-build, still maintained or holding catalog weight while ignored by the query planner!), `indnkeyatts` vs `indnatts` (separating searchable key columns from `INCLUDE (...)` non-key payload columns introduced for Index-Only Scans), `indpred` (serialized `WHERE` parse tree for partial indexes), and `indexprs` (serialized expression parse tree for functional indexes).',
         syntaxAnatomy: [
           'SELECT tc.relname AS table_name,',
           '       ic.relname AS index_name,',
@@ -858,7 +858,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Auditing Index Access Methods (pg_am: btree, gin, gist)',
+          title: 'Step 1 - Auditing Index Access Methods (pg_am: btree, gin, gist)',
           mission: 'Join `pg_catalog.pg_index i`, index `pg_catalog.pg_class ic` (`ic.oid = i.indexrelid`), parent table `pg_catalog.pg_class tc` (`tc.oid = i.indrelid`), `pg_catalog.pg_namespace n` (`n.oid = tc.relnamespace`), and `pg_catalog.pg_am am` (`am.oid = ic.relam`). Filter to physical indexes (`ic.relkind = \'i\'`) on non-partition tables (`NOT tc.relispartition`) in schema `\'pg_ops\'`. Group by `am.amname` and project 4 columns in exact order: `access_method` (`am.amname`), `index_count` (`COUNT(*)`), `unique_count` (`COUNT(*) FILTER (WHERE i.indisunique)`), and `partial_count` (`COUNT(*) FILTER (WHERE i.indpred IS NOT NULL)`). Sort by `index_count DESC, am.amname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -912,7 +912,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Inspecting Non-Primary Indexes, Partial Predicates & Operator Classes',
+          title: 'Step 2 - Inspecting Non-Primary Indexes, Partial Predicates & Operator Classes',
           mission: 'List every **non-primary** physical index (`NOT i.indisprimary`, `ic.relkind = \'i\'`, `NOT tc.relispartition`) in schema `\'pg_ops\'`. Project 6 columns in exact order: `table_name` (`tc.relname`), `index_name` (`ic.relname`), `access_method` (`am.amname`), `indisunique`, `is_partial` (`i.indpred IS NOT NULL`), and `predicate_sql` (`pg_catalog.pg_get_expr(i.indpred, i.indrelid)`). Sort by `tc.relname ASC, ic.relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -954,7 +954,7 @@
           hints: [
             'Filter `AND NOT i.indisprimary` to isolate secondary, unique, exclusion, GIN, and GiST indexes.',
             'Project `(i.indpred IS NOT NULL) AS is_partial` as a boolean flag.',
-            'Call `pg_catalog.pg_get_expr(i.indpred, i.indrelid) AS predicate_sql`—it safely returns `NULL` when `i.indpred` is `NULL` and renders `(status = \'pending\'::text)` on `idx_job_queue_pending`.'
+            'Call `pg_catalog.pg_get_expr(i.indpred, i.indrelid) AS predicate_sql`, it safely returns `NULL` when `i.indpred` is `NULL` and renders `(status = \'pending\'::text)` on `idx_job_queue_pending`.'
           ],
           assertions: {
             orderMatters: true,
@@ -968,7 +968,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Separating Key Columns vs INCLUDE Payloads & Expression ASTs',
+          title: 'Step 3 - Separating Key Columns vs INCLUDE Payloads & Expression ASTs',
           mission: 'In this step\'s setup, two specialized indexes are added to `pg_ops.ledger_accounts`: a covering index `idx_ledger_code_incl_bal` (`(account_code) INCLUDE (balance_cents, status)`) and a functional index `idx_ledger_lower_tenant` (`(LOWER(owner_tenant))`). Audit all indexes on `pg_ops.ledger_accounts` and project 7 columns in exact order: `index_name` (`ic.relname`), `indisvalid`, `key_col_count` (`i.indnkeyatts`), `included_col_count` (`i.indnatts - i.indnkeyatts`), `has_expression` (`i.indexprs IS NOT NULL`), `expr_sql` (`pg_catalog.pg_get_expr(i.indexprs, i.indrelid)`), and `index_def` (`pg_catalog.pg_get_indexdef(i.indexrelid)`). Sort by `ic.relname ASC`.',
           setupSql: [
             'CREATE INDEX idx_ledger_code_incl_bal ON pg_ops.ledger_accounts (account_code) INCLUDE (balance_cents, status);',
@@ -1023,7 +1023,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m09-t06 — Live Sessions & GUC Configuration Audit: pg_stat_activity & pg_settings
+       LAB 06: pg-m09-t06 - Live Sessions & GUC Configuration Audit: pg_stat_activity & pg_settings
        ======================================================================== */
     {
       id: 'pg-m09-t06',
@@ -1036,7 +1036,7 @@
       clauses: ['pg_stat_activity', 'pg_backend_pid()', 'pg_settings', 'source', 'pending_restart'],
       tags: ['pg-stat-activity', 'pg-settings', 'configuration', 'observability'],
       guide: {
-        mentalModel: 'Two live views anchor every PostgreSQL 18 session & configuration check: `pg_catalog.pg_stat_activity` (exposing shared-memory `PgBackendStatus` slots for every client backend, autovacuum worker, checkpointer, and WAL writer, matched to your own connection via `pid = pg_backend_pid()`) and `pg_catalog.pg_settings` (exposing the Grand Unified Configuration—GUC—table of ~400 runtime parameters).\n\n`pg_settings` is far richer than `SHOW param`: it exposes raw numeric `setting` alongside `unit` (`\'8kB\'` for `shared_buffers` and `temp_buffers`!, `\'kB\'` for `work_mem`, `\'MB\'` for `max_wal_size`, `\'ms\'` for timeouts), `context` (`\'postmaster\'` = requires full DB restart, `\'sighup\'` = reloadable online via `SELECT pg_reload_conf()`, `\'user\'` = changeable per session/transaction via `SET LOCAL`), `source` (`\'default\'`, `\'configuration file\'`, `\'session\'`), and `pending_restart` (`true` when `postgresql.conf` changed a `postmaster` GUC that has not yet been restarted).',
+        mentalModel: 'Two live views anchor every PostgreSQL 18 session & configuration check: `pg_catalog.pg_stat_activity` (exposing shared-memory `PgBackendStatus` slots for every client backend, autovacuum worker, checkpointer, and WAL writer, matched to your own connection via `pid = pg_backend_pid()`) and `pg_catalog.pg_settings` (exposing the Grand Unified Configuration, GUC, table of ~400 runtime parameters).\n\n`pg_settings` is far richer than `SHOW param`: it exposes raw numeric `setting` alongside `unit` (`\'8kB\'` for `shared_buffers` and `temp_buffers`!, `\'kB\'` for `work_mem`, `\'MB\'` for `max_wal_size`, `\'ms\'` for timeouts), `context` (`\'postmaster\'` = requires full DB restart, `\'sighup\'` = reloadable online via `SELECT pg_reload_conf()`, `\'user\'` = changeable per session/transaction via `SET LOCAL`), `source` (`\'default\'`, `\'configuration file\'`, `\'session\'`), and `pending_restart` (`true` when `postgresql.conf` changed a `postmaster` GUC that has not yet been restarted).',
         syntaxAnatomy: [
           'SELECT name,',
           '       setting,',
@@ -1050,7 +1050,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'CRITICAL GUC UNIT TRAP: In `pg_settings`, `shared_buffers` is reported in **`\'8kB\'` pages** (`16384` × `8192` = `128 MB`), whereas `work_mem` is reported in **`\'kB\'`** (`4096` × `1024` = `4 MB`) and `max_wal_size` in **`\'MB\'`**. Never multiply `pg_settings.setting` without branching on `pg_settings.unit` (or calling `pg_size_bytes(current_setting(name))`)!',
-          'In `pg_stat_activity`, `pid = pg_backend_pid()` isolates your own backend process—essential when filtering out your own diagnostic query during incident triage.',
+          'In `pg_stat_activity`, `pid = pg_backend_pid()` isolates your own backend process, essential when filtering out your own diagnostic query during incident triage.',
           'Parameters with `context = \'postmaster\'` (`shared_buffers`, `max_connections`, `wal_level`) cannot take effect on `pg_reload_conf()`; `pending_restart = true` warns you a restart is still required.',
           '`SET LOCAL work_mem = \'32MB\'` changes `pg_settings.source` to `\'session\'` only until `COMMIT`/`ROLLBACK`, making it safe for connection-pooled OLTP apps.'
         ],
@@ -1064,7 +1064,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Introspecting Your Own Live Backend Session in pg_stat_activity',
+          title: 'Step 1 - Introspecting Your Own Live Backend Session in pg_stat_activity',
           mission: 'Query `pg_catalog.pg_stat_activity` filtered to your own active backend (`WHERE pid = pg_backend_pid()`). Project 5 deterministic session columns in exact order: `is_self` (`pid = pg_backend_pid()`), `datname`, `backend_type`, `state`, and `has_open_xact` (`xact_start IS NOT NULL`). (Do not project raw `pid`, `query`, or timestamps since `query` changes per statement.)',
           setupSql: '',
           probeSql: '',
@@ -1102,7 +1102,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Auditing GUC Contexts (postmaster vs sighup vs user) in pg_settings',
+          title: 'Step 2 - Auditing GUC Contexts (postmaster vs sighup vs user) in pg_settings',
           mission: 'Query `pg_catalog.pg_settings` for the 6 core operational parameters `name IN (\'shared_buffers\', \'work_mem\', \'maintenance_work_mem\', \'max_wal_size\', \'autovacuum_vacuum_scale_factor\', \'block_size\')`. Project 6 columns in exact order: `name`, `setting`, `unit_label` (`COALESCE(unit, \'dimensionless\')`), `context`, `requires_restart` (`context = \'postmaster\'`), and `pending_restart`. Sort by `name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1149,7 +1149,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Normalizing 8kB/kB/MB Memory Units & Detecting SET LOCAL Overrides',
+          title: 'Step 3 - Normalizing 8kB/kB/MB Memory Units & Detecting SET LOCAL Overrides',
           mission: 'In this step\'s transaction setup, `SET LOCAL work_mem = \'16MB\'` has been executed. Query `pg_catalog.pg_settings` for `name IN (\'shared_buffers\', \'maintenance_work_mem\', \'work_mem\', \'temp_buffers\')` and project 6 columns in exact order: `name`, `setting`, `unit`, `bytes_exact` (normalized via `CASE unit`: `\'8kB\'` -> `setting::bigint * 8192`, `\'kB\'` -> `setting::bigint * 1024`, `\'MB\'` -> `setting::bigint * 1048576`), `pretty_size` (`pg_size_pretty(...)` of that exact byte expression), and `is_session_override` (`source = \'session\'`). Sort by `bytes_exact DESC, name ASC`.',
           setupSql: 'SET LOCAL work_mem = \'16MB\';',
           probeSql: '',
@@ -1203,7 +1203,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m09-t07 — Workload Telemetry: pg_stat_user_tables & pg_stat_user_indexes
+       LAB 07: pg-m09-t07 - Workload Telemetry: pg_stat_user_tables & pg_stat_user_indexes
        ======================================================================== */
     {
       id: 'pg-m09-t07',
@@ -1216,7 +1216,7 @@
       clauses: ['pg_stat_user_tables', 'pg_stat_user_indexes', 'seq_scan', 'idx_scan', 'n_tup_hot_upd'],
       tags: ['pg-stat-user-tables', 'pg-stat-user-indexes', 'hot-updates', 'telemetry'],
       guide: {
-        mentalModel: 'PostgreSQL\'s shared-memory Cumulative Statistics System (`pgstat`, rewritten in shared memory without UDP collector sockets in PostgreSQL 15+) tracks workload access patterns per table in `pg_catalog.pg_stat_user_tables` and per index in `pg_catalog.pg_stat_user_indexes`.\n\nThree ratios govern day-to-day OLTP tuning in `pg_stat_user_tables`: **Index Scan Ratio** (`idx_scan / (seq_scan + idx_scan)`—spotting large tables suffering repeated sequential scans), **HOT Update Ratio** (`n_tup_hot_upd / n_tup_upd`—measuring **Heap-Only Tuple** updates that stayed on the same 8 KB page without touching any index because no indexed column was modified and sufficient `fillfactor` free space existed), and **Dead Tuple Bloat** (`n_dead_tup` vs `n_live_tup` + `last_autovacuum`). Meanwhile, `pg_stat_user_indexes` exposes `idx_scan = 0` write-only deadweight indexes that slow down every non-HOT `UPDATE` and `INSERT`.',
+        mentalModel: 'PostgreSQL\'s shared-memory Cumulative Statistics System (`pgstat`, rewritten in shared memory without UDP collector sockets in PostgreSQL 15+) tracks workload access patterns per table in `pg_catalog.pg_stat_user_tables` and per index in `pg_catalog.pg_stat_user_indexes`.\n\nThree ratios govern day-to-day OLTP tuning in `pg_stat_user_tables`: **Index Scan Ratio** (`idx_scan / (seq_scan + idx_scan)`, spotting large tables suffering repeated sequential scans), **HOT Update Ratio** (`n_tup_hot_upd / n_tup_upd`, measuring **Heap-Only Tuple** updates that stayed on the same 8 KB page without touching any index because no indexed column was modified and sufficient `fillfactor` free space existed), and **Dead Tuple Bloat** (`n_dead_tup` vs `n_live_tup` + `last_autovacuum`). Meanwhile, `pg_stat_user_indexes` exposes `idx_scan = 0` write-only deadweight indexes that slow down every non-HOT `UPDATE` and `INSERT`.',
         syntaxAnatomy: [
           'SELECT schemaname,',
           '       relname,',
@@ -1231,7 +1231,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'On tables with **zero** indexes, `pg_stat_user_tables.idx_scan` can be `NULL` rather than `0`! Always wrap `COALESCE(idx_scan, 0)` before adding `seq_scan + COALESCE(idx_scan, 0)`, and guard denominators with `NULLIF(..., 0)`.',
-          'Never blindly drop a `0`-scan index from `pg_stat_user_indexes` without first joining `pg_index` to exclude `indisprimary` and `indisunique`—unique indexes enforce data integrity even if `SELECT` queries never scan them, and replicas maintain separate `idx_scan` counters from the primary!',
+          'Never blindly drop a `0`-scan index from `pg_stat_user_indexes` without first joining `pg_index` to exclude `indisprimary` and `indisunique`, unique indexes enforce data integrity even if `SELECT` queries never scan them, and replicas maintain separate `idx_scan` counters from the primary!',
           'Modifying **any** column referenced by **any** index on a table disqualifies the `UPDATE` from being a `n_tup_hot_upd` Heap-Only Tuple update, forcing new index entries across **every** index on that table.',
           'By default (`stats_fetch_consistency = \'cache\'`), PostgreSQL caches fetched relation stats for the duration of a transaction and flushes new backend counters at transaction end (or after `pg_stat_force_next_flush()`).'
         ],
@@ -1245,7 +1245,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Zero-Safe Sequential vs Index Scan Ratio in pg_stat_user_tables',
+          title: 'Step 1 - Zero-Safe Sequential vs Index Scan Ratio in pg_stat_user_tables',
           mission: 'Query `pg_catalog.pg_stat_user_tables` for `schemaname = \'pg_ops\'` and `relname IN (\'api_audit_events\', \'incident_shipments\', \'job_queue\', \'ledger_accounts\', \'search_documents\')`. Project 6 columns in exact order: `schemaname`, `relname`, `seq_scan`, `idx_scan` (`COALESCE(idx_scan, 0)`), `idx_scan_pct` (`COALESCE(ROUND(COALESCE(idx_scan, 0)::numeric * 100 / NULLIF(seq_scan + COALESCE(idx_scan, 0), 0), 2), 0.00)`), and `n_dead_tup`. Sort by `relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1298,7 +1298,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Tracking HOT Update Efficiency (`n_tup_hot_upd`) & Dead Tuple Ratios',
+          title: 'Step 2 - Tracking HOT Update Efficiency (`n_tup_hot_upd`) & Dead Tuple Ratios',
           mission: 'Query `pg_catalog.pg_stat_user_tables` for `schemaname = \'pg_ops\'` and `relname IN (\'api_audit_events\', \'job_queue\', \'ledger_accounts\', \'org_units\', \'tenant_invoices\')`. Project 6 columns in exact order: `relname`, `n_tup_upd`, `n_tup_hot_upd`, `hot_update_pct` (`COALESCE(ROUND(n_tup_hot_upd::numeric * 100 / NULLIF(n_tup_upd, 0), 2), 0.00)`), `n_live_tup`, and `dead_tup_pct` (`COALESCE(ROUND(n_dead_tup::numeric * 100 / NULLIF(n_live_tup + n_dead_tup, 0), 2), 0.00)`). Sort by `relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1348,7 +1348,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Auditing Index Utilization Safely (`pg_stat_user_indexes` + `pg_index`)',
+          title: 'Step 3 - Auditing Index Utilization Safely (`pg_stat_user_indexes` + `pg_index`)',
           mission: 'Join `pg_catalog.pg_stat_user_indexes sui` with `pg_catalog.pg_index i` (`i.indexrelid = sui.indexrelid`) for `sui.schemaname = \'pg_ops\'` and `sui.relname IN (\'api_audit_events\', \'job_queue\', \'search_documents\')`. Project 7 columns in exact order: `table_name` (`sui.relname`), `index_name` (`sui.indexrelname`), `indisprimary`, `indisunique`, `drop_candidate_eligible` (`NOT i.indisprimary AND NOT i.indisunique AND i.indisexclusion IS FALSE`), `idx_scan` (`sui.idx_scan`), and `index_bytes` (`pg_relation_size(sui.indexrelid)`). Sort by `sui.relname ASC, sui.indexrelname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1400,7 +1400,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m09-t08 — Buffer Cache Hit Ratios (pg_statio_*) & PG 18 Unified pg_stat_io / pg_stat_wal
+       LAB 08: pg-m09-t08 - Buffer Cache Hit Ratios (pg_statio_*) & PG 18 Unified pg_stat_io / pg_stat_wal
        ======================================================================== */
     {
       id: 'pg-m09-t08',
@@ -1413,7 +1413,7 @@
       clauses: ['pg_statio_user_tables', 'pg_statio_user_indexes', 'pg_stat_io', 'pg_stat_wal'],
       tags: ['pg-statio', 'cache-hit-ratio', 'pg-stat-io', 'pg-stat-wal', 'pg18'],
       guide: {
-        mentalModel: 'PostgreSQL separates **block-level buffer I/O telemetry** across two complementary layers: per-relation shared-buffer counters in `pg_catalog.pg_statio_user_tables` / `pg_statio_user_indexes` (`heap_blks_hit`, `heap_blks_read`, `idx_blks_hit`, `idx_blks_read`, `toast_blks_hit`, `tidx_blks_hit`) and cluster-wide backend I/O matrices in `pg_catalog.pg_stat_io` + `pg_catalog.pg_stat_wal`.\n\nPostgreSQL 18 introduced major observability upgrades to `pg_stat_io`: exact byte counters (`read_bytes`, `write_bytes`, `extend_bytes`—replacing the old `op_bytes` multiplier because asynchronous/vectored I/O can coalesce multi-block operations!) and **unified WAL I/O tracking** (`object = \'wal\'`, moving `wal_write` and `wal_sync` out of `pg_stat_wal` into `pg_stat_io` broken down by `backend_type` and `context`: `normal`, `init`, `vacuum`, `bulkread`, `bulkwrite`). Meanwhile, `pg_stat_wal` focuses cleanly on WAL volume generation (`wal_records`, `wal_fpi` full-page images, `wal_bytes`, `wal_buffers_full`).',
+        mentalModel: 'PostgreSQL separates **block-level buffer I/O telemetry** across two complementary layers: per-relation shared-buffer counters in `pg_catalog.pg_statio_user_tables` / `pg_statio_user_indexes` (`heap_blks_hit`, `heap_blks_read`, `idx_blks_hit`, `idx_blks_read`, `toast_blks_hit`, `tidx_blks_hit`) and cluster-wide backend I/O matrices in `pg_catalog.pg_stat_io` + `pg_catalog.pg_stat_wal`.\n\nPostgreSQL 18 introduced major observability upgrades to `pg_stat_io`: exact byte counters (`read_bytes`, `write_bytes`, `extend_bytes`, replacing the old `op_bytes` multiplier because asynchronous/vectored I/O can coalesce multi-block operations!) and **unified WAL I/O tracking** (`object = \'wal\'`, moving `wal_write` and `wal_sync` out of `pg_stat_wal` into `pg_stat_io` broken down by `backend_type` and `context`: `normal`, `init`, `vacuum`, `bulkread`, `bulkwrite`). Meanwhile, `pg_stat_wal` focuses cleanly on WAL volume generation (`wal_records`, `wal_fpi` full-page images, `wal_bytes`, `wal_buffers_full`).',
         syntaxAnatomy: [
           '-- 1. Per-table shared_buffers cache hit ratio:',
           'SELECT relname,',
@@ -1426,9 +1426,9 @@
           'WHERE object IN (\'relation\', \'wal\');'
         ].join('\n'),
         internalsAndGotchas: [
-          'A `heap_blks_read` in `pg_statio_*` means a **PostgreSQL `shared_buffers` miss**, NOT necessarily a physical NVMe disk read—the 8 KB block may still be served in microseconds from the Linux kernel page cache! Pair `pg_statio_*` with `track_io_timing = on` (`read_time` in `pg_stat_io`) to separate OS page-cache hits from real storage latency.',
+          'A `heap_blks_read` in `pg_statio_*` means a **PostgreSQL `shared_buffers` miss**, NOT necessarily a physical NVMe disk read, the 8 KB block may still be served in microseconds from the Linux kernel page cache! Pair `pg_statio_*` with `track_io_timing = on` (`read_time` in `pg_stat_io`) to separate OS page-cache hits from real storage latency.',
           'PostgreSQL 18 BREAKING TELEMETRY CHANGE: `pg_stat_io` replaced `op_bytes` with explicit `read_bytes`, `write_bytes`, and `extend_bytes`, and absorbed WAL write/fsync counters (`object = \'wal\'`) previously housed in `pg_stat_wal`.',
-          'In `pg_stat_io`, `context = \'bulkread\'` and `context = \'vacuum\'` use small **ring buffers** (256 KB–16 MB) so giant sequential scans and `VACUUM` runs do not evict hot OLTP pages (`context = \'normal\'`)—seeing `reuses > 0` on `vacuum`/`bulkread` is healthy ring-buffer recycling!',
+          'In `pg_stat_io`, `context = \'bulkread\'` and `context = \'vacuum\'` use small **ring buffers** (256 KB–16 MB) so giant sequential scans and `VACUUM` runs do not evict hot OLTP pages (`context = \'normal\'`), seeing `reuses > 0` on `vacuum`/`bulkread` is healthy ring-buffer recycling!',
           'High `wal_fpi` (Full-Page Images) in `pg_stat_wal` right after checkpoints indicates aggressive checkpoint frequency; widening `checkpoint_timeout` and `max_wal_size` dramatically reduces WAL write amplification.'
         ],
         whenToUse: 'Use `pg_statio_user_tables` and `pg_statio_user_indexes` to pinpoint specific cold tables/indexes thrashing `shared_buffers`, and use PostgreSQL 18\'s `pg_stat_io` + `pg_stat_wal` to attribute exact read/write bytes, ring-buffer evictions, and WAL FPI amplification across backend types.'
@@ -1441,7 +1441,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Heap & Index Shared-Buffer Hit Ratios in pg_statio_user_tables',
+          title: 'Step 1 - Heap & Index Shared-Buffer Hit Ratios in pg_statio_user_tables',
           mission: 'Query `pg_catalog.pg_statio_user_tables` for `schemaname = \'pg_ops\'` and `relname IN (\'api_audit_events\', \'job_queue\', \'ledger_accounts\', \'room_bookings\', \'search_documents\')`. Project 6 columns in exact order: `schemaname`, `relname`, `heap_blks_read`, `heap_blks_hit`, `heap_hit_pct` (`COALESCE(ROUND(heap_blks_hit::numeric * 100 / NULLIF(heap_blks_hit + heap_blks_read, 0), 2), 100.00)`), and `idx_hit_pct` (`COALESCE(ROUND(idx_blks_hit::numeric * 100 / NULLIF(idx_blks_hit + idx_blks_read, 0), 2), 100.00)`). Sort by `relname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1499,7 +1499,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Per-Index Buffer Cache Residency in pg_statio_user_indexes',
+          title: 'Step 2 - Per-Index Buffer Cache Residency in pg_statio_user_indexes',
           mission: 'Drill down to individual index buffer performance in `pg_catalog.pg_statio_user_indexes` for `schemaname = \'pg_ops\'` and `relname IN (\'api_audit_events\', \'search_documents\')`. Project 5 columns in exact order: `table_name` (`relname`), `index_name` (`indexrelname`), `idx_blks_read`, `idx_blks_hit`, and `idx_cache_hit_pct` (`COALESCE(ROUND(idx_blks_hit::numeric * 100 / NULLIF(idx_blks_hit + idx_blks_read, 0), 2), 100.00)`). Sort by `relname ASC, indexrelname ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1548,7 +1548,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — PostgreSQL 18 Unified pg_stat_io (`read_bytes` & `wal`) + pg_stat_wal',
+          title: 'Step 3 - PostgreSQL 18 Unified pg_stat_io (`read_bytes` & `wal`) + pg_stat_wal',
           mission: 'Query PostgreSQL 18\'s unified `pg_catalog.pg_stat_io io` `CROSS JOIN pg_catalog.pg_stat_wal w`, filtered to your own session\'s backend type (`io.backend_type = (SELECT backend_type FROM pg_catalog.pg_stat_activity WHERE pid = pg_backend_pid())`) and `io.object IN (\'relation\', \'wal\')`. Project 7 columns in exact order: `backend_type` (`io.backend_type`), `object` (`io.object`), `context` (`io.context`), `reads` (`COALESCE(io.reads, 0)`), `hits` (`COALESCE(io.hits, 0)`), `read_bytes` (`COALESCE(io.read_bytes, 0)`), and `cluster_wal_bytes` (`w.wal_bytes`). Sort by `io.object ASC, io.context ASC`.',
           setupSql: '',
           probeSql: '',

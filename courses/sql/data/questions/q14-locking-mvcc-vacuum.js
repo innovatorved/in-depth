@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M14: Locking, MVCC Internals & Vacuuming
+// SQL In Depth - Question Bank M14: Locking, MVCC Internals & Vacuuming
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["multi-version-concurrency-control-mvcc"] = [
   {
     "id": "multi-version-concurrency-control-mvcc-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers — Core Relational Invariant",
+    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["multi-version-concurrency-control-mvcc"] = [
     "id": "multi-version-concurrency-control-mvcc-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers — Execution Order & NULL Semantics",
+    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers (mvcc, tuple-versioning, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers (mvcc, tuple-versioning, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["multi-version-concurrency-control-mvcc"] = [
     "id": "multi-version-concurrency-control-mvcc-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers — Physical Plan & SARGability Analysis",
+    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["multi-version-concurrency-control-mvcc"] = [
     "id": "multi-version-concurrency-control-mvcc-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers — Staff Database Architecture Trade-Off",
+    "title": "MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting MVCC Architecture: Why Readers Never Block Writers and Writers Never Block Readers across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["tuple-headers-xmin-xmax-visibility"] = [
     "id": "tuple-headers-xmin-xmax-visibility-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits — Core Relational Invariant",
+    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["tuple-headers-xmin-xmax-visibility"] = [
     "id": "tuple-headers-xmin-xmax-visibility-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits — Execution Order & NULL Semantics",
+    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits (xmin-xmax, ctid, tuple-header), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits (xmin-xmax, ctid, tuple-header), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["tuple-headers-xmin-xmax-visibility"] = [
     "id": "tuple-headers-xmin-xmax-visibility-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits — Physical Plan & SARGability Analysis",
+    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["tuple-headers-xmin-xmax-visibility"] = [
     "id": "tuple-headers-xmin-xmax-visibility-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits — Staff Database Architecture Trade-Off",
+    "title": "Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Tuple Headers Under the Microscope: xmin, xmax, ctid & Infomask Hint Bits across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["transaction-snapshots-visibility-rules"] = [
     "id": "transaction-snapshots-visibility-rules-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution — Core Relational Invariant",
+    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["transaction-snapshots-visibility-rules"] = [
     "id": "transaction-snapshots-visibility-rules-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution — Execution Order & NULL Semantics",
+    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution (transaction-snapshot, visibility-rules, mvcc), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution (transaction-snapshot, visibility-rules, mvcc), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["transaction-snapshots-visibility-rules"] = [
     "id": "transaction-snapshots-visibility-rules-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution — Physical Plan & SARGability Analysis",
+    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["transaction-snapshots-visibility-rules"] = [
     "id": "transaction-snapshots-visibility-rules-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution — Staff Database Architecture Trade-Off",
+    "title": "Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Transaction Snapshots (xmin:xmax:xip_list) & Tuple Visibility Resolution across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["row-level-locks-for-update-skip-locked"] = [
     "id": "row-level-locks-for-update-skip-locked-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED — Core Relational Invariant",
+    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["row-level-locks-for-update-skip-locked"] = [
     "id": "row-level-locks-for-update-skip-locked-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED — Execution Order & NULL Semantics",
+    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED (row-locks, for-update, skip-locked), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED (row-locks, for-update, skip-locked), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["row-level-locks-for-update-skip-locked"] = [
     "id": "row-level-locks-for-update-skip-locked-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED — Physical Plan & SARGability Analysis",
+    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["row-level-locks-for-update-skip-locked"] = [
     "id": "row-level-locks-for-update-skip-locked-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED — Staff Database Architecture Trade-Off",
+    "title": "Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Row-Level Locks: FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, NOWAIT & SKIP LOCKED across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["table-locks-intention-locks-ddl-hazards"] = [
     "id": "table-locks-intention-locks-ddl-hazards-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic — Core Relational Invariant",
+    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["table-locks-intention-locks-ddl-hazards"] = [
     "id": "table-locks-intention-locks-ddl-hazards-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic — Execution Order & NULL Semantics",
+    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic (table-locks, ddl-locks, lock-queues), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic (table-locks, ddl-locks, lock-queues), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["table-locks-intention-locks-ddl-hazards"] = [
     "id": "table-locks-intention-locks-ddl-hazards-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic — Physical Plan & SARGability Analysis",
+    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["table-locks-intention-locks-ddl-hazards"] = [
     "id": "table-locks-intention-locks-ddl-hazards-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic — Staff Database Architecture Trade-Off",
+    "title": "Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Table Lock Hierarchy, Intention Locks & Why ALTER TABLE Stalls Traffic across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["gap-locks-next-key-locks-innodb"] = [
     "id": "gap-locks-next-key-locks-innodb-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks — Core Relational Invariant",
+    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["gap-locks-next-key-locks-innodb"] = [
     "id": "gap-locks-next-key-locks-innodb-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks — Execution Order & NULL Semantics",
+    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks (gap-locks, next-key-locks, innodb), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks (gap-locks, next-key-locks, innodb), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["gap-locks-next-key-locks-innodb"] = [
     "id": "gap-locks-next-key-locks-innodb-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks — Physical Plan & SARGability Analysis",
+    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["gap-locks-next-key-locks-innodb"] = [
     "id": "gap-locks-next-key-locks-innodb-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks — Staff Database Architecture Trade-Off",
+    "title": "Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Preventing Phantoms with Locks: Record Locks, Gap Locks & Next-Key Locks across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["deadlocks-wait-for-graphs-detection"] = [
     "id": "deadlocks-wait-for-graphs-detection-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection — Core Relational Invariant",
+    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["deadlocks-wait-for-graphs-detection"] = [
     "id": "deadlocks-wait-for-graphs-detection-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection — Execution Order & NULL Semantics",
+    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection (deadlocks, wait-for-graph, lock-ordering), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection (deadlocks, wait-for-graph, lock-ordering), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["deadlocks-wait-for-graphs-detection"] = [
     "id": "deadlocks-wait-for-graphs-detection-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection — Physical Plan & SARGability Analysis",
+    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["deadlocks-wait-for-graphs-detection"] = [
     "id": "deadlocks-wait-for-graphs-detection-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection — Staff Database Architecture Trade-Off",
+    "title": "Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Deadlocks: Wait-For Graph Cycles, Lock Ordering & Deadlock Detection across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["dead-tuples-bloat-autovacuum-txid-wraparound"] = [
     "id": "dead-tuples-bloat-autovacuum-txid-wraparound-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound — Core Relational Invariant",
+    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["dead-tuples-bloat-autovacuum-txid-wraparound"] = [
     "id": "dead-tuples-bloat-autovacuum-txid-wraparound-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound — Execution Order & NULL Semantics",
+    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound (autovacuum, table-bloat, xid-wraparound), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound (autovacuum, table-bloat, xid-wraparound), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["dead-tuples-bloat-autovacuum-txid-wraparound"] = [
     "id": "dead-tuples-bloat-autovacuum-txid-wraparound-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound — Physical Plan & SARGability Analysis",
+    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["dead-tuples-bloat-autovacuum-txid-wraparound"] = [
     "id": "dead-tuples-bloat-autovacuum-txid-wraparound-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound — Staff Database Architecture Trade-Off",
+    "title": "Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Dead Tuples, Table Bloat, Autovacuum, Free Space Map & XID Wraparound across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-sentry-transaction-id-wraparound"] = [
     "id": "case-sentry-transaction-id-wraparound-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage — Core Relational Invariant",
+    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-sentry-transaction-id-wraparound"] = [
     "id": "case-sentry-transaction-id-wraparound-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage (xid-wraparound, autovacuum, postmortem), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage (xid-wraparound, autovacuum, postmortem), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-sentry-transaction-id-wraparound"] = [
     "id": "case-sentry-transaction-id-wraparound-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-sentry-transaction-id-wraparound"] = [
     "id": "case-sentry-transaction-id-wraparound-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Anatomy of a Transaction ID (XID) Wraparound Outage across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-mvcc-snapshot-storage-engine"] = [
     "id": "build-mvcc-snapshot-storage-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC — Core Relational Invariant",
+    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-mvcc-snapshot-storage-engine"] = [
     "id": "build-mvcc-snapshot-storage-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC (build, mvcc, garbage-collection), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC (build, mvcc, garbage-collection), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-mvcc-snapshot-storage-engine"] = [
     "id": "build-mvcc-snapshot-storage-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-mvcc-snapshot-storage-engine"] = [
     "id": "build-mvcc-snapshot-storage-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Version Tuple Store with Snapshot Isolation & Vacuum GC across OLTP and OLAP workloads?",
     "options": [

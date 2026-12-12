@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Per-Page Open Graph & Twitter Card Generator — System Design In Depth
+ * Per-Page Open Graph & Twitter Card Generator - System Design In Depth
  * Generates 1200×630 PNG social cards in assets/og/*.png (plus assets/og-image.png)
  * for the landing page, hubs, 404, 12 incident challenges, 200 topic lessons, and 20 build labs
  * using the Neutral Charcoal (#0F0F10 / #141416) + Monochrome Crisp Ink (#F4F4F5) palette.
@@ -278,7 +278,7 @@ for (const part of ctx.window.CURRICULUM_DATA.parts) {
     for (const unit of mod.units) {
       const mc = ctx.window.MODULE_CONTENT[mod.id]?.[unit.slug] || {};
       const ac = ctx.window.ARCHIVE_CONTENT[unit.slug] || {};
-      const promise = mc.intuition || ac.excerpt || unit.summary || `${mod.title} — architectural invariants, failure modes, and production trade-offs.`;
+      const promise = mc.intuition || ac.excerpt || unit.summary || `${mod.title} - architectural invariants, failure modes, and production trade-offs.`;
       cards.push({
         name: `topic-${unit.slug}`,
         badge: `Module ${mod.number} · ${mod.title}`,

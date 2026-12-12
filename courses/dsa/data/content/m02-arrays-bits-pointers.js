@@ -197,7 +197,7 @@ public:
         <div class="callout-title">Production Pitfall: Missing <code>noexcept</code> on Move Constructors &amp; Reference Invalidation</div>
         <p>Two bugs routinely cripple C++ <code>std::vector</code> performance and safety in production:</p>
         <ol>
-          <li><strong>Missing <code>noexcept</code> on custom Move Constructors:</strong> Because <code>std::vector::push_back</code> guarantees the <em>Strong Exception Guarantee</em> (if reallocation fails partway, the vector remains unchanged), <code>std::move_if_noexcept</code> refuses to call a throwing move constructor during resize—falling back to deep copy construction of every element! Always mark move constructors and move assignment operators <code>noexcept</code>.</li>
+          <li><strong>Missing <code>noexcept</code> on custom Move Constructors:</strong> Because <code>std::vector::push_back</code> guarantees the <em>Strong Exception Guarantee</em> (if reallocation fails partway, the vector remains unchanged), <code>std::move_if_noexcept</code> refuses to call a throwing move constructor during resize, falling back to deep copy construction of every element! Always mark move constructors and move assignment operators <code>noexcept</code>.</li>
           <li><strong>Self-Aliasing in <code>v.push_back(v[0])</code>:</strong> If <code>size == capacity</code>, reallocating must construct the new element <em>before</em> freeing the old buffer, or passing an element reference from inside the vector itself will read from freed memory (use-after-free).</li>
         </ol>
       </div>
@@ -210,7 +210,7 @@ public:
     ],
     furtherReading: [
       {
-        title: "Meta Engineering: folly/docs/FBVector.md — Growth Factor and Memory Reuse Analysis",
+        title: "Meta Engineering: folly/docs/FBVector.md - Growth Factor and Memory Reuse Analysis",
         url: "https://github.com/facebook/folly/blob/main/folly/docs/FBVector.md",
         type: "Engineering Documentation"
       },
@@ -220,7 +220,7 @@ public:
         type: "University Courseware"
       },
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Chapter 17: Amortized Analysis",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Chapter 17: Amortized Analysis",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
         type: "Textbook"
       }
@@ -235,11 +235,11 @@ public:
       url: "https://www.youtube.com/embed/PhgtNY_-CiY",
       id: "PhgtNY_-CiY",
       url: "https://www.youtube.com/embed/PhgtNY_-CiY",
-      title: "Prefix Sums — Problems, Invariants & Implementation in C++ and Python",
+      title: "Prefix Sums - Problems, Invariants & Implementation in C++ and Python",
       channel: "Errichto Algorithms",
       duration: "14 min"
     },
-    intuition: "Prefix sums and difference arrays are discrete analogs of integration and differentiation. Just as the Fundamental Theorem of Calculus evaluates a definite integral $\\int_a^b f(x)\\,dx = F(b) - F(a)$ in two evaluations at the boundaries, a prefix sum array answers arbitrary contiguous range-sum queries in $O(1)$ time, while its dual—the difference array—transforms $O(N)$ range-addition updates into two $O(1)$ boundary point mutations.",
+    intuition: "Prefix sums and difference arrays are discrete analogs of integration and differentiation. Just as the Fundamental Theorem of Calculus evaluates a definite integral $\\int_a^b f(x)\\,dx = F(b) - F(a)$ in two evaluations at the boundaries, a prefix sum array answers arbitrary contiguous range-sum queries in $O(1)$ time, while its dual, the difference array, transforms $O(N)$ range-addition updates into two $O(1)$ boundary point mutations.",
     content: `
       <h2>The Discrete Fundamental Theorem of Calculus</h2>
       <p>Given an array $A[0 \\dots N-1]$ over an abelian group (such as $(\\mathbb{Z}, +)$ or bitvectors under $\\oplus$), define the 1-indexed prefix sum array $P[0 \\dots N]$ with sentinel $P[0] = 0$ and recurrence $P[i] = P[i-1] + A[i-1]$ for $1 \\le i \\le N$. Any contiguous range sum over the inclusive 0-indexed interval $[L, R]$ reduces to a single subtraction:</p>
@@ -428,7 +428,7 @@ public:
 
       <div class="callout callout-warning">
         <div class="callout-title">Production Pitfall: 32-Bit Signed Overflow &amp; Non-Invertible Operations</div>
-        <p>Even when input array elements fit comfortably inside 32-bit signed integers ($|A[i]| \\le 10^9$), a prefix sum over $N = 10^5$ elements reaches $10^{14}$, overflowing <code>int32_t</code> (max $\\approx 2.14 \\times 10^9$) and invoking Undefined Behavior in C/C++. Always widen prefix sum accumulators to <code>int64_t</code>. Additionally, remember that prefix queries require an <strong>invertible binary operation</strong> (an abelian group like $+$ with inverse $-$, or $\\oplus$ with self-inverse $\\oplus$). You <em>cannot</em> use prefix arrays for range minimum/maximum or $\\gcd$ queries because $\\min$ and $\\gcd$ lack inverse elements—use a Sparse Table or Segment Tree instead.</p>
+        <p>Even when input array elements fit comfortably inside 32-bit signed integers ($|A[i]| \\le 10^9$), a prefix sum over $N = 10^5$ elements reaches $10^{14}$, overflowing <code>int32_t</code> (max $\\approx 2.14 \\times 10^9$) and invoking Undefined Behavior in C/C++. Always widen prefix sum accumulators to <code>int64_t</code>. Additionally, remember that prefix queries require an <strong>invertible binary operation</strong> (an abelian group like $+$ with inverse $-$, or $\\oplus$ with self-inverse $\\oplus$). You <em>cannot</em> use prefix arrays for range minimum/maximum or $\\gcd$ queries because $\\min$ and $\\gcd$ lack inverse elements, use a Sparse Table or Segment Tree instead.</p>
       </div>
     `,
     keyTakeaways: [
@@ -439,7 +439,7 @@ public:
     ],
     furtherReading: [
       {
-        title: "Guy E. Blelloch — Prefix Sums and Their Applications (CMU Technical Report CMU-CS-90-190)",
+        title: "Guy E. Blelloch - Prefix Sums and Their Applications (CMU Technical Report CMU-CS-90-190)",
         url: "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf",
         type: "Seminal Paper"
       },
@@ -449,7 +449,7 @@ public:
         type: "Algorithm Reference"
       },
       {
-        title: "USACO Guide — Silver: Introduction to Prefix Sums & 2D Prefix Sums",
+        title: "USACO Guide - Silver: Introduction to Prefix Sums & 2D Prefix Sums",
         url: "https://usaco.guide/silver/prefix-sums",
         type: "Competitive Programming Reference"
       }
@@ -636,28 +636,28 @@ std::int64_t trap_rain_water(const std::vector&lt;int&gt;&amp; height) noexcept 
 
       <div class="callout callout-warning">
         <div class="callout-title">Production Pitfall: Incrementing <code>mid</code> After Swapping with <code>high</code> &amp; Unsigned Underflow</div>
-        <p>In the Dutch National Flag partition, the #1 bug is incrementing <code>mid</code> in the <code>A[mid] &gt; pivot</code> branch after <code>swap(A[mid], A[high])</code>. When you swap <code>A[low]</code> and <code>A[mid]</code>, you already know <code>A[low] == pivot</code> (unless <code>low == mid</code>), so <code>mid</code> can safely advance. When you swap <code>A[mid]</code> and <code>A[high]</code>, the value coming from <code>A[high]</code> was inside the <em>unclassified</em> region—incrementing <code>mid</code> skips inspecting it! Furthermore, if <code>high</code> is a <code>size_t</code> initialized to <code>N - 1</code> and every element exceeds the pivot, <code>--high</code> underflows to <code>SIZE_MAX</code>. Always maintain the unclassified region as a half-open interval <code>[mid, high)</code> where <code>high</code> starts at <code>N</code>.</p>
+        <p>In the Dutch National Flag partition, the #1 bug is incrementing <code>mid</code> in the <code>A[mid] &gt; pivot</code> branch after <code>swap(A[mid], A[high])</code>. When you swap <code>A[low]</code> and <code>A[mid]</code>, you already know <code>A[low] == pivot</code> (unless <code>low == mid</code>), so <code>mid</code> can safely advance. When you swap <code>A[mid]</code> and <code>A[high]</code>, the value coming from <code>A[high]</code> was inside the <em>unclassified</em> region, incrementing <code>mid</code> skips inspecting it! Furthermore, if <code>high</code> is a <code>size_t</code> initialized to <code>N - 1</code> and every element exceeds the pivot, <code>--high</code> underflows to <code>SIZE_MAX</code>. Always maintain the unclassified region as a half-open interval <code>[mid, high)</code> where <code>high</code> starts at <code>N</code>.</p>
       </div>
     `,
     keyTakeaways: [
       "Converging two-pointer algorithms run in O(N) by proving that each step eliminates an entire row or column of the N x N pair search matrix.",
       "Dijkstra's 3-way Dutch National Flag partition maintains four contiguous regions: [0..low) < p, [low..mid) == p, [mid..high) unclassified, and [high..N) > p.",
-      "When swapping A[mid] with the unclassified element at the high boundary, never increment mid—the incoming element has not yet been compared against the pivot.",
+      "When swapping A[mid] with the unclassified element at the high boundary, never increment mid, the incoming element has not yet been compared against the pivot.",
       "Use a half-open unclassified boundary [mid, high) with high initialized to N to prevent unsigned integer underflow when all elements exceed the pivot."
     ],
     furtherReading: [
       {
-        title: "Edsger W. Dijkstra — A Discipline of Programming, Chapter 14: The Problem of the Dutch National Flag",
+        title: "Edsger W. Dijkstra - A Discipline of Programming, Chapter 14: The Problem of the Dutch National Flag",
         url: "https://www.cs.utexas.edu/~EWD/",
         type: "Seminal Book"
       },
       {
-        title: "Jon Bentley & M. Douglas McIlroy — Engineering a Sort Function (3-Way Partitioning, Software: Practice and Experience, 1993)",
+        title: "Jon Bentley & M. Douglas McIlroy - Engineering a Sort Function (3-Way Partitioning, Software: Practice and Experience, 1993)",
         url: "https://dl.acm.org/doi/10.1002/spe.4380231105",
         type: "Seminal Paper"
       },
       {
-        title: "Orson Peters — Pattern-Defeating Quicksort (pdqsort) & BlockQuicksort Branchless Partitioning",
+        title: "Orson Peters - Pattern-Defeating Quicksort (pdqsort) & BlockQuicksort Branchless Partitioning",
         url: "https://arxiv.org/abs/2106.05123",
         type: "Research Paper"
       }
@@ -672,11 +672,11 @@ std::int64_t trap_rain_water(const std::vector&lt;int&gt;&amp; height) noexcept 
       url: "https://www.youtube.com/embed/MK-NZ4hN7rs",
       id: "MK-NZ4hN7rs",
       url: "https://www.youtube.com/embed/MK-NZ4hN7rs",
-      title: "Sliding Window Technique — Algorithmic Mental Models & Monotonicity",
+      title: "Sliding Window Technique - Algorithmic Mental Models & Monotonicity",
       channel: "Ryan Schachte",
       duration: "45 min"
     },
-    intuition: "A variable-size sliding window $[L, R]$ achieves $O(N)$ time if and only if the validity predicate $P(L, R)$ is monotonic with respect to window expansion and contraction—guaranteeing that the optimal left boundary $L^*(R)$ is a non-decreasing function of $R$, so $L$ and $R$ never need to move backward.",
+    intuition: "A variable-size sliding window $[L, R]$ achieves $O(N)$ time if and only if the validity predicate $P(L, R)$ is monotonic with respect to window expansion and contraction, guaranteeing that the optimal left boundary $L^*(R)$ is a non-decreasing function of $R$, so $L$ and $R$ never need to move backward.",
     content: `
       <h2>When Is a Sliding Window Mathematically Valid?</h2>
       <p>Given an array $A[0 \\dots N-1]$ and a validity predicate $P(L, R) \\in \\{\\text{true}, \\text{false}\\}$ defined on contiguous subarrays $A[L \\dots R]$, a variable sliding window advances $R$ from $0$ to $N-1$ and increments $L$ while maintaining validity. For this algorithm to be correct without ever backtracking $L$, the predicate $P$ must be <strong>hereditary (monotonic under inclusion)</strong>:</p>
@@ -688,7 +688,7 @@ std::int64_t trap_rain_water(const std::vector&lt;int&gt;&amp; height) noexcept 
       <div class="invariant-box">
         <div class="invariant-title">Architectural Invariant: The "Exactly $K$" Reduction via $\\text{atMost}(K) - \\text{atMost}(K - 1)$</div>
         <p>Suppose we want to count the number of subarrays with <strong>exactly $K$</strong> distinct elements (or sum $= K$ over binary/non-negative arrays). A naive single sliding window fails because for a fixed $R$, there is not a single boundary $L$, but a whole contiguous range $[L_{\\text{min}}, L_{\\text{max}}]$ of valid left endpoints where the window has exactly $K$ distinct elements.</p>
-        <p>However, the predicate $P_K(L, R) \\equiv (\\text{distinct}(A[L \\dots R]) \\le K)$ is strictly monotonic! For each $R$, once we shrink $L$ until $\\text{distinct}(A[L \\dots R]) \\le K$, <strong>every</strong> subarray starting at $i \\in [L, R]$ and ending at $R$ is a subset of $[L, R]$ and therefore also has $\\le K$ distinct elements—contributing exactly $(R - L + 1)$ valid subarrays ending at $R$. By set difference:</p>
+        <p>However, the predicate $P_K(L, R) \\equiv (\\text{distinct}(A[L \\dots R]) \\le K)$ is strictly monotonic! For each $R$, once we shrink $L$ until $\\text{distinct}(A[L \\dots R]) \\le K$, <strong>every</strong> subarray starting at $i \\in [L, R]$ and ending at $R$ is a subset of $[L, R]$ and therefore also has $\\le K$ distinct elements, contributing exactly $(R - L + 1)$ valid subarrays ending at $R$. By set difference:</p>
         <p>$$\\text{countExactly}(K) = \\text{countAtMost}(K) - \\text{countAtMost}(K - 1)$$</p>
       </div>
 
@@ -779,7 +779,7 @@ std::int64_t trap_rain_water(const std::vector&lt;int&gt;&amp; height) noexcept 
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Flat Frequency Arrays vs. <code>std::unordered_map</code> in Sliding Windows</div>
-        <p>Inside a sliding window loop, every step increments <code>freq[A[R]]</code> and decrements <code>freq[A[L]]</code>. Using <code>std::unordered_map&lt;char, int&gt;</code> for ASCII/UTF-8 byte streams or bounded integer alphabets performs a hash computation, bucket pointer dereference, and linked-list node chase on every single character—turning a 1-cycle operation into a 40-cycle L1/L2 cache stall. Allocating a stack-resident flat array <code>int32_t freq[256] = {0}</code> occupies exactly 1 KB (16 cache lines), remains permanently pinned in L1d cache, and executes window expansions/contractions in ~1.2 CPU clock cycles per byte.</p>
+        <p>Inside a sliding window loop, every step increments <code>freq[A[R]]</code> and decrements <code>freq[A[L]]</code>. Using <code>std::unordered_map&lt;char, int&gt;</code> for ASCII/UTF-8 byte streams or bounded integer alphabets performs a hash computation, bucket pointer dereference, and linked-list node chase on every single character, turning a 1-cycle operation into a 40-cycle L1/L2 cache stall. Allocating a stack-resident flat array <code>int32_t freq[256] = {0}</code> occupies exactly 1 KB (16 cache lines), remains permanently pinned in L1d cache, and executes window expansions/contractions in ~1.2 CPU clock cycles per byte.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-two-pointers-window"></div>
@@ -835,12 +835,12 @@ std::int64_t subarrays_exactly_k_distinct(const std::vector&lt;int&gt;&amp; nums
     ],
     furtherReading: [
       {
-        title: "Antti Laaksonen — Competitive Programmer's Handbook, Chapter 8: Amortized Analysis & Two Pointers",
+        title: "Antti Laaksonen - Competitive Programmer's Handbook, Chapter 8: Amortized Analysis & Two Pointers",
         url: "https://cses.fi/book/book.pdf",
         type: "Textbook"
       },
       {
-        title: "USACO Guide — Silver: Two Pointers & Monotonicity Invariants",
+        title: "USACO Guide - Silver: Two Pointers & Monotonicity Invariants",
         url: "https://usaco.guide/silver/two-pointers",
         type: "Competitive Programming Reference"
       }
@@ -859,7 +859,7 @@ std::int64_t subarrays_exactly_k_distinct(const std::vector&lt;int&gt;&amp; nums
       channel: "CS Dojo / MIT 6.006",
       duration: "16 min"
     },
-    intuition: "Jay Kadane solved the Maximum Subarray Problem in $O(N)$ time by asking a sharper question: instead of tracking the best subarray anywhere in $A[0 \\dots i]$, track $E[i]$—the maximum subarray <em>constrained to end at index $i$</em>. Because any contiguous subarray ending at $i$ either extends the optimal subarray ending at $i-1$ or starts fresh at $i$, $E[i]$ satisfies the local recurrence $E[i] = \\max(A[i], E[i-1] + A[i])$, which collapses to two scalar registers.",
+    intuition: "Jay Kadane solved the Maximum Subarray Problem in $O(N)$ time by asking a sharper question: instead of tracking the best subarray anywhere in $A[0 \\dots i]$, track $E[i]$ - the maximum subarray <em>constrained to end at index $i$</em>. Because any contiguous subarray ending at $i$ either extends the optimal subarray ending at $i-1$ or starts fresh at $i$, $E[i]$ satisfies the local recurrence $E[i] = \\max(A[i], E[i-1] + A[i])$, which collapses to two scalar registers.",
     content: `
       <h2>From 2D Image Estimation to $O(N)$ 1D Dynamic Programming</h2>
       <p>Originally posed by Ulf Grenander in 1977 for maximum-likelihood pattern detection in 2D digitized images, the Maximum Contiguous Subarray problem originally took $O(N^3)$ brute force, $O(N^2)$ via prefix sums, and $O(N \\log N)$ via divide-and-conquer before Jay Kadane (CMU) discovered the $O(N)$ invariant in 1984. Notice the structural connection to prefix sums:</p>
@@ -957,7 +957,7 @@ std::int64_t subarrays_exactly_k_distinct(const std::vector&lt;int&gt;&amp; nums
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Branchless <code>cmov</code> Execution &amp; Parallel Monoid Reduction</div>
-        <p>Inside Kadane's inner loop, <code>cur_max = std::max(x, cur_max + x)</code> and <code>global_max = std::max(global_max, cur_max)</code> compile on x86-64 to two additions and two conditional move (<code>cmovg</code>) instructions with <strong>zero branch instructions</strong>—avoiding branch predictor pollution regardless of sign oscillations. However, because <code>cur_max</code> depends on the previous iteration's <code>cur_max</code>, a single scalar Kadane loop is latency-bound by the 2-cycle integer add+cmov dependency chain. To saturate 8-wide AVX2 SIMD lanes or multi-core threads, divide the array into $P$ chunks and compute the 4-tuple monoid $(\\text{sum}, \\text{max\\_prefix}, \\text{max\\_suffix}, \\text{max\\_subarray})$ on each chunk independently in parallel!</p>
+        <p>Inside Kadane's inner loop, <code>cur_max = std::max(x, cur_max + x)</code> and <code>global_max = std::max(global_max, cur_max)</code> compile on x86-64 to two additions and two conditional move (<code>cmovg</code>) instructions with <strong>zero branch instructions</strong>, avoiding branch predictor pollution regardless of sign oscillations. However, because <code>cur_max</code> depends on the previous iteration's <code>cur_max</code>, a single scalar Kadane loop is latency-bound by the 2-cycle integer add+cmov dependency chain. To saturate 8-wide AVX2 SIMD lanes or multi-core threads, divide the array into $P$ chunks and compute the 4-tuple monoid $(\\text{sum}, \\text{max\\_prefix}, \\text{max\\_suffix}, \\text{max\\_subarray})$ on each chunk independently in parallel!</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-prefix-diff-kadane"></div>
@@ -1023,7 +1023,7 @@ std::int64_t max_subarray_circular(const std::vector&lt;int&gt;&amp; nums) noexc
         <p>Two classic bugs arise in Kadane variants:</p>
         <ol>
           <li><strong>Initializing <code>global_max = 0</code>:</strong> When the problem requires a <em>non-empty</em> subarray and all elements are negative (e.g., <code>[-8, -3, -5]</code>), initializing <code>global_max = 0</code> returns <code>0</code> instead of <code>-3</code>. Always initialize <code>cur_max = global_max = A[0]</code> and loop from index <code>i = 1</code>.</li>
-          <li><strong>Maximum Product Subarray:</strong> Multiplication is not monotonic under sign flips—multiplying a very negative running product by a negative number $A[i] &lt; 0$ turns it into the <em>largest positive</em> product! For Maximum Product Subarray, you must simultaneously track both <code>cur_max</code> and <code>cur_min</code> at every step: when $A[i] &lt; 0$, <code>std::swap(cur_max, cur_min)</code> before multiplying.</li>
+          <li><strong>Maximum Product Subarray:</strong> Multiplication is not monotonic under sign flips, multiplying a very negative running product by a negative number $A[i] &lt; 0$ turns it into the <em>largest positive</em> product! For Maximum Product Subarray, you must simultaneously track both <code>cur_max</code> and <code>cur_min</code> at every step: when $A[i] &lt; 0$, <code>std::swap(cur_max, cur_min)</code> before multiplying.</li>
         </ol>
       </div>
     `,
@@ -1035,12 +1035,12 @@ std::int64_t max_subarray_circular(const std::vector&lt;int&gt;&amp; nums) noexc
     ],
     furtherReading: [
       {
-        title: "Jon Bentley — Programming Pearls, Column 8: Algorithm Design Techniques (History of Grenander's & Kadane's Algorithm)",
+        title: "Jon Bentley - Programming Pearls, Column 8: Algorithm Design Techniques (History of Grenander's & Kadane's Algorithm)",
         url: "https://dl.acm.org/doi/10.1145/358234.381162",
         type: "Seminal Paper"
       },
       {
-        title: "CP-Algorithms: Segment Tree — Finding Subsegments with the Maximal Sum (4-Tuple Monoid)",
+        title: "CP-Algorithms: Segment Tree - Finding Subsegments with the Maximal Sum (4-Tuple Monoid)",
         url: "https://cp-algorithms.com/data_structures/segment_tree.html",
         type: "Algorithm Reference"
       }
@@ -1073,7 +1073,7 @@ std::int64_t max_subarray_circular(const std::vector&lt;int&gt;&amp; nums) noexc
       <div class="invariant-box">
         <div class="invariant-title">Algebraic Invariant: $\\mathbb{F}_2^w$ XOR Vector Space &amp; Submask Enumeration</div>
         <p>Bitwise XOR ($\\oplus$) is addition modulo $2$ in the vector space $\\mathbb{F}_2^w$: it is commutative ($a \\oplus b = b \\oplus a$), associative ($a \\oplus (b \\oplus c) = (a \\oplus b) \\oplus c$), has identity $0$ ($a \\oplus 0 = a$), and every element is its own inverse ($a \\oplus a = 0$). Consequently, XORing a stream where every element appears twice except one cancels all pairs to $0$, leaving the unique element.</p>
-        <p>Even more remarkably, if two unique elements $u \\neq v$ appear once while all others appear twice, the total XOR is $S = u \\oplus v \\neq 0$. Extracting the lowest set bit $lowbit = S \\mathrel{\\&amp;} -S$ identifies a bit position where $u$ and $v$ <strong>provably differ</strong>—partitioning the stream into two disjoint subsets (those with $lowbit$ set vs. clear) that isolate $u$ and $v$ in $O(N)$ time and $O(1)$ space!</p>
+        <p>Even more remarkably, if two unique elements $u \\neq v$ appear once while all others appear twice, the total XOR is $S = u \\oplus v \\neq 0$. Extracting the lowest set bit $lowbit = S \\mathrel{\\&amp;} -S$ identifies a bit position where $u$ and $v$ <strong>provably differ</strong>, partitioning the stream into two disjoint subsets (those with $lowbit$ set vs. clear) that isolate $u$ and $v$ in $O(N)$ time and $O(1)$ space!</p>
       </div>
 
       <h2>Essential Bit Manipulation Primitives &amp; x86 BMI1/BMI2 Instructions</h2>
@@ -1176,7 +1176,7 @@ std::int64_t max_subarray_circular(const std::vector&lt;int&gt;&amp; nums) noexc
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Signed Overflow UB, <code>INT_MIN</code> Negation, and Shift Width Modulo Traps</div>
-        <p>In C and C++, signed integer overflow is <strong>Undefined Behavior (UB)</strong>—even though C++20 standardized two's-complement representation! Specifically:</p>
+        <p>In C and C++, signed integer overflow is <strong>Undefined Behavior (UB)</strong>, even though C++20 standardized two's-complement representation! Specifically:</p>
         <ul>
           <li>Negating <code>INT32_MIN</code> ($-2^{31} = \\text{0x80000000}$) in signed arithmetic overflows because $+2^{31}$ is unrepresentable in 32-bit signed two's complement (its bitwise negation $+1$ wraps back to <code>0x80000000</code>). Always cast to an unsigned type (<code>uint32_t</code> / <code>uint64_t</code>) before applying <code>0u - ux</code> or bit manipulation.</li>
           <li>Shifting a $w$-bit integer by $\\ge w$ bits (e.g., <code>1ULL &lt;&lt; 64</code> or <code>1 &lt;&lt; 32</code>) is Undefined Behavior in C/C++, and on x86-64 the hardware <code>SHL</code> instruction masks the shift count to $63$ (or $31$), turning <code>1ULL &lt;&lt; 64</code> into <code>1ULL &lt;&lt; 0 == 1</code> instead of <code>0</code>!</li>
@@ -1232,7 +1232,7 @@ void enumerate_all_submasks(int n) noexcept {
 
       <div class="callout callout-warning">
         <div class="callout-title">Production Pitfall: C Operator Precedence of Bitwise <code>&amp;</code>, <code>^</code>, <code>|</code> vs. <code>==</code> and <code>!=</code></div>
-        <p>By a notorious historical accident in early B and C (before <code>&amp;&amp;</code> and <code>||</code> were separated from <code>&amp;</code> and <code>|</code>), Dennis Ritchie gave relational and equality operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>) <strong>higher operator precedence</strong> than bitwise <code>&amp;</code>, <code>^</code>, and <code>|</code>. As a result, writing <code>if (mask &amp; bit != 0)</code> is parsed by the compiler as <code>if (mask &amp; (bit != 0))</code>—which evaluates <code>mask &amp; 1</code> and silently tests the wrong bit! Always parenthesize bitwise tests: <code>if ((mask &amp; bit) != 0)</code>, and always write <code>1ULL &lt;&lt; k</code> instead of <code>1 &lt;&lt; k</code> when $k \\ge 31$.</p>
+        <p>By a notorious historical accident in early B and C (before <code>&amp;&amp;</code> and <code>||</code> were separated from <code>&amp;</code> and <code>|</code>), Dennis Ritchie gave relational and equality operators (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>) <strong>higher operator precedence</strong> than bitwise <code>&amp;</code>, <code>^</code>, and <code>|</code>. As a result, writing <code>if (mask &amp; bit != 0)</code> is parsed by the compiler as <code>if (mask &amp; (bit != 0))</code>, which evaluates <code>mask &amp; 1</code> and silently tests the wrong bit! Always parenthesize bitwise tests: <code>if ((mask &amp; bit) != 0)</code>, and always write <code>1ULL &lt;&lt; k</code> instead of <code>1 &lt;&lt; k</code> when $k \\ge 31$.</p>
       </div>
     `,
     keyTakeaways: [
@@ -1243,17 +1243,17 @@ void enumerate_all_submasks(int n) noexcept {
     ],
     furtherReading: [
       {
-        title: "Henry S. Warren, Jr. — Hacker's Delight (2nd Edition), Chapter 2: Basics",
+        title: "Henry S. Warren, Jr. - Hacker's Delight (2nd Edition), Chapter 2: Basics",
         url: "https://doc.lagout.org/security/Hackers%20Delight.pdf",
         type: "Seminal Book"
       },
       {
-        title: "Sean Eron Anderson — Stanford Bit Twiddling Hacks",
+        title: "Sean Eron Anderson - Stanford Bit Twiddling Hacks",
         url: "https://graphics.stanford.edu/~seander/bithacks.html",
         type: "Reference Guide"
       },
       {
-        title: "MIT 6.172 Performance Engineering of Software Systems — Lecture 2: Bit Hacks",
+        title: "MIT 6.172 Performance Engineering of Software Systems - Lecture 2: Bit Hacks",
         url: "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/",
         type: "University Courseware"
       }
@@ -1273,7 +1273,7 @@ void enumerate_all_submasks(int n) noexcept {
       length: "26m",
       why: "Deep-dive lecture covering Bitsets, Popcount (__builtin_popcount) & O(N/64) Word-Level Parallelism."
     },
-    intuition: "A 64-bit CPU register is not merely a single scalar integer—it is a 64-lane SIMD vector of booleans. Packing boolean states into contiguous <code>uint64_t</code> words compresses memory by $64\\times$ (fitting 524,288 flags inside a single 64 KB L2 cache) and executes set union (<code>|</code>), intersection (<code>&</code>), symmetric difference (<code>^</code>), shift, and cardinality (<code>POPCNT</code>) across 64 elements per clock cycle.",
+    intuition: "A 64-bit CPU register is not merely a single scalar integer, it is a 64-lane SIMD vector of booleans. Packing boolean states into contiguous <code>uint64_t</code> words compresses memory by $64\\times$ (fitting 524,288 flags inside a single 64 KB L2 cache) and executes set union (<code>|</code>), intersection (<code>&</code>), symmetric difference (<code>^</code>), shift, and cardinality (<code>POPCNT</code>) across 64 elements per clock cycle.",
     content: `
       <h2>SWAR (SIMD Within A Register) &amp; Tree-Reduction Popcount</h2>
       <p>How do you count the number of set bits (Hamming weight / population count) inside a 64-bit word $x$ in $O(\\log_2 64) = 6$ steps without hardware <code>POPCNT</code>? Treat the 64-bit integer as 64 parallel 1-bit accumulators and apply a divide-and-conquer parallel tree reduction:</p>
@@ -1376,7 +1376,7 @@ void enumerate_all_submasks(int n) noexcept {
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Intel's <code>POPCNT</code> False Dependency Bug &amp; AVX-512 <code>VPOPCNTDQ</code></div>
-        <p>Modern x86-64 CPUs execute <code>__builtin_popcountll(x)</code> (<code>std::popcount(x)</code> in C++20) via the dedicated <code>POPCNT</code> instruction with a 3-cycle latency and 1-cycle throughput. Historically, Intel Sandy Bridge through Skylake processors suffered from an infamous hardware erratum: <code>POPCNT</code> had a <strong>false register dependency on its destination register</strong>, stalling out-of-order execution inside tight loops unless the compiler emitted a dummy <code>xor eax, eax</code> before <code>popcnt rax, rdi</code>! On modern AVX-512 (Ice Lake / Zen 4) and ARM SVE, the <code>VPOPCNTDQ</code> instruction (or Harley-Seal / Wojciech Muła's <code>VPSHUFB</code> 4-bit LUT algorithm on AVX2) computes the popcount of eight 64-bit words (512 bits) in a single clock cycle—achieving over 100 GB/s of bit-counting throughput.</p>
+        <p>Modern x86-64 CPUs execute <code>__builtin_popcountll(x)</code> (<code>std::popcount(x)</code> in C++20) via the dedicated <code>POPCNT</code> instruction with a 3-cycle latency and 1-cycle throughput. Historically, Intel Sandy Bridge through Skylake processors suffered from an infamous hardware erratum: <code>POPCNT</code> had a <strong>false register dependency on its destination register</strong>, stalling out-of-order execution inside tight loops unless the compiler emitted a dummy <code>xor eax, eax</code> before <code>popcnt rax, rdi</code>! On modern AVX-512 (Ice Lake / Zen 4) and ARM SVE, the <code>VPOPCNTDQ</code> instruction (or Harley-Seal / Wojciech Muła's <code>VPSHUFB</code> 4-bit LUT algorithm on AVX2) computes the popcount of eight 64-bit words (512 bits) in a single clock cycle, achieving over 100 GB/s of bit-counting throughput.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-bit-manipulation-swar"></div>
@@ -1460,7 +1460,7 @@ public:
         <p>When implementing a custom multi-word bitset of length $N$ where $N$ is not a multiple of $64$, two subtle bugs frequently corrupt results:</p>
         <ol>
           <li><strong>Dirty Tail Bits:</strong> Operations like bitwise NOT (<code>~w</code>) or left shifts (<code>shift_left_or</code>) populate bit positions $\ge N$ in the final word <code>words_.back()</code>. If you do not immediately mask <code>words_.back() &amp;= (1ULL &lt;&lt; (N % 64)) - 1</code>, subsequent calls to <code>count()</code> or <code>any()</code> will count phantom out-of-bounds bits!</li>
-          <li><strong>Shift by <code>64 - bit_shift</code> when <code>bit_shift == 0</code>:</strong> When shifting across word boundaries, if <code>shift % 64 == 0</code>, evaluating <code>words_[i - word_shift - 1] &gt;&gt; (64 - 0)</code> shifts a 64-bit integer by 64 bits—which is Undefined Behavior in C++ and acts as a shift-by-0 on x86! Always branch on <code>if (bit_shift == 0)</code> separately.</li>
+          <li><strong>Shift by <code>64 - bit_shift</code> when <code>bit_shift == 0</code>:</strong> When shifting across word boundaries, if <code>shift % 64 == 0</code>, evaluating <code>words_[i - word_shift - 1] &gt;&gt; (64 - 0)</code> shifts a 64-bit integer by 64 bits, which is Undefined Behavior in C++ and acts as a shift-by-0 on x86! Always branch on <code>if (bit_shift == 0)</code> separately.</li>
         </ol>
       </div>
     `,
@@ -1472,17 +1472,17 @@ public:
     ],
     furtherReading: [
       {
-        title: "Wojciech Muła, Nathan Kurz, Daniel Lemire — Faster Population Counts Using AVX2 Instructions (The Computer Journal, 2017)",
+        title: "Wojciech Muła, Nathan Kurz, Daniel Lemire - Faster Population Counts Using AVX2 Instructions (The Computer Journal, 2017)",
         url: "https://arxiv.org/abs/1611.07612",
         type: "Research Paper"
       },
       {
-        title: "Samamy et al. / Daniel Lemire — Roaring Bitmaps: Better Compression and Fast Set Operations",
+        title: "Samamy et al. / Daniel Lemire - Roaring Bitmaps: Better Compression and Fast Set Operations",
         url: "https://arxiv.org/abs/1603.06549",
         type: "Research Paper"
       },
       {
-        title: "Henry S. Warren, Jr. — Hacker's Delight (2nd Edition), Chapter 5: Counting Bits",
+        title: "Henry S. Warren, Jr. - Hacker's Delight (2nd Edition), Chapter 5: Counting Bits",
         url: "https://doc.lagout.org/security/Hackers%20Delight.pdf",
         type: "Seminal Book"
       }
@@ -1501,7 +1501,7 @@ public:
       channel: "Nick White",
       duration: "47 min"
     },
-    intuition: "Every in-place spatial rearrangement—rotating an array by $k$, rotating an $N \\times N$ image by $90^\\circ$, or transposing a rectangular $R \\times C$ matrix—is a permutation of indices. By decomposing that permutation either into a product of two-or-three involutions (reversals/reflections) or into $\\gcd(N, k)$ disjoint algebraic orbits, we achieve $O(N)$ time with strictly $O(1)$ auxiliary memory.",
+    intuition: "Every in-place spatial rearrangement, rotating an array by $k$, rotating an $N \\times N$ image by $90^\\circ$, or transposing a rectangular $R \\times C$ matrix, is a permutation of indices. By decomposing that permutation either into a product of two-or-three involutions (reversals/reflections) or into $\\gcd(N, k)$ disjoint algebraic orbits, we achieve $O(N)$ time with strictly $O(1)$ auxiliary memory.",
     content: `
       <h2>Three-Reversal Involution vs. $\\gcd(N, k)$ Juggling Cycles</h2>
       <p>Consider rotating an array $A = [X \\;\\vert\\; Y]$ so that a prefix $X$ of length $n - k$ and a suffix $Y$ of length $k$ swap positions to become $Y X$ (a right rotation by $k \\equiv k \\bmod n$).In abstract algebra, reversing an array is an <strong>involution</strong> ($R(R(A)) = A$) that reverses the order of concatenated blocks: $(X Y)^R = Y^R X^R$. Therefore, reversing $X$ and $Y$ individually and then reversing the whole array (or reversing the whole array first, then reversing the first $k$ and last $n-k$ elements) yields:</p>
@@ -1690,7 +1690,7 @@ void rotate_matrix_90_cw(std::vector&lt;int&gt;&amp; mat, std::size_t n) noexcep
 
       <div class="callout callout-warning">
         <div class="callout-title">Production Pitfall: Swapping the Entire $N \\times N$ Matrix During In-Place Transpose</div>
-        <p>When writing an in-place square matrix transpose, iterating <code>for (r = 0; r &lt; N; ++r) for (c = 0; c &lt; N; ++c) swap(M[r][c], M[c][r])</code> swaps every off-diagonal pair <strong>twice</strong>—leaving the matrix completely unchanged! Always restrict the inner loop strictly to the upper triangle <code>for (c = r + 1; c &lt; N; ++c)</code> (or lower triangle <code>c &lt; r</code>). Furthermore, never forget <code>k %= n</code> at the start of array rotation—if $k \\ge n$, computing <code>a.begin() + k</code> dereferences out-of-bounds memory.</p>
+        <p>When writing an in-place square matrix transpose, iterating <code>for (r = 0; r &lt; N; ++r) for (c = 0; c &lt; N; ++c) swap(M[r][c], M[c][r])</code> swaps every off-diagonal pair <strong>twice</strong>, leaving the matrix completely unchanged! Always restrict the inner loop strictly to the upper triangle <code>for (c = r + 1; c &lt; N; ++c)</code> (or lower triangle <code>c &lt; r</code>). Furthermore, never forget <code>k %= n</code> at the start of array rotation, if $k \\ge n$, computing <code>a.begin() + k</code> dereferences out-of-bounds memory.</p>
       </div>
     `,
     keyTakeaways: [
@@ -1701,12 +1701,12 @@ void rotate_matrix_90_cw(std::vector&lt;int&gt;&amp; mat, std::size_t n) noexcep
     ],
     furtherReading: [
       {
-        title: "Jon Bentley — Programming Pearls (2nd Edition), Column 2: Aha! Algorithms (Three Reversals vs. Juggling Benchmarks)",
+        title: "Jon Bentley - Programming Pearls (2nd Edition), Column 2: Aha! Algorithms (Three Reversals vs. Juggling Benchmarks)",
         url: "https://dl.acm.org/doi/10.1145/358234.381162",
         type: "Seminal Paper"
       },
       {
-        title: "Matteo Frigo, Charles E. Leiserson, Harald Prokop, Sridhar Ramachandran — Cache-Oblivious Algorithms (FOCS 1999)",
+        title: "Matteo Frigo, Charles E. Leiserson, Harald Prokop, Sridhar Ramachandran - Cache-Oblivious Algorithms (FOCS 1999)",
         url: "https://supertech.csail.mit.edu/papers/FrigoLePr99.pdf",
         type: "Seminal Paper"
       }
@@ -1721,7 +1721,7 @@ void rotate_matrix_90_cw(std::vector&lt;int&gt;&amp; mat, std::size_t n) noexcep
       url: "https://www.youtube.com/embed/7pnhv842keE",
       id: "7pnhv842keE",
       url: "https://www.youtube.com/embed/7pnhv842keE",
-      title: "Boyer-Moore Majority Vote Algorithm — O(1) Space Pairwise Cancellation",
+      title: "Boyer-Moore Majority Vote Algorithm - O(1) Space Pairwise Cancellation",
       channel: "NeetCode",
       duration: "46 min"
     },
@@ -1734,7 +1734,7 @@ void rotate_matrix_90_cw(std::vector&lt;int&gt;&amp; mat, std::size_t n) noexcep
         <li>Else if <code>x == candidate</code>, increment <code>++count</code>.</li>
         <li>Else (<code>x != candidate</code>), annihilate the pair by decrementing <code>--count</code>.</li>
       </ul>
-      <p>In 1982, Jayadev Misra and David Gries generalized this to find all elements occurring strictly more than $\\lfloor N / k \\rfloor$ times using at most $k - 1$ candidate counters: when a new element $x$ arrives and is not among the $k - 1$ tracked keys (and all $k - 1$ slots are non-zero), decrement <strong>all $k - 1$ counters by 1</strong>—forming a cancelled $k$-tuple of $k$ mutually distinct elements!</p>
+      <p>In 1982, Jayadev Misra and David Gries generalized this to find all elements occurring strictly more than $\\lfloor N / k \\rfloor$ times using at most $k - 1$ candidate counters: when a new element $x$ arrives and is not among the $k - 1$ tracked keys (and all $k - 1$ slots are non-zero), decrement <strong>all $k - 1$ counters by 1</strong>, forming a cancelled $k$-tuple of $k$ mutually distinct elements!</p>
 
       <div class="invariant-box">
         <div class="invariant-title">Mathematical Proof: The Misra-Gries Frequency Lower Bound</div>
@@ -1921,17 +1921,17 @@ std::vector&lt;int&gt; majority_element_n_over_3(const std::vector&lt;int&gt;&am
     ],
     furtherReading: [
       {
-        title: "Robert S. Boyer & J Strother Moore — MJRTY: A Fast Majority Vote Algorithm (1981)",
+        title: "Robert S. Boyer & J Strother Moore - MJRTY: A Fast Majority Vote Algorithm (1981)",
         url: "https://www.cs.utexas.edu/~moore/best-ideas/mjrty/",
         type: "Seminal Paper"
       },
       {
-        title: "Jayadev Misra & David Gries — Finding Repeated Elements (Science of Computer Programming, 1982)",
+        title: "Jayadev Misra & David Gries - Finding Repeated Elements (Science of Computer Programming, 1982)",
         url: "https://www.cs.utexas.edu/~misra/scannedPdf.dir/FindRepeatedElements.pdf",
         type: "Seminal Paper"
       },
       {
-        title: "Graham Cormode & M. Hadjieleftheriou — Finding the Frequent Items in Streams of Data (CACM, 2009)",
+        title: "Graham Cormode & M. Hadjieleftheriou - Finding the Frequent Items in Streams of Data (CACM, 2009)",
         url: "https://dimacs.rutgers.edu/~graham/pubs/papers/cacm-fhh.pdf",
         type: "Survey Paper"
       }
@@ -1951,7 +1951,7 @@ std::vector&lt;int&gt; majority_element_n_over_3(const std::vector&lt;int&gt;&am
       length: "24m",
       why: "Deep-dive lecture covering Build Lab: Dynamic Circular Buffer & Amortized O(1) Vector."
     },
-    intuition: "A flat <code>std::vector</code> supports $O(1)$ amortized <code>push_back</code>, but <code>push_front</code> or <code>pop_front</code> shifts all $N$ elements in $\\Theta(N)$ time. By wrapping a contiguous power-of-two array into a ring indexed via bitwise AND masking <code>(head + i) & (cap - 1)</code>—and linearizing the ring during $2\\times$ geometric expansion—a dynamic circular deque achieves $O(1)$ amortized push/pop at both ends AND $O(1)$ random access in a single L1-friendly allocation.",
+    intuition: "A flat <code>std::vector</code> supports $O(1)$ amortized <code>push_back</code>, but <code>push_front</code> or <code>pop_front</code> shifts all $N$ elements in $\\Theta(N)$ time. By wrapping a contiguous power-of-two array into a ring indexed via bitwise AND masking <code>(head + i) & (cap - 1)</code>, and linearizing the ring during $2\\times$ geometric expansion, a dynamic circular deque achieves $O(1)$ amortized push/pop at both ends AND $O(1)$ random access in a single L1-friendly allocation.",
     content: `
       <h2>Ring Buffer Indexing: Power-of-Two Masking &amp; Full vs. Empty Disambiguation</h2>
       <p>Why do production ring buffers (Rust's <code>std::collections::VecDeque&lt;T&gt;</code>, Java's <code>ArrayDeque&lt;E&gt;</code>, Linux kernel <code>kfifo</code>, and LMAX Disruptor) enforce that capacity $C$ is always a <strong>power of two</strong> ($C = 2^p$)? Because wrapping an index modulo $C$ normally requires an integer division instruction (<code>div</code> on x86-64 takes 14–26 clock cycles and cannot be pipelined), whereas when $C = 2^p$, modulo reduces to a 1-cycle bitwise AND with $M = C - 1$:</p>
@@ -2174,7 +2174,7 @@ public:
         type: "Systems Documentation"
       },
       {
-        title: "Pat Morin — Open Data Structures, Chapter 2: Array-Based Lists (ArrayDeque & DualArrayDeque)",
+        title: "Pat Morin - Open Data Structures, Chapter 2: Array-Based Lists (ArrayDeque & DualArrayDeque)",
         url: "https://opendatastructures.org/ods-cpp/2_Array_Based_Lists.html",
         type: "Textbook"
       }

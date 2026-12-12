@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 2 visualizers (modules 4–6)
+   Command Line In Depth - Track 2 visualizers (modules 4–6)
    Globs, find, permission bits, regex, sed and awk. Mode strings and
    byte values are exact; PIDs, paths and temp names are illustrative.
    The "Try it" command prints the real values on the lab machine.

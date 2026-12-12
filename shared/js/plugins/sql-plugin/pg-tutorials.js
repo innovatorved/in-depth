@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Hub & 5-Gate Verifier (`window.PgTutorials`)
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Hub & 5-Gate Verifier (`window.PgTutorials`)
  * Powers:
  *  1. `/postgres/` Interactive Curriculum Hub (10 Tracks · 80 Topics · 240 SQL Missions)
  *  2. On-demand lazy loading of per-track lab definitions (`data/pg-labs/pg-m01.js` .. `pg-m10.js`)
@@ -776,7 +776,7 @@
       '<div class="view-canvas postgres-view chal-page">',
       '  <header class="chal-hero">',
       '    <h1 class="view-title">PostgreSQL 18 Mastery</h1>',
-      '    <p class="view-subtitle">80 hands-on labs and 240 live SQL missions across 10 tracks — from <code>SELECT</code>, <code>JOIN</code>, and window frames to <code>JSONB</code>, MVCC storage, <code>pg_catalog</code>, and DBRE clinics.</p>',
+      '    <p class="view-subtitle">80 hands-on labs and 240 live SQL missions across 10 tracks, from <code>SELECT</code>, <code>JOIN</code>, and window frames to <code>JSONB</code>, MVCC storage, <code>pg_catalog</code>, and DBRE clinics.</p>',
       '    <ol class="chal-steps" aria-label="How PostgreSQL labs work">',
       '      <li><span>1</span>Read the scenario &amp; internals guide</li>',
       '      <li><span>2</span>Write PostgreSQL 18 SQL in Studio</li>',

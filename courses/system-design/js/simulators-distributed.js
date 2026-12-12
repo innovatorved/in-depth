@@ -266,7 +266,7 @@ window.SIMULATORS = window.SIMULATORS || {};
       const query = () => {
         const item = $('#cms-item').value.trim(); if (!item) return;
         const est = estimate(item), real = truth.get(item) || 0;
-        $('#cms-verdict').innerHTML = `<b>${esc(item)}</b>: estimate ${est}, true ${real}${est > real ? ` — over by ${est - real} from collisions` : ' — exact'}. Highlighted cells are its three counters; the answer is their minimum.`;
+        $('#cms-verdict').innerHTML = `<b>${esc(item)}</b>: estimate ${est}, true ${real}${est > real ? `, over by ${est - real} from collisions` : ', exact'}. Highlighted cells are its three counters; the answer is their minimum.`;
         draw(item);
       };
       lc.on($('#cms-w'), 'input', e => { w = +e.target.value; reset(); draw(); $('#cms-verdict').textContent = 'Width changed: sketch cleared.'; });

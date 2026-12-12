@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   In-Depth Engineering Series — Generic Landing Fallback
+   In-Depth Engineering Series - Generic Landing Fallback
    Each course ships its own authentic landing module at
    /courses/<slug>/js/landing.js. This fallback only runs if a
    course does not define its own landing.js.

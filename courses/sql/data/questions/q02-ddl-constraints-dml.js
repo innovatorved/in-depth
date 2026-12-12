@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M02: DDL, Schema Constraints & DML Mutations
+// SQL In Depth - Question Bank M02: DDL, Schema Constraints & DML Mutations
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["create-table-ddl-anatomy"] = [
   {
     "id": "create-table-ddl-anatomy-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs — Core Relational Invariant",
+    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["create-table-ddl-anatomy"] = [
     "id": "create-table-ddl-anatomy-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs — Execution Order & NULL Semantics",
+    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs (ddl, create-table, system-catalogs), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs (ddl, create-table, system-catalogs), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["create-table-ddl-anatomy"] = [
     "id": "create-table-ddl-anatomy-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs — Physical Plan & SARGability Analysis",
+    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["create-table-ddl-anatomy"] = [
     "id": "create-table-ddl-anatomy-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs — Staff Database Architecture Trade-Off",
+    "title": "CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CREATE TABLE, ALTER TABLE, DROP, TRUNCATE vs DELETE & Catalogs across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["primary-keys-surrogate-vs-natural"] = [
     "id": "primary-keys-surrogate-vs-natural-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality — Core Relational Invariant",
+    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["primary-keys-surrogate-vs-natural"] = [
     "id": "primary-keys-surrogate-vs-natural-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality — Execution Order & NULL Semantics",
+    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality (primary-key, uuidv7, btree-locality), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality (primary-key, uuidv7, btree-locality), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["primary-keys-surrogate-vs-natural"] = [
     "id": "primary-keys-surrogate-vs-natural-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality — Physical Plan & SARGability Analysis",
+    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["primary-keys-surrogate-vs-natural"] = [
     "id": "primary-keys-surrogate-vs-natural-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality — Staff Database Architecture Trade-Off",
+    "title": "Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Primary Keys: Composite Keys, IDENTITY & UUIDv4 vs UUIDv7 Locality across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["foreign-keys-referential-integrity"] = [
     "id": "foreign-keys-referential-integrity-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) — Core Relational Invariant",
+    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT)?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["foreign-keys-referential-integrity"] = [
     "id": "foreign-keys-referential-integrity-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) — Execution Order & NULL Semantics",
+    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) (foreign-key, referential-integrity, cascade), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) (foreign-key, referential-integrity, cascade), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["foreign-keys-referential-integrity"] = [
     "id": "foreign-keys-referential-integrity-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) — Physical Plan & SARGability Analysis",
+    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["foreign-keys-referential-integrity"] = [
     "id": "foreign-keys-referential-integrity-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) — Staff Database Architecture Trade-Off",
+    "title": "Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Foreign Keys, Parent/Child Tables & Referential Actions (CASCADE / RESTRICT) across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["check-unique-not-null-defaults"] = [
     "id": "check-unique-not-null-defaults-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns — Core Relational Invariant",
+    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["check-unique-not-null-defaults"] = [
     "id": "check-unique-not-null-defaults-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns — Execution Order & NULL Semantics",
+    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns (constraints, check, generated-columns), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns (constraints, check, generated-columns), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["check-unique-not-null-defaults"] = [
     "id": "check-unique-not-null-defaults-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns — Physical Plan & SARGability Analysis",
+    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["check-unique-not-null-defaults"] = [
     "id": "check-unique-not-null-defaults-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns — Staff Database Architecture Trade-Off",
+    "title": "Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Domain Integrity: CHECK, UNIQUE, NOT NULL, DEFAULT & Generated Columns across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["insert-bulk-loading-returning"] = [
     "id": "insert-bulk-loading-returning-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING — Core Relational Invariant",
+    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["insert-bulk-loading-returning"] = [
     "id": "insert-bulk-loading-returning-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING — Execution Order & NULL Semantics",
+    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING (insert, bulk-load, returning), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING (insert, bulk-load, returning), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["insert-bulk-loading-returning"] = [
     "id": "insert-bulk-loading-returning-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING — Physical Plan & SARGability Analysis",
+    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["insert-bulk-loading-returning"] = [
     "id": "insert-bulk-loading-returning-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING — Staff Database Architecture Trade-Off",
+    "title": "Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Single & Multi-Row INSERT, INSERT ... SELECT, COPY & RETURNING across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["upsert-on-conflict-merge"] = [
     "id": "upsert-on-conflict-merge-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE — Core Relational Invariant",
+    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["upsert-on-conflict-merge"] = [
     "id": "upsert-on-conflict-merge-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE — Execution Order & NULL Semantics",
+    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE (upsert, on-conflict, idempotency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE (upsert, on-conflict, idempotency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["upsert-on-conflict-merge"] = [
     "id": "upsert-on-conflict-merge-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE — Physical Plan & SARGability Analysis",
+    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["upsert-on-conflict-merge"] = [
     "id": "upsert-on-conflict-merge-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE — Staff Database Architecture Trade-Off",
+    "title": "Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Idempotent Writes: ON CONFLICT DO UPDATE (Upsert) & MERGE across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["update-delete-safe-mutations"] = [
     "id": "update-delete-safe-mutations-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs — Core Relational Invariant",
+    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["update-delete-safe-mutations"] = [
     "id": "update-delete-safe-mutations-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs — Execution Order & NULL Semantics",
+    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs (update, delete, soft-delete), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs (update, delete, soft-delete), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["update-delete-safe-mutations"] = [
     "id": "update-delete-safe-mutations-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs — Physical Plan & SARGability Analysis",
+    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["update-delete-safe-mutations"] = [
     "id": "update-delete-safe-mutations-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs — Staff Database Architecture Trade-Off",
+    "title": "Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Safe Mutations: UPDATE, UPDATE ... FROM, DELETE & Soft-Delete Tradeoffs across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["views-temp-tables-ctas"] = [
     "id": "views-temp-tables-ctas-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables — Core Relational Invariant",
+    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["views-temp-tables-ctas"] = [
     "id": "views-temp-tables-ctas-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables — Execution Order & NULL Semantics",
+    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables (views, ctas, temp-tables), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables (views, ctas, temp-tables), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["views-temp-tables-ctas"] = [
     "id": "views-temp-tables-ctas-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables — Physical Plan & SARGability Analysis",
+    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["views-temp-tables-ctas"] = [
     "id": "views-temp-tables-ctas-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables — Staff Database Architecture Trade-Off",
+    "title": "Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Virtual & Ephemeral Relations: Views, Updatable Views, CTAS & Temp Tables across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-github-zero-downtime-migrations"] = [
     "id": "case-github-zero-downtime-migrations-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) — Core Relational Invariant",
+    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract)?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-github-zero-downtime-migrations"] = [
     "id": "case-github-zero-downtime-migrations-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) (schema-migration, zero-downtime, locks), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) (schema-migration, zero-downtime, locks), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-github-zero-downtime-migrations"] = [
     "id": "case-github-zero-downtime-migrations-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-github-zero-downtime-migrations"] = [
     "id": "case-github-zero-downtime-migrations-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Zero-Downtime Schema Migrations (Expand & Contract) across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-ecommerce-schema-ddl"] = [
     "id": "build-ecommerce-schema-ddl-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline — Core Relational Invariant",
+    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-ecommerce-schema-ddl"] = [
     "id": "build-ecommerce-schema-ddl-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline (build, ddl, upsert), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline (build, ddl, upsert), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-ecommerce-schema-ddl"] = [
     "id": "build-ecommerce-schema-ddl-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-ecommerce-schema-ddl"] = [
     "id": "build-ecommerce-schema-ddl-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: E-Commerce Schema with Referential Integrity & Upsert Pipeline across OLTP and OLAP workloads?",
     "options": [

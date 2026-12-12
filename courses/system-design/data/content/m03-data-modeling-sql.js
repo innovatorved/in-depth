@@ -48,7 +48,7 @@ window.MODULE_CONTENT["learning-data-sql"] = {
         "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
       },
       {
-        "title": "Kimball: The Data Warehouse Toolkit — Star Schema Design",
+        "title": "Kimball: The Data Warehouse Toolkit - Star Schema Design",
         "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
       }
     ]
@@ -138,7 +138,7 @@ window.MODULE_CONTENT["learning-data-sql"] = {
         "url": "https://use-the-index-luke.com/sql/table-of-contents"
       },
       {
-        "title": "Ramakrishnan & Gehrke: Database Management Systems (3rd Ed) — Query Processing",
+        "title": "Ramakrishnan & Gehrke: Database Management Systems (3rd Ed) - Query Processing",
         "url": "https://pages.cs.wisc.edu/~dbbook/"
       }
     ]

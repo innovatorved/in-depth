@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL In Depth — Track VI — Columnar OLAP, Sharding, Distributed SQL & Production Tuning
+   SQL In Depth - Track VI - Columnar OLAP, Sharding, Distributed SQL & Production Tuning
    Interactive Table-Level Relational & Storage Engine Simulators
    ═══════════════════════════════════════════════════════════════ */
 
@@ -264,7 +264,7 @@ window.SIMULATORS = window.SIMULATORS || {};
         "Shard #3 (ap-1)",
         "[0xC000..0xFFFF]",
         "IDLE (Pruned)",
-        "SCANNED (Part 4/4 — Tail Latency!)",
+        "SCANNED (Part 4/4 - Tail Latency!)",
         "PREPARE OK → COMMIT ✓"
       ]
     ],
@@ -465,12 +465,12 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummary0 = baseRows.map((r, idx) => String(r[0]) + ':' + String(r[2] ?? r[1]));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Initial Relation State', cols, baseRows, {
+        renderRelTable(spec.title + ' - Initial Relation State', cols, baseRows, {
           activeRows: [0],
           rowTags: { 0: 'CURSOR START' }
         }) +
         renderArrayCells(cellSummary0, { active: [0], tags: { 0: 'Tuple #0' } }),
-      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}) — preset: ${preset.label}.`,
+      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}), preset: ${preset.label}.`,
       metrics: [
         { label: 'Input Tuples', value: String(baseRows.length) },
         { label: 'Columns', value: String(cols.length) },
@@ -514,7 +514,7 @@ window.SIMULATORS = window.SIMULATORS || {};
 
       frames.push({
         stageHtml:
-          renderRelTable(`${spec.title} — Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
+          renderRelTable(`${spec.title} - Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
             activeRows,
             matchRows,
             warnRows,
@@ -555,7 +555,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummaryEnd = baseRows.map(r => String(r[0]) + ':' + String(r[r.length - 1] ?? r[1]).slice(0, 12));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Final Verified Result Set', cols, baseRows, {
+        renderRelTable(spec.title + ' - Final Verified Result Set', cols, baseRows, {
           matchRows: finalMatch,
           warnRows: finalWarn,
           rowTags: finalTags

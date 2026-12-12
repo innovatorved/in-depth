@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Interactive Visual Roadmap & Career Paths Dataset
+ * System Design in Depth - Interactive Visual Roadmap & Career Paths Dataset
  * Contains DAG nodes/edges, sequential curriculum stages, 5 curated career paths,
  * and structured metadata for all 18 curriculum modules.
  */

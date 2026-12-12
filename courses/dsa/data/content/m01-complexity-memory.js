@@ -11,10 +11,10 @@ window.MODULE_CONTENT["m01"] = {
       length: "54m",
       why: "Charles Leiserson demonstrates why the flat O(1) RAM model fails on real hardware by accelerating matrix multiplication 50,000x via L1/L2/L3 cache tiling, SIMD vectorization, and instruction-level parallelism."
     },
-    intuition: "<p>The classical <strong>Random Access Machine (RAM)</strong> model introduced in theoretical computer science assumes that every memory read or write costs $O(1)$ unit time, regardless of which address is accessed. On physical silicon, that assumption is false by more than two orders of magnitude. Accessing a register takes $\\approx 0.3\\text{ ns}$ (1 cycle), an L1 data cache hit takes $\\approx 1.2\\text{ ns}$ (4 cycles), an L3 cache hit takes $\\approx 12\\text{ ns}$ (40 cycles), and a main memory (DRAM) row-buffer miss takes $\\approx 65\\text{–}100\\text{ ns}$ ($200+$ cycles).</p><p>Because the CPU never fetches a single byte or a single 8-byte pointer from DRAM—it always transfers aligned <strong>64-byte cache lines</strong>—an $O(N)$ algorithm that chases randomized heap pointers (like a <code>std::list</code> traversal) stalls for 200 cycles on every node, whereas an $O(N \\log N)$ sort over a contiguous <code>std::vector</code> streams through L1 cache with hardware prefetching at 1–2 cycles per element, running up to $20\\times$ faster for $N = 10^6$.</p>",
+    intuition: "<p>The classical <strong>Random Access Machine (RAM)</strong> model introduced in theoretical computer science assumes that every memory read or write costs $O(1)$ unit time, regardless of which address is accessed. On physical silicon, that assumption is false by more than two orders of magnitude. Accessing a register takes $\\approx 0.3\\text{ ns}$ (1 cycle), an L1 data cache hit takes $\\approx 1.2\\text{ ns}$ (4 cycles), an L3 cache hit takes $\\approx 12\\text{ ns}$ (40 cycles), and a main memory (DRAM) row-buffer miss takes $\\approx 65\\text{–}100\\text{ ns}$ ($200+$ cycles).</p><p>Because the CPU never fetches a single byte or a single 8-byte pointer from DRAM, it always transfers aligned <strong>64-byte cache lines</strong>, an $O(N)$ algorithm that chases randomized heap pointers (like a <code>std::list</code> traversal) stalls for 200 cycles on every node, whereas an $O(N \\log N)$ sort over a contiguous <code>std::vector</code> streams through L1 cache with hardware prefetching at 1–2 cycles per element, running up to $20\\times$ faster for $N = 10^6$.</p>",
     content: `<div class="lesson-content">
       <h2>The Von Neumann Bottleneck &amp; The 64-Byte Cache Line Quantum</h2>
-      <p>In the theoretical <strong>Word-RAM model</strong> of computation (formalized by Sheperdson &amp; Sturgis and popularized by CLRS), memory is an infinite flat array of $w$-bit words ($w = 64$ on modern x86-64 and ARM64 architectures), and dereferencing any address $A[i]$ incurs a uniform cost $c = 1$. However, since 1980, CPU clock frequencies and multi-issue execution pipelines have scaled exponentially faster than DRAM capacitor discharge and sense-amplifier latencies—a divergence known as the <strong>Memory Wall</strong>.</p>
+      <p>In the theoretical <strong>Word-RAM model</strong> of computation (formalized by Sheperdson &amp; Sturgis and popularized by CLRS), memory is an infinite flat array of $w$-bit words ($w = 64$ on modern x86-64 and ARM64 architectures), and dereferencing any address $A[i]$ incurs a uniform cost $c = 1$. However, since 1980, CPU clock frequencies and multi-issue execution pipelines have scaled exponentially faster than DRAM capacitor discharge and sense-amplifier latencies, a divergence known as the <strong>Memory Wall</strong>.</p>
       <p>To bridge this gap, modern processors interpose a hierarchy of Static RAM (SRAM) caches between the execution cores and Dynamic RAM (DRAM). Crucially, the unit of transfer across the memory bus is not a byte or a 64-bit word, but an aligned <strong>64-byte Cache Line</strong> (128 bytes on Apple M-series silicon):</p>
       <ul>
         <li><strong>Spatial Locality:</strong> Reading a single <code>int64_t</code> at address <code>0x1000</code> automatically pulls the entire 64-byte block <code>[0x1000 .. 0x103F]</code> (eight consecutive 64-bit integers) into L1d cache. The subsequent 7 reads in a stride-1 array scan cost ~4 cycles each instead of 200 cycles.</li>
@@ -76,7 +76,7 @@ window.MODULE_CONTENT["m01"] = {
         <h4>Formal Specification: External-Memory / Cache-Line Cost Model</h4>
         <p>Given cache capacity $M$ words and cache line block size $B$ words ($B = 8$ for 64-bit words in a 64-byte line), the true hardware runtime of an algorithm is governed by both instruction count $W(N)$ and cache-line transfers $Q(N)$:</p>
         <p>$$T_{\\text{real}}(N) = c_{\\text{cpu}} \\cdot W(N) + c_{\\text{miss}} \\cdot Q(N), \\quad \\text{where } \\frac{c_{\\text{miss}}}{c_{\\text{cpu}}} \\approx 50\\text{–}200$$</p>
-        <p>For a contiguous array scan of $N$ elements, $Q_{\\text{array}}(N) = \\lceil N / B \\rceil = N / 8$ misses (and nearly $0$ unprefetched stalls). For a heap-allocated linked list with randomized node addresses, $Q_{\\text{list}}(N) = N$ unprefetched misses—an $8\\times$ cache miss amplification and up to $50\\times$ wall-clock slowdown because each <code>curr = curr->next</code> is a serial <strong>load-to-use data dependency</strong> that defeats Out-of-Order (OoO) execution.</p>
+        <p>For a contiguous array scan of $N$ elements, $Q_{\\text{array}}(N) = \\lceil N / B \\rceil = N / 8$ misses (and nearly $0$ unprefetched stalls). For a heap-allocated linked list with randomized node addresses, $Q_{\\text{list}}(N) = N$ unprefetched misses, an $8\\times$ cache miss amplification and up to $50\\times$ wall-clock slowdown because each <code>curr = curr->next</code> is a serial <strong>load-to-use data dependency</strong> that defeats Out-of-Order (OoO) execution.</p>
       </div>
 
       <h2>Visualizing CPU Cache Hierarchy &amp; Stride Locality</h2>
@@ -209,7 +209,7 @@ public:
     ],
     furtherReading: [
       { title: "Drepper, U. (2007): What Every Programmer Should Know About Memory", url: "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — §2.2: Analyzing Algorithms & The RAM Model", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - §2.2: Analyzing Algorithms & The RAM Model", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
       { title: "Frigo, Leiserson, Prokop, Ramachandran (1999): Cache-Oblivious Algorithms (IEEE FOCS)", url: "https://doi.org/10.1109/SFFCS.1999.814600" }
     ]
   },
@@ -225,7 +225,7 @@ public:
       length: "16m",
       why: "Derives the exact quantifier definitions (c, n₀ witnesses) and bounding curves for O(f(n)), Ω(f(n)), and Θ(f(n)) from first principles."
     },
-    intuition: "<p>Asymptotic notations ($O, \\Omega, \\Theta, o, \\omega$) are not vague approximations—they are <strong>formal sets of functions</strong> defined by existential and universal quantifiers over a threshold $n_0$ and positive constants $c_1, c_2$. Just as real numbers obey relational operators ($\\le, \\ge, =, &lt;, &gt;$), asymptotic sets classify growth rates up to constant factors as $n \\to \\infty$.</p><p>Rigorously distinguishing between <strong>asymptotic bounds</strong> ($O$ vs $\\Omega$ vs $\\Theta$) and <strong>execution case regimes</strong> (Worst-Case vs Best-Case vs Expected-Case) is essential: Big-$O$ is NOT synonymous with worst-case, and $\\Omega$ is NOT synonymous with best-case. One can bound the worst-case runtime from below ($T_{\\text{worst}}(n) \\in \\Omega(n^2)$ for Bubble Sort) or bound the best-case runtime from above ($T_{\\text{best}}(n) \\in O(n)$).</p>",
+    intuition: "<p>Asymptotic notations ($O, \\Omega, \\Theta, o, \\omega$) are not vague approximations, they are <strong>formal sets of functions</strong> defined by existential and universal quantifiers over a threshold $n_0$ and positive constants $c_1, c_2$. Just as real numbers obey relational operators ($\\le, \\ge, =, &lt;, &gt;$), asymptotic sets classify growth rates up to constant factors as $n \\to \\infty$.</p><p>Rigorously distinguishing between <strong>asymptotic bounds</strong> ($O$ vs $\\Omega$ vs $\\Theta$) and <strong>execution case regimes</strong> (Worst-Case vs Best-Case vs Expected-Case) is essential: Big-$O$ is NOT synonymous with worst-case, and $\\Omega$ is NOT synonymous with best-case. One can bound the worst-case runtime from below ($T_{\\text{worst}}(n) \\in \\Omega(n^2)$ for Bubble Sort) or bound the best-case runtime from above ($T_{\\text{best}}(n) \\in O(n)$).</p>",
     content: `<div class="lesson-content">
       <h2>Formal Set-Theoretic Definitions &amp; Relational Analogy</h2>
       <p>Let $f, g: \\mathbb{N} \\to \\mathbb{R}_{\\ge 0}$ be asymptotically non-negative functions. In CLRS notation, each asymptotic symbol defines a set of functions $f(n)$. Although we conventionally write $f(n) = O(g(n))$ as a macro shorthand, its formal mathematical meaning is set membership $f(n) \\in O(g(n))$:</p>
@@ -333,14 +333,14 @@ flowchart TD
 
       <div class="hardware-box">
         <h4>Hardware Reality: Galactic Algorithms &amp; Hidden Constant Crossover Points ($n_0$)</h4>
-        <p>Because asymptotic notation discards constant factors $c$ and threshold $n_0$, an algorithm with superior asymptotic complexity can be unusable on physical computers—a class Richard Lipton termed <strong>Galactic Algorithms</strong>. For example, matrix multiplication via the Coppersmith-Winograd / Alman-Williams tensor laser method runs in $O(n^{2.371552})$, beating Strassen's $O(n^{\\log_2 7}) \\approx O(n^{2.8074})$ and naive $O(n^3)$. Yet the hidden constant $c$ of the $O(n^{2.371552})$ algorithm is so astronomical that $n_0$ exceeds the number of atoms in the observable universe. Conversely, even Strassen's algorithm only beats cache-tiled AVX-512 $O(n^3)$ GEMM for $n \\ge 1024$ due to memory allocation overhead.</p>
+        <p>Because asymptotic notation discards constant factors $c$ and threshold $n_0$, an algorithm with superior asymptotic complexity can be unusable on physical computers, a class Richard Lipton termed <strong>Galactic Algorithms</strong>. For example, matrix multiplication via the Coppersmith-Winograd / Alman-Williams tensor laser method runs in $O(n^{2.371552})$, beating Strassen's $O(n^{\\log_2 7}) \\approx O(n^{2.8074})$ and naive $O(n^3)$. Yet the hidden constant $c$ of the $O(n^{2.371552})$ algorithm is so astronomical that $n_0$ exceeds the number of atoms in the observable universe. Conversely, even Strassen's algorithm only beats cache-tiled AVX-512 $O(n^3)$ GEMM for $n \\ge 1024$ due to memory allocation overhead.</p>
       </div>
 
       <h2>Proving Asymptotic Relationships &amp; Exposing Fallacies</h2>
       <p>Two mathematical pitfalls routinely trap engineers during complexity proofs:</p>
       <ol>
         <li><strong>Failure of Trichotomy:</strong> For real numbers $a, b$, exactly one of $a &lt; b$, $a = b$, or $a &gt; b$ holds. For functions, <strong>trichotomy fails</strong>! Consider $f(n) = n^{1 + \\sin n}$, which oscillates infinitely between $1$ and $n^2$. Compared to $g(n) = n$, the ratio $f(n)/g(n) = n^{\\sin n}$ has $\\limsup = \\infty$ and $\\liminf = 0$, so $f(n)$ is neither $O(n)$ nor $\\Omega(n)$.</li>
-        <li><strong>One-Way Macro Equations &amp; Unbounded Summations:</strong> In an equation like $2n^2 + 3n + 1 = 2n^2 + \\Theta(n)$, any anonymous $\\Theta(n)$ on the left-hand side can be absorbed into an anonymous $\\Theta(n^2)$ on the right-hand side, <em>never</em> the reverse. Moreover, you cannot apply $\\sum_{i=1}^{n} O(i) = O(n) \\cdot O(n)$ blindly when the number of terms depends on $n$—you must sum the underlying series $\\sum_{i=1}^{n} c \\cdot i = c \\frac{n(n+1)}{2} = \\Theta(n^2)$ before taking the asymptotic class.</li>
+        <li><strong>One-Way Macro Equations &amp; Unbounded Summations:</strong> In an equation like $2n^2 + 3n + 1 = 2n^2 + \\Theta(n)$, any anonymous $\\Theta(n)$ on the left-hand side can be absorbed into an anonymous $\\Theta(n^2)$ on the right-hand side, <em>never</em> the reverse. Moreover, you cannot apply $\\sum_{i=1}^{n} O(i) = O(n) \\cdot O(n)$ blindly when the number of terms depends on $n$ - you must sum the underlying series $\\sum_{i=1}^{n} c \\cdot i = c \\frac{n(n+1)}{2} = \\Theta(n^2)$ before taking the asymptotic class.</li>
       </ol>
 
       <pre><code class="language-cpp">// C++20: Empirical Crossover Verification &amp; Exact Harmonic / Stirling Asymptotic Bounds
@@ -388,9 +388,9 @@ uint64_t divisorLatticeWork(uint64_t n) noexcept {
       "Asymptotic equivalence does not survive exponentiation: 2n ∈ Θ(n), but 2^(2n) = 4^n ∉ Θ(2^n)."
     ],
     furtherReading: [
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 3: Characterizing Running Times", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 3: Characterizing Running Times", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
       { title: "Knuth, D. E. (1976): Big Omicron and Big Omega and Big Theta (ACM SIGACT News)", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
-      { title: "Graham, Knuth, Patashnik — Concrete Mathematics (Chapter 9: Asymptotics & Euler-Maclaurin)", url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html" }
+      { title: "Graham, Knuth, Patashnik - Concrete Mathematics (Chapter 9: Asymptotics & Euler-Maclaurin)", url: "https://www-cs-faculty.stanford.edu/~knuth/gkp.html" }
     ]
   },
 
@@ -456,7 +456,7 @@ uint64_t divisorLatticeWork(uint64_t n) noexcept {
 
       <div class="invariant-box">
         <h4>Formal Specification: Polynomial Gap Requirement &amp; The Substitution Method</h4>
-        <p>In Case 1 and Case 3, $f(n)$ must be <strong>polynomially smaller or larger</strong> than $n^{\\log_b a}$ by a factor of $n^{\\pm \\epsilon}$ for some constant $\\epsilon &gt; 0$. If $f(n) = n^{\\log_b a} / \\log n$, the ratio is $\\log n = o(n^\\epsilon)$ for every $\\epsilon &gt; 0$—falling into the <strong>chasm between Case 1 and Standard Case 2</strong> (resolved by generalized Case 2 with $k = -1$). Furthermore, Case 3 requires the <strong>Regularity Condition</strong>: $\\exists c &lt; 1$ such that $a f(n/b) \\le c f(n)$ for all $n \\ge n_0$.</p>
+        <p>In Case 1 and Case 3, $f(n)$ must be <strong>polynomially smaller or larger</strong> than $n^{\\log_b a}$ by a factor of $n^{\\pm \\epsilon}$ for some constant $\\epsilon &gt; 0$. If $f(n) = n^{\\log_b a} / \\log n$, the ratio is $\\log n = o(n^\\epsilon)$ for every $\\epsilon &gt; 0$ - falling into the <strong>chasm between Case 1 and Standard Case 2</strong> (resolved by generalized Case 2 with $k = -1$). Furthermore, Case 3 requires the <strong>Regularity Condition</strong>: $\\exists c &lt; 1$ such that $a f(n/b) \\le c f(n)$ for all $n \\ge n_0$.</p>
         <p><strong>Strengthening the Inductive Hypothesis (Substitution Method):</strong> Suppose $T(n) = 2T(n/2) + 1$ and we want to prove $T(n) \\le c n$. Substituting the inductive hypothesis gives $T(n) \\le 2(c n / 2) + 1 = c n + 1$, which <em>fails</em> to prove $T(n) \\le c n$! To make induction succeed, we must <strong>subtract a lower-order term</strong>: hypothesize $T(n) \\le c n - d$. Then $T(n) \\le 2(c(n/2) - d) + 1 = c n - 2d + 1 \\le c n - d$ for all $d \\ge 1$.</p>
       </div>
 
@@ -587,7 +587,7 @@ void coarsenedMergeSort(std::span&lt;int64_t&gt; a, std::span&lt;int64_t&gt; scr
       "Coarsening the recursion base case from n = 1 to n = 32 prunes the bottom 5 levels of a binary recursion tree, eliminating 96.9% of function call overhead."
     ],
     furtherReading: [
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 4: Divide-and-Conquer & The Master Method", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 4: Divide-and-Conquer & The Master Method", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
       { title: "Bentley, Haken, Saxe (1980): A General Method for Solving Divide-and-Conquer Recurrences", url: "https://algs4.cs.princeton.edu/home/" }
     ]
   },
@@ -785,7 +785,7 @@ double solveAkraBazziExponent(std::span&lt;const RecurrenceTerm&gt; terms) noexc
     furtherReading: [
       { title: "Akra, M. & Bazzi, L. (1998): On the Solution of Linear Recurrence Equations (Computational Optimization and Applications)", url: "https://doi.org/10.1023/A:1018373005182" },
       { title: "Leighton, T. (1996): Notes on Better Master Theorems for Divide-and-Conquer Recurrences (MIT 6.046J)", url: "https://courses.csail.mit.edu/6.046/spring02/handouts/akrabazzi.pdf" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — §4.7: Akra-Bazzi Recurrences", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - §4.7: Akra-Bazzi Recurrences", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -793,14 +793,14 @@ double solveAkraBazziExponent(std::span&lt;const RecurrenceTerm&gt; terms) noexc
     title: "Amortized Analysis: Aggregate, Banker's & Physicist's Potential (Φ)",
     video: {
       youtubeId: "3MpzavN3Mco",
-      title: "MIT 6.046J Lecture 5: Amortized Analysis — Aggregate, Accounting & Potential Method",
+      title: "MIT 6.046J Lecture 5: Amortized Analysis - Aggregate, Accounting & Potential Method",
       channel: "MIT OpenCourseWare (Erik Demaine)",
       duration: "1:15:30",
       start: 0,
       length: "75m",
       why: "Erik Demaine rigorously derives Aggregate, Banker (Accounting), and Physicist Potential (Φ) amortized bounds across dynamic arrays, binary counters, and multiphase data structures."
     },
-    intuition: "<p>Many of the fastest data structures in computer science—dynamic arrays (<code>std::vector</code>), two-stack queues, Splay trees, Fibonacci heaps, and Disjoint Set Union (DSU)—occasionally execute an expensive $O(n)$ or $O(\\log n)$ reorganization step. A naive worst-case per-operation multiplier bounds a sequence of $n$ operations by $n \\times O(n) = O(n^2)$, which is wildly loose because an expensive operation can only occur after many cheap operations have built up the structural mess that the expensive operation cleans up.</p><p><strong>Amortized analysis</strong> (pioneered by Robert Tarjan in 1985) proves a strict, deterministic <strong>worst-case upper bound on the average cost per operation over any sequence of $n$ operations</strong>. Unlike average-case analysis, amortized analysis makes <em>zero probabilistic assumptions</em> about the input distribution or random coins.</p>",
+    intuition: "<p>Many of the fastest data structures in computer science, dynamic arrays (<code>std::vector</code>), two-stack queues, Splay trees, Fibonacci heaps, and Disjoint Set Union (DSU), occasionally execute an expensive $O(n)$ or $O(\\log n)$ reorganization step. A naive worst-case per-operation multiplier bounds a sequence of $n$ operations by $n \\times O(n) = O(n^2)$, which is wildly loose because an expensive operation can only occur after many cheap operations have built up the structural mess that the expensive operation cleans up.</p><p><strong>Amortized analysis</strong> (pioneered by Robert Tarjan in 1985) proves a strict, deterministic <strong>worst-case upper bound on the average cost per operation over any sequence of $n$ operations</strong>. Unlike average-case analysis, amortized analysis makes <em>zero probabilistic assumptions</em> about the input distribution or random coins.</p>",
     content: `<div class="lesson-content">
       <h2>Three Frameworks: Aggregate, Accounting (Banker's) &amp; Potential ($\\Phi$)</h2>
       <p>Let a sequence of $m$ operations act on a data structure starting at state $D_0$, transitioning through states $D_1, D_2, \\dots, D_m$ with actual operation costs $c_1, c_2, \\dots, c_m$. All three amortized frameworks upper-bound the total actual cost $\\sum_{i=1}^m c_i$:</p>
@@ -862,7 +862,7 @@ double solveAkraBazziExponent(std::span&lt;const RecurrenceTerm&gt; terms) noexc
       </div>
 
       <h2>Visualizing Dynamic Array Potential Sawtooth $\\Phi(n, m) = 2n - m$</h2>
-      <p>Notice how $\\Phi(n, m) = 2n - m$ climbs by $+2$ on every normal insertion, peaks at $\\Phi = m$ when the buffer is full ($n = m$), and immediately drops back to $\\Phi = 2$ upon doubling capacity to $2m$—releasing the exact stored energy needed to copy all $n$ elements.</p>
+      <p>Notice how $\\Phi(n, m) = 2n - m$ climbs by $+2$ on every normal insertion, peaks at $\\Phi = m$ when the buffer is full ($n = m$), and immediately drops back to $\\Phi = 2$ upon doubling capacity to $2m$ - releasing the exact stored energy needed to copy all $n$ elements.</p>
 
       <svg viewBox="0 0 720 235" width="100%" height="235" role="img" aria-label="Sawtooth graph of Tarjan potential function Phi = 2n - m vs actual cost spikes during table doubling">
         <defs>
@@ -976,8 +976,8 @@ public:
     ],
     furtherReading: [
       { title: "Tarjan, R. E. (1985): Amortized Computational Complexity (SIAM Journal on Algebraic and Discrete Methods)", url: "https://doi.org/10.1137/0606031" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 16: Amortized Analysis", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Okasaki, C. (1998): Purely Functional Data Structures — Amortized Persistence via Lazy Evaluation", url: "https://www.cs.cmu.edu/~rwh/theses/okasaki.pdf" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 16: Amortized Analysis", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Okasaki, C. (1998): Purely Functional Data Structures - Amortized Persistence via Lazy Evaluation", url: "https://www.cs.cmu.edu/~rwh/theses/okasaki.pdf" }
     ]
   },
 
@@ -994,7 +994,7 @@ public:
       length: "53m",
       why: "Detailed analysis of x86-64 activation records, stack pointer alignment, tail-call elimination (TCO), and heap allocator overhead."
     },
-    intuition: "<p>When analyzing space complexity, engineers frequently conflate <strong>total space</strong> (input storage + auxiliary storage) with <strong>auxiliary space</strong> (extra memory allocated beyond the read-only input), or forget that every recursive function call allocates a physical <strong>activation record (stack frame)</strong> on the OS thread stack. A recursive algorithm with zero <code>new</code> or <code>malloc</code> calls can still consume $\\Theta(N)$ auxiliary space—and crash production servers with <code>SIGSEGV</code> (<code>StackOverflowError</code>)—if its recursion tree reaches depth $\\Theta(N)$.</p><p>Crucially, the space complexity of a recursive algorithm is proportional to the <strong>maximum depth of the recursion tree</strong> active at any single instant ($\\Theta(h)$), <em>not</em> the total number of recursive calls ($\\Theta(N)$), because stack frames are popped and their memory addresses are immediately reused as branches return.</p>",
+    intuition: "<p>When analyzing space complexity, engineers frequently conflate <strong>total space</strong> (input storage + auxiliary storage) with <strong>auxiliary space</strong> (extra memory allocated beyond the read-only input), or forget that every recursive function call allocates a physical <strong>activation record (stack frame)</strong> on the OS thread stack. A recursive algorithm with zero <code>new</code> or <code>malloc</code> calls can still consume $\\Theta(N)$ auxiliary space, and crash production servers with <code>SIGSEGV</code> (<code>StackOverflowError</code>), if its recursion tree reaches depth $\\Theta(N)$.</p><p>Crucially, the space complexity of a recursive algorithm is proportional to the <strong>maximum depth of the recursion tree</strong> active at any single instant ($\\Theta(h)$), <em>not</em> the total number of recursive calls ($\\Theta(N)$), because stack frames are popped and their memory addresses are immediately reused as branches return.</p>",
     content: `<div class="lesson-content">
       <h2>Input Space vs Auxiliary Space &amp; Stack Frame Reuse</h2>
       <p>Let an algorithm accept an input of size $N$. Its memory footprint is partitioned into three distinct regions:</p>
@@ -1048,7 +1048,7 @@ public:
 
       <div class="invariant-box">
         <h4>Formal Specification: Tail-Call Optimization (TCO) &amp; Smaller-Half Recursion</h4>
-        <p>A recursive call is in <strong>tail position</strong> if it is the absolute final action performed by the function before returning—meaning no post-call addition, multiplication, or local destructor (<code>RAII</code>) runs after the callee returns. Under <strong>Tail-Call Optimization (TCO)</strong>, the compiler overwrites the current activation record's parameters in-place and emits an unconditional jump (<code>jmp</code>) instead of a <code>call</code> instruction, reducing $\\Theta(N)$ recursion depth to <strong>strict $O(1)$ stack space</strong>.</p>
+        <p>A recursive call is in <strong>tail position</strong> if it is the absolute final action performed by the function before returning, meaning no post-call addition, multiplication, or local destructor (<code>RAII</code>) runs after the callee returns. Under <strong>Tail-Call Optimization (TCO)</strong>, the compiler overwrites the current activation record's parameters in-place and emits an unconditional jump (<code>jmp</code>) instead of a <code>call</code> instruction, reducing $\\Theta(N)$ recursion depth to <strong>strict $O(1)$ stack space</strong>.</p>
         <p><strong>Sedgewick's Smaller-Half Invariant (Bounding Quicksort Stack to $\\le \\log_2 N$):</strong> Quicksort makes two recursive calls: <code>quicksort(lo, p - 1)</code> and <code>quicksort(p + 1, hi)</code>. Only the <em>second</em> call is in tail position. If we always recurse on the <strong>smaller partition</strong> first and loop (tail-eliminate) on the larger partition, every true stack frame pushed cuts the problem size by at least half ($n_{k+1} \\le \\lfloor n_k / 2 \\rfloor$), guaranteeing worst-case stack depth $\\le \\lfloor \\log_2 N \\rfloor$ even when pivots are 100% adversarial!</p>
       </div>
 
@@ -1164,7 +1164,7 @@ void safeQuicksort(std::span&lt;int64_t&gt; a, ptrdiff_t lo, ptrdiff_t hi) noexc
     ],
     furtherReading: [
       { title: "Sedgewick, R. (1978): Implementing Quicksort Programs (Communications of the ACM)", url: "https://algs4.cs.princeton.edu/23quicksort/" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Problem 7-4: Stack Depth for Quicksort & Tail Recursion", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Problem 7-4: Stack Depth for Quicksort & Tail Recursion", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
       { title: "Drepper, U. (2007): What Every Programmer Should Know About Memory", url: "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf" }
     ]
   },
@@ -1354,7 +1354,7 @@ size_t eytzingerLowerBound(const int32_t* a, size_t n, int32_t target) noexcept 
       <div class="callout callout-warning">
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
-          <li><strong>Power-of-Two Matrix Stride Cache-Associativity Thrashing:</strong> In a row-major matrix of dimension $N = 1024$ (<code>float</code>, $4096\\text{ B}$ per row), elements in the same column <code>A[r][c]</code> and <code>A[r+1][c]</code> are separated by exactly $4096\\text{ bytes}$—which maps to the <strong>exact same L1 cache set</strong> in an 8-way set-associative 32 KB L1 cache! Even a tiled or recursive transpose can suffer conflict misses after 8 rows unless you pad the leading dimension (<code>lda = N + 16</code>) or copy tiles into a contiguous scratch buffer.</li>
+          <li><strong>Power-of-Two Matrix Stride Cache-Associativity Thrashing:</strong> In a row-major matrix of dimension $N = 1024$ (<code>float</code>, $4096\\text{ B}$ per row), elements in the same column <code>A[r][c]</code> and <code>A[r+1][c]</code> are separated by exactly $4096\\text{ bytes}$ - which maps to the <strong>exact same L1 cache set</strong> in an 8-way set-associative 32 KB L1 cache! Even a tiled or recursive transpose can suffer conflict misses after 8 rows unless you pad the leading dimension (<code>lda = N + 16</code>) or copy tiles into a contiguous scratch buffer.</li>
           <li><strong>Using Static vEB Layouts for Write-Heavy Dynamic Workloads:</strong> A standard vEB array is compact (density 1.0), meaning a single insertion requires shifting $O(N)$ elements unless paired with an <strong>Itai-Konheim-Rodeh Packed Memory Array (PMA)</strong>, which adds $O(\\log^2 N)$ amortized rebalancing overhead.</li>
         </ul>
       </div>
@@ -1385,13 +1385,13 @@ size_t eytzingerLowerBound(const int32_t* a, size_t n, int32_t target) noexcept 
       length: "53m",
       why: "Charles Leiserson explains superscalar instruction pipelines, branch target buffers, 15–20 cycle misprediction flushes, and conditional move (CMOV) transformations."
     },
-    intuition: "<p>Why does summing all elements $\\ge 128$ in a <strong>sorted</strong> array run $4\\times\\text{–}6\\times$ faster than running the exact same <code>if (a[i] >= 128) sum += a[i];</code> loop over an <strong>unsorted</strong> array of identical elements? Both execute the exact same number of iterations and the exact same $O(N)$ comparisons!</p><p>The answer lies inside the CPU's <strong>14-to-20 stage superscalar execution pipeline</strong>. To issue 4–6 instructions per clock cycle, the front-end cannot wait for an <code>if</code> condition to evaluate before fetching the next instruction—it must <em>guess</em> using its hardware <strong>Branch Predictor (TAGE)</strong>. On sorted data, the branch is 100% predictable; on random data, it is a 50/50 coin flip that mispredicts half the time, flushing the entire speculative pipeline and burning <strong>15 to 20 wasted cycles per misprediction</strong>.</p>",
+    intuition: "<p>Why does summing all elements $\\ge 128$ in a <strong>sorted</strong> array run $4\\times\\text{–}6\\times$ faster than running the exact same <code>if (a[i] >= 128) sum += a[i];</code> loop over an <strong>unsorted</strong> array of identical elements? Both execute the exact same number of iterations and the exact same $O(N)$ comparisons!</p><p>The answer lies inside the CPU's <strong>14-to-20 stage superscalar execution pipeline</strong>. To issue 4–6 instructions per clock cycle, the front-end cannot wait for an <code>if</code> condition to evaluate before fetching the next instruction, it must <em>guess</em> using its hardware <strong>Branch Predictor (TAGE)</strong>. On sorted data, the branch is 100% predictable; on random data, it is a 50/50 coin flip that mispredicts half the time, flushing the entire speculative pipeline and burning <strong>15 to 20 wasted cycles per misprediction</strong>.</p>",
     content: `<div class="lesson-content">
       <h2>Speculative Execution, TAGE Predictors &amp; The 18-Cycle Flush Penalty</h2>
-      <p>Modern out-of-order processors divide instruction execution into deep pipelines (Fetch $\\to$ Decode $\\to$ Rename $\\to$ Dispatch $\\to$ Execute $\\to$ Retire). When the decoder encounters a conditional jump (<code>je</code>, <code>jg</code>), the outcome may depend on an arithmetic operation or memory load still in flight. The hardware <strong>Branch Predictor</strong> (typically a TAGE—TAgged GEometric history length predictor) predicts Taken or Not-Taken based on local two-bit saturating counters and global branch history registers:</p>
+      <p>Modern out-of-order processors divide instruction execution into deep pipelines (Fetch $\\to$ Decode $\\to$ Rename $\\to$ Dispatch $\\to$ Execute $\\to$ Retire). When the decoder encounters a conditional jump (<code>je</code>, <code>jg</code>), the outcome may depend on an arithmetic operation or memory load still in flight. The hardware <strong>Branch Predictor</strong> (typically a TAGE - TAgged GEometric history length predictor) predicts Taken or Not-Taken based on local two-bit saturating counters and global branch history registers:</p>
       <ul>
         <li><strong>Correct Prediction (~0–1 cycle overhead):</strong> Speculative instructions along the predicted path are already decoded and executing in the Reorder Buffer (ROB). When the branch resolves, those instructions retire seamlessly.</li>
-        <li><strong>Branch Misprediction (15–20 cycle pipeline flush):</strong> Every speculative instruction fetched after the branch must be squashed from the ROB, register alias tables must be rolled back, and the instruction fetcher must restart from the correct target address—wasting 15 to 20 clock cycles (equivalent to 60–100 ALU instructions!).</li>
+        <li><strong>Branch Misprediction (15–20 cycle pipeline flush):</strong> Every speculative instruction fetched after the branch must be squashed from the ROB, register alias tables must be rolled back, and the instruction fetcher must restart from the correct target address, wasting 15 to 20 clock cycles (equivalent to 60–100 ALU instructions!).</li>
         <li><strong>Data-Dependent Branching (Quicksort / Binary Search / Filtering):</strong> When partitioning random keys around a median pivot or binary searching a large table, <code>a[i] < pivot</code> is information-theoretically has maximum Shannon entropy ($H = 1$ bit): the branch predictor cannot do better than 50% accuracy!</li>
       </ul>
 
@@ -1540,7 +1540,7 @@ size_t collectLeftOffsets(const int64_t* block, int64_t pivot, uint8_t* offsetsO
     furtherReading: [
       { title: "Peters, O. (2021): Pattern-Defeating Quicksort (pdqsort) & Branchless Block Partitioning", url: "https://arxiv.org/abs/2106.05123" },
       { title: "Khuong, P.-V. & Morin, P. (2017): Array Layouts for Comparison-Based Searching", url: "https://arxiv.org/abs/1509.05053" },
-      { title: "Warren, H. S. (2012): Hacker's Delight (2nd Ed.) — Chapter 2: Basics & Branchless Arithmetic", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Warren, H. S. (2012): Hacker's Delight (2nd Ed.) - Chapter 2: Basics & Branchless Arithmetic", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1695,7 +1695,7 @@ flowchart TD
       </div>
 
       <h2>Case Transformation: Meet-in-the-Middle ($O(2^N) \\to O(2^{N/2} \\log(2^{N/2}))$)</h2>
-      <p>When $N = 40$, an $O(2^N)$ subset-sum search requires $2^{40} \\approx 1.1 \\times 10^{12}$ operations (~20 minutes), which is hopeless. By splitting the 40 elements into Left ($L$, 20 elements) and Right ($R$, 20 elements), generating all $2^{20} = 1{,}048{,}576$ subset sums of each half, sorting $R$, and using two pointers across $L$ and $R$, we trade $4\\text{ MB}$ of space to slash runtime from $1.1 \\times 10^{12}$ to $2 \\times 10^7$ operations (~15 milliseconds)—a <strong>$50{,}000\\times$ speedup</strong>!</p>
+      <p>When $N = 40$, an $O(2^N)$ subset-sum search requires $2^{40} \\approx 1.1 \\times 10^{12}$ operations (~20 minutes), which is hopeless. By splitting the 40 elements into Left ($L$, 20 elements) and Right ($R$, 20 elements), generating all $2^{20} = 1{,}048{,}576$ subset sums of each half, sorting $R$, and using two pointers across $L$ and $R$, we trade $4\\text{ MB}$ of space to slash runtime from $1.1 \\times 10^{12}$ to $2 \\times 10^7$ operations (~15 milliseconds), a <strong>$50{,}000\\times$ speedup</strong>!</p>
 
       <pre><code class="language-cpp">// C++20: Meet-in-the-Middle Subset Sum (Trading O(2^(N/2)) Space for 50,000x Time Speedup)
 #include &lt;algorithm&gt;
@@ -1761,9 +1761,9 @@ bool meetInTheMiddleSubsetSum(std::span&lt;const int64_t&gt; a, int64_t target) 
       "By merging <code>[sums]</code> with <code>[sums + x]</code> at each step, all 2^(N/2) subset sums can be generated in already-sorted order in pure O(2^(N/2)) time without an extra log factor."
     ],
     furtherReading: [
-      { title: "Skiena, S. S. (2020): The Algorithm Design Manual (3rd Ed.) — Chapter 2 & War Stories", url: "https://www.algorist.com/" },
+      { title: "Skiena, S. S. (2020): The Algorithm Design Manual (3rd Ed.) - Chapter 2 & War Stories", url: "https://www.algorist.com/" },
       { title: "Horowitz, E. & Sahni, S. (1974): Computing Partitions with Applications to the Knapsack Problem (JACM)", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Meet-in-the-Middle & Range Query Tradeoffs", url: "https://cp-algorithms.com/" }
+      { title: "CP-Algorithms - Meet-in-the-Middle & Range Query Tradeoffs", url: "https://cp-algorithms.com/" }
     ]
   },
 
@@ -1773,14 +1773,14 @@ bool meetInTheMiddleSubsetSum(std::span&lt;const int64_t&gt; a, int64_t target) 
       youtubeId: "m9cTaYI95Zc",
       id: "m9cTaYI95Zc",
       url: "https://www.youtube.com/embed/m9cTaYI95Zc",
-      title: "V8 Internals for JavaScript Developers — Elements Kinds & Hidden Classes",
+      title: "V8 Internals for JavaScript Developers - Elements Kinds & Hidden Classes",
       channel: "CSSConf Australia (Mathias Bynens)",
       duration: "27:42",
       start: 0,
       length: "28m",
       why: "V8 core engineer Mathias Bynens explains how V8 tracks Elements Kinds on hidden classes and why creating array holes or mixing types triggers irreversible lattice transitions."
     },
-    intuition: "<p>According to the ECMAScript specification, a JavaScript <code>Array</code> is merely a dynamic dictionary mapping stringified integer properties (<code>\"0\"</code>, <code>\"1\"</code>) to arbitrary boxed values, complete with <code>Array.prototype</code> inheritance chains. If Chrome's V8 engine actually implemented <code>const a = [1, 2, 3]</code> as a hash map of heap-allocated boxed numbers, numerical array processing in JavaScript and Node.js would run $50\\times$ slower than C++.</p><p>Instead, V8 attaches an internal <strong>Elements Kind</strong> tag to every array's Hidden Class (<code>Map</code>), dynamically storing homogenous arrays as raw, unboxed C++ contiguous buffers (<code>PACKED_SMI_ELEMENTS</code> and <code>PACKED_DOUBLE_ELEMENTS</code>)—and transitions along a strict <strong>one-way lattice</strong> the moment your code introduces a floating-point number, an object reference, or an out-of-bounds \"hole\".</p>",
+    intuition: "<p>According to the ECMAScript specification, a JavaScript <code>Array</code> is merely a dynamic dictionary mapping stringified integer properties (<code>\"0\"</code>, <code>\"1\"</code>) to arbitrary boxed values, complete with <code>Array.prototype</code> inheritance chains. If Chrome's V8 engine actually implemented <code>const a = [1, 2, 3]</code> as a hash map of heap-allocated boxed numbers, numerical array processing in JavaScript and Node.js would run $50\\times$ slower than C++.</p><p>Instead, V8 attaches an internal <strong>Elements Kind</strong> tag to every array's Hidden Class (<code>Map</code>), dynamically storing homogenous arrays as raw, unboxed C++ contiguous buffers (<code>PACKED_SMI_ELEMENTS</code> and <code>PACKED_DOUBLE_ELEMENTS</code>), and transitions along a strict <strong>one-way lattice</strong> the moment your code introduces a floating-point number, an object reference, or an out-of-bounds \"hole\".</p>",
     content: `<div class="lesson-content">
       <h2>Inside V8's Elements Kinds Lattice: SMI, Double &amp; Tagged Pointers</h2>
       <p>To execute array loops at near-native C++ speeds while preserving full ECMAScript semantics, V8 classifies the backing store of every <code>JSArray</code> along two orthogonal dimensions:</p>
@@ -1789,7 +1789,7 @@ bool meetInTheMiddleSubsetSum(std::span&lt;const int64_t&gt; a, int64_t target) 
           <ul>
             <li><strong><code>SMI_ELEMENTS</code> (Small Integers):</strong> Stores 31-bit signed integers (on 64-bit V8 with pointer compression) directly inside the backing store as immediate tagged words (least significant bit <code>0</code>), requiring <strong>zero heap box allocations</strong>.</li>
             <li><strong><code>DOUBLE_ELEMENTS</code> (Unboxed IEEE-754 <code>float64</code>):</strong> As soon as you push <code>3.14</code> or <code>NaN</code> into an <code>SMI</code> array, V8 reallocates the backing store into a contiguous C++ <code>double[]</code> array (8 bytes per element) so TurboFan can emit raw SSE/AVX floating-point instructions without pointer dereferencing.</li>
-            <li><strong><code>ELEMENTS</code> (Tagged Object Pointers):</strong> Pushing a string, object, or function forces V8 to box all numbers and store an array of tagged heap pointers—reintroducing pointer chasing!</li>
+            <li><strong><code>ELEMENTS</code> (Tagged Object Pointers):</strong> Pushing a string, object, or function forces V8 to box all numbers and store an array of tagged heap pointers, reintroducing pointer chasing!</li>
           </ul>
         </li>
         <li><strong>Density Invariant (<code>PACKED</code> vs <code>HOLEY</code>):</strong>
@@ -1837,7 +1837,7 @@ bool meetInTheMiddleSubsetSum(std::span&lt;const int64_t&gt; a, int64_t target) 
             <td>IEEE-754 + <code>the_hole</code> NaN bit-pattern</td>
             <td><span class="badge-ologn">8 doubles / 64B line</span></td>
             <td>Bounds + <code>the_hole</code> NaN check + prototype guard</td>
-            <td><code>const a = [1.5, , 3.5];</code></td>
+            <td><code>const a = [1.5, 3.5];</code></td>
           </tr>
           <tr>
             <td><code>DICTIONARY_ELEMENTS</code></td>
@@ -1888,7 +1888,7 @@ bool meetInTheMiddleSubsetSum(std::span&lt;const int64_t&gt; a, int64_t target) 
         <!-- Row 2: HOLEY -->
         <rect class="v8-holey" x="20" y="115" width="190" height="52"/>
         <text class="v8-txt" x="115" y="137" fill="#fcd34d">HOLEY_SMI_ELEMENTS</text>
-        <text class="v8-sub" x="115" y="155">[1, , 3] or new Array(n)</text>
+        <text class="v8-sub" x="115" y="155">[1, 3] or new Array(n)</text>
 
         <rect class="v8-holey" x="265" y="115" width="195" height="52"/>
         <text class="v8-txt" x="362" y="137" fill="#fcd34d">HOLEY_DOUBLE_ELEMENTS</text>
@@ -1929,7 +1929,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why <code>PACKED_DOUBLE</code> to <code>PACKED_ELEMENTS</code> Copies the Entire Array</h4>
-        <p>Unlike transitioning from <code>PACKED_SMI</code> to <code>HOLEY_SMI</code> (which only updates the Hidden Class <code>Map</code> metadata pointer because both store 32-bit/64-bit tagged words), transitioning from <code>PACKED_DOUBLE_ELEMENTS</code> to <code>PACKED_ELEMENTS</code> (e.g., pushing <code>"hello"</code> or <code>undefined</code> into a float array) changes the physical bit-pattern of every slot from raw 64-bit IEEE-754 floats to tagged heap pointers! V8 must immediately allocate $N$ separate <code>HeapNumber</code> objects on the V8 heap and copy all $N$ floats into them—turning a single <code>.push()</code> call into an unexpected $O(N)$ allocation and GC pressure spike.</p>
+        <p>Unlike transitioning from <code>PACKED_SMI</code> to <code>HOLEY_SMI</code> (which only updates the Hidden Class <code>Map</code> metadata pointer because both store 32-bit/64-bit tagged words), transitioning from <code>PACKED_DOUBLE_ELEMENTS</code> to <code>PACKED_ELEMENTS</code> (e.g., pushing <code>"hello"</code> or <code>undefined</code> into a float array) changes the physical bit-pattern of every slot from raw 64-bit IEEE-754 floats to tagged heap pointers! V8 must immediately allocate $N$ separate <code>HeapNumber</code> objects on the V8 heap and copy all $N$ floats into them, turning a single <code>.push()</code> call into an unexpected $O(N)$ allocation and GC pressure spike.</p>
       </div>
 
       <h2>Writing V8-Friendly High-Performance JavaScript &amp; TypedArrays</h2>

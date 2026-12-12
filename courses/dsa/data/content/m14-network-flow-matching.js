@@ -4,7 +4,7 @@ window.MODULE_CONTENT["m14"] = {
     title: "Flow Networks, Residual Capacities, Augmenting Paths & Ford-Fulkerson Method",
     video: {
       youtubeId: "LdOnanfc5TM",
-      title: "Ford-Fulkerson & Network Flow Fundamentals — Residual Graphs and Augmenting Paths",
+      title: "Ford-Fulkerson & Network Flow Fundamentals - Residual Graphs and Augmenting Paths",
       channel: "William Fiset",
       duration: "16:14",
       length: "16:14",
@@ -17,7 +17,7 @@ window.MODULE_CONTENT["m14"] = {
       <p>A flow network $G = (V, E, c, s, t)$ is a directed graph with source $s \\in V$, sink $t \\in V$, and capacity function $c: V \\times V \\to \\mathbb{R}_{\\ge 0}$. An $s$-$t$ flow is a function $f: V \\times V \\to \\mathbb{R}$ satisfying three axioms:</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Definition — Flow Network &amp; Residual Capacity Invariants</div>
+        <div class="box-title">Formal Definition - Flow Network &amp; Residual Capacity Invariants</div>
         <ol>
           <li><strong>Capacity Constraint:</strong> For all $u, v \\in V$, $0 \\le f(u, v) \\le c(u, v)$.</li>
           <li><strong>Flow Conservation:</strong> For every internal node $u \\in V \\setminus \\{s, t\\}$, total incoming flow equals total outgoing flow:
@@ -88,7 +88,7 @@ window.MODULE_CONTENT["m14"] = {
       <div class="simulator-mount" data-sim="sim-dinic-max-flow"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Paired XOR Edge Indexing (e ^ 1) in Flat Arrays</div>
+        <div class="box-title">Hardware Reality - Paired XOR Edge Indexing (e ^ 1) in Flat Arrays</div>
         <p>In production flow solvers, searching an adjacency list to find the reverse edge $(v, u)$ corresponding to $(u, v)$ would cost $O(\\text{deg}(v))$ per step. Instead, we store all edges in a flat <code>std::vector&lt;Edge&gt; edges</code> and always append forward and backward edges in adjacent pairs at indices $2k$ and $2k+1$. Then for any edge index <code>id</code>, its reverse residual partner is accessed in a single 1-cycle bitwise XOR instruction: <code>id ^ 1</code>!</p>
       </div>
 
@@ -167,7 +167,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — The $O(E \\cdot |f^*|)$ Middle-Edge Trap &amp; Irrational Capacities</div>
+        <div class="callout-title">Failure Mode - The $O(E \\cdot |f^*|)$ Middle-Edge Trap &amp; Irrational Capacities</div>
         <p>If outer diamond capacities are $U = 10^9$ and the middle cross-edge $(a, b)$ has capacity $1$, naive DFS Ford-Fulkerson alternates between $s \\to a \\to b \\to t$ and $s \\to b \\to a \\to t$, augmenting by $\\Delta = 1$ per step for $2 \\times 10^9$ iterations! Even worse, on irrational capacities (e.g., powers of the golden ratio $\\phi$), Ford-Fulkerson can fail to terminate altogether and converge to a strictly suboptimal flow. Always use Capacity Scaling, Edmonds-Karp, or Dinic's algorithm.</p>
       </div>
     </div>`,
@@ -178,9 +178,9 @@ private:
       "Capacity Scaling restricts augmentations to edges with residual capacity >= Delta (halving Delta each phase), guaranteeing O(E^2 log U) polynomial runtime."
     ],
     furtherReading: [
-      { title: "Ford, L. R. & Fulkerson, D. R. (1956) — Maximal Flow Through a Network (Canadian Journal of Mathematics)", url: "https://doi.org/10.4153/CJM-1956-045-5" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24.1–24.2: Flow Networks & Ford-Fulkerson", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Kleinberg & Tardos — Algorithm Design, Ch. 7.1–7.3: Maximum Flow and Residual Graphs", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" }
+      { title: "Ford, L. R. & Fulkerson, D. R. (1956) - Maximal Flow Through a Network (Canadian Journal of Mathematics)", url: "https://doi.org/10.4153/CJM-1956-045-5" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24.1–24.2: Flow Networks & Ford-Fulkerson", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Kleinberg & Tardos - Algorithm Design, Ch. 7.1–7.3: Maximum Flow and Residual Graphs", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" }
     ]
   },
 
@@ -195,7 +195,7 @@ private:
       start: 0,
       why: "Rigorous derivation of weak duality, the three-way Max-Flow Min-Cut equivalence, and the Integrality Theorem."
     },
-    intuition: "<p>Why does the local condition <em>\"no augmenting path remains in $G_f$\"</em> guarantee that a flow $f$ is globally maximum across all exponential combinations of routes? Because of one of the deepest duality theorems in mathematics: the <strong>Max-Flow Min-Cut Theorem</strong>.</p><p>An $s$-$t$ cut $(S, T)$ partitions vertices into $S$ (containing $s$) and $T = V \\setminus S$ (containing $t$). Every unit of flow leaving $s$ and reaching $t$ must cross from $S$ to $T$, so the net flow $|f|$ can never exceed the forward capacity $c(S, T)$ of <em>any</em> cut. When Ford-Fulkerson stops with no $s \\leadsto t$ path in $G_f$, the set $S$ of vertices still reachable from $s$ in $G_f$ forms a cut whose forward edges are $100\\%$ saturated and whose backward edges carry $0$ flow—proving $|f| = c(S, T)$, so $f$ is a maximum flow and $(S, T)$ is a minimum cut simultaneously!</p>",
+    intuition: "<p>Why does the local condition <em>\"no augmenting path remains in $G_f$\"</em> guarantee that a flow $f$ is globally maximum across all exponential combinations of routes? Because of one of the deepest duality theorems in mathematics: the <strong>Max-Flow Min-Cut Theorem</strong>.</p><p>An $s$-$t$ cut $(S, T)$ partitions vertices into $S$ (containing $s$) and $T = V \\setminus S$ (containing $t$). Every unit of flow leaving $s$ and reaching $t$ must cross from $S$ to $T$, so the net flow $|f|$ can never exceed the forward capacity $c(S, T)$ of <em>any</em> cut. When Ford-Fulkerson stops with no $s \\leadsto t$ path in $G_f$, the set $S$ of vertices still reachable from $s$ in $G_f$ forms a cut whose forward edges are $100\\%$ saturated and whose backward edges carry $0$ flow, proving $|f| = c(S, T)$, so $f$ is a maximum flow and $(S, T)$ is a minimum cut simultaneously!</p>",
     content: `<div class="lesson-content">
       <h2>Flow Across a Cut, Weak Duality &amp; The Three-Way Equivalence</h2>
       <p>Let $(S, T)$ be any partition of $V$ with $s \\in S$ and $t \\in T$. The <strong>capacity of the cut</strong> $c(S, T)$ counts only directed edges going forward from $S$ to $T$:</p>
@@ -204,7 +204,7 @@ private:
       $$|f| = f(S, T) - f(T, S) = \\sum_{u \\in S, v \\in T} f(u, v) - \\sum_{v \\in T, u \\in S} f(v, u) \\le \\sum_{u \\in S, v \\in T} c(u, v) = c(S, T)$$
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — The Max-Flow Min-Cut Theorem (Ford &amp; Fulkerson 1956, Elias-Feinstein-Shannon 1956)</div>
+        <div class="box-title">Formal Theorem - The Max-Flow Min-Cut Theorem (Ford &amp; Fulkerson 1956, Elias-Feinstein-Shannon 1956)</div>
         <p>For any flow $f$ in network $G = (V, E, c, s, t)$, the following three statements are logically equivalent:</p>
         <ol>
           <li><strong>(i) Optimality:</strong> $f$ is a maximum flow in $G$.</li>
@@ -230,7 +230,7 @@ private:
       <p>Because Ford-Fulkerson initializes $f = 0$ and each iteration computes $\\Delta = \\min_{e \\in P} c_f(e)$ via subtraction and minimum operations, if all capacities $c(e) \\in \\mathbb{Z}_{\\ge 0}$ are integers, then $\\Delta$ is a positive integer at every step. This yields the <strong>Integrality Theorem</strong>: every network with integer capacities admits an integer maximum flow $f^*(e) \\in \\mathbb{Z}$. This single fact allows us to solve discrete combinatorial matching and assignment problems using continuous network flow!</p>
 
       <div class="hardware-box">
-        <div class="box-title">Engineering Nuance — Saturated Edges Are Not Necessarily Min-Cut Edges</div>
+        <div class="box-title">Engineering Nuance - Saturated Edges Are Not Necessarily Min-Cut Edges</div>
         <p>A common interview mistake is extracting the minimum cut by collecting all edges with $f(u, v) == c(u, v)$. Many internal edges inside $S \\times S$ or $T \\times T$ may also be $100\\%$ saturated without lying on the minimum cut! The canonical extraction runs a final BFS from $s$ over edges with $c_f &gt; 0$ to mark <code>inS[u]</code>, and then outputs all original directed edges $(u, v) \\in E$ where <code>inS[u] &amp;&amp; !inS[v]</code>.</p>
       </div>
 
@@ -299,7 +299,7 @@ struct ResidualNetwork {
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Including Reverse Residual Edges in $c(S, T)$</div>
+        <div class="callout-title">Failure Mode - Including Reverse Residual Edges in $c(S, T)$</div>
         <p>Remember that cut capacity $c(S, T) = \\sum_{u \\in S, v \\in T} c(u, v)$ is directional! An original edge $(v, u)$ directed from $T$ into $S$ has capacity $c(v, u)$ that does <strong>not</strong> contribute to $c(S, T)$ (and at optimality carries $f(v, u) = 0$ flow). Only original edges directed from $S$ to $T$ (even indices in our paired array) belong to the $s$-$t$ cut.</p>
       </div>
     </div>`,
@@ -307,12 +307,12 @@ struct ResidualNetwork {
       "Weak duality guarantees |f| = f(S, T) - f(T, S) <= c(S, T) for every flow f and every s-t cut (S, T).",
       "When no augmenting path exists in G_f, the set S of vertices reachable from s in G_f defines a minimum cut with |f| = c(S, T).",
       "The Integrality Theorem guarantees that integer edge capacities always produce an integer-valued maximum flow.",
-      "To extract min-cut edges, run a residual BFS from s and select original edges (u, v) with u in S and v in T—never simply pick all saturated edges."
+      "To extract min-cut edges, run a residual BFS from s and select original edges (u, v) with u in S and v in T, never simply pick all saturated edges."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Theorem 24.6: Max-Flow Min-Cut Theorem", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Ford, L. R. & Fulkerson, D. R. (1956) — Maximal Flow Through a Network", url: "https://doi.org/10.4153/CJM-1956-045-5" },
-      { title: "Kleinberg & Tardos — Algorithm Design, Ch. 7.2: Maximum Flows and Minimum Cuts in a Network", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Theorem 24.6: Max-Flow Min-Cut Theorem", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Ford, L. R. & Fulkerson, D. R. (1956) - Maximal Flow Through a Network", url: "https://doi.org/10.4153/CJM-1956-045-5" },
+      { title: "Kleinberg & Tardos - Algorithm Design, Ch. 7.2: Maximum Flows and Minimum Cuts in a Network", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" }
     ]
   },
 
@@ -320,21 +320,21 @@ struct ResidualNetwork {
     title: "Edmonds-Karp Algorithm: BFS Shortest Augmenting Paths & O(V E^2) Monotonic Distance Proof",
     video: {
       youtubeId: "RppuJYwlcI8",
-      title: "Edmonds-Karp Maximum Flow Algorithm — BFS Shortest Augmenting Paths",
+      title: "Edmonds-Karp Maximum Flow Algorithm - BFS Shortest Augmenting Paths",
       channel: "William Fiset",
       duration: "15:28",
       length: "15:28",
       start: 0,
       why: "Step-by-step trace of BFS augmenting path selection and why shortest-hop paths eliminate capacity-dependent worst cases."
     },
-    intuition: "<p>How do we prevent Ford-Fulkerson from zig-zagging across the 1-capacity middle edge of the diamond graph $2 \\times 10^9$ times? Jack Edmonds and Richard Karp (1972) proved that simply replacing DFS with <strong>Breadth-First Search (BFS)</strong>—always augmenting along the path with the <em>fewest edges</em> in $G_f$—transforms the runtime from pseudo-polynomial $O(E |f^*|)$ to strongly polynomial $O(V E^2)$, completely independent of edge capacities!</p><p>In the diamond graph, $s \\to a \\to t$ and $s \\to b \\to t$ have length $2$, whereas $s \\to a \\to b \\to t$ has length $3$. BFS immediately picks the two length-2 paths and finishes in $2$ steps instead of $2 \\times 10^9$.</p>",
+    intuition: "<p>How do we prevent Ford-Fulkerson from zig-zagging across the 1-capacity middle edge of the diamond graph $2 \\times 10^9$ times? Jack Edmonds and Richard Karp (1972) proved that simply replacing DFS with <strong>Breadth-First Search (BFS)</strong>, always augmenting along the path with the <em>fewest edges</em> in $G_f$, transforms the runtime from pseudo-polynomial $O(E |f^*|)$ to strongly polynomial $O(V E^2)$, completely independent of edge capacities!</p><p>In the diamond graph, $s \\to a \\to t$ and $s \\to b \\to t$ have length $2$, whereas $s \\to a \\to b \\to t$ has length $3$. BFS immediately picks the two length-2 paths and finishes in $2$ steps instead of $2 \\times 10^9$.</p>",
     content: `<div class="lesson-content">
       <h2>Monotonicity of Residual Distances &amp; The $O(V E)$ Critical Edge Bound</h2>
       <p>Let $\\delta_f(s, v)$ denote the unweighted shortest-path distance (number of edges) from $s$ to $v$ in the residual graph $G_f$. When we augment flow along a shortest path $P$, some forward edges saturate and disappear from $G_f$, while new reverse edges $(v, u)$ appear. Could a newly added reverse edge $(v, u)$ create a shortcut that decreases $\\delta(s, w)$?</p>
       <p>No! Because $P$ was a shortest path, $(u, v) \\in P$ implies $\\delta_f(s, v) = \\delta_f(s, u) + 1$. Thus traversing $(v, u)$ backward goes from distance $d+1$ to distance $d$, which can never reduce the distance from $s$ to any vertex.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Proof — Edmonds-Karp $O(V E^2)$ Complexity Bound</div>
+        <div class="box-title">Formal Proof - Edmonds-Karp $O(V E^2)$ Complexity Bound</div>
         <p><strong>Lemma 1 (Distance Monotonicity):</strong> Under shortest-path augmentations, for every vertex $v \\in V$, the residual distance $\\delta_{f'}(s, v) \\ge \\delta_f(s, v)$ never decreases.</p>
         <p><strong>Lemma 2 (Critical Edge Saturation Bound):</strong> Call an edge $(u, v)$ <em>critical</em> during an augmentation if it is a bottleneck edge ($c_f(u, v) = \\Delta$) that becomes saturated and disappears from $G_f$. How many times can $(u, v)$ become critical?</p>
         <ul>
@@ -360,7 +360,7 @@ struct ResidualNetwork {
       <div class="simulator-mount" data-sim="sim-dinic-max-flow"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Why Edmonds-Karp Wastes BFS Work Across Similar Paths</div>
+        <div class="box-title">Hardware Reality - Why Edmonds-Karp Wastes BFS Work Across Similar Paths</div>
         <p>Notice that Edmonds-Karp runs a fresh $O(E)$ BFS from scratch for <em>every single augmenting path</em>. If there are $500$ parallel paths of length $k$, Edmonds-Karp rebuilds the exact same BFS tree $500$ times! This observation directly motivates Dinic's algorithm (next unit), which builds the BFS level graph once per distance level and saturates all paths of length $k$ in a single blocking-flow pass.</p>
       </div>
 
@@ -448,7 +448,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Storing <code>parentVertex[v] = u</code> Instead of <code>parentArc[v] = id</code></div>
+        <div class="callout-title">Failure Mode - Storing <code>parentVertex[v] = u</code> Instead of <code>parentArc[v] = id</code></div>
         <p>In multigraphs (or networks where both $(u, v)$ and $(v, u)$ exist as original edges), there may be multiple parallel residual arcs between $u$ and $v$. Storing only the parent vertex <code>u</code> forces a linear scan of <code>adj[u]</code> during augmentation to locate the unsaturated arc. Always record the exact arc index <code>parentArc[v] = id</code> during BFS.</p>
       </div>
     </div>`,
@@ -459,9 +459,9 @@ private:
       "Recording the incoming arc index parentArc[v] = id in BFS supports multigraphs and updates residual capacities in O(1) per path edge."
     ],
     furtherReading: [
-      { title: "Edmonds, J. & Karp, R. M. (1972) — Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems (JACM)", url: "https://doi.org/10.1145/321694.321699" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24.2: The Edmonds-Karp Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Maximum Flow: Ford-Fulkerson and Edmonds-Karp", url: "https://cp-algorithms.com/graph/edmonds_karp.html" }
+      { title: "Edmonds, J. & Karp, R. M. (1972) - Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems (JACM)", url: "https://doi.org/10.1145/321694.321699" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24.2: The Edmonds-Karp Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Maximum Flow: Ford-Fulkerson and Edmonds-Karp", url: "https://cp-algorithms.com/graph/edmonds_karp.html" }
     ]
   },
 
@@ -469,14 +469,14 @@ private:
     title: "Dinic's Algorithm: BFS Level Graphs, DFS Blocking Flows with Current-Arc Pointer & O(E√V) Unit Networks",
     video: {
       youtubeId: "M6cm8UeeziI",
-      title: "Dinic's Algorithm for Maximum Flow — Level Graph & Blocking Flow",
+      title: "Dinic's Algorithm for Maximum Flow - Level Graph & Blocking Flow",
       channel: "William Fiset",
       duration: "21:19",
       length: "21:19",
       start: 0,
       why: "Explains how Dinic's level graph and the ptr[u] dead-end pruning pointer eliminate redundant BFS searches."
     },
-    intuition: "<p>Edmonds-Karp spends $O(E)$ time running a full BFS just to push flow along a single shortest path. In 1970, Yefim Dinitz (Dinic) asked: once a single BFS computes the distance `level[u]` of every vertex from $s$, why not push flow along <strong>every possible shortest path of length `level[t]`</strong> before running BFS again?</p><p>By restricting DFS to only traverse edges satisfying <code>level[v] == level[u] + 1</code> and maintaining a <strong>current-arc pointer</strong> <code>ptr[u]</code> that never re-scans dead-end edges within a phase, Dinic's algorithm saturates an entire <strong>blocking flow</strong> in $O(V E)$ time and increases $\\text{level}[t]$ by at least $1$ every phase—reducing total runtime to $O(V^2 E)$, and an astonishing $O(E \\sqrt{V})$ on unit networks!</p>",
+    intuition: "<p>Edmonds-Karp spends $O(E)$ time running a full BFS just to push flow along a single shortest path. In 1970, Yefim Dinitz (Dinic) asked: once a single BFS computes the distance `level[u]` of every vertex from $s$, why not push flow along <strong>every possible shortest path of length `level[t]`</strong> before running BFS again?</p><p>By restricting DFS to only traverse edges satisfying <code>level[v] == level[u] + 1</code> and maintaining a <strong>current-arc pointer</strong> <code>ptr[u]</code> that never re-scans dead-end edges within a phase, Dinic's algorithm saturates an entire <strong>blocking flow</strong> in $O(V E)$ time and increases $\\text{level}[t]$ by at least $1$ every phase, reducing total runtime to $O(V^2 E)$, and an astonishing $O(E \\sqrt{V})$ on unit networks!</p>",
     content: `<div class="lesson-content">
       <h2>Level Graphs, Blocking Flows &amp; Why <code>ptr[u]</code> Is Non-Negotiable</h2>
       <p>Each phase of Dinic's algorithm consists of two steps:</p>
@@ -486,7 +486,7 @@ private:
       </ol>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Phase Monotonicity &amp; Current-Arc Amortization</div>
+        <div class="box-title">Formal Theorem - Phase Monotonicity &amp; Current-Arc Amortization</div>
         <p><strong>Theorem 1 (Strict Increase of $\\text{level}[t]$):</strong> After a blocking flow saturates $G_L$, no path of length $\\text{level}[t]$ remains in $G_f$, and any newly created reverse edges go backward from level $d+1$ to $d$. Thus in the next BFS phase, $\\text{level}'[t] \\ge \\text{level}[t] + 1$. Consequently, there are at most $V - 1$ phases.</p>
         <p><strong>Theorem 2 (Role of Current-Arc Pointer <code>int&amp; cid = ptr[u]</code>):</strong> During the DFS phase on the DAG $G_L$, each vertex $u$ maintains an index <code>ptr[u]</code> into <code>adj[u]</code>. Whenever <code>dfs(v, ...)</code> returns $0$ (dead end) or saturates edge <code>(u, v)</code>, <code>ptr[u]</code> increments. Because $G_L$ only allows forward level edges, no dead-end edge can become viable again until the next BFS phase! Thus:
         <br>• Across all DFS calls in one phase, <code>ptr[u]</code> advances at most $\\text{deg}(u)$ times, costing $O(E)$ total dead-end work.
@@ -510,7 +510,7 @@ private:
       <div class="simulator-mount" data-sim="sim-dinic-max-flow"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Multi-Path Single-DFS Augmentation</div>
+        <div class="box-title">Hardware Reality - Multi-Path Single-DFS Augmentation</div>
         <p>Instead of returning from $t$ all the way back to $s$ after pushing a single bottleneck, production Dinic implementations pass <code>pushed</code> up the recursion stack and continue the loop at node $u$ (<code>flowIn - totalPushedFromU</code>) to saturate multiple branches in a single DFS call, cutting recursion overhead by $3\\times$–$5\\times$.</p>
       </div>
 
@@ -604,7 +604,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Omitting Reference <code>int&amp; cid = ptr[u]</code> (Exponential TLE)</div>
+        <div class="callout-title">Failure Mode - Omitting Reference <code>int&amp; cid = ptr[u]</code> (Exponential TLE)</div>
         <p>If you write <code>for (int cid = 0; cid &lt; adj[u].size(); ++cid)</code> instead of binding a reference <code>int&amp; cid = ptr[u]</code> (or if you increment <code>cid</code> before returning when <code>totalPushed == available</code> while <code>arcs[id].cap &gt; 0</code>), the DFS loses its dead-end memory and re-explores blocked subgraphs in $O(2^V)$ exponential time! Conversely, only advance <code>cid</code> past edge <code>id</code> when <code>arcs[id]</code> is either saturated or leads to a dead end (<code>tr == 0</code>).</p>
       </div>
     </div>`,
@@ -615,9 +615,9 @@ private:
       "On unit networks (including bipartite matching), Dinic's algorithm finishes in at most 2*sqrt(V) phases and O(E sqrt(V)) total time."
     ],
     furtherReading: [
-      { title: "Dinitz, Y. (1970) — Algorithm for Solution of a Problem of Maximum Flow in a Network with Power Estimation", url: "https://cp-algorithms.com/graph/dinic.html" },
-      { title: "Even, S. & Tarjan, R. E. (1975) — Network Flow and Testing Graph Connectivity (SIAM J. Comput.)", url: "https://doi.org/10.1137/0204043" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24 Problems", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Dinitz, Y. (1970) - Algorithm for Solution of a Problem of Maximum Flow in a Network with Power Estimation", url: "https://cp-algorithms.com/graph/dinic.html" },
+      { title: "Even, S. & Tarjan, R. E. (1975) - Network Flow and Testing Graph Connectivity (SIAM J. Comput.)", url: "https://doi.org/10.1137/0204043" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24 Problems", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -625,7 +625,7 @@ private:
     title: "Push-Relabel (Goldberg-Tarjan): Preflows, Height Functions & Highest-Label Selection",
     video: {
       youtubeId: "0hI89H39USg",
-      title: "The Push-Relabel Algorithm for Maximum Flow — Preflows & Height Labels",
+      title: "The Push-Relabel Algorithm for Maximum Flow - Preflows & Height Labels",
       channel: "Tim Roughgarden Lectures",
       duration: "47:50",
       length: "47:50",
@@ -640,10 +640,10 @@ private:
       <p>A vertex $u \\in V \\setminus \\{s, t\\}$ with $e(u) &gt; 0$ is called <strong>active</strong> (overflowing).</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Valid Height Function &amp; Absence of Augmenting Paths</div>
+        <div class="box-title">Formal Invariant - Valid Height Function &amp; Absence of Augmenting Paths</div>
         <p>A height function $h: V \\to \\mathbb{Z}_{\\ge 0}$ is <strong>valid</strong> with respect to residual graph $G_f$ if $h(s) = V$, $h(t) = 0$, and for every residual edge $(u, v) \\in E_f$ ($c_f(u, v) &gt; 0$):</p>
         $$h(u) \\le h(v) + 1 \\quad (\\text{No steep downhill cliff in } G_f)$$
-        <p><strong>Crucial Consequence:</strong> Because $h(s) = V$, $h(t) = 0$, and each residual edge can drop height by at most $1$, any simple path from $s$ to $t$ in $G_f$ would require at least $V$ edges—impossible in a $V$-vertex graph! Thus <em>no $s \\leadsto t$ augmenting path ever exists in $G_f$ at any point during Push-Relabel</em>. When all active nodes reach $e(u) = 0$, the preflow is a legal flow and immediately maximum!</p>
+        <p><strong>Crucial Consequence:</strong> Because $h(s) = V$, $h(t) = 0$, and each residual edge can drop height by at most $1$, any simple path from $s$ to $t$ in $G_f$ would require at least $V$ edges, impossible in a $V$-vertex graph! Thus <em>no $s \\leadsto t$ augmenting path ever exists in $G_f$ at any point during Push-Relabel</em>. When all active nodes reach $e(u) = 0$, the preflow is a legal flow and immediately maximum!</p>
       </div>
 
       <h3>The Two Primitive Operations &amp; Complexity Bounds</h3>
@@ -669,7 +669,7 @@ private:
       <div class="simulator-mount" data-sim="sim-push-relabel-preflow"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Gap Heuristic &amp; Global Relabeling</div>
+        <div class="box-title">Hardware Reality - Gap Heuristic &amp; Global Relabeling</div>
         <p>If relabeling vertex $u$ from height $k$ to $k' &gt; k$ leaves <strong>zero</strong> vertices at height $k$ ($\\text{count}[k] == 0$, a "gap" in the height profile), then no vertex with $k &lt; h(w) &lt; V$ can ever reach $t$ ($h(t) = 0$) because edges only step height by $1$! The <strong>Gap Heuristic</strong> immediately sets $h(w) = \\max(h(w), V + 1)$ for all such vertices $w$, routing their excess straight back to $s$ and cutting practical runtime by an order of magnitude.</p>
       </div>
 
@@ -779,7 +779,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Reading Edge Flows Before Phase-2 Excess Drainage</div>
+        <div class="callout-title">Failure Mode - Reading Edge Flows Before Phase-2 Excess Drainage</div>
         <p>When only the scalar value $|f^*| = e(t)$ is needed, nodes lifted to $h(u) \\ge V$ can stop discharging because their excess can never reach $t$. However, if you need the actual per-edge flow assignment $f(u, v)$ (satisfying strict flow conservation $e(u) = 0$ everywhere), you must continue discharging nodes with $V \\le h(u) &lt; 2V$ until all remaining excess drains back into $s$.</p>
       </div>
     </div>`,
@@ -790,9 +790,9 @@ private:
       "Selecting the active node with the maximum height (Highest-Label) combined with the Gap Heuristic achieves O(V^2 sqrt(E)) time."
     ],
     furtherReading: [
-      { title: "Goldberg, A. V. & Tarjan, R. E. (1988) — A New Approach to the Maximum-Flow Problem (JACM)", url: "https://doi.org/10.1145/48014.61051" },
-      { title: "Cherkassky, B. V. & Goldberg, A. V. (1997) — On Implementing the Push-Relabel Method for the Maximum Flow Problem", url: "https://doi.org/10.1007/BF02614316" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24.4–24.5: Push-Relabel Algorithms", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Goldberg, A. V. & Tarjan, R. E. (1988) - A New Approach to the Maximum-Flow Problem (JACM)", url: "https://doi.org/10.1145/48014.61051" },
+      { title: "Cherkassky, B. V. & Goldberg, A. V. (1997) - On Implementing the Push-Relabel Method for the Maximum Flow Problem", url: "https://doi.org/10.1007/BF02614316" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24.4–24.5: Push-Relabel Algorithms", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -815,7 +815,7 @@ private:
       <p>Given a matching $M$, a vertex is <strong>matched</strong> if it is incident to an edge in $M$, and <strong>free</strong> (unmatched) otherwise. An <strong>alternating path</strong> alternates between unmatched edges ($E \\setminus M$) and matched edges ($M$). An <strong>augmenting path</strong> $P$ is an alternating path that both starts at a free vertex in $L$ and ends at a free vertex in $R$. Flipping the membership of edges along $P$ ($M' = M \\oplus P$) replaces $k$ matched edges with $k + 1$ unmatched edges, increasing $|M|$ by $1$!</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorems — Berge's Lemma, Hall's Marriage Theorem &amp; König's Duality</div>
+        <div class="box-title">Formal Theorems - Berge's Lemma, Hall's Marriage Theorem &amp; König's Duality</div>
         <ol>
           <li><strong>Berge's Lemma (1957):</strong> A matching $M$ is maximum if and only if $G$ contains no $M$-augmenting path.</li>
           <li><strong>Hall's Marriage Theorem (1935):</strong> A bipartite graph $G = (L \\cup R, E)$ has a matching saturating all of $L$ ($|M| = |L|$) if and only if for every subset $S \\subseteq L$, its neighborhood $N(S) \\subseteq R$ satisfies:
@@ -845,7 +845,7 @@ private:
       <div class="simulator-mount" data-sim="sim-dinic-max-flow"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Constructive Algorithm — Extracting Minimum Vertex Cover &amp; Maximum Independent Set</div>
+        <div class="box-title">Constructive Algorithm - Extracting Minimum Vertex Cover &amp; Maximum Independent Set</div>
         <p>Once a maximum matching $M^*$ is computed, how do you construct the Minimum Vertex Cover $C^*$? Start an alternating reachability search from all <strong>unmatched vertices in $L$</strong> (moving $L \\to R$ via unmatched edges and $R \\to L$ via matched edges). Let $Z$ be the set of visited vertices. Then the Minimum Vertex Cover is:</p>
         $$C^* = (L \\setminus Z) \\cup (R \\cap Z)$$
         <p>And the Maximum Independent Set is its complement $I^* = V \\setminus C^* = (L \\cap Z) \\cup (R \\setminus Z)$!</p>
@@ -964,7 +964,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Applying König's Theorem to Non-Bipartite Graphs</div>
+        <div class="callout-title">Failure Mode - Applying König's Theorem to Non-Bipartite Graphs</div>
         <p>On general (non-bipartite) graphs containing odd cycles, Maximum Matching is solvable in $O(E \\sqrt{V})$ via Edmonds' Blossom algorithm, but <strong>Minimum Vertex Cover and Maximum Independent Set are NP-Hard</strong>! For example, on a triangle $K_3$, the maximum matching has size $1$, while the minimum vertex cover has size $2$.</p>
       </div>
     </div>`,
@@ -975,9 +975,9 @@ private:
       "In bipartite graphs (and only bipartite graphs), König's Theorem guarantees |Max Matching| = |Min Vertex Cover| = |V| - |Max Independent Set|."
     ],
     furtherReading: [
-      { title: "Hopcroft, J. E. & Karp, R. M. (1973) — An n^(5/2) Algorithm for Maximum Matchings in Bipartite Graphs (SIAM J. Comput.)", url: "https://doi.org/10.1137/0202019" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24.3: Maximum Bipartite Matching", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Kuhn's & Hopcroft-Karp Algorithms for Maximum Bipartite Matching", url: "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html" }
+      { title: "Hopcroft, J. E. & Karp, R. M. (1973) - An n^(5/2) Algorithm for Maximum Matchings in Bipartite Graphs (SIAM J. Comput.)", url: "https://doi.org/10.1137/0202019" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24.3: Maximum Bipartite Matching", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Kuhn's & Hopcroft-Karp Algorithms for Maximum Bipartite Matching", url: "https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html" }
     ]
   },
 
@@ -992,7 +992,7 @@ private:
       start: 0,
       why: "Clear walkthrough of the assignment problem, dual row/column potentials, and zero-slack augmenting paths."
     },
-    intuition: "<p>Suppose you have $N$ workers and $N$ tasks with an $N \\times N$ cost matrix $C[i][j]$, and you must assign each worker to a distinct task to minimize total cost. Naive brute force checks $N!$ permutations; naive Bellman-Ford Min-Cost Flow takes $O(N^4)$ time.</p><p>Harold Kuhn (1955) and James Munkres (1957)—building on theorems by Hungarian mathematicians Dénes Kőnig and Jenő Egerváry—solved the Assignment Problem in $O(N^3)$ time via the <strong>Primal-Dual Method</strong>: maintain dual vertex potentials $u[i]$ for workers and $v[j]$ for tasks such that $u[i] + v[j] \\le C[i][j]$ everywhere. If we find a perfect matching using only <strong>tight (zero-slack) edges</strong> where $u[i] + v[j] = C[i][j]$, then its total cost equals $\\sum u[i] + \\sum v[j]$, which is a mathematical lower bound on <em>every</em> possible assignment!</p>",
+    intuition: "<p>Suppose you have $N$ workers and $N$ tasks with an $N \\times N$ cost matrix $C[i][j]$, and you must assign each worker to a distinct task to minimize total cost. Naive brute force checks $N!$ permutations; naive Bellman-Ford Min-Cost Flow takes $O(N^4)$ time.</p><p>Harold Kuhn (1955) and James Munkres (1957), building on theorems by Hungarian mathematicians Dénes Kőnig and Jenő Egerváry, solved the Assignment Problem in $O(N^3)$ time via the <strong>Primal-Dual Method</strong>: maintain dual vertex potentials $u[i]$ for workers and $v[j]$ for tasks such that $u[i] + v[j] \\le C[i][j]$ everywhere. If we find a perfect matching using only <strong>tight (zero-slack) edges</strong> where $u[i] + v[j] = C[i][j]$, then its total cost equals $\\sum u[i] + \\sum v[j]$, which is a mathematical lower bound on <em>every</em> possible assignment!</p>",
     content: `<div class="lesson-content">
       <h2>Linear Programming Duality &amp; Complementary Slackness</h2>
       <p>The Assignment Problem seeks a permutation $\\pi$ of $\\{1, \\dots, N\\}$ minimizing $\\sum_{i=1}^N C[i][\\pi(i)]$. Consider any dual vertex potentials $u[1..N]$ and $v[1..N]$ satisfying the dual feasibility invariant:</p>
@@ -1001,7 +1001,7 @@ private:
       $$\\sum_{i=1}^N C[i][\\pi(i)] \\ge \\sum_{i=1}^N \\big(u[i] + v[\\pi(i)]\\big) = \\sum_{i=1}^N u[i] + \\sum_{j=1}^N v[j]$$
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Kuhn-Munkres Primal-Dual Optimality &amp; $O(N^3)$ Slack Tracking</div>
+        <div class="box-title">Formal Theorem - Kuhn-Munkres Primal-Dual Optimality &amp; $O(N^3)$ Slack Tracking</div>
         <p><strong>Theorem (Complementary Slackness):</strong> If a perfect matching $M$ uses exclusively tight edges ($\\text{slack}(i, j) = C[i][j] - u[i] - v[j] = 0$ for all $(i, j) \\in M$), then $\\text{cost}(M) = \\sum u[i] + \\sum v[j]$, so $M$ is a globally minimum-cost perfect matching.</p>
         <p><strong>Why $O(N^3)$ Instead of $O(N^4)$?</strong> When matching worker $i$ ($1 \\le i \\le N$), we grow an alternating tree $T$ of tight edges. Whenever $T$ cannot expand to an unmatched task, we compute the minimum slack $\\Delta = \\min_{i' \\in T_L, j' \\notin T_R} (C[i'][j'] - u[i'] - v[j'])$, add $+\\Delta$ to $u[i']$ for $i' \\in T_L$, and subtract $-\\Delta$ from $v[j']$ for $j' \\in T_R$. By maintaining an array <code>minv[j]</code> $= \\min_{i' \\in T_L} \\text{slack}(i', j)$ for each column $j \\notin T_R$, each of the $\\le N$ tree expansions per worker takes $O(N)$ time, giving $O(N^2)$ per worker and $O(N^3)$ total!</p>
       </div>
@@ -1019,7 +1019,7 @@ private:
       <div class="simulator-mount" data-sim="sim-hungarian-mcmf"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Jonker-Volgenant / Lopatin-Kuznetsov 1-Indexed Array Formulation</div>
+        <div class="box-title">Hardware Reality - Jonker-Volgenant / Lopatin-Kuznetsov 1-Indexed Array Formulation</div>
         <p>Rather than building graph objects, the industry-standard 1-indexed array formulation (Jonker &amp; Volgenant 1987) uses Column $0$ as a virtual root holding the current worker $i$, and updates four flat 1D vectors (<code>u</code>, <code>v</code>, <code>p</code>, <code>minv</code>, <code>way</code>) in a tight inner loop over $j \\in [1..M]$. Because it executes pure sequential array arithmetic with zero heap allocations, it solves $N = 500$ assignment instances in under $4\\text{ ms}$!</p>
       </div>
 
@@ -1105,8 +1105,8 @@ AssignmentResult hungarianMinWeightAssignment(const std::vector&lt;std::vector&l
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Passing $N &gt; M$ or Maximize-Weight Without Negation</div>
-        <p>The 1-indexed Hungarian loop assumes every row $i \\in [1..N]$ can be matched to a distinct column, which requires $N \\le M$ (if $N &gt; M$, transpose the matrix first!). To solve <strong>Maximum-Weight Matching</strong>, simply negate all matrix entries (<code>cost[i][j] = -profit[i][j]</code>)—unlike Dijkstra, the Hungarian algorithm handles negative edge weights natively without offset hacks!</p>
+        <div class="callout-title">Failure Mode - Passing $N &gt; M$ or Maximize-Weight Without Negation</div>
+        <p>The 1-indexed Hungarian loop assumes every row $i \\in [1..N]$ can be matched to a distinct column, which requires $N \\le M$ (if $N &gt; M$, transpose the matrix first!). To solve <strong>Maximum-Weight Matching</strong>, simply negate all matrix entries (<code>cost[i][j] = -profit[i][j]</code>), unlike Dijkstra, the Hungarian algorithm handles negative edge weights natively without offset hacks!</p>
       </div>
     </div>`,
     keyTakeaways: [
@@ -1116,9 +1116,9 @@ AssignmentResult hungarianMinWeightAssignment(const std::vector&lt;std::vector&l
       "The algorithm handles negative costs natively and returns the optimal objective value directly in `-v[0]`."
     ],
     furtherReading: [
-      { title: "Kuhn, H. W. (1955) — The Hungarian Method for the Assignment Problem (Naval Research Logistics Quarterly)", url: "https://doi.org/10.1002/nav.3800020109" },
-      { title: "CP-Algorithms — Hungarian Algorithm for Solving the Assignment Problem in O(n^3)", url: "https://cp-algorithms.com/graph/hungarian-algorithm.html" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 25: Matchings in Bipartite Graphs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Kuhn, H. W. (1955) - The Hungarian Method for the Assignment Problem (Naval Research Logistics Quarterly)", url: "https://doi.org/10.1002/nav.3800020109" },
+      { title: "CP-Algorithms - Hungarian Algorithm for Solving the Assignment Problem in O(n^3)", url: "https://cp-algorithms.com/graph/hungarian-algorithm.html" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 25: Matchings in Bipartite Graphs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1141,11 +1141,11 @@ AssignmentResult hungarianMinWeightAssignment(const std::vector&lt;std::vector&l
       <p>For each original edge $e = (u, v)$ with capacity $c(e)$ and unit cost $w(e)$, its reverse residual partner $e^R = (v, u)$ has initial capacity $0$ and unit cost $w(e^R) = -w(e)$.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Min-Cost Flow Optimality &amp; Potential Preservation</div>
+        <div class="box-title">Formal Theorem - Min-Cost Flow Optimality &amp; Potential Preservation</div>
         <p><strong>Theorem 1 (Negative-Cost Cycle Optimality Criterion):</strong> A flow $f$ of value $|f|$ has minimum cost among all flows of value $|f|$ if and only if the residual graph $G_f$ contains no directed cycle of strictly negative total cost.</p>
         <p><strong>Theorem 2 (Successive Shortest Path Invariant):</strong> Suppose $f$ has no negative-cost residual cycles and $\\pi: V \\to \\mathbb{R}$ are valid node potentials satisfying $w_\\pi(u, v) = w(u, v) + \\pi(u) - \\pi(v) \\ge 0$ for all $(u, v) \\in E_f$. Let $d'(u)$ be the shortest path distance from $s$ to $u$ in $G_f$ under $w_\\pi$, and augment flow along a shortest $s \\leadsto t$ path $P$. Then updating potentials to:</p>
         $$\\pi_{\\text{new}}(u) = \\pi(u) + d'(u)$$
-        <p>guarantees $w_{\\pi_{\\text{new}}}(u, v) \\ge 0$ for <em>all</em> edges in the new residual graph $G_{f'}$—including newly created reverse edges $(v, u)$ along $P$, because along $P$, $d'(v) = d'(u) + w_\\pi(u, v) \\implies w_{\\pi_{\\text{new}}}(v, u) = 0$! $\\blacksquare$</p>
+        <p>guarantees $w_{\\pi_{\\text{new}}}(u, v) \\ge 0$ for <em>all</em> edges in the new residual graph $G_{f'}$ - including newly created reverse edges $(v, u)$ along $P$, because along $P$, $d'(v) = d'(u) + w_\\pi(u, v) \\implies w_{\\pi_{\\text{new}}}(v, u) = 0$! $\\blacksquare$</p>
       </div>
 
       <div class="mermaid">
@@ -1161,8 +1161,8 @@ AssignmentResult hungarianMinWeightAssignment(const std::vector&lt;std::vector&l
       <div class="simulator-mount" data-sim="sim-hungarian-mcmf"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — True Path Cost from Potential Difference $\\pi[t] - \\pi[s]$</div>
-        <p>After updating $\\pi[u] \\mathrel{+}= d[u]$ (where $\\pi[s] = 0$), what is the true unadjusted unit cost of the augmenting path $P$ from $s$ to $t$? By telescoping sum, $\\sum_{e \\in P} w(e) = \\pi_{\\text{new}}[t] - \\pi_{\\text{new}}[s] = \\pi_{\\text{new}}[t]$! You don't even need to sum edge costs along the path—simply add <code>pushed * pi[t]</code> to <code>totalCost</code>!</p>
+        <div class="box-title">Hardware Reality - True Path Cost from Potential Difference $\\pi[t] - \\pi[s]$</div>
+        <p>After updating $\\pi[u] \\mathrel{+}= d[u]$ (where $\\pi[s] = 0$), what is the true unadjusted unit cost of the augmenting path $P$ from $s$ to $t$? By telescoping sum, $\\sum_{e \\in P} w(e) = \\pi_{\\text{new}}[t] - \\pi_{\\text{new}}[s] = \\pi_{\\text{new}}[t]$! You don't even need to sum edge costs along the path, simply add <code>pushed * pi[t]</code> to <code>totalCost</code>!</p>
       </div>
 
       <table class="complexity-matrix">
@@ -1280,7 +1280,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Updating Potentials Only Along the Augmenting Path</div>
+        <div class="callout-title">Failure Mode - Updating Potentials Only Along the Augmenting Path</div>
         <p>You must update $\\pi[u] \\mathrel{+}= \\text{dist}[u]$ for <strong>every reachable vertex $u$</strong> (<code>if (dist[u] &lt; INF)</code>), not just vertices on the chosen $s \\leadsto t$ path! If you only update $\\pi$ on the path, non-path edges leaving the path will violate $w_\\pi(u, v) \\ge 0$ in the next iteration and corrupt Dijkstra.</p>
       </div>
     </div>`,
@@ -1291,9 +1291,9 @@ private:
       "The true unadjusted unit cost of the shortest augmenting path equals pi_new[t] - pi_new[s]."
     ],
     furtherReading: [
-      { title: "Ahuja, Magnanti, Orlin — Network Flows: Theory, Algorithms, and Applications, Ch. 9: Minimum Cost Flows", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Minimum-Cost Flow: Successive Shortest Path Algorithm with Potentials", url: "https://cp-algorithms.com/graph/min_cost_flow.html" },
-      { title: "Edmonds, J. & Karp, R. M. (1972) — Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems", url: "https://doi.org/10.1145/321694.321699" }
+      { title: "Ahuja, Magnanti, Orlin - Network Flows: Theory, Algorithms, and Applications, Ch. 9: Minimum Cost Flows", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Minimum-Cost Flow: Successive Shortest Path Algorithm with Potentials", url: "https://cp-algorithms.com/graph/min_cost_flow.html" },
+      { title: "Edmonds, J. & Karp, R. M. (1972) - Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems", url: "https://doi.org/10.1145/321694.321699" }
     ]
   },
 
@@ -1316,7 +1316,7 @@ private:
       <p>Suppose you have $N$ projects where project $i$ yields net value $w_i \\in \\mathbb{R}$ ($w_i &gt; 0$ for profitable projects, $w_i &lt; 0$ for prerequisite infrastructure/machines), and a dependency DAG where choosing $u$ requires also choosing $v$ ($u \\to v$). A valid selection $A \\subseteq V$ is a <strong>closure</strong> (no edge leaves $A$).</p>
 
       <div class="invariant-box">
-        <div class="box-title">Reduction Theorem — Maximum-Weight Closure to Minimum $s$-$t$ Cut (Picard 1976)</div>
+        <div class="box-title">Reduction Theorem - Maximum-Weight Closure to Minimum $s$-$t$ Cut (Picard 1976)</div>
         <p>Construct a flow network on $V \\cup \\{s, t\\}$:</p>
         <ul>
           <li>For each profitable node $u$ with $w_u &gt; 0$, add edge $(s, u)$ with capacity $w_u$.</li>
@@ -1348,7 +1348,7 @@ private:
       <p>A feasible circulation exists if and only if $\\text{MaxFlow}(S^*, T^*) = \\sum_{b(v) &gt; 0} b(v)$ (saturating all outgoing edges from $S^*$)!</p>
 
       <div class="hardware-box">
-        <div class="box-title">Pattern 3 — Vertex Capacities via Node Splitting ($u_{\\text{in}} \\to u_{\\text{out}}$)</div>
+        <div class="box-title">Pattern 3 - Vertex Capacities via Node Splitting ($u_{\\text{in}} \\to u_{\\text{out}}$)</div>
         <p>Standard flow networks only constrain <em>edge</em> capacities. Whenever a vertex $u$ can pass at most $C_u$ units of flow (or in vertex-disjoint paths / minimum vertex cut), split $u$ into two nodes $u_{\\text{in}} = 2u$ and $u_{\\text{out}} = 2u + 1$ connected by an internal directed edge $(u_{\\text{in}}, u_{\\text{out}})$ of capacity $C_u$, routing all incoming edges into $u_{\\text{in}}$ and all outgoing edges from $u_{\\text{out}}$.</p>
       </div>
 
@@ -1407,7 +1407,7 @@ ClosureResult solveMaxWeightClosure(
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Using <code>LLONG_MAX</code> for $\\infty$ Edges (Integer Overflow)</div>
+        <div class="callout-title">Failure Mode - Using <code>LLONG_MAX</code> for $\\infty$ Edges (Integer Overflow)</div>
         <p>When modeling hard constraints with $\\infty$ edges, never use <code>std::numeric_limits&lt;long long&gt;::max()</code> directly if your flow solver or cut summation ever adds two capacities together. Set <code>INF</code> to strictly exceed $\\sum_{w_u &gt; 0} w_u + 1$ (e.g., <code>1e15</code>), which guarantees no min-cut can ever sever a hard dependency edge while preventing 64-bit integer overflow.</p>
       </div>
     </div>`,
@@ -1418,9 +1418,9 @@ ClosureResult solveMaxWeightClosure(
       "Vertex capacities are modeled by splitting each node u into u_in -> u_out with an internal edge of capacity C_u."
     ],
     furtherReading: [
-      { title: "Kleinberg & Tardos — Algorithm Design, Ch. 7.7–7.11: Extensions to Maximum Flow (Circulation, Project Selection, Image Segmentation)", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" },
-      { title: "Picard, J. C. (1976) — Maximal Closure of a Graph and Applications to Combinatorial Problems (Management Science)", url: "https://doi.org/10.1287/mnsc.22.11.1268" },
-      { title: "CP-Algorithms — Flows with Demands (Lower Bounds)", url: "https://cp-algorithms.com/graph/flow_with_demands.html" }
+      { title: "Kleinberg & Tardos - Algorithm Design, Ch. 7.7–7.11: Extensions to Maximum Flow (Circulation, Project Selection, Image Segmentation)", url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/" },
+      { title: "Picard, J. C. (1976) - Maximal Closure of a Graph and Applications to Combinatorial Problems (Management Science)", url: "https://doi.org/10.1287/mnsc.22.11.1268" },
+      { title: "CP-Algorithms - Flows with Demands (Lower Bounds)", url: "https://cp-algorithms.com/graph/flow_with_demands.html" }
     ]
   },
 
@@ -1459,13 +1459,13 @@ ClosureResult solveMaxWeightClosure(
       <div class="simulator-mount" data-sim="sim-dinic-max-flow"></div>
 
       <div class="invariant-box">
-        <div class="box-title">Engineering Invariant — Reading Edge Flow from the Reverse Arc</div>
+        <div class="box-title">Engineering Invariant - Reading Edge Flow from the Reverse Arc</div>
         <p>When we store only residual capacity <code>cap</code> on each <code>Arc</code> (saving 8 bytes per arc by omitting <code>flow</code>), how do we know the net flow $f(e)$ carried by original directed edge <code>id = 2k</code>? Since its reverse residual arc <code>id ^ 1 = 2k + 1</code> was initialized with capacity $0$, its residual capacity <code>arcs[id ^ 1].cap</code> is <em>identically equal</em> to the current flow $f(e)$ on the forward edge!</p>
       </div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware &amp; Cache Reality — 16-Byte Arc Structs &amp; Single-Allocation Pool</div>
-        <p>By storing only <code>int32_t to</code>, <code>int32_t next</code>, and <code>int64_t cap</code> inside each <code>Arc</code>, every residual arc occupies exactly 16 bytes — fitting 4 arcs per 64-byte L1 cache line. Pre-reserving <code>arcs.reserve(2 * M)</code> upfront eliminates vector reallocations during graph construction and guarantees that forward arc <code>2k</code> and reverse arc <code>2k + 1</code> always reside in the same or adjacent L1 cache line during path augmentation.</p>
+        <div class="box-title">Hardware &amp; Cache Reality - 16-Byte Arc Structs &amp; Single-Allocation Pool</div>
+        <p>By storing only <code>int32_t to</code>, <code>int32_t next</code>, and <code>int64_t cap</code> inside each <code>Arc</code>, every residual arc occupies exactly 16 bytes, fitting 4 arcs per 64-byte L1 cache line. Pre-reserving <code>arcs.reserve(2 * M)</code> upfront eliminates vector reallocations during graph construction and guarantees that forward arc <code>2k</code> and reverse arc <code>2k + 1</code> always reside in the same or adjacent L1 cache line during path augmentation.</p>
       </div>
 
       <table class="complexity-matrix">
@@ -1583,8 +1583,8 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Terminating BFS Early at $v == t$ When You Need the Min-Cut Partition</div>
-        <p>Some Dinic implementations optimize <code>bfs(s, t)</code> by returning <code>true</code> immediately when $t$ is pushed into the queue. While valid during intermediate phases, on the final unsuccessful BFS $t$ is never reached anyway—so <code>level[u] != -1</code> always holds the exact complete source partition $S$ without needing an extra BFS pass!</p>
+        <div class="callout-title">Failure Mode - Terminating BFS Early at $v == t$ When You Need the Min-Cut Partition</div>
+        <p>Some Dinic implementations optimize <code>bfs(s, t)</code> by returning <code>true</code> immediately when $t$ is pushed into the queue. While valid during intermediate phases, on the final unsuccessful BFS $t$ is never reached anyway, so <code>level[u] != -1</code> always holds the exact complete source partition $S$ without needing an extra BFS pass!</p>
       </div>
     </div>`,
     keyTakeaways: [
@@ -1594,9 +1594,9 @@ private:
       "When `totalPushed == available` in multi-branch DFS, returning before `++cid` ensures partially saturated arcs are not skipped."
     ],
     furtherReading: [
-      { title: "AtCoder Library (ACL) — maxflow (Dinic's Algorithm Reference Implementation)", url: "https://atcoder.github.io/ac-library/production/document_en/maxflow.html" },
-      { title: "CP-Algorithms — Maximum Flow: Dinic's Algorithm", url: "https://cp-algorithms.com/graph/dinic.html" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 24: Maximum Flow", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "AtCoder Library (ACL), maxflow (Dinic's Algorithm Reference Implementation)", url: "https://atcoder.github.io/ac-library/production/document_en/maxflow.html" },
+      { title: "CP-Algorithms - Maximum Flow: Dinic's Algorithm", url: "https://cp-algorithms.com/graph/dinic.html" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 24: Maximum Flow", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   }
 };

@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — Dual-Engine Browser WASM SQL Runner (`window.SqlEngine`)
+ * SQL In Depth - Dual-Engine Browser WASM SQL Runner (`window.SqlEngine`)
  * Primary Engine: PostgreSQL 18.6 (PGlite WebAssembly)
  * Secondary / Instant Fallback Engine: SQLite 3 (sql.js WebAssembly)
  * Works seamlessly in both the browser and Node.js (for build & verification).

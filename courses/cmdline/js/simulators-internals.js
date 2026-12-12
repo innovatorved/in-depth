@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 6 visualizers (modules 16–18)
+   Command Line In Depth - Track 6 visualizers (modules 16–18)
    Socket states, route and fd numbers, PIDs, inode numbers and
    memory addresses are illustrative; the "Try it" command prints
    the real values on the lab machine.

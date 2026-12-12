@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery Curriculum Index (`window.PG_MASTERY_CURRICULUM`)
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery Curriculum Index (`window.PG_MASTERY_CURRICULUM`)
  * 10 Progressive Tracks × 8 Hands-On Practice Topics = 80 Query-Driven Topics (240 Verified SQL Steps).
  * Covers every SQL & PostgreSQL 18 topic from foundational clauses to MVCC internals, `pg_catalog`
  * system introspection, and FAANG-grade DBRE production troubleshooting clinics.
@@ -577,7 +577,7 @@
           datasetId: 'pg_ops_telemetry',
           clauses: ['USING gin', 'USING gist', 'USING brin', 'USING hash'],
           tags: ['gin', 'gist', 'brin', 'hash-index', 'access-methods'],
-          summary: 'Match workload geometry to PostgreSQL’s pluggable index access methods—including tiny append-only BRIN min/max block summaries for time-series tables.'
+          summary: 'Match workload geometry to PostgreSQL’s pluggable index access methods, including tiny append-only BRIN min/max block summaries for time-series tables.'
         },
         {
           id: 'pg-m06-t06',
@@ -599,7 +599,7 @@
           datasetId: 'ecommerce',
           clauses: ['SET LOCAL enable_hashjoin', 'Nested Loop', 'Hash Join', 'Merge Join'],
           tags: ['nested-loop', 'hash-join', 'merge-join', 'memoize', 'optimizer'],
-          summary: 'Inspect how the cost-based optimizer chooses between indexed Nested Loops, in-memory Hash Joins, and pre-sorted Merge Joins—and when cardinality errors pick the wrong one.'
+          summary: 'Inspect how the cost-based optimizer chooses between indexed Nested Loops, in-memory Hash Joins, and pre-sorted Merge Joins, and when cardinality errors pick the wrong one.'
         },
         {
           id: 'pg-m06-t08',
@@ -931,7 +931,7 @@
         {
           id: 'pg-m10-t01',
           slug: 'clinic-lock-convoy-blocker-tree',
-          title: 'Clinic 01 — Checkout Outage: Root-Blocker Lock Convoy Triage',
+          title: 'Clinic 01 - Checkout Outage: Root-Blocker Lock Convoy Triage',
           difficulty: 'Staff',
           estimatedMinutes: 20,
           datasetId: 'pg_ops_telemetry',
@@ -942,7 +942,7 @@
         {
           id: 'pg-m10-t02',
           slug: 'clinic-idle-in-transaction-pool-exhaustion',
-          title: 'Clinic 02 — Connection Pool Exhausted: Zombie idle in transaction Hunt',
+          title: 'Clinic 02 - Connection Pool Exhausted: Zombie idle in transaction Hunt',
           difficulty: 'Advanced',
           estimatedMinutes: 18,
           datasetId: 'pg_ops_telemetry',
@@ -953,7 +953,7 @@
         {
           id: 'pg-m10-t03',
           slug: 'clinic-cpu-saturation-stat-statements',
-          title: 'Clinic 03 — 99% Primary CPU: Query Workload Triage in stat_statements',
+          title: 'Clinic 03 - 99% Primary CPU: Query Workload Triage in stat_statements',
           difficulty: 'Staff',
           estimatedMinutes: 18,
           datasetId: 'pg_ops_telemetry',
@@ -964,7 +964,7 @@
         {
           id: 'pg-m10-t04',
           slug: 'clinic-temp-disk-sort-hash-spills',
-          title: 'Clinic 04 — NVMe Temp I/O Spike: Diagnosing work_mem Disk Spills',
+          title: 'Clinic 04 - NVMe Temp I/O Spike: Diagnosing work_mem Disk Spills',
           difficulty: 'Advanced',
           estimatedMinutes: 18,
           datasetId: 'pg_ops_telemetry',
@@ -975,7 +975,7 @@
         {
           id: 'pg-m10-t05',
           slug: 'clinic-autovacuum-starvation-table-bloat',
-          title: 'Clinic 05 — Autovacuum Starvation & Dead-Tuple Bloat Remediation',
+          title: 'Clinic 05 - Autovacuum Starvation & Dead-Tuple Bloat Remediation',
           difficulty: 'Staff',
           estimatedMinutes: 20,
           datasetId: 'pg_ops_telemetry',
@@ -986,7 +986,7 @@
         {
           id: 'pg-m10-t06',
           slug: 'clinic-xid-wraparound-emergency',
-          title: 'Clinic 06 — Transaction ID Wraparound Countdown (age_relfrozenxid > 1.8B)',
+          title: 'Clinic 06 - Transaction ID Wraparound Countdown (age_relfrozenxid > 1.8B)',
           difficulty: 'Staff',
           estimatedMinutes: 20,
           datasetId: 'pg_ops_telemetry',
@@ -997,7 +997,7 @@
         {
           id: 'pg-m10-t07',
           slug: 'clinic-unused-duplicate-invalid-indexes',
-          title: 'Clinic 07 — Write Amplification: Unused, INVALID & Prefix-Redundant Indexes',
+          title: 'Clinic 07 - Write Amplification: Unused, INVALID & Prefix-Redundant Indexes',
           difficulty: 'Staff',
           estimatedMinutes: 20,
           datasetId: 'pg_ops_telemetry',
@@ -1008,7 +1008,7 @@
         {
           id: 'pg-m10-t08',
           slug: 'clinic-orphaned-slots-wal-disk-full',
-          title: 'Clinic 08 — pg_wal Disk 96% Full: Orphaned Replication Slot Triage',
+          title: 'Clinic 08, pg_wal Disk 96% Full: Orphaned Replication Slot Triage',
           difficulty: 'Staff',
           estimatedMinutes: 18,
           datasetId: 'pg_ops_telemetry',

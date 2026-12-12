@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL In Depth — Track IV — B+Tree Indexes, Query Planner, Cost Optimizer & Physical Joins
+   SQL In Depth - Track IV - B+Tree Indexes, Query Planner, Cost Optimizer & Physical Joins
    Interactive Table-Level Relational & Storage Engine Simulators
    ═══════════════════════════════════════════════════════════════ */
 
@@ -331,16 +331,16 @@ window.SIMULATORS = window.SIMULATORS || {};
       [
         "Build #1",
         "Bucket[h(101)=1] ← Order(101)",
-        "—",
+        "-",
         "Inserted into Hash Table",
-        "—"
+        "-"
       ],
       [
         "Build #2",
         "Bucket[h(103)=3] ← Order(103)",
-        "—",
+        "-",
         "Inserted into Hash Table",
-        "—"
+        "-"
       ],
       [
         "Probe #1",
@@ -454,7 +454,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     }
     if (spec.id === 'sim-explain-cost-histogram-planner') {
       return [
-        ['make=Porsche AND model=911', 'Est: 12 (Naive Product)', '48.0', '—', '1850.0', 'INFLATED: Underestimated 100×!'],
+        ['make=Porsche AND model=911', 'Est: 12 (Naive Product)', '48.0', '-', '1850.0', 'INFLATED: Underestimated 100×!'],
         ['Actual Rows = 1,200', 'Random Heap I/O Thrash', '3420.0 (Wasted!)', '410.0', '1850.0', 'BREACH: Nested Loop Timeout'],
         ['CREATE STATISTICS (dependencies)', 'Est: 1,180 (Accurate!)', '3420.0', '410.0', '1850.0', 'Bitmap Heap Scan Winner ✓']
       ];
@@ -495,12 +495,12 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummary0 = baseRows.map((r, idx) => String(r[0]) + ':' + String(r[2] ?? r[1]));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Initial Relation State', cols, baseRows, {
+        renderRelTable(spec.title + ' - Initial Relation State', cols, baseRows, {
           activeRows: [0],
           rowTags: { 0: 'CURSOR START' }
         }) +
         renderArrayCells(cellSummary0, { active: [0], tags: { 0: 'Tuple #0' } }),
-      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}) — preset: ${preset.label}.`,
+      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}), preset: ${preset.label}.`,
       metrics: [
         { label: 'Input Tuples', value: String(baseRows.length) },
         { label: 'Columns', value: String(cols.length) },
@@ -544,7 +544,7 @@ window.SIMULATORS = window.SIMULATORS || {};
 
       frames.push({
         stageHtml:
-          renderRelTable(`${spec.title} — Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
+          renderRelTable(`${spec.title} - Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
             activeRows,
             matchRows,
             warnRows,
@@ -585,7 +585,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummaryEnd = baseRows.map(r => String(r[0]) + ':' + String(r[r.length - 1] ?? r[1]).slice(0, 12));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Final Verified Result Set', cols, baseRows, {
+        renderRelTable(spec.title + ' - Final Verified Result Set', cols, baseRows, {
           matchRows: finalMatch,
           warnRows: finalWarn,
           rowTags: finalTags

@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M05: Subqueries, Correlated Queries, Lateral Joins & CTEs
+// SQL In Depth - Question Bank M05: Subqueries, Correlated Queries, Lateral Joins & CTEs
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["scalar-row-table-subqueries"] = [
   {
     "id": "scalar-row-table-subqueries-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries — Core Relational Invariant",
+    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["scalar-row-table-subqueries"] = [
     "id": "scalar-row-table-subqueries-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries — Execution Order & NULL Semantics",
+    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries (subqueries, derived-tables, scalar-subquery), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries (subqueries, derived-tables, scalar-subquery), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["scalar-row-table-subqueries"] = [
     "id": "scalar-row-table-subqueries-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries — Physical Plan & SARGability Analysis",
+    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["scalar-row-table-subqueries"] = [
     "id": "scalar-row-table-subqueries-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries — Staff Database Architecture Trade-Off",
+    "title": "Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Subquery Taxonomy: Scalar, Row, Array & Derived Table Subqueries across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["correlated-subqueries-mechanics"] = [
     "id": "correlated-subqueries-mechanics-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting — Core Relational Invariant",
+    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["correlated-subqueries-mechanics"] = [
     "id": "correlated-subqueries-mechanics-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting — Execution Order & NULL Semantics",
+    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting (correlated-subquery, unnesting, optimizer), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting (correlated-subquery, unnesting, optimizer), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["correlated-subqueries-mechanics"] = [
     "id": "correlated-subqueries-mechanics-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting — Physical Plan & SARGability Analysis",
+    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["correlated-subqueries-mechanics"] = [
     "id": "correlated-subqueries-mechanics-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting — Staff Database Architecture Trade-Off",
+    "title": "Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Correlated Subqueries: Outer Reference Binding & Optimizer Unnesting across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["exists-not-exists-null-safety"] = [
     "id": "exists-not-exists-null-safety-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety — Core Relational Invariant",
+    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["exists-not-exists-null-safety"] = [
     "id": "exists-not-exists-null-safety-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety — Execution Order & NULL Semantics",
+    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety (exists, not-exists, semi-join), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety (exists, not-exists, semi-join), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["exists-not-exists-null-safety"] = [
     "id": "exists-not-exists-null-safety-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety — Physical Plan & SARGability Analysis",
+    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["exists-not-exists-null-safety"] = [
     "id": "exists-not-exists-null-safety-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety — Staff Database Architecture Trade-Off",
+    "title": "EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting EXISTS & NOT EXISTS: Short-Circuit Semi-Joins & Complete NULL Safety across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["lateral-joins-cross-apply"] = [
     "id": "lateral-joins-cross-apply-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group — Core Relational Invariant",
+    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["lateral-joins-cross-apply"] = [
     "id": "lateral-joins-cross-apply-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group — Execution Order & NULL Semantics",
+    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group (lateral-join, cross-apply, top-n-per-group), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group (lateral-join, cross-apply, top-n-per-group), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["lateral-joins-cross-apply"] = [
     "id": "lateral-joins-cross-apply-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group — Physical Plan & SARGability Analysis",
+    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["lateral-joins-cross-apply"] = [
     "id": "lateral-joins-cross-apply-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group — Staff Database Architecture Trade-Off",
+    "title": "LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting LATERAL Subqueries (CROSS APPLY / OUTER APPLY) & Top-N-Per-Group across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["common-table-expressions-with"] = [
     "id": "common-table-expressions-with-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines — Core Relational Invariant",
+    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["common-table-expressions-with"] = [
     "id": "common-table-expressions-with-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines — Execution Order & NULL Semantics",
+    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines (cte, with-clause, modular-sql), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines (cte, with-clause, modular-sql), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["common-table-expressions-with"] = [
     "id": "common-table-expressions-with-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines — Physical Plan & SARGability Analysis",
+    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["common-table-expressions-with"] = [
     "id": "common-table-expressions-with-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines — Staff Database Architecture Trade-Off",
+    "title": "Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Common Table Expressions (WITH): Modular Multi-Stage SQL Pipelines across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["cte-materialization-optimization-fence"] = [
     "id": "cte-materialization-optimization-fence-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints — Core Relational Invariant",
+    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["cte-materialization-optimization-fence"] = [
     "id": "cte-materialization-optimization-fence-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints — Execution Order & NULL Semantics",
+    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints (cte-materialization, optimization-fence, predicate-pushdown), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints (cte-materialization, optimization-fence, predicate-pushdown), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["cte-materialization-optimization-fence"] = [
     "id": "cte-materialization-optimization-fence-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints — Physical Plan & SARGability Analysis",
+    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["cte-materialization-optimization-fence"] = [
     "id": "cte-materialization-optimization-fence-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints — Staff Database Architecture Trade-Off",
+    "title": "CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CTE Inlining vs Materialization: Optimization Fences & MATERIALIZED Hints across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["recursive-ctes-hierarchies"] = [
     "id": "recursive-ctes-hierarchies-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint — Core Relational Invariant",
+    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["recursive-ctes-hierarchies"] = [
     "id": "recursive-ctes-hierarchies-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint — Execution Order & NULL Semantics",
+    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint (recursive-cte, hierarchies, trees), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint (recursive-cte, hierarchies, trees), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["recursive-ctes-hierarchies"] = [
     "id": "recursive-ctes-hierarchies-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint — Physical Plan & SARGability Analysis",
+    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["recursive-ctes-hierarchies"] = [
     "id": "recursive-ctes-hierarchies-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint — Staff Database Architecture Trade-Off",
+    "title": "Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Recursive CTEs (WITH RECURSIVE): Anchor, Recursive Member & Fixpoint across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["graph-traversal-cycle-detection-sql"] = [
     "id": "graph-traversal-cycle-detection-sql-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL — Core Relational Invariant",
+    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["graph-traversal-cycle-detection-sql"] = [
     "id": "graph-traversal-cycle-detection-sql-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL — Execution Order & NULL Semantics",
+    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL (graph-sql, cycle-detection, bom), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL (graph-sql, cycle-detection, bom), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["graph-traversal-cycle-detection-sql"] = [
     "id": "graph-traversal-cycle-detection-sql-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL — Physical Plan & SARGability Analysis",
+    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["graph-traversal-cycle-detection-sql"] = [
     "id": "graph-traversal-cycle-detection-sql-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL — Staff Database Architecture Trade-Off",
+    "title": "Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Graph Traversal, Bill-of-Materials (BOM) & Cycle Detection in SQL across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-recursive-org-permission-engine"] = [
     "id": "case-recursive-org-permission-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL — Core Relational Invariant",
+    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Hierarchical RBAC Permission Inheritance in SQL?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Hierarchical RBAC Permission Inheritance in SQL?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-recursive-org-permission-engine"] = [
     "id": "case-recursive-org-permission-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Hierarchical RBAC Permission Inheritance in SQL (rbac, recursive-cte, permissions), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Hierarchical RBAC Permission Inheritance in SQL (rbac, recursive-cte, permissions), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-recursive-org-permission-engine"] = [
     "id": "case-recursive-org-permission-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Hierarchical RBAC Permission Inheritance in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Hierarchical RBAC Permission Inheritance in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-recursive-org-permission-engine"] = [
     "id": "case-recursive-org-permission-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Hierarchical RBAC Permission Inheritance in SQL - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Hierarchical RBAC Permission Inheritance in SQL across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Hierarchical RBAC Permission Inheritance in SQL across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-hierarchical-graph-query-engine"] = [
     "id": "build-hierarchical-graph-query-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine — Core Relational Invariant",
+    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-hierarchical-graph-query-engine"] = [
     "id": "build-hierarchical-graph-query-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine (build, recursive-cte, graph), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine (build, recursive-cte, graph), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-hierarchical-graph-query-engine"] = [
     "id": "build-hierarchical-graph-query-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-hierarchical-graph-query-engine"] = [
     "id": "build-hierarchical-graph-query-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Bill-of-Materials & Social Graph Reachability Engine across OLTP and OLAP workloads?",
     "options": [

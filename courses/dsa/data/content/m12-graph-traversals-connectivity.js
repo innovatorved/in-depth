@@ -19,7 +19,7 @@ window.MODULE_CONTENT["m12"] = {
       <p>Given a directed or undirected graph $G = (V, E)$ with $|V| = n$ vertices and $|E| = m$ edges, an algorithm interacts with the graph through three primary operations: testing edge existence $\\text{hasEdge}(u, v)$, enumerating incident edges $\\text{neighbors}(u)$, and mutating topology $\\text{addEdge}(u, v)$. No single memory layout optimizes all three simultaneously.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Compressed Sparse Row (CSR) Slice Equivalence</div>
+        <div class="box-title">Formal Invariant - Compressed Sparse Row (CSR) Slice Equivalence</div>
         <p>A static directed graph $G = (V, E)$ with vertices indexed $0 \\dots n-1$ is uniquely encoded by two flat arrays: an offset array $\\text{head}[0 \\dots n]$ of length $n + 1$ and a target array $\\text{to}[0 \\dots m-1]$ of length $m$ (plus optional $\\text{weight}[0 \\dots m-1]$). For every vertex $u \\in [0, n-1]$, its outgoing neighbors occupy the contiguous slice:</p>
         $$\\text{neighbors}(u) = \\text{to}\\big[\\text{head}[u] \\;..\\; \\text{head}[u+1] - 1\\big]$$
         <p>Consequently, $\\text{out-degree}(u) = \\text{head}[u+1] - \\text{head}[u]$ in $O(1)$ arithmetic without storing explicit length fields, and $\\text{head}[n] = m$.</p>
@@ -99,7 +99,7 @@ window.MODULE_CONTENT["m12"] = {
       </ul>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — L1D Prefetcher &amp; TLB Page Walks</div>
+        <div class="box-title">Hardware Reality - L1D Prefetcher &amp; TLB Page Walks</div>
         <p>A 64-byte CPU cache line holds sixteen 32-bit vertex IDs. When iterating over <code>to[head[u] .. head[u+1]-1]</code> in CSR, the Intel/AMD L1 data stream prefetcher detects sequential memory access within 2 cache lines and prefetches subsequent edges into L1D ($\\approx 4$ cycles latency). In contrast, <code>std::vector&lt;std::vector&lt;int&gt;&gt;</code> scatters small heap allocations across disparate 4 KB virtual memory pages, thrashing the L1 dTLB (typically 64 entries) and stalling the out-of-order execution engine on $\\approx 200$-cycle DRAM fetches.</p>
       </div>
 
@@ -199,7 +199,7 @@ uint64_t countTrianglesBitset(int n, const std::vector&lt;std::vector&lt;uint64_
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Undirected Edge Doubling &amp; Reverse-Edge Indexing</div>
+        <div class="callout-title">Failure Mode - Undirected Edge Doubling &amp; Reverse-Edge Indexing</div>
         <p>When encoding an undirected graph in CSR or Forward Star, every undirected edge $\{u, v\}$ must be inserted twice: $(u, v)$ and $(v, u)$, so $m_{\\text{array}} = 2|E|$. However, note that CSR scatters edges sorted by source vertex $u$, which breaks the paired index trick <code>e ^ 1</code> used in residual flow networks or bridge-finding unless paired edge indices are explicitly stored in a parallel array.</p>
       </div>
     </div>`,
@@ -210,9 +210,9 @@ uint64_t countTrianglesBitset(int n, const std::vector&lt;std::vector&lt;uint64_
       "Word-packed 64-bit bitset adjacency matrices compress dense graphs to V^2/8 bytes and accelerate neighbor intersection and dense BFS by a factor of w = 64 using hardware POPCNT and TZCNT instructions."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.1: Representations of Graphs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Sedgewick & Wayne — Algorithms (4th Ed.), Section 4.1: Undirected Graphs", url: "https://algs4.cs.princeton.edu/41graph/" },
-      { title: "Jeff Erickson — Algorithms, Chapter 5: Basic Graph Algorithms", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.1: Representations of Graphs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Sedgewick & Wayne - Algorithms (4th Ed.), Section 4.1: Undirected Graphs", url: "https://algs4.cs.princeton.edu/41graph/" },
+      { title: "Jeff Erickson - Algorithms, Chapter 5: Basic Graph Algorithms", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
     ]
   },
 
@@ -233,7 +233,7 @@ uint64_t countTrianglesBitset(int n, const std::vector&lt;std::vector&lt;uint64_
       <p>Why does a simple FIFO queue suffice to compute exact shortest paths in unweighted graphs, and why does a double-ended queue (deque) suffice when edge weights are $w(u, v) \\in \\{0, 1\\}$? The answer lies in the <strong>Two-Valued Queue Invariant</strong>.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Queue Monotonicity &amp; Two-Level Bound</div>
+        <div class="box-title">Formal Invariant - Queue Monotonicity &amp; Two-Level Bound</div>
         <p>At any point during standard BFS or 0-1 BFS execution, if the deque contains vertices $\\langle v_1, v_2, \\dots, v_k \\rangle$ from front to back, their tentative distances satisfy:</p>
         $$d[v_1] \\le d[v_2] \\le \\dots \\le d[v_k] \\quad \\text{and} \\quad d[v_k] - d[v_1] \\le 1$$
         <p>In 0-1 BFS, popping $u = v_1$ with minimum distance $d[u]$ and relaxing an edge $(u, x)$ produces either $d[x] = d[u]$ (via a weight-0 edge, pushed to the <strong>front</strong> before $v_2$) or $d[x] = d[u] + 1$ (via a weight-1 edge, pushed to the <strong>back</strong> after $v_k$, since $d[v_k] \\le d[u] + 1$). Thus monotonicity is preserved inductively in $O(1)$ per operation.</p>
@@ -297,10 +297,10 @@ uint64_t countTrianglesBitset(int n, const std::vector&lt;std::vector&lt;uint64_
       <div class="simulator-mount" data-sim="sim-bfs-dfs-tarjan-scc"></div>
 
       <h3>3. Bidirectional BFS &amp; Frontier Balancing</h3>
-      <p>When searching for a shortest path between a single pair $(s, t)$ in a graph with branching factor $b$ and shortest-path distance $D$, standard BFS explores $\\Theta(b^D)$ states. <strong>Bidirectional BFS</strong> maintains two frontiers $Q_f$ (expanding forward from $s$) and $Q_b$ (expanding backward along reversed edges from $t$). At each step, expand the frontier with <strong>fewer vertices</strong> ($|Q_f| \\le |Q_b|$) by one full level. When the frontiers intersect at some vertex $m$, the shortest path has length $d_f[m] + d_b[m]$, and only $\\Theta(2 \\cdot b^{D/2})$ vertices are visited—turning $10^8$ states into $2 \\times 10^4$.</p>
+      <p>When searching for a shortest path between a single pair $(s, t)$ in a graph with branching factor $b$ and shortest-path distance $D$, standard BFS explores $\\Theta(b^D)$ states. <strong>Bidirectional BFS</strong> maintains two frontiers $Q_f$ (expanding forward from $s$) and $Q_b$ (expanding backward along reversed edges from $t$). At each step, expand the frontier with <strong>fewer vertices</strong> ($|Q_f| \\le |Q_b|$) by one full level. When the frontiers intersect at some vertex $m$, the shortest path has length $d_f[m] + d_b[m]$, and only $\\Theta(2 \\cdot b^{D/2})$ vertices are visited, turning $10^8$ states into $2 \\times 10^4$.</p>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — <code>std::deque</code> Chunked Allocation vs. Ring Buffer</div>
+        <div class="box-title">Hardware Reality - <code>std::deque</code> Chunked Allocation vs. Ring Buffer</div>
         <p>In C++ libstdc++ and libc++, <code>std::deque</code> is implemented as a dynamic array of pointers to fixed-size 512-byte blocks. While asymptotic $O(1)$, it introduces double indirection on index operations. For performance-critical 0-1 BFS where $|V| \\le 10^6$, pre-allocating a flat array of size $2|V| + 5$ with initial <code>head = V, tail = V</code> provides a contiguous cache-resident deque with branchless pointer arithmetic.</p>
       </div>
 
@@ -390,7 +390,7 @@ std::vector&lt;int&gt; zeroOneBFS(int n, const std::vector&lt;std::vector&lt;Edg
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Early Stopping Trap in Bidirectional BFS and 0-1 BFS</div>
+        <div class="callout-title">Failure Mode - Early Stopping Trap in Bidirectional BFS and 0-1 BFS</div>
         <p>In <strong>standard BFS</strong>, you can mark a vertex <code>visited</code> at the exact moment it is <em>pushed</em> into the queue. In <strong>0-1 BFS</strong>, marking a vertex final upon push is a bug: a vertex pushed to the back via a weight-1 edge at distance $d+1$ may subsequently be reached via a weight-0 edge at distance $d$. Always relax distances upon push and mark <code>settled</code> upon <strong>pop</strong>. Similarly, in Bidirectional BFS, the first vertex $v$ seen by both sides is not guaranteed to be the global minimum unless you expand a full level and take $\\min_v (d_f[v] + d_b[v])$ across the entire layer.</p>
       </div>
     </div>`,
@@ -401,9 +401,9 @@ std::vector&lt;int&gt; zeroOneBFS(int n, const std::vector&lt;std::vector&lt;Edg
       "Bidirectional BFS reduces state-space exploration from O(b^D) to O(b^(D/2)) by expanding the smaller frontier one complete level at a time."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.2: Breadth-First Search", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — 0-1 BFS", url: "https://cp-algorithms.com/graph/01_bfs.html" },
-      { title: "Dial, R. B. (1969) — Algorithm 360: Shortest-Path Forest with Topological Ordering", url: "https://doi.org/10.1145/363269.363610" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.2: Breadth-First Search", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - 0-1 BFS", url: "https://cp-algorithms.com/graph/01_bfs.html" },
+      { title: "Dial, R. B. (1969) - Algorithm 360: Shortest-Path Forest with Topological Ordering", url: "https://doi.org/10.1145/363269.363610" }
     ]
   },
 
@@ -418,7 +418,7 @@ std::vector&lt;int&gt; zeroOneBFS(int n, const std::vector&lt;std::vector&lt;Edg
       start: 0,
       why: "Covers DFS discovery/finish timestamps, the Parenthesis Theorem, and edge classification proofs."
     },
-    intuition: "<p>Depth-First Search (DFS) imposes a strict temporal coordinate system on a graph. By recording the global clock tick $\\text{tin}[u]$ when vertex $u$ is first discovered (colored GRAY / active on stack) and $\\text{tout}[u]$ when its entire subtree finishes exploration (colored BLACK / popped), DFS maps graph reachability into nested 1D intervals.</p><p>Two theorems—the <strong>Parenthesis Theorem</strong> and the <strong>White-Path Theorem</strong>—form the bedrock of every linear-time connectivity algorithm, from cycle detection and topological sorting to Tarjan's strongly connected components and bridge-finding.</p>",
+    intuition: "<p>Depth-First Search (DFS) imposes a strict temporal coordinate system on a graph. By recording the global clock tick $\\text{tin}[u]$ when vertex $u$ is first discovered (colored GRAY / active on stack) and $\\text{tout}[u]$ when its entire subtree finishes exploration (colored BLACK / popped), DFS maps graph reachability into nested 1D intervals.</p><p>Two theorems, the <strong>Parenthesis Theorem</strong> and the <strong>White-Path Theorem</strong>, form the bedrock of every linear-time connectivity algorithm, from cycle detection and topological sorting to Tarjan's strongly connected components and bridge-finding.</p>",
     content: `<div class="lesson-content">
       <h2>Temporal Coordinate System &amp; The Three-Color Invariant</h2>
       <p>During a DFS traversal of a directed or undirected graph $G = (V, E)$, every vertex $u \\in V$ transitions monotonically through three states:</p>
@@ -429,7 +429,7 @@ std::vector&lt;int&gt; zeroOneBFS(int n, const std::vector&lt;std::vector&lt;Edg
       </ul>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorems — Parenthesis Theorem &amp; White-Path Theorem</div>
+        <div class="box-title">Formal Theorems - Parenthesis Theorem &amp; White-Path Theorem</div>
         <p><strong>Parenthesis Theorem (CLRS Theorem 20.7):</strong> In any DFS of a (directed or undirected) graph $G$, for any two vertices $u$ and $v$, exactly one of three conditions holds for their intervals $I_u = [\\text{tin}[u], \\text{tout}[u]]$ and $I_v = [\\text{tin}[v], \\text{tout}[v]]$:</p>
         <ol>
           <li>$I_u$ and $I_v$ are completely disjoint, and neither $u$ nor $v$ is a descendant of the other in the DFS forest.</li>
@@ -502,7 +502,7 @@ std::vector&lt;int&gt; zeroOneBFS(int n, const std::vector&lt;std::vector&lt;Edg
       <div class="simulator-mount" data-sim="sim-bfs-dfs-tarjan-scc"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Recursion Stack Overflow &amp; Explicit Stack Frame Conversion</div>
+        <div class="box-title">Hardware Reality - Recursion Stack Overflow &amp; Explicit Stack Frame Conversion</div>
         <p>Default OS thread stacks are 1 MB on Windows and 8 MB on Linux/macOS. A recursive C++ DFS frame consumes 32–64 bytes (saved registers, return address, local variables). On a degenerate path graph of $V = 2 \\times 10^5$ vertices, recursive DFS exceeds 8 MB and triggers a fatal <code>SIGSEGV</code> stack overflow. Production graph engines replace call-stack recursion with an explicit heap-allocated <code>std::vector&lt;Frame&gt;</code> storing <code>(u, nextEdgeIndex)</code>.</p>
       </div>
 
@@ -592,7 +592,7 @@ struct DFSTimestamps {
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Naive Stack-Push Iterative DFS Corrupts Edge Classification</div>
+        <div class="callout-title">Failure Mode - Naive Stack-Push Iterative DFS Corrupts Edge Classification</div>
         <p>A common anti-pattern is writing iterative DFS by replacing <code>std::queue</code> in BFS with <code>std::stack</code> and pushing all neighbors of $u$ onto the stack at once. That pseudo-DFS marks or duplicates vertices before visiting them and fails to advance along a single path before pushing siblings, invalidating the Parenthesis Theorem and GRAY ancestor stack. Always store the per-vertex neighbor iterator <code>(u, edgeIdx)</code> on the stack.</p>
       </div>
     </div>`,
@@ -603,9 +603,9 @@ struct DFSTimestamps {
       "In an undirected simple graph, every edge is classified as either a Tree Edge or a Back Edge; Forward and Cross edges never occur."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.3: Depth-First Search", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Tarjan, R. E. (1972) — Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
-      { title: "Jeff Erickson — Algorithms, Chapter 6: Depth-First Search", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.3: Depth-First Search", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Tarjan, R. E. (1972) - Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
+      { title: "Jeff Erickson - Algorithms, Chapter 6: Depth-First Search", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
     ]
   },
 
@@ -626,7 +626,7 @@ struct DFSTimestamps {
       <p>A directed graph $G = (V, E)$ admits a topological ordering if and only if $G$ is a DAG (contains no directed cycles). Both standard algorithms exploit complementary structural invariants of DAGs.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Finish-Time Monotonicity on DAGs</div>
+        <div class="box-title">Formal Invariant - Finish-Time Monotonicity on DAGs</div>
         <p><strong>Theorem (CLRS Theorem 20.11):</strong> A directed graph $G$ is acyclic if and only if a DFS of $G$ yields no back edges. Furthermore, for every directed edge $(u, v) \\in E$ in a DAG:</p>
         $$\\text{tout}[u] &gt; \\text{tout}[v]$$
         <p><em>Proof:</em> When edge $(u, v)$ is explored from $u$, $v$ cannot be GRAY (otherwise $(u, v)$ would be a back edge, contradicting acyclicity). If $v$ is WHITE, DFS recurses on $v$ and finishes $v$ before finishing $u$, so $\\text{tout}[v] &lt; \\text{tout}[u]$. If $v$ is already BLACK, $v$ finished before $u$ even finished, so $\\text{tout}[v] &lt; \\text{tout}[u]$. Ordering vertices in decreasing order of $\\text{tout}$ therefore places $u$ before $v$ for every edge $(u, v)$.</p>
@@ -644,7 +644,7 @@ struct DFSTimestamps {
       <p>Kahn's algorithm offers two capabilities that DFS post-order reversal cannot match directly:</p>
       <ul>
         <li><strong>Lexicographically Smallest Topological Order:</strong> Replace the FIFO queue $Q$ in Kahn's algorithm with a min-heap (<code>std::priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>). At every step, among all currently unconstrained tasks ($\text{in}[u] = 0$), picking the minimum index $u$ greedily produces the lexicographically smallest valid topological sequence in $O((V + E) \\log V)$. (Note: sorting adjacency lists in DFS does <em>not</em> produce the lexicographically smallest topological sort!).</li>
-        <li><strong>Parallel Execution Waves (Level-by-Level Kahn):</strong> Processing all current zero-indegree vertices in batch waves yields the minimum number of parallel stages needed to execute a task graph with infinite processors—equal to the longest path in the DAG.</li>
+        <li><strong>Parallel Execution Waves (Level-by-Level Kahn):</strong> Processing all current zero-indegree vertices in batch waves yields the minimum number of parallel stages needed to execute a task graph with infinite processors, equal to the longest path in the DAG.</li>
       </ul>
 
       <div class="svg-container" style="margin: 1.5rem 0; text-align: center;">
@@ -699,7 +699,7 @@ struct DFSTimestamps {
       <div class="simulator-mount" data-sim="sim-toposort-kahn-2sat"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Iterative In-Place Queue vs. Recursion Overhead</div>
+        <div class="box-title">Hardware Reality - Iterative In-Place Queue vs. Recursion Overhead</div>
         <p>In Kahn's algorithm, the output vector <code>order</code> itself can act as the FIFO queue: push initial zero-indegree nodes into <code>order</code>, maintain a read index <code>readIdx = 0</code>, and loop while <code>readIdx &lt; order.size()</code>, appending newly unlocked zero-indegree neighbors directly to the back of <code>order</code>. This eliminates a separate <code>std::queue</code> allocation and performs strictly sequential writes and reads in a single contiguous vector.</p>
       </div>
 
@@ -777,7 +777,7 @@ std::vector&lt;int&gt; topologicalSortKahn(int n, const std::vector&lt;std::vect
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Running DFS Post-Order Without 3-Color Cycle Verification</div>
+        <div class="callout-title">Failure Mode - Running DFS Post-Order Without 3-Color Cycle Verification</div>
         <p>A frequent bug is running a simple 2-state (<code>visited[u]</code> boolean) DFS that appends $u$ on post-order and reverses the result, assuming the input graph is a DAG. On a graph with a cycle, a 2-state DFS still returns a permutation of length $|V|$ without throwing an error! If using DFS for topological sort on untrusted graphs, you <strong>must</strong> maintain 3 colors (WHITE/GRAY/BLACK) and abort if any edge targets a GRAY vertex.</p>
       </div>
     </div>`,
@@ -788,9 +788,9 @@ std::vector&lt;int&gt; topologicalSortKahn(int n, const std::vector&lt;std::vect
       "Replacing Kahn's FIFO queue with a min-heap produces the lexicographically smallest topological ordering in O((V + E) log V) time."
     ],
     furtherReading: [
-      { title: "Kahn, A. B. (1962) — Topological sorting of large networks", url: "https://doi.org/10.1145/368996.369025" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.4: Topological Sort", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Knuth, D. E. — The Art of Computer Programming, Vol. 1, Section 2.2.3: Topological Sorting", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" }
+      { title: "Kahn, A. B. (1962) - Topological sorting of large networks", url: "https://doi.org/10.1145/368996.369025" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.4: Topological Sort", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Knuth, D. E. - The Art of Computer Programming, Vol. 1, Section 2.2.3: Topological Sorting", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" }
     ]
   },
 
@@ -811,10 +811,10 @@ std::vector&lt;int&gt; topologicalSortKahn(int n, const std::vector&lt;std::vect
       <p>Why is the absence of odd cycles both necessary and sufficient for a graph to be 2-colorable? Consider running BFS from an arbitrary root $r$ in a connected component and assigning each vertex $u$ to partition $L$ if its shortest-path distance $d(r, u)$ is even, or $R$ if $d(r, u)$ is odd.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Odd-Cycle Characterization of Bipartite Graphs</div>
+        <div class="box-title">Formal Theorem - Odd-Cycle Characterization of Bipartite Graphs</div>
         <p><strong>Theorem (König, 1916):</strong> An undirected graph $G = (V, E)$ is bipartite if and only if it contains no cycle of odd length.</p>
         <p><em>Proof Sketch:</em> ($\Rightarrow$) Along any cycle $v_0, v_1, \\dots, v_{k-1}, v_0$ in a 2-colored graph, colors must alternate $c(v_i) = i \\bmod 2$. Since $v_k = v_0$, $k$ must be even.<br/>
-        ($\Leftarrow$) Suppose $G$ has no odd cycles. In each connected component, pick root $r$ and set $\\text{color}(u) = d(r, u) \\bmod 2$. If any edge $\{u, v\} \\in E$ had $\\text{color}(u) == \\text{color}(v)$, let $w = \\text{LCA}(u, v)$ in the BFS tree. Since $d(r, u) \\equiv d(r, v) \\pmod 2$, the paths $w \\leadsto u$ and $w \\leadsto v$ have the same parity, so the cycle $w \\leadsto u - v \\leadsto w$ has length $(d(r, u) - d(r, w)) + (d(r, v) - d(r, w)) + 1$, which is <strong>odd</strong>—a contradiction.</p>
+        ($\Leftarrow$) Suppose $G$ has no odd cycles. In each connected component, pick root $r$ and set $\\text{color}(u) = d(r, u) \\bmod 2$. If any edge $\{u, v\} \\in E$ had $\\text{color}(u) == \\text{color}(v)$, let $w = \\text{LCA}(u, v)$ in the BFS tree. Since $d(r, u) \\equiv d(r, v) \\pmod 2$, the paths $w \\leadsto u$ and $w \\leadsto v$ have the same parity, so the cycle $w \\leadsto u - v \\leadsto w$ has length $(d(r, u) - d(r, w)) + (d(r, v) - d(r, w)) + 1$, which is <strong>odd</strong>, a contradiction.</p>
       </div>
 
       <h3>Constructing an Explicit Odd-Cycle Certificate</h3>
@@ -851,7 +851,7 @@ std::vector&lt;int&gt; topologicalSortKahn(int n, const std::vector&lt;std::vect
           <line x1="445" y1="95" x2="475" y2="155" stroke="#64748b" stroke-width="2"/>
           <line x1="605" y1="95" x2="575" y2="155" stroke="#64748b" stroke-width="2"/>
           <line x1="475" y1="155" x2="575" y2="155" stroke="#f87171" stroke-width="3" stroke-dasharray="5,3"/>
-          <text x="525" y="176" fill="#f87171" font-family="monospace" font-size="11" text-anchor="middle">Conflict: d=2 — d=2</text>
+          <text x="525" y="176" fill="#f87171" font-family="monospace" font-size="11" text-anchor="middle">Conflict: d=2, d=2</text>
 
           <circle cx="525" cy="50" r="16" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
           <text x="525" y="54" fill="#f8fafc" font-family="monospace" font-size="10" text-anchor="middle">d=0</text>
@@ -880,7 +880,7 @@ std::vector&lt;int&gt; topologicalSortKahn(int n, const std::vector&lt;std::vect
       <div class="simulator-mount" data-sim="sim-bfs-dfs-tarjan-scc"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — 2-Bit State Packing &amp; Branchless XOR Coloring</div>
+        <div class="box-title">Hardware Reality - 2-Bit State Packing &amp; Branchless XOR Coloring</div>
         <p>Storing vertex colors in a <code>std::vector&lt;int8_t&gt;</code> initialized to <code>-1</code> fits $64$ vertex states into a single 64-byte L1 cache line. Assigning the opposite color uses a single branchless bitwise XOR instruction: <code>color[v] = color[u] ^ 1</code> (flipping $0 \\leftrightarrow 1$).</p>
       </div>
 
@@ -953,7 +953,7 @@ BipartiteResult checkBipartite(int n, const std::vector&lt;std::vector&lt;int&gt
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Disconnected Components &amp; Self-Loops</div>
+        <div class="callout-title">Failure Mode - Disconnected Components &amp; Self-Loops</div>
         <p>Two classic bugs break bipartite checkers in production: (1) Starting BFS only from vertex $0$ instead of looping over all unvisited vertices $0 \\dots V-1$, which misses odd cycles in disconnected components; and (2) forgetting that a self-loop $(u, u)$ is a cycle of length $1$ (odd), which immediately invalidates bipartiteness.</p>
       </div>
     </div>`,
@@ -964,9 +964,9 @@ BipartiteResult checkBipartite(int n, const std::vector&lt;std::vector&lt;int&gt
       "Many NP-hard optimization problems (Maximum Independent Set, Minimum Vertex Cover) become polynomial-time solvable via Hopcroft-Karp once the graph is verified bipartite."
     ],
     furtherReading: [
-      { title: "CP-Algorithms — Check whether a graph is bipartite", url: "https://cp-algorithms.com/graph/bipartite-check.html" },
-      { title: "Sedgewick & Wayne — Algorithms (4th Ed.), Section 4.1: Bipartite Graphs", url: "https://algs4.cs.princeton.edu/41graph/" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20 Exercises", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "CP-Algorithms - Check whether a graph is bipartite", url: "https://cp-algorithms.com/graph/bipartite-check.html" },
+      { title: "Sedgewick & Wayne - Algorithms (4th Ed.), Section 4.1: Bipartite Graphs", url: "https://algs4.cs.princeton.edu/41graph/" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20 Exercises", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   }
 };
@@ -983,14 +983,14 @@ Object.assign(window.MODULE_CONTENT["m12"], {
       start: 0,
       why: "Visualizes DFS discovery timestamps (tin) and low-link values (low) to isolate single points of failure in undirected networks."
     },
-    intuition: "<p>In an undirected network of routers or power lines, a <strong>bridge</strong> (cut-edge) is an edge whose removal increases the number of connected components, and an <strong>articulation point</strong> (cut-vertex) is a vertex whose removal disconnects the network. Naive verification deletes each edge or vertex one by one in $O(E(V + E))$ time—far too slow for million-edge graphs.</p><p>Robert Tarjan's 1972 insight reduces this to a single $O(V + E)$ DFS pass. Since every non-tree edge in an undirected DFS is a <strong>back edge</strong> climbing to an ancestor, a subtree rooted at $v$ is protected from disconnection if and only if some back edge originating inside $v$'s subtree climbs above $v$'s parent $u$. Tracking the highest reachable ancestor timestamp via $\\text{low}[v]$ decides every cut condition in $O(1)$ per edge.</p>",
+    intuition: "<p>In an undirected network of routers or power lines, a <strong>bridge</strong> (cut-edge) is an edge whose removal increases the number of connected components, and an <strong>articulation point</strong> (cut-vertex) is a vertex whose removal disconnects the network. Naive verification deletes each edge or vertex one by one in $O(E(V + E))$ time, far too slow for million-edge graphs.</p><p>Robert Tarjan's 1972 insight reduces this to a single $O(V + E)$ DFS pass. Since every non-tree edge in an undirected DFS is a <strong>back edge</strong> climbing to an ancestor, a subtree rooted at $v$ is protected from disconnection if and only if some back edge originating inside $v$'s subtree climbs above $v$'s parent $u$. Tracking the highest reachable ancestor timestamp via $\\text{low}[v]$ decides every cut condition in $O(1)$ per edge.</p>",
     content: `<div class="lesson-content">
       <h2>The Low-Link Function &amp; Cut Conditions</h2>
       <p>During a DFS of an undirected graph $G = (V, E)$, let $\\text{tin}[u]$ be the discovery timestamp of vertex $u$. We define the <strong>low-link value</strong> $\\text{low}[u]$ as the minimum discovery time $\\text{tin}[w]$ of any vertex $w$ reachable from $u$ using zero or more DFS tree edges downward followed by <strong>at most one back edge</strong> upward:</p>
       $$\\text{low}[u] = \\min \\begin{cases} \\text{tin}[u] \\\\ \\text{tin}[p] & \\text{for all back edges } (u, p) \\text{ (excluding the parent tree edge)} \\\\ \\text{low}[v] & \\text{for all DFS tree children } v \\text{ of } u \\end{cases}$$
 
       <div class="invariant-box">
-        <div class="box-title">Formal Cut Theorems — Bridges vs. Articulation Points</div>
+        <div class="box-title">Formal Cut Theorems - Bridges vs. Articulation Points</div>
         <p>Let $(u, v)$ be a DFS tree edge where $u$ is the parent of $v$ ($\\text{tin}[u] &lt; \\text{tin}[v]$):</p>
         <ol>
           <li><strong>Bridge Condition (Strict Inequality):</strong> Tree edge $(u, v)$ is a bridge if and only if:
@@ -1057,7 +1057,7 @@ Object.assign(window.MODULE_CONTENT["m12"], {
       <div class="simulator-mount" data-sim="sim-bfs-dfs-tarjan-scc"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Single-Pass Post-Order Aggregation</div>
+        <div class="box-title">Hardware Reality - Single-Pass Post-Order Aggregation</div>
         <p>Because $\\text{low}[u]$ depends only on $\\text{tin}[v]$ of back-edge neighbors and $\\text{low}[v]$ of tree children, both arrays $\\text{tin}[0..V-1]$ and $\\text{low}[0..V-1]$ occupy just $8V$ bytes ($8\\text{ MB}$ for $V = 10^6$) and update in-place during DFS return without auxiliary heap structures.</p>
       </div>
 
@@ -1150,8 +1150,8 @@ struct UndirectedConnectivity {
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Parallel Edges &amp; Using <code>low[v]</code> Instead of <code>tin[v]</code> on Back Edges</div>
-        <p>Two subtle bugs plague Tarjan implementations: (1) Skipping the parent via <code>if (v == parentVertex) continue;</code> fails on <strong>multigraphs</strong> where two parallel edges connect $u$ and $v$—neither parallel edge is a bridge, so always pass <code>parentEdgeId</code> rather than <code>parentVertex</code>! (2) On a back edge $(u, v)$, updating <code>low[u] = min(low[u], low[v])</code> instead of <code>tin[v]</code> breaks articulation point detection because $\\text{low}$ is defined using <em>at most one</em> back edge without bypassing $v$ through a second back edge.</p>
+        <div class="callout-title">Failure Mode - Parallel Edges &amp; Using <code>low[v]</code> Instead of <code>tin[v]</code> on Back Edges</div>
+        <p>Two subtle bugs plague Tarjan implementations: (1) Skipping the parent via <code>if (v == parentVertex) continue;</code> fails on <strong>multigraphs</strong> where two parallel edges connect $u$ and $v$ - neither parallel edge is a bridge, so always pass <code>parentEdgeId</code> rather than <code>parentVertex</code>! (2) On a back edge $(u, v)$, updating <code>low[u] = min(low[u], low[v])</code> instead of <code>tin[v]</code> breaks articulation point detection because $\\text{low}$ is defined using <em>at most one</em> back edge without bypassing $v$ through a second back edge.</p>
       </div>
     </div>`,
     keyTakeaways: [
@@ -1161,9 +1161,9 @@ struct UndirectedConnectivity {
       "Always filter out the immediate parent transition by edge ID (e.id == parentEdgeId) rather than vertex ID so parallel edges in multigraphs are handled accurately."
     ],
     furtherReading: [
-      { title: "Tarjan, R. E. (1972) — Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
-      { title: "Hopcroft, J. & Tarjan, R. E. (1973) — Algorithm 447: Efficient Algorithms for Graph Manipulation", url: "https://doi.org/10.1145/362248.362272" },
-      { title: "CP-Algorithms — Finding Bridges in a Graph in O(N+M)", url: "https://cp-algorithms.com/graph/bridge-searching.html" }
+      { title: "Tarjan, R. E. (1972) - Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
+      { title: "Hopcroft, J. & Tarjan, R. E. (1973) - Algorithm 447: Efficient Algorithms for Graph Manipulation", url: "https://doi.org/10.1145/362248.362272" },
+      { title: "CP-Algorithms - Finding Bridges in a Graph in O(N+M)", url: "https://cp-algorithms.com/graph/bridge-searching.html" }
     ]
   },
 
@@ -1184,7 +1184,7 @@ struct UndirectedConnectivity {
       <p>Given $G = (V, E)$, define $u \\sim v \\iff (u \\leadsto v \\land v \\leadsto u)$. The equivalence classes $C_1, C_2, \\dots, C_k$ are the Strongly Connected Components of $G$. The <strong>condensation graph</strong> $G^{\\text{SCC}} = (V^{\\text{SCC}}, E^{\\text{SCC}})$ has a vertex for each $C_i$ and a directed edge $(C_i, C_j)$ whenever there is some $u \\in C_i, v \\in C_j$ with $(u, v) \\in E$ ($i \\neq j$). By construction, $G^{\\text{SCC}}$ is guaranteed to be a DAG.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Tarjan's SCC Root &amp; Active-Stack Invariant</div>
+        <div class="box-title">Formal Invariant - Tarjan's SCC Root &amp; Active-Stack Invariant</div>
         <p>In every SCC $C$, the vertex $r \\in C$ discovered first during DFS has the minimum $\\text{tin}[r]$ among all vertices in $C$ and is called the <strong>root of $C$</strong>. By the White-Path Theorem, all other vertices in $C$ become descendants of $r$ in the DFS tree.</p>
         <p>Maintain an explicit stack $S$ of visited vertices whose SCC has not yet been finalized (marked with boolean <code>onStack[w] = true</code>). Define $\\text{low}[u]$ by updating $\\text{low}[u] = \\min(\\text{low}[u], \\text{tin}[v])$ <strong>only for edges $(u, v)$ where <code>onStack[v] == true</code></strong>. Then $u$ is the root of its SCC if and only if upon finishing $u$'s adjacency list:</p>
         $$\\text{low}[u] == \\text{tin}[u]$$
@@ -1258,7 +1258,7 @@ struct UndirectedConnectivity {
       </ul>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Why Tarjan Beats Kosaraju by ~2.3x in Wall-Clock Time</div>
+        <div class="box-title">Hardware Reality - Why Tarjan Beats Kosaraju by ~2.3x in Wall-Clock Time</div>
         <p>Kosaraju's algorithm must build the transposed adjacency list $G^T$, doubling memory footprint ($2 \\times (V + E)$) and performing two full passes over the graph. Tarjan's algorithm runs a single DFS over $G$ in CSR format with one flat active stack, keeping working sets inside L2/L3 cache.</p>
       </div>
 
@@ -1350,7 +1350,7 @@ struct TarjanSCC {
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Updating <code>low[u]</code> from Cross Edges to Already-Popped SCCs</div>
+        <div class="callout-title">Failure Mode - Updating <code>low[u]</code> from Cross Edges to Already-Popped SCCs</div>
         <p>Unlike undirected bridge-finding, a directed graph can have a cross edge $(u, v)$ where $v$ was visited earlier ($\\text{tin}[v] &lt; \\text{tin}[u]$) and <strong>already popped</strong> into a completed SCC (<code>onStack[v] == false</code>). If you omit the <code>else if (onStack[v])</code> guard, $\\text{low}[u]$ will absorb $\\text{tin}[v]$ from a disjoint SCC, preventing $\\text{low}[u] == \\text{tin}[u]$ from firing and merging separate SCCs together!</p>
       </div>
     </div>`,
@@ -1361,9 +1361,9 @@ struct TarjanSCC {
       "Every 2-SAT clause (a OR b) maps to two directed edges (~a -> b) and (~b -> a); the formula is satisfiable iff no variable x_i shares an SCC with ~x_i."
     ],
     furtherReading: [
-      { title: "Tarjan, R. E. (1972) — Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
-      { title: "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979) — A linear-time algorithm for testing the truth of certain quantified boolean formulas", url: "https://doi.org/10.1016/0020-0190(79)90002-4" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.5: Strongly Connected Components", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Tarjan, R. E. (1972) - Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
+      { title: "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979) - A linear-time algorithm for testing the truth of certain quantified boolean formulas", url: "https://doi.org/10.1016/0020-0190(79)90002-4" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.5: Strongly Connected Components", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1378,13 +1378,13 @@ struct TarjanSCC {
       start: 0,
       why: "Demonstrates degree parity conditions and how Hierholzer's post-order splicing avoids O(E^2) dead-end backtracking."
     },
-    intuition: "<p>Whereas the Hamiltonian Cycle problem (visiting every <em>vertex</em> exactly once) is NP-complete, the <strong>Eulerian Circuit</strong> problem—traversing every <em>edge</em> of a graph exactly once—was solved by Leonhard Euler in 1736 (the Seven Bridges of Königsberg) and admits a deterministic $O(V + E)$ algorithm.</p><p>Because every time a walk enters and exits an intermediate vertex it consumes two incident edges (or one incoming and one outgoing edge in a directed graph), local degree parity completely determines global existence. <strong>Hierholzer's Algorithm (1873)</strong> constructs the trail in $O(E)$ time by greedily walking until stuck and splicing side-cycles in post-order.</p>",
+    intuition: "<p>Whereas the Hamiltonian Cycle problem (visiting every <em>vertex</em> exactly once) is NP-complete, the <strong>Eulerian Circuit</strong> problem, traversing every <em>edge</em> of a graph exactly once, was solved by Leonhard Euler in 1736 (the Seven Bridges of Königsberg) and admits a deterministic $O(V + E)$ algorithm.</p><p>Because every time a walk enters and exits an intermediate vertex it consumes two incident edges (or one incoming and one outgoing edge in a directed graph), local degree parity completely determines global existence. <strong>Hierholzer's Algorithm (1873)</strong> constructs the trail in $O(E)$ time by greedily walking until stuck and splicing side-cycles in post-order.</p>",
     content: `<div class="lesson-content">
       <h2>Necessary &amp; Sufficient Degree Conditions</h2>
       <p>Assume all vertices with non-zero degree belong to a single connected component (or in the directed case, a single weakly connected component whose underlying active vertices satisfy the degree conditions below).</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Euler-Hierholzer Existence Conditions</div>
+        <div class="box-title">Formal Theorem - Euler-Hierholzer Existence Conditions</div>
         <ul>
           <li><strong>Undirected Eulerian Circuit (Closed Tour):</strong> Exists iff every vertex has <strong>even degree</strong> ($\\forall u, \\text{deg}(u) \\equiv 0 \\pmod 2$).</li>
           <li><strong>Undirected Eulerian Trail (Open Path):</strong> Exists iff <strong>$0$ or $2$ vertices</strong> have odd degree. If $2$ vertices have odd degree, one must be the start vertex and the other the end vertex.</li>
@@ -1454,7 +1454,7 @@ struct TarjanSCC {
       <div class="simulator-mount" data-sim="sim-csr-eulerian-hierholzer"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Current-Arc Cursor vs. <code>std::set</code> Edge Deletion</div>
+        <div class="box-title">Hardware Reality - Current-Arc Cursor vs. <code>std::set</code> Edge Deletion</div>
         <p>Deleting traversed edges from a <code>std::set&lt;int&gt;</code> or <code>std::vector::erase</code> degrades Hierholzer's algorithm to $O(E \\log V)$ or $O(E^2)$. Instead, maintain an index cursor <code>idx[u]</code> into each vertex's adjacency vector (advancing <code>idx[u]++</code>) and for undirected graphs mark a flat boolean array <code>usedEdge[edgeId] = 1</code>. This runs in strict $O(V + E)$ with sequential array scans.</p>
       </div>
 
@@ -1539,7 +1539,7 @@ std::vector&lt;int&gt; findDirectedEulerianTrail(int n, int m, const std::vector
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Passing Degree Checks on Disconnected Edge Components</div>
+        <div class="callout-title">Failure Mode - Passing Degree Checks on Disconnected Edge Components</div>
         <p>Consider a graph consisting of two disjoint triangles ($C_3 \\cup C_3$). Every vertex has degree $2$ (even!), so a naive check that only verifies vertex degrees declares the graph Eulerian and returns a circuit of length $3$ instead of $6$. Always check <code>trail.size() == E + 1</code> after Hierholzer's loop finishes to verify that all $E$ edges belong to the same connected component.</p>
       </div>
     </div>`,
@@ -1550,9 +1550,9 @@ std::vector&lt;int&gt; findDirectedEulerianTrail(int n, int m, const std::vector
       "Always verify that the resulting vertex sequence has length exactly E + 1 to guard against disconnected cycles passing the local degree test."
     ],
     furtherReading: [
-      { title: "Hierholzer, C. & Wiener, C. (1873) — Über die Möglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren", url: "https://doi.org/10.1007/BF01442866" },
-      { title: "CP-Algorithms — Finding the Eulerian path in O(M)", url: "https://cp-algorithms.com/graph/euler_path.html" },
-      { title: "Jeff Erickson — Algorithms, Chapter 5: Eulerian Tours", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
+      { title: "Hierholzer, C. & Wiener, C. (1873) - Über die Möglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren", url: "https://doi.org/10.1007/BF01442866" },
+      { title: "CP-Algorithms - Finding the Eulerian path in O(M)", url: "https://cp-algorithms.com/graph/euler_path.html" },
+      { title: "Jeff Erickson - Algorithms, Chapter 5: Eulerian Tours", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
     ]
   }
 });
@@ -1582,14 +1582,14 @@ Object.assign(window.MODULE_CONTENT["m12"], {
       </ol>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Brent's Theorem &amp; Critical-Path Scheduling Bound</div>
+        <div class="box-title">Formal Theorem - Brent's Theorem &amp; Critical-Path Scheduling Bound</div>
         <p>Let $T_1 = \\sum_{u \\in V} \\text{cost}(u)$ be the total sequential build work and $T_\\infty = \\max_{\\text{path } P} \\sum_{u \\in P} \\text{cost}(u)$ be the critical-path length (span) of the DAG. On $P$ parallel worker threads, any schedule requires at least $\\max(T_1 / P, T_\\infty)$ time. A greedy work-conserving Kahn scheduler that prioritizes ready tasks by decreasing $\\text{crit}[u]$ achieves total build time:</p>
         $$T_P \\le \\frac{T_1 - T_\\infty}{P} + T_\\infty$$
         <p>Staying within a $(2 - 1/P)$ factor of the theoretical optimum while adapting dynamically to cache hits and variable compiler runtimes.</p>
       </div>
 
       <h3>Why Kahn's Indegree Queue Alone Is Insufficient for Error Reporting</h3>
-      <p>When Kahn's algorithm halts early on a cyclic build graph, every vertex inside a cycle has remaining $\\text{indegree} &gt; 0$—<em>but so does every valid downstream package that depends on that cycle!</em> If core library <code>auth</code> and <code>crypto</code> form a 2-node cycle, and 400 UI packages depend on <code>auth</code>, all 402 packages remain unvisited when Kahn's queue runs dry. Running <strong>Tarjan's SCC</strong> filters out the 400 downstream victims (which form trivial 1-node SCCs) and pinpoints the exact 2-node SCC <code>{auth, crypto}</code>.</p>
+      <p>When Kahn's algorithm halts early on a cyclic build graph, every vertex inside a cycle has remaining $\\text{indegree} &gt; 0$ - <em>but so does every valid downstream package that depends on that cycle!</em> If core library <code>auth</code> and <code>crypto</code> form a 2-node cycle, and 400 UI packages depend on <code>auth</code>, all 402 packages remain unvisited when Kahn's queue runs dry. Running <strong>Tarjan's SCC</strong> filters out the 400 downstream victims (which form trivial 1-node SCCs) and pinpoints the exact 2-node SCC <code>{auth, crypto}</code>.</p>
 
       <div class="svg-container" style="margin: 1.5rem 0; text-align: center;">
         <svg viewBox="0 0 700 190" width="100%" style="max-width: 700px; background: var(--bg-elevated, #161922); border-radius: 8px; border: 1px solid var(--border-subtle, #2a2f3d);">
@@ -1638,8 +1638,8 @@ Object.assign(window.MODULE_CONTENT["m12"], {
       <div class="simulator-mount" data-sim="sim-toposort-kahn-2sat"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Lock-Free Atomic Indegree Decrement in Build Daemons</div>
-        <p>In Rust's <code>cargo</code> and Vercel's <code>turborepo</code>, worker threads finishing a build target $u$ do not acquire a global mutex to update neighbor indegrees. Instead, each target stores <code>std::atomic&lt;uint32_t&gt; remaining_deps</code>. When a worker finishes $u$, it loops over $v \\in \\text{adj}[u]$ and executes <code>if (remaining_deps[v].fetch_sub(1, std::memory_order_acq_rel) == 1) workStealingQueue.push(v);</code>—achieving wait-free topological propagation across 64+ CPU cores.</p>
+        <div class="box-title">Hardware Reality - Lock-Free Atomic Indegree Decrement in Build Daemons</div>
+        <p>In Rust's <code>cargo</code> and Vercel's <code>turborepo</code>, worker threads finishing a build target $u$ do not acquire a global mutex to update neighbor indegrees. Instead, each target stores <code>std::atomic&lt;uint32_t&gt; remaining_deps</code>. When a worker finishes $u$, it loops over $v \\in \\text{adj}[u]$ and executes <code>if (remaining_deps[v].fetch_sub(1, std::memory_order_acq_rel) == 1) workStealingQueue.push(v);</code>, achieving wait-free topological propagation across 64+ CPU cores.</p>
       </div>
 
       <h2>Complexity Matrix</h2>
@@ -1741,7 +1741,7 @@ BuildScheduleResult scheduleBuildTargets(int n, const std::vector&lt;int&gt;&amp
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Reversed Edge Direction Between Dependency Declaration and Execution Flow</div>
+        <div class="callout-title">Failure Mode - Reversed Edge Direction Between Dependency Declaration and Execution Flow</div>
         <p>In a <code>package.json</code> or <code>Cargo.toml</code> file, target $A$ lists $B$ in its <code>dependencies</code> array ($A \\to_{\\text{depends}} B$). For execution scheduling, however, $B$ must finish <em>before</em> $A$ starts ($B \\to_{\\text{unlocks}} A$), meaning $A$'s initial indegree is the number of packages $A$ depends on! Reversing this convention schedules dependents before their dependencies and breaks compilation.</p>
       </div>
     </div>`,
@@ -1752,9 +1752,9 @@ BuildScheduleResult scheduleBuildTargets(int n, const std::vector&lt;int&gt;&amp
       "Multi-threaded build daemons use atomic fetch_sub(1) on remaining dependency counters to trigger zero-indegree tasks without global lock contention."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 20.4–20.5: Topological Sort & SCCs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Tarjan, R. E. (1972) — Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
-      { title: "Jeff Erickson — Algorithms, Chapter 6: DAGs and Topological Ordering", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 20.4–20.5: Topological Sort & SCCs", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Tarjan, R. E. (1972) - Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" },
+      { title: "Jeff Erickson - Algorithms, Chapter 6: DAGs and Topological Ordering", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" }
     ]
   },
 
@@ -1762,14 +1762,14 @@ BuildScheduleResult scheduleBuildTargets(int n, const std::vector&lt;int&gt;&amp
     title: "Build Lab: Tarjan's SCC Condensation DAG & Linear-Time 2-SAT Constraint Solver",
     video: {
       youtubeId: "09_LlHjoEiY",
-      title: "Graph Theory Tutorial from a Google Engineer — SCCs & Graph Algorithms",
+      title: "Graph Theory Tutorial from a Google Engineer - SCCs & Graph Algorithms",
       channel: "freeCodeCamp.org (WilliamFiset)",
       duration: "19:45",
       length: "19:45",
       start: 0,
       why: "Walks through encoding boolean constraints into an implication graph and extracting truth assignments from Tarjan SCC IDs."
     },
-    intuition: "<p>In this Build Lab, we assemble a complete, production-grade <strong>Tarjan SCC Condensation Engine and Linear-Time 2-SAT Solver</strong>. Many seemingly intractable scheduling, circuit-routing, and configuration conflicts—where every constraint involves choosing between two options or avoiding pairwise conflicts—reduce directly to 2-SAT.</p><p>By indexing variable $x_i$ as vertex $2i$ and its negation $\\neg x_i$ as $2i \\oplus 1$, we can encode OR, XOR, NAND, and implication constraints into a compact CSR/adjacency graph, decompose it into Strongly Connected Components in a single $O(N + M)$ pass, and read off a verified boolean assignment directly from the topological order of the SCC IDs.</p>",
+    intuition: "<p>In this Build Lab, we assemble a complete, production-grade <strong>Tarjan SCC Condensation Engine and Linear-Time 2-SAT Solver</strong>. Many seemingly intractable scheduling, circuit-routing, and configuration conflicts, where every constraint involves choosing between two options or avoiding pairwise conflicts, reduce directly to 2-SAT.</p><p>By indexing variable $x_i$ as vertex $2i$ and its negation $\\neg x_i$ as $2i \\oplus 1$, we can encode OR, XOR, NAND, and implication constraints into a compact CSR/adjacency graph, decompose it into Strongly Connected Components in a single $O(N + M)$ pass, and read off a verified boolean assignment directly from the topological order of the SCC IDs.</p>",
     content: `<div class="lesson-content">
       <h2>Engineering Blueprint: Literal Encoding &amp; Constraint Gadgets</h2>
       <p>Given $N$ boolean variables $x_0, x_1, \\dots, x_{N-1}$, we allocate $2N$ vertices in the implication graph. For each variable $i \\in [0, N-1]$:</p>
@@ -1780,7 +1780,7 @@ BuildScheduleResult scheduleBuildTargets(int n, const std::vector&lt;int&gt;&amp
       </ul>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Gadget Dictionary — Reducing Boolean Constraints to 2-SAT Clauses</div>
+        <div class="box-title">Formal Gadget Dictionary - Reducing Boolean Constraints to 2-SAT Clauses</div>
         <p>Every binary boolean constraint over literals $a, b$ reduces to one or more base clauses $(p \\lor q)$, each adding two directed edges $(\\neg p \\to q)$ and $(\\neg q \\to p)$:</p>
         <ul>
           <li><strong>At least one true ($a \\lor b$):</strong> <code>addClause(a, b)</code> $\\implies (\\neg a \\to b), (\\neg b \\to a)$.</li>
@@ -1824,7 +1824,7 @@ BuildScheduleResult scheduleBuildTargets(int n, const std::vector&lt;int&gt;&amp
       <div class="simulator-mount" data-sim="sim-bfs-dfs-tarjan-scc"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Prefix-Optimization for "At Most One" Over $K$ Variables</div>
+        <div class="box-title">Hardware Reality - Prefix-Optimization for "At Most One" Over $K$ Variables</div>
         <p>Suppose a constraint requires at most one of $K$ literals $\\{l_0, l_1, \\dots, l_{K-1}\\}$ to be true. Naive pairwise mutex adds $\\binom{K}{2} = O(K^2)$ edges! Instead, introduce $K$ auxiliary prefix variables $p_0, \\dots, p_{K-1}$ where $p_j$ means "$\\bigvee_{r=0}^j l_r$ is true", adding implications $l_j \\Rightarrow p_j$, $p_{j-1} \\Rightarrow p_j$, and $p_{j-1} \\Rightarrow \\neg l_j$. This reduces the edge count from $O(K^2)$ to strictly $3K = O(K)$ linear edges!</p>
       </div>
 
@@ -1941,7 +1941,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Inverting <code>&lt;</code> vs <code>&gt;</code> Between Tarjan and Kosaraju</div>
+        <div class="callout-title">Failure Mode - Inverting <code>&lt;</code> vs <code>&gt;</code> Between Tarjan and Kosaraju</div>
         <p>In <strong>Tarjan's algorithm</strong>, SCCs are popped in post-order (sinks get ID $0$, sources get ID $K-1$), so the sink-most literal satisfies $\\text{comp}[2i] &lt; \\text{comp}[2i+1]$. In <strong>Kosaraju's algorithm</strong>, the second pass discovers sources first (sources get ID $0$, sinks get ID $K-1$), so the inequality reverses to $\\text{comp}[2i] &gt; \\text{comp}[2i+1]$. Mixing the two conventions sets every implied variable to False instead of True!</p>
       </div>
     </div>`,
@@ -1952,9 +1952,9 @@ private:
       "In Tarjan's SCC numbering, sinks receive smaller component IDs than sources, so x_i = (comp[2i] < comp[2i+1]) yields a valid truth assignment whenever comp[2i] != comp[2i+1]."
     ],
     furtherReading: [
-      { title: "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979) — A linear-time algorithm for testing the truth of certain quantified boolean formulas", url: "https://doi.org/10.1016/0020-0190(79)90002-4" },
-      { title: "CP-Algorithms — 2-SAT in Linear Time", url: "https://cp-algorithms.com/graph/2SAT.html" },
-      { title: "Tarjan, R. E. (1972) — Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" }
+      { title: "Aspvall, B., Plass, M. F., & Tarjan, R. E. (1979) - A linear-time algorithm for testing the truth of certain quantified boolean formulas", url: "https://doi.org/10.1016/0020-0190(79)90002-4" },
+      { title: "CP-Algorithms - 2-SAT in Linear Time", url: "https://cp-algorithms.com/graph/2SAT.html" },
+      { title: "Tarjan, R. E. (1972) - Depth-First Search and Linear Graph Algorithms", url: "https://doi.org/10.1137/0201010" }
     ]
   }
 });

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL In Depth — Track V — ACID Transactions, MVCC, Locks, Buffer Pool & WAL Recovery
+   SQL In Depth - Track V - ACID Transactions, MVCC, Locks, Buffer Pool & WAL Recovery
    Interactive Table-Level Relational & Storage Engine Simulators
    ═══════════════════════════════════════════════════════════════ */
 
@@ -178,14 +178,14 @@ window.SIMULATORS = window.SIMULATORS || {};
       [
         "1. Acquire",
         "T1 (xid 801)",
-        "—",
+        "-",
         "Row acct_1 (X-Lock)",
         "Edges: ∅"
       ],
       [
         "2. Acquire",
         "T2 (xid 802)",
-        "—",
+        "-",
         "Row acct_2 (X-Lock)",
         "Edges: ∅"
       ],
@@ -303,7 +303,7 @@ window.SIMULATORS = window.SIMULATORS || {};
       [
         "LSN 100",
         "BEGIN_CHECKPOINT / END_CHECKPOINT",
-        "—",
+        "-",
         "DPT: {P1: recLSN 90}",
         "Analysis: Seed ATT & DPT from Checkpoint"
       ],
@@ -325,7 +325,7 @@ window.SIMULATORS = window.SIMULATORS || {};
         "LSN 130",
         "COMMIT T1",
         "T1 (Winner)",
-        "—",
+        "-",
         "Analysis: Move T1 from ATT to Committed"
       ],
       [
@@ -411,7 +411,7 @@ window.SIMULATORS = window.SIMULATORS || {};
         ['t = 1', 'SELECT bal FROM acct WHERE id=1 FOR UPDATE', 'SELECT bal FROM acct WHERE id=1 FOR UPDATE', 'T1 acquires X-Lock on id=1', 'Pessimistic Row Lock ✓'],
         ['t = 2', 'UPDATE acct SET bal = bal - 80', 'WAITING on X-Lock (id=1)', 'T2 blocked until T1 commits', 'Prevents Lost Update'],
         ['t = 3', 'COMMIT (bal = 20) ✓', 'Unblocked → Re-reads bal = 20', 'Read Committed re-evaluates row', 'SAFE: Sees latest committed state ✓'],
-        ['t = 4', '—', 'Check 20 >= 80 → FALSE (Abort)', 'Final balance = $20 (No Overdraft)', 'Double-Spend Prevented ✓']
+        ['t = 4', '-', 'Check 20 >= 80 → FALSE (Abort)', 'Final balance = $20 (No Overdraft)', 'Double-Spend Prevented ✓']
       ];
     }
     if (spec.id === 'sim-mvcc-tuple-visibility') {
@@ -424,7 +424,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     }
     if (spec.id === 'sim-locks-deadlock-wait-graph') {
       return [
-        ['1. Range Scan', 'T1 (RR)', '—', 'Next-Key Lock (-∞, 10], (10, 25]', 'Gap + Record Locked ✓'],
+        ['1. Range Scan', 'T1 (RR)', '-', 'Next-Key Lock (-∞, 10], (10, 25]', 'Gap + Record Locked ✓'],
         ['2. Phantom Insert', 'T1 holds Gap (10, 25]', 'T2 INSERT id=18', 'Gap (10, 25]', 'WAITING: Blocked by Next-Key Lock!'],
         ['3. T1 Re-Read', 'T1 SELECT BETWEEN 10 AND 25', 'T2 Queued', '0 Phantoms Observed', 'SAFE: Repeatable Read Guaranteed ✓'],
         ['4. T1 Commit', 'T1 Releases Locks', 'T2 Proceeds', 'Row id=18 Inserted', 'Serialized Safely ✓']
@@ -440,9 +440,9 @@ window.SIMULATORS = window.SIMULATORS || {};
     if (spec.id === 'sim-wal-aries-crash-recovery') {
       return [
         ['LSN 210', 'HEAP UPDATE Page #7', 'T9', 'pageLSN = 210', 'Dirty Buffer in RAM'],
-        ['LSN 205', 'BgWriter Flush Check', '—', 'flushedLSN = 205 < 210', 'WAITING: WAL-Before-Data Blocks Page Write!'],
+        ['LSN 205', 'BgWriter Flush Check', '-', 'flushedLSN = 205 < 210', 'WAITING: WAL-Before-Data Blocks Page Write!'],
         ['LSN 210', 'XLogFlush(210) → fsync', 'T9', 'flushedLSN = 210', 'WAL Durable on NVMe ✓'],
-        ['LSN 210', 'Flush Page #7 to Heap', '—', 'pageLSN(210) <= flushedLSN(210)', 'SAFE: Data Page Written ✓']
+        ['LSN 210', 'Flush Page #7 to Heap', '-', 'pageLSN(210) <= flushedLSN(210)', 'SAFE: Data Page Written ✓']
       ];
     }
     if (spec.id === 'sim-lsm-compaction-amplification') {
@@ -465,12 +465,12 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummary0 = baseRows.map((r, idx) => String(r[0]) + ':' + String(r[2] ?? r[1]));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Initial Relation State', cols, baseRows, {
+        renderRelTable(spec.title + ' - Initial Relation State', cols, baseRows, {
           activeRows: [0],
           rowTags: { 0: 'CURSOR START' }
         }) +
         renderArrayCells(cellSummary0, { active: [0], tags: { 0: 'Tuple #0' } }),
-      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}) — preset: ${preset.label}.`,
+      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}), preset: ${preset.label}.`,
       metrics: [
         { label: 'Input Tuples', value: String(baseRows.length) },
         { label: 'Columns', value: String(cols.length) },
@@ -514,7 +514,7 @@ window.SIMULATORS = window.SIMULATORS || {};
 
       frames.push({
         stageHtml:
-          renderRelTable(`${spec.title} — Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
+          renderRelTable(`${spec.title} - Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
             activeRows,
             matchRows,
             warnRows,
@@ -555,7 +555,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummaryEnd = baseRows.map(r => String(r[0]) + ':' + String(r[r.length - 1] ?? r[1]).slice(0, 12));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Final Verified Result Set', cols, baseRows, {
+        renderRelTable(spec.title + ' - Final Verified Result Set', cols, baseRows, {
           matchRows: finalMatch,
           warnRows: finalWarn,
           rowTags: finalTags

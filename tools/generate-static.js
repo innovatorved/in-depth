@@ -922,7 +922,7 @@ function generateCourseStatic(root, distDir, siteConfig, allCourses, courseEntry
 
     context.setSeed(slug);
     const desc = makeDescription(unit, course, modContent, archiveContent);
-    const title = `${unit.title} — ${course.title}`;
+    const title = `${unit.title} - ${course.title}`;
     const canonicalUrl = `${origin}${bp}/topic/${slug}/`;
     const topicOgUrl = resolveOgUrl(courseSrcDir, origin, bp, [`topic-${slug}.png`, `${slug}.png`, 'home.png']);
     const lessonHtml = context.window.Renderer.renderLesson(slug);
@@ -970,7 +970,7 @@ function generateCourseStatic(root, distDir, siteConfig, allCourses, courseEntry
   // 3. Build Lab Pages: dist/<course>/build/<buildId>/index.html
   for (const [buildId, build] of buildEntries) {
     const desc = makeBuildDescription(buildId, build, course);
-    const title = `${build.title} — Interactive Build Lab | ${course.title}`;
+    const title = `${build.title} - Interactive Build Lab | ${course.title}`;
     const canonicalUrl = `${origin}${bp}/build/${buildId}/`;
     const buildOgUrl = resolveOgUrl(courseSrcDir, origin, bp, [`build-${buildId}.png`, `${buildId}.png`, 'home.png']);
     const buildHtml = context.window.Renderer.renderBuild(buildId);
@@ -979,7 +979,7 @@ function generateCourseStatic(root, distDir, siteConfig, allCourses, courseEntry
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'TechArticle',
-      'headline': `${build.title} — Interactive Build Lab`,
+      'headline': `${build.title} - Interactive Build Lab`,
       'description': desc,
       'image': buildOgUrl,
       'url': canonicalUrl,
@@ -1074,7 +1074,7 @@ function generateCourseStatic(root, distDir, siteConfig, allCourses, courseEntry
     const desc = rawDesc.length > 158 ? rawDesc.slice(0, 155).replace(/\s+\S*$/, '') + '...' : rawDesc;
     writeHubPage({
       routeDir: `challenges/${ch.id}`,
-      title: `${ch.title} — Challenge | ${course.title}`,
+      title: `${ch.title} - Challenge | ${course.title}`,
       desc,
       ogCandidates: [`challenge-${ch.id}.png`, 'challenges.png', 'home.png'],
       h1: ch.title,

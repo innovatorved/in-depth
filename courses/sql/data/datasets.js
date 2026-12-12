@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — Pre-Loaded Relational Datasets (`window.SQL_DATASETS`)
+ * SQL In Depth - Pre-Loaded Relational Datasets (`window.SQL_DATASETS`)
  * Five production-grade relational schemas with realistic seed data, primary/foreign keys,
  * and secondary indexes for live browser-native WASM SQLite execution & Table-Level Visualization.
  */

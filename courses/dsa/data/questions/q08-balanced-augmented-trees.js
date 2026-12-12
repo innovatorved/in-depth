@@ -149,7 +149,7 @@ window.QUESTION_BANK["treaps-split-merge-paradigm"] = [
       "O(log N) topologies"
     ],
     answer: 0,
-    explanation: "The node with the maximum priority p_max in the entire set MUST be the root (by the max-heap invariant). By the BST key invariant, all items with k_i < k_{root} must go into the left subtree, and all items with k_i > k_{root} must go into the right subtree. Applying this argument inductively to both subtrees uniquely determines every node's position—making the Treap isomorphic to inserting the keys into a standard BST in decreasing order of priority."
+    explanation: "The node with the maximum priority p_max in the entire set MUST be the root (by the max-heap invariant). By the BST key invariant, all items with k_i < k_{root} must go into the left subtree, and all items with k_i > k_{root} must go into the right subtree. Applying this argument inductively to both subtrees uniquely determines every node's position, making the Treap isomorphic to inserting the keys into a standard BST in decreasing order of priority."
   },
   {
     id: "q-treap-2",
@@ -542,7 +542,7 @@ window.QUESTION_BANK["case-linux-rbtree-cfs"] = [
     type: "mcq",
     difficulty: "recall",
     title: "Intrusive `struct rb_node` vs Standard Pointer-Wrapper Nodes",
-    prompt: "In the Linux kernel (`<linux/rbtree.h>`), `struct rb_node` contains no `key` or `value` fields—only `unsigned long __rb_parent_color; struct rb_node *rb_right; struct rb_node *rb_left;`.",
+    prompt: "In the Linux kernel (`<linux/rbtree.h>`), `struct rb_node` contains no `key` or `value` fields, only `unsigned long __rb_parent_color; struct rb_node *rb_right; struct rb_node *rb_left;`.",
     question: "How does kernel code embed a `struct sched_entity` into an `rb_root` and recover the enclosing `struct sched_entity *` from a `struct rb_node *` pointer?",
     options: [
       "The `struct rb_node run_node` is embedded directly inside `struct sched_entity`, and `rb_entry(ptr, struct sched_entity, run_node)` subtracts `offsetof(struct sched_entity, run_node)` at compile time via `container_of`",
@@ -599,7 +599,7 @@ window.QUESTION_BANK["case-linux-rbtree-cfs"] = [
       "It uses a Fenwick tree over fixed priority buckets"
     ],
     answer: 0,
-    explanation: "Searching a 2D condition (`vruntime <= V(t)` AND minimize `deadline`) in O(log N) time is a classic augmented tree problem! EEVDF orders the RB-tree by `deadline` (so left subtrees always have earlier deadlines) and augments each node with `min_vruntime` across its subtree. To pick the next task, EEVDF checks if `left->min_vruntime <= V(t)` (meaning at least one eligible task with an earlier deadline exists in the left subtree); if so, it goes left, otherwise checks the current node, or goes right—finding the earliest eligible deadline in a single O(log N) descent!"
+    explanation: "Searching a 2D condition (`vruntime <= V(t)` AND minimize `deadline`) in O(log N) time is a classic augmented tree problem! EEVDF orders the RB-tree by `deadline` (so left subtrees always have earlier deadlines) and augments each node with `min_vruntime` across its subtree. To pick the next task, EEVDF checks if `left->min_vruntime <= V(t)` (meaning at least one eligible task with an earlier deadline exists in the left subtree); if so, it goes left, otherwise checks the current node, or goes right, finding the earliest eligible deadline in a single O(log N) descent!"
   }
 ];
 

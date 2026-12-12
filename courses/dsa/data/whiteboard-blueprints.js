@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — Interactive Algorithm Selection Decision Matrices & Capacity Blueprints
+ * DSA In Depth - Interactive Algorithm Selection Decision Matrices & Capacity Blueprints
  * 12 Algorithmic Building Blocks + 10 Interactive Problem -> Constraint -> Algorithm Blueprints.
  * Exposes window.WHITEBOARD_DATA and window.WHITEBOARD_BLUEPRINTS.
  */
@@ -278,7 +278,7 @@
         'external-merge-sort-replacement'
       ],
       requirements: [
-        'Need only the K-th smallest element or Top-K unordered? Do NOT sort in O(N log N) — use Quickselect in O(N) expected time (or size-K heap in O(N log K)).',
+        'Need only the K-th smallest element or Top-K unordered? Do NOT sort in O(N log N), use Quickselect in O(N) expected time (or size-K heap in O(N log K)).',
         'Partially sorted real-world objects requiring stability? Use TimSort (natural runs + binary insertion + galloping merge) for O(N) on presorted inputs.',
         'Unboxed primitives with possible adversarial duplicates? Use pdqsort / Introsort (3-way Dutch Flag partition + Heapsort depth fallback at 2 log₂ N).',
         'Fixed-width 32/64-bit integers with N >= 10^5? Bypass the Ω(N log N) comparison barrier using 8-bit pass LSD Radix Sort in O(w/8 · N) time.'
@@ -393,7 +393,7 @@
       ],
       requirements: [
         'Static array + idempotent operation (min, max, gcd, bitwise AND/OR)? Use a Sparse Table for O(1) query time after O(N log N) build.',
-        'Dynamic point updates + prefix-invertible group operation (+, XOR)? Use a Fenwick Tree (BIT) — 1D array of size N+1, 5× smaller and faster than a Segment Tree.',
+        'Dynamic point updates + prefix-invertible group operation (+, XOR)? Use a Fenwick Tree (BIT) - 1D array of size N+1, 5× smaller and faster than a Segment Tree.',
         'Dynamic range updates + non-invertible monoid (min, max, max-subarray-sum, affine a·x + b)? Use a Lazy-Propagating Segment Tree (or Segment Tree Beats for range chmin/chmax).',
         'Historical version queries or K-th smallest in subarray [L, R]? Use a Path-Copying Persistent Segment Tree (O(log N) new nodes per update).',
         'Path/subtree queries on an arbitrary tree of N nodes? Flatten via Euler Tour (for subtrees) or Heavy-Light Decomposition (<= log₂ N heavy chains) over a Segment Tree.'

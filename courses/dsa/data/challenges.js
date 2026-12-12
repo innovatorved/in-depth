@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — Production Algorithmic Performance & TLE Incident Challenges
+ * DSA In Depth - Production Algorithmic Performance & TLE Incident Challenges
  * 12 interactive debugging, asymptotic degradation, and hardware-bottleneck labs.
  * Exposes window.CHALLENGES_DATA as an Array (with .challenges alias for backwards compatibility).
  */
@@ -2086,7 +2086,7 @@ console.log('PASS');`
           id: 'rc-fibonacci-heap-needed',
           description: 'Binary heaps have O(V²) complexity unless replaced by a Fibonacci heap.',
           correct: false,
-          feedback: 'Incorrect. A binary heap with the stale-entry guard expands each vertex once and pushes at most E entries, running in O((V + E) log V) — typically under 5ms for V=25,000.'
+          feedback: 'Incorrect. A binary heap with the stale-entry guard expands each vertex once and pushes at most E entries, running in O((V + E) log V), typically under 5ms for V=25,000.'
         },
         {
           id: 'rc-negative-edge-weights',

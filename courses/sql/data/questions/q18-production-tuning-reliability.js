@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M18: Production Query Tuning, Observability & Database Reliability
+// SQL In Depth - Question Bank M18: Production Query Tuning, Observability & Database Reliability
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["keyset-cursor-pagination-vs-offset"] = [
   {
     "id": "keyset-cursor-pagination-vs-offset-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency — Core Relational Invariant",
+    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["keyset-cursor-pagination-vs-offset"] = [
     "id": "keyset-cursor-pagination-vs-offset-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency — Execution Order & NULL Semantics",
+    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency (keyset-pagination, cursor-pagination, offset-trap), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency (keyset-pagination, cursor-pagination, offset-trap), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["keyset-cursor-pagination-vs-offset"] = [
     "id": "keyset-cursor-pagination-vs-offset-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency — Physical Plan & SARGability Analysis",
+    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["keyset-cursor-pagination-vs-offset"] = [
     "id": "keyset-cursor-pagination-vs-offset-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency — Staff Database Architecture Trade-Off",
+    "title": "Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Keyset (Seek) Cursor Pagination vs Why OFFSET 100000 Destroys Latency across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["solving-n-plus-one-orm-queries"] = [
     "id": "solving-n-plus-one-orm-queries-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation — Core Relational Invariant",
+    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["solving-n-plus-one-orm-queries"] = [
     "id": "solving-n-plus-one-orm-queries-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation — Execution Order & NULL Semantics",
+    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation (n-plus-one, orm-tuning, query-batching), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation (n-plus-one, orm-tuning, query-batching), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["solving-n-plus-one-orm-queries"] = [
     "id": "solving-n-plus-one-orm-queries-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation — Physical Plan & SARGability Analysis",
+    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["solving-n-plus-one-orm-queries"] = [
     "id": "solving-n-plus-one-orm-queries-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation — Staff Database Architecture Trade-Off",
+    "title": "Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Eliminating ORM N+1 Query Storms: Batching, Eager Joins & JSON Aggregation across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["full-text-search-trigrams-inverted-index"] = [
     "id": "full-text-search-trigrams-inverted-index-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 — Core Relational Invariant",
+    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["full-text-search-trigrams-inverted-index"] = [
     "id": "full-text-search-trigrams-inverted-index-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 — Execution Order & NULL Semantics",
+    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 (full-text-search, trigram-index, bm25), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 (full-text-search, trigram-index, bm25), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["full-text-search-trigrams-inverted-index"] = [
     "id": "full-text-search-trigrams-inverted-index-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 — Physical Plan & SARGability Analysis",
+    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["full-text-search-trigrams-inverted-index"] = [
     "id": "full-text-search-trigrams-inverted-index-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 — Staff Database Architecture Trade-Off",
+    "title": "Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Full-Text & Fuzzy Search: Why LIKE '%term%' Fails vs Trigrams (pg_trgm) & BM25 across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["queue-processing-skip-locked-patterns"] = [
     "id": "queue-processing-skip-locked-patterns-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED — Core Relational Invariant",
+    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["queue-processing-skip-locked-patterns"] = [
     "id": "queue-processing-skip-locked-patterns-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED — Execution Order & NULL Semantics",
+    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED (job-queue, skip-locked, workers), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED (job-queue, skip-locked, workers), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["queue-processing-skip-locked-patterns"] = [
     "id": "queue-processing-skip-locked-patterns-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED — Physical Plan & SARGability Analysis",
+    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["queue-processing-skip-locked-patterns"] = [
     "id": "queue-processing-skip-locked-patterns-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED — Staff Database Architecture Trade-Off",
+    "title": "High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting High-Throughput Transactional Job Queues in SQL with FOR UPDATE SKIP LOCKED across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["bulk-ingestion-batching-unlogged-tables"] = [
     "id": "bulk-ingestion-batching-unlogged-tables-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY — Core Relational Invariant",
+    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["bulk-ingestion-batching-unlogged-tables"] = [
     "id": "bulk-ingestion-batching-unlogged-tables-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY — Execution Order & NULL Semantics",
+    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY (bulk-ingest, copy, unlogged-tables), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY (bulk-ingest, copy, unlogged-tables), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["bulk-ingestion-batching-unlogged-tables"] = [
     "id": "bulk-ingestion-batching-unlogged-tables-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY — Physical Plan & SARGability Analysis",
+    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["bulk-ingestion-batching-unlogged-tables"] = [
     "id": "bulk-ingestion-batching-unlogged-tables-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY — Staff Database Architecture Trade-Off",
+    "title": "High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting High-Speed Bulk Ingestion: Multi-Row Batches, Index Drop/Rebuild, UNLOGGED & COPY across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["pg-stat-statements-slow-query-triage"] = [
     "id": "pg-stat-statements-slow-query-triage-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio — Core Relational Invariant",
+    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["pg-stat-statements-slow-query-triage"] = [
     "id": "pg-stat-statements-slow-query-triage-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio — Execution Order & NULL Semantics",
+    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio (pg-stat-statements, observability, slow-query-log), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio (pg-stat-statements, observability, slow-query-log), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["pg-stat-statements-slow-query-triage"] = [
     "id": "pg-stat-statements-slow-query-triage-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio — Physical Plan & SARGability Analysis",
+    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["pg-stat-statements-slow-query-triage"] = [
     "id": "pg-stat-statements-slow-query-triage-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio — Staff Database Architecture Trade-Off",
+    "title": "Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Query Telemetry: pg_stat_statements, Total vs Mean Time & Buffer Hit Ratio across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["lock-contention-zero-downtime-ddl"] = [
     "id": "lock-contention-zero-downtime-ddl-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID — Core Relational Invariant",
+    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["lock-contention-zero-downtime-ddl"] = [
     "id": "lock-contention-zero-downtime-ddl-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID — Execution Order & NULL Semantics",
+    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID (zero-downtime-ddl, lock-timeout, concurrent-index), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID (zero-downtime-ddl, lock-timeout, concurrent-index), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["lock-contention-zero-downtime-ddl"] = [
     "id": "lock-contention-zero-downtime-ddl-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID — Physical Plan & SARGability Analysis",
+    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["lock-contention-zero-downtime-ddl"] = [
     "id": "lock-contention-zero-downtime-ddl-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID — Staff Database Architecture Trade-Off",
+    "title": "Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Zero-Downtime Production DDL: CREATE INDEX CONCURRENTLY, lock_timeout & NOT VALID across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["backup-pitr-wal-archiving-drills"] = [
     "id": "backup-pitr-wal-archiving-drills-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay — Core Relational Invariant",
+    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["backup-pitr-wal-archiving-drills"] = [
     "id": "backup-pitr-wal-archiving-drills-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay — Execution Order & NULL Semantics",
+    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay (pitr, backups, wal-archiving), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay (pitr, backups, wal-archiving), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["backup-pitr-wal-archiving-drills"] = [
     "id": "backup-pitr-wal-archiving-drills-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay — Physical Plan & SARGability Analysis",
+    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["backup-pitr-wal-archiving-drills"] = [
     "id": "backup-pitr-wal-archiving-drills-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay — Staff Database Architecture Trade-Off",
+    "title": "Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Backups & Point-in-Time Recovery (PITR): Logical Dumps vs Base Backup + WAL Replay across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-gitlab-database-incident-postmortem"] = [
     "id": "case-gitlab-database-incident-postmortem-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills — Core Relational Invariant",
+    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-gitlab-database-incident-postmortem"] = [
     "id": "case-gitlab-database-incident-postmortem-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills (incident-postmortem, pitr, database-reliability), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills (incident-postmortem, pitr, database-reliability), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-gitlab-database-incident-postmortem"] = [
     "id": "case-gitlab-database-incident-postmortem-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-gitlab-database-incident-postmortem"] = [
     "id": "case-gitlab-database-incident-postmortem-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Lessons from High-Severity Database Outages & Recovery Drills across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-production-sql-tuning-clinic"] = [
     "id": "build-production-sql-tuning-clinic-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) — Core Relational Invariant",
+    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup)?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-production-sql-tuning-clinic"] = [
     "id": "build-production-sql-tuning-clinic-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) (build, query-tuning, performance-clinic), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) (build, query-tuning, performance-clinic), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-production-sql-tuning-clinic"] = [
     "id": "build-production-sql-tuning-clinic-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-production-sql-tuning-clinic"] = [
     "id": "build-production-sql-tuning-clinic-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: End-to-End Slow Query Diagnostic & Optimization Clinic (100x Speedup) across OLTP and OLAP workloads?",
     "options": [

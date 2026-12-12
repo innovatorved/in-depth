@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 06 (`pg-m06`): Indexing Architecture, Optimizer & EXPLAIN (ANALYZE, BUFFERS)
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m06'] = [
     /* ========================================================================
-       LAB 01: pg-m06-t01 — B-Tree Internals & Rewriting Non-SARGable Predicates
+       LAB 01: pg-m06-t01 - B-Tree Internals & Rewriting Non-SARGable Predicates
        ======================================================================== */
     {
       id: 'pg-m06-t01',
@@ -23,7 +23,7 @@
       clauses: ['CREATE INDEX', 'EXPLAIN', 'B-Tree'],
       tags: ['btree', 'sargable', 'indexing', 'query-tuning'],
       guide: {
-        mentalModel: 'PostgreSQL\'s default Lehman-Yao **B-Tree** (`nbtree`) stores sorted keys in 8 KiB pages: internal branch pages hold separator keys guiding `O(log_B N)` root-to-leaf descent, while doubly-linked leaf pages hold `(key, ctid)` index tuples (deduplicated via posting lists in PG 13+).\n\nA predicate is **SARGable** (*Search ARGument ABLE*) only when the planner can translate it into a contiguous `[low, high]` range on the raw indexed column (`Index Cond`). Wrapping an indexed column in a function or arithmetic expression—such as `SUBSTRING(created_at, 1, 7) = \'2025-02\'`, `EXTRACT(YEAR FROM ts) = 2025`, or `total_cents + 5000 >= 100000`—destroys monotonic key alignment relative to the column\'s B-Tree sort order, forcing PostgreSQL to evaluate a post-scan `Filter` across every row.',
+        mentalModel: 'PostgreSQL\'s default Lehman-Yao **B-Tree** (`nbtree`) stores sorted keys in 8 KiB pages: internal branch pages hold separator keys guiding `O(log_B N)` root-to-leaf descent, while doubly-linked leaf pages hold `(key, ctid)` index tuples (deduplicated via posting lists in PG 13+).\n\nA predicate is **SARGable** (*Search ARGument ABLE*) only when the planner can translate it into a contiguous `[low, high]` range on the raw indexed column (`Index Cond`). Wrapping an indexed column in a function or arithmetic expression, such as `SUBSTRING(created_at, 1, 7) = \'2025-02\'`, `EXTRACT(YEAR FROM ts) = 2025`, or `total_cents + 5000 >= 100000`, destroys monotonic key alignment relative to the column\'s B-Tree sort order, forcing PostgreSQL to evaluate a post-scan `Filter` across every row.',
         syntaxAnatomy: [
           '-- Non-SARGable (forces Seq Scan + per-row Filter):',
           '-- WHERE SUBSTRING(created_at, 1, 7) = \'2025-02\' AND total_cents / 100 >= 950',
@@ -54,7 +54,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Rewrite Non-SARGable Date & Arithmetic Filters into B-Tree Bounds',
+          title: 'Step 1 - Rewrite Non-SARGable Date & Arithmetic Filters into B-Tree Bounds',
           mission: 'Rewrite the slow query on `orders` so PostgreSQL uses `idx_orders_created_at` via an `Index Scan`: select `order_id`, `customer_id`, `status`, `total_cents`, and `created_at` for all February 2025 orders (`created_at >= \'2025-02-01\' AND created_at < \'2025-03-01\'`) whose `total_cents` after a `5000`-cent credit is at least `100000` (rewrite algebraically on `total_cents` without arithmetic on the column). Sort by `created_at ASC`.',
           setupSql: 'SET LOCAL enable_seqscan = off;',
           probeSql: '',
@@ -96,7 +96,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Create a Locale-Safe text_pattern_ops B-Tree Index',
+          title: 'Step 2 - Create a Locale-Safe text_pattern_ops B-Tree Index',
           mission: 'Create a B-Tree index named `idx_products_sku_pattern` on `products (sku text_pattern_ops)` so byte-wise prefix predicates (`sku LIKE \'NVME-%\'`) remain SARGable regardless of the database\'s ICU/libc locale collation.',
           setupSql: 'DROP INDEX IF EXISTS idx_products_sku_pattern;',
           probeSql: [
@@ -132,7 +132,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Rewrite Prefix SKU Autocomplete to Trigger an Indexed Scan',
+          title: 'Step 3 - Rewrite Prefix SKU Autocomplete to Trigger an Indexed Scan',
           mission: 'With `idx_products_sku_pattern` active, rewrite the catalog autocomplete query on `products` to select `product_id`, `sku`, `name`, and `price_cents` for all uppercase `NVME-` SKUs using a SARGable prefix `LIKE \'NVME-%\'` predicate (eliminating `LOWER(LEFT(...))`), sorted by `sku ASC`.',
           setupSql: 'CREATE INDEX IF NOT EXISTS idx_products_sku_pattern ON products (sku text_pattern_ops); SET LOCAL enable_seqscan = off;',
           probeSql: '',
@@ -171,7 +171,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m06-t02 — Composite B-Tree Column Order: Equality → Sort → Range
+       LAB 02: pg-m06-t02 - Composite B-Tree Column Order: Equality → Sort → Range
        ======================================================================== */
     {
       id: 'pg-m06-t02',
@@ -184,7 +184,7 @@
       clauses: ['CREATE INDEX (a, b, c)', 'ORDER BY ... DESC'],
       tags: ['composite-index', 'btree', 'sort-elimination', 'skip-scan', 'pg18'],
       guide: {
-        mentalModel: 'A composite B-Tree index on `(a, b, c)` sorts tuples **lexicographically**—just like a phonebook sorted by `(state, city, last_name)`. Within any single equality value of `a`, `b` is strictly ordered; within `(a, b)`, `c` is strictly ordered. The moment a query applies an inequality/range on a key column (`b > 100`), values of trailing key `c` are scattered across every matching `b` bucket.\n\nThis physical geometry dictates the **ESR Rule (Equality → Sort → Range)**:\n1. **Equality (`=`) columns first** narrow the scan to a contiguous slice of leaf pages.\n2. **Sort (`ORDER BY`) or Range (`>`, `<`, `BETWEEN`) column next** delivers tuples pre-sorted for `ORDER BY ... LIMIT N` (eliminating an `O(M log K)` `Sort` node) or bounds a tight range scan.\n\nIn **PostgreSQL 18**, `nbtree` also introduces native **B-Tree Skip Scan**, enabling the executor to jump across distinct leading values of a low-cardinality column `a` (such as `status`) when a query filters only on `b`—though placing exact `=` columns first remains optimal for hot OLTP paths.',
+        mentalModel: 'A composite B-Tree index on `(a, b, c)` sorts tuples **lexicographically** - just like a phonebook sorted by `(state, city, last_name)`. Within any single equality value of `a`, `b` is strictly ordered; within `(a, b)`, `c` is strictly ordered. The moment a query applies an inequality/range on a key column (`b > 100`), values of trailing key `c` are scattered across every matching `b` bucket.\n\nThis physical geometry dictates the **ESR Rule (Equality → Sort → Range)**:\n1. **Equality (`=`) columns first** narrow the scan to a contiguous slice of leaf pages.\n2. **Sort (`ORDER BY`) or Range (`>`, `<`, `BETWEEN`) column next** delivers tuples pre-sorted for `ORDER BY ... LIMIT N` (eliminating an `O(M log K)` `Sort` node) or bounds a tight range scan.\n\nIn **PostgreSQL 18**, `nbtree` also introduces native **B-Tree Skip Scan**, enabling the executor to jump across distinct leading values of a low-cardinality column `a` (such as `status`) when a query filters only on `b`, though placing exact `=` columns first remains optimal for hot OLTP paths.',
         syntaxAnatomy: [
           '-- ESR Design for: WHERE status = \'completed\' ORDER BY created_at DESC LIMIT 3',
           'CREATE INDEX idx_orders_status_created_desc',
@@ -210,7 +210,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Create an Equality → Sort Composite Index on orders',
+          title: 'Step 1 - Create an Equality → Sort Composite Index on orders',
           mission: 'Create a composite B-Tree index named `idx_orders_status_created_desc` on `orders (status, created_at DESC)` so queries filtering on exact `status` can stream the newest orders first with zero `Sort` step.',
           setupSql: 'DROP INDEX IF EXISTS idx_orders_status_created_desc;',
           probeSql: [
@@ -247,7 +247,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Top-N Timeline Query Without a Sort Node',
+          title: 'Step 2 - Top-N Timeline Query Without a Sort Node',
           mission: 'With `idx_orders_status_created_desc` created and planner `Sort` nodes disabled, query `orders` to return `order_id`, `customer_id`, `total_cents`, and `created_at` for the `3` most recent `\'completed\'` orders (`ORDER BY created_at DESC LIMIT 3`).',
           setupSql: 'CREATE INDEX IF NOT EXISTS idx_orders_status_created_desc ON orders (status, created_at DESC); SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off;',
           probeSql: '',
@@ -283,7 +283,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — 3-Column ESR Index Design on payments',
+          title: 'Step 3 - 3-Column ESR Index Design on payments',
           mission: 'Design and create a 3-column composite index `idx_payments_esr` on `payments` that satisfies `WHERE status = \'settled\' AND method = \'card\' AND amount_cents >= 40000 ORDER BY amount_cents DESC` via a pure `Index Scan` with `Sort` disabled (place `status` before `method`, and the range/sort key `amount_cents DESC` last).',
           setupSql: 'DROP INDEX IF EXISTS idx_payments_esr; SET LOCAL enable_seqscan = off; SET LOCAL enable_sort = off;',
           probeSql: [
@@ -319,7 +319,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m06-t03 — Covering Indexes (INCLUDE), Index-Only Scans & Heap Fetches
+       LAB 03: pg-m06-t03 - Covering Indexes (INCLUDE), Index-Only Scans & Heap Fetches
        ======================================================================== */
     {
       id: 'pg-m06-t03',
@@ -332,7 +332,7 @@
       clauses: ['CREATE INDEX ... INCLUDE (...)', 'VACUUM', 'Index Only Scan'],
       tags: ['covering-index', 'include', 'index-only-scan', 'visibility-map'],
       guide: {
-        mentalModel: 'Unlike clustered storage engines (MySQL InnoDB), PostgreSQL heap tables are **unclustered**—every index leaf entry points to a physical heap `(block, offset)` `ctid`, and **MVCC visibility metadata** (`xmin`, `xmax` transaction IDs) lives ONLY in heap tuple headers, never inside index pages!\n\nTo avoid random heap I/O, PostgreSQL combines two mechanisms for an **Index-Only Scan**:\n1. **Covering Indexes (`INCLUDE (col1, col2)`)**: Introduced in PG 11, `INCLUDE` appends non-searchable payload columns exclusively to **leaf pages**, omitting them from upper internal separator keys (`indnkeyatts < indnatts`) so B-Tree fan-out stays tall and lean (and `UNIQUE (email) INCLUDE (tier)` enforces uniqueness solely on `email`).\n2. **The Visibility Map (`_vm` fork)**: A 2-bit-per-heap-page bitmap maintained by `VACUUM`. When a heap page\'s `all-visible` bit is `1`, every tuple on that 8 KiB page is visible to all active snapshots, so `Index Only Scan` skips the heap completely (`Heap Fetches: 0`). If the bit is `0` (after recent `INSERT`/`UPDATE`), PostgreSQL MUST still fetch the heap page to check MVCC visibility!',
+        mentalModel: 'Unlike clustered storage engines (MySQL InnoDB), PostgreSQL heap tables are **unclustered** - every index leaf entry points to a physical heap `(block, offset)` `ctid`, and **MVCC visibility metadata** (`xmin`, `xmax` transaction IDs) lives ONLY in heap tuple headers, never inside index pages!\n\nTo avoid random heap I/O, PostgreSQL combines two mechanisms for an **Index-Only Scan**:\n1. **Covering Indexes (`INCLUDE (col1, col2)`)**: Introduced in PG 11, `INCLUDE` appends non-searchable payload columns exclusively to **leaf pages**, omitting them from upper internal separator keys (`indnkeyatts < indnatts`) so B-Tree fan-out stays tall and lean (and `UNIQUE (email) INCLUDE (tier)` enforces uniqueness solely on `email`).\n2. **The Visibility Map (`_vm` fork)**: A 2-bit-per-heap-page bitmap maintained by `VACUUM`. When a heap page\'s `all-visible` bit is `1`, every tuple on that 8 KiB page is visible to all active snapshots, so `Index Only Scan` skips the heap completely (`Heap Fetches: 0`). If the bit is `0` (after recent `INSERT`/`UPDATE`), PostgreSQL MUST still fetch the heap page to check MVCC visibility!',
         syntaxAnatomy: [
           '-- Key columns in (...), leaf-only payload columns in INCLUDE (...):',
           'CREATE INDEX idx_orders_cust_created_inc',
@@ -349,7 +349,7 @@
           'ORDER BY created_at DESC;'
         ].join('\n'),
         internalsAndGotchas: [
-          'An `EXPLAIN (ANALYZE)` showing `Index Only Scan` can STILL perform thousands of random disk reads if `Heap Fetches:` is high! High `Heap Fetches` means autovacuum lags behind write churn—lower per-table `autovacuum_vacuum_scale_factor` (for example `0.02`).',
+          'An `EXPLAIN (ANALYZE)` showing `Index Only Scan` can STILL perform thousands of random disk reads if `Heap Fetches:` is high! High `Heap Fetches` means autovacuum lags behind write churn, lower per-table `autovacuum_vacuum_scale_factor` (for example `0.02`).',
           'Adding a column to `INCLUDE (...)` instead of the key list keeps upper internal B-Tree pages narrow and allows types lacking B-Tree operator classes (such as `JSONB` or `BOX`) to ride along on leaf pages, provided the total index tuple fits within ~2704 bytes (`BTMaxItemSize`).',
           '`SELECT *` almost always disqualifies an `Index Only Scan` as soon as even one unindexed column (like `discount_code`) must be retrieved from the heap.',
           '`VACUUM` cannot run inside an explicit `BEGIN ... COMMIT` transaction block in PostgreSQL.'
@@ -364,7 +364,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Create a Covering B-Tree Index with INCLUDE Payload Columns',
+          title: 'Step 1 - Create a Covering B-Tree Index with INCLUDE Payload Columns',
           mission: 'Create a covering index named `idx_orders_cust_created_inc` on `orders` with key columns `(customer_id, created_at DESC)` and non-key leaf payload columns `INCLUDE (status, total_cents)`.',
           setupSql: 'DROP INDEX IF EXISTS idx_orders_cust_created_inc;',
           probeSql: [
@@ -399,7 +399,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Populate the Visibility Map with VACUUM ANALYZE',
+          title: 'Step 2 - Populate the Visibility Map with VACUUM ANALYZE',
           mission: 'A 600-row benchmark table `orders_cov_bench` just absorbed updates that cleared its Visibility Map (`relallvisible < relpages`), forcing heap fetches during index-only scans. Run `VACUUM ANALYZE orders_cov_bench;` to reclaim dead tuples, set all heap pages all-visible in `_vm`, and refresh planner statistics.',
           setupSql: [
             'DROP TABLE IF EXISTS orders_cov_bench;',
@@ -442,7 +442,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Reshape Projection to Trigger a Pure Index Only Scan',
+          title: 'Step 3 - Reshape Projection to Trigger a Pure Index Only Scan',
           mission: 'On `orders_cov_bench` (covered by `(customer_id, created_at DESC) INCLUDE (status, total_cents)` and freshly vacuumed), fix the query for `customer_id = 5` so it projects ONLY the 4 covered columns in exact order `customer_id`, `created_at`, `status`, `total_cents` (removing uncovered `order_id` and `discount_code`), sorted by `created_at DESC LIMIT 5`, achieving an `Index Only Scan`.',
           setupSql: [
             'DROP TABLE IF EXISTS orders_cov_bench;',
@@ -496,7 +496,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m06-t04 — Partial Indexes (WHERE ...) & Functional Expression Indexes
+       LAB 04: pg-m06-t04 - Partial Indexes (WHERE ...) & Functional Expression Indexes
        ======================================================================== */
     {
       id: 'pg-m06-t04',
@@ -509,7 +509,7 @@
       clauses: ['CREATE INDEX ... WHERE', 'CREATE INDEX ON tbl ((expr))'],
       tags: ['partial-index', 'expression-index', 'hot-queues', 'indexing'],
       guide: {
-        mentalModel: 'Standard B-Tree indexes index **every row** of a raw column, which wastes gigabytes of `shared_buffers` and write-amplifies WAL when 98% of rows are terminal states (`status = \'paid\'` or `status = \'done\'`) that hot workers never query.\n\nPostgreSQL provides two surgical B-Tree specializations:\n1. **Partial Indexes (`CREATE INDEX ... WHERE predicate`)**: Stores index entries ONLY for heap tuples satisfying an immutable `indpred` filter. The planner uses a partial index whenever the query\'s `WHERE` clause mathematically **implies** the index predicate—shrinking queue/dunning indexes by 95%+ and avoiding `HOT` (Heap-Only Tuple) update penalties on excluded rows.\n2. **Expression Indexes (`CREATE INDEX ON tbl ((expr))`)**: Indexes the precomputed output of an `IMMUTABLE` function or `JSONB` extraction (such as `(LOWER(email))` or `(payload->\'user\'->>\'role\')`), and triggers `ANALYZE` to collect dedicated MCV/histogram statistics on the expression itself!',
+        mentalModel: 'Standard B-Tree indexes index **every row** of a raw column, which wastes gigabytes of `shared_buffers` and write-amplifies WAL when 98% of rows are terminal states (`status = \'paid\'` or `status = \'done\'`) that hot workers never query.\n\nPostgreSQL provides two surgical B-Tree specializations:\n1. **Partial Indexes (`CREATE INDEX ... WHERE predicate`)**: Stores index entries ONLY for heap tuples satisfying an immutable `indpred` filter. The planner uses a partial index whenever the query\'s `WHERE` clause mathematically **implies** the index predicate, shrinking queue/dunning indexes by 95%+ and avoiding `HOT` (Heap-Only Tuple) update penalties on excluded rows.\n2. **Expression Indexes (`CREATE INDEX ON tbl ((expr))`)**: Indexes the precomputed output of an `IMMUTABLE` function or `JSONB` extraction (such as `(LOWER(email))` or `(payload->\'user\'->>\'role\')`), and triggers `ANALYZE` to collect dedicated MCV/histogram statistics on the expression itself!',
         syntaxAnatomy: [
           '-- 1. Partial Index: index only unsettled invoices',
           'CREATE INDEX idx_invoices_unsettled',
@@ -525,7 +525,7 @@
           '  ON job_queue (queue_name) WHERE status = \'running\';'
         ].join('\n'),
         internalsAndGotchas: [
-          'PostgreSQL\'s parser requires **double parentheses** `ON tbl ((expr))` whenever the indexed item is an operator or expression other than a bare `func(col)` call—for example `((payload->\'user\'->>\'role\'))`.',
+          'PostgreSQL\'s parser requires **double parentheses** `ON tbl ((expr))` whenever the indexed item is an operator or expression other than a bare `func(col)` call, for example `((payload->\'user\'->>\'role\'))`.',
           'Every function referenced in an expression index or partial `WHERE` clause MUST be marked `IMMUTABLE` (never `STABLE` like `NOW()` or timezone-dependent `TIMESTAMPTZ::date`, which would corrupt index sort invariants as time or `TimeZone` changes).',
           'Parameterized prepared statements (`WHERE status = $1`) cannot prove at generic-plan time that `$1` implies `WHERE status = \'open\'`; pass literal constants for partial-index discriminator columns on hot queue queries.',
           'PostgreSQL table `UNIQUE` constraints do not accept `WHERE`, so conditional uniqueness rules are always implemented via `CREATE UNIQUE INDEX ... WHERE ...`.'
@@ -540,7 +540,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Create a Partial Index for Unsettled Tenant Invoices',
+          title: 'Step 1 - Create a Partial Index for Unsettled Tenant Invoices',
           mission: 'Create a partial B-Tree index named `idx_invoices_unsettled` on `tenant_invoices (tenant_id, issued_at ASC)` filtered strictly to `WHERE status IN (\'open\', \'overdue\')` so paid historical invoices are excluded from the index.',
           setupSql: 'DROP INDEX IF EXISTS pg_ops.idx_invoices_unsettled; SET LOCAL enable_seqscan = off;',
           probeSql: [
@@ -578,7 +578,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Create a Functional Expression Index on a JSONB Path',
+          title: 'Step 2 - Create a Functional Expression Index on a JSONB Path',
           mission: 'Create a composite expression B-Tree index named `idx_audit_actor_role` on `api_audit_events` indexing the extracted JSONB scalar `((payload->\'user\'->>\'role\'), latency_ms DESC)` so role-filtered latency queries avoid full scans and sorts.',
           setupSql: 'DROP INDEX IF EXISTS pg_ops.idx_audit_actor_role; SET LOCAL enable_seqscan = off; SET LOCAL enable_bitmapscan = off;',
           probeSql: [
@@ -614,7 +614,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Match Both Expression & Partial Predicate in Triage SQL',
+          title: 'Step 3 - Match Both Expression & Partial Predicate in Triage SQL',
           mission: 'An index `idx_audit_failed_role` is defined as `ON api_audit_events ((LOWER(payload->\'user\'->>\'role\')), latency_ms DESC) WHERE status_code >= 400`. Fix the query so PostgreSQL uses `idx_audit_failed_role` to return `event_id`, `tenant_id`, `status_code`, and `latency_ms` for failing (`status_code >= 400`) requests by actor role `\'service\'`, ordered by `latency_ms DESC`.',
           setupSql: [
             'DROP INDEX IF EXISTS pg_ops.idx_audit_failed_role;',
@@ -659,7 +659,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m06-t05 — Access Methods Beyond B-Tree: GIN, GiST, BRIN & Hash
+       LAB 05: pg-m06-t05 - Access Methods Beyond B-Tree: GIN, GiST, BRIN & Hash
        ======================================================================== */
     {
       id: 'pg-m06-t05',
@@ -672,7 +672,7 @@
       clauses: ['USING gin', 'USING gist', 'USING brin', 'USING hash'],
       tags: ['gin', 'gist', 'brin', 'hash-index', 'access-methods'],
       guide: {
-        mentalModel: 'B-Tree requires a strict 1-D total ordering (`<`, `=`, `>`), which fails for multi-element sets, 2-D/temporal overlap ranges, or petabyte append-only logs. PostgreSQL\'s pluggable **Index Access Method (`pg_am`)** architecture provides four core alternatives:\n\n- **`GIN` (Generalized Inverted Index)**: Maps each element inside a composite value (`JSONB`, `ARRAY`, `TSVECTOR`, `pg_trgm` trigrams) to a compressed posting list/tree of `ctid`s. With `jsonb_path_ops`, it hashes full root-to-leaf JSON paths into compact 32-bit entries for `@>` containment.\n- **`GiST` (Generalized Search Tree)**: Balanced R-Tree-style hierarchy of bounding predicates supporting overlap (`&&`), containment (`@>`), `LTREE` ancestors, `EXCLUDE` constraints, and nearest-neighbor (`<->`) K-NN distance scans.\n- **`BRIN` (Block Range Index)**: Stores tiny min/max summaries per `pages_per_range` contiguous 8 KiB heap blocks—often **1,000× smaller than B-Tree** on append-only time-series tables correlated with physical insertion order.\n- **`Hash` (`USING hash`)**: Stores 32-bit hash codes in bucket pages (fully WAL-logged and crash-safe since PG 10), excelling at pure `=` lookups on wide strings/URLs where key values would bloat B-Tree pages.',
+        mentalModel: 'B-Tree requires a strict 1-D total ordering (`<`, `=`, `>`), which fails for multi-element sets, 2-D/temporal overlap ranges, or petabyte append-only logs. PostgreSQL\'s pluggable **Index Access Method (`pg_am`)** architecture provides four core alternatives:\n\n- **`GIN` (Generalized Inverted Index)**: Maps each element inside a composite value (`JSONB`, `ARRAY`, `TSVECTOR`, `pg_trgm` trigrams) to a compressed posting list/tree of `ctid`s. With `jsonb_path_ops`, it hashes full root-to-leaf JSON paths into compact 32-bit entries for `@>` containment.\n- **`GiST` (Generalized Search Tree)**: Balanced R-Tree-style hierarchy of bounding predicates supporting overlap (`&&`), containment (`@>`), `LTREE` ancestors, `EXCLUDE` constraints, and nearest-neighbor (`<->`) K-NN distance scans.\n- **`BRIN` (Block Range Index)**: Stores tiny min/max summaries per `pages_per_range` contiguous 8 KiB heap blocks, often **1,000× smaller than B-Tree** on append-only time-series tables correlated with physical insertion order.\n- **`Hash` (`USING hash`)**: Stores 32-bit hash codes in bucket pages (fully WAL-logged and crash-safe since PG 10), excelling at pure `=` lookups on wide strings/URLs where key values would bloat B-Tree pages.',
         syntaxAnatomy: [
           '-- Compact path-hashed GIN index for JSONB @> containment:',
           'CREATE INDEX idx_job_payload_gin ON job_queue USING gin (payload jsonb_path_ops);',
@@ -690,7 +690,7 @@
           '`GIN` buffers new index entries in a `fastupdate` pending list flushed in batches (or by `VACUUM`), which can cause latency spikes when `gin_pending_list_limit` fills up on write-heavy tables.',
           '`jsonb_path_ops` is 40–60% smaller and faster than default `jsonb_ops` for `@>`, but does NOT support bare key-existence operators (`?`, `?|`, `?&`).',
           '`BRIN` is lossy: it skips non-matching block ranges and returns candidate blocks to a `Bitmap Heap Scan` recheck. If rows are updated/inserted out of timestamp order (`pg_stats.correlation` near `0`), `BRIN` degrades toward scanning every block!',
-          '`Hash` indexes support ONLY equality (`=`)—never `<`, `>`, `ORDER BY`, `IS NULL`, multi-column composites, or `UNIQUE` constraints.'
+          '`Hash` indexes support ONLY equality (`=`), never `<`, `>`, `ORDER BY`, `IS NULL`, multi-column composites, or `UNIQUE` constraints.'
         ],
         whenToUse: 'Choose `GIN` for `JSONB`/`ARRAY`/`TSVECTOR` element membership, `GiST` for ranges/geometries/`ltree`/K-NN, `BRIN` for chronologically appended telemetry tables, and `Hash` for single-column `=` lookups on wide text tokens.'
       },
@@ -702,7 +702,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Provision a GIN jsonb_path_ops Index on job_queue',
+          title: 'Step 1 - Provision a GIN jsonb_path_ops Index on job_queue',
           mission: 'Create a `GIN` index named `idx_job_queue_payload_path_gin` on `job_queue` indexing `payload` with the compact `jsonb_path_ops` operator class for fast `@>` containment filtering.',
           setupSql: 'DROP INDEX IF EXISTS pg_ops.idx_job_queue_payload_path_gin;',
           probeSql: [
@@ -737,7 +737,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Create GiST Range & Hash Equality Indexes',
+          title: 'Step 2 - Create GiST Range & Hash Equality Indexes',
           mission: 'Execute two `CREATE INDEX` statements in a single migration: (1) `idx_booking_req_during_gist` on `booking_requests USING gist (requested_during)` for temporal overlap queries, and (2) `idx_invoices_cust_ref_hash` on `tenant_invoices USING hash (customer_ref)` for exact reference equality.',
           setupSql: 'DROP INDEX IF EXISTS pg_ops.idx_booking_req_during_gist; DROP INDEX IF EXISTS pg_ops.idx_invoices_cust_ref_hash;',
           probeSql: [
@@ -777,7 +777,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Create a Partitioned BRIN Index with Custom pages_per_range',
+          title: 'Step 3 - Create a Partitioned BRIN Index with Custom pages_per_range',
           mission: 'Create a `BRIN` block-range index named `idx_telemetry_recorded_brin` on the partitioned table `telemetry_partitioned` over `(recorded_at)` tuned with storage parameter `WITH (pages_per_range = 8)` so PostgreSQL automatically attaches fine-grained BRIN summaries to every monthly partition.',
           setupSql: 'DROP INDEX IF EXISTS pg_ops.idx_telemetry_recorded_brin;',
           probeSql: [
@@ -818,7 +818,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m06-t06 — Decoding EXPLAIN (ANALYZE, BUFFERS): Costs, Loops & Buffer Hits
+       LAB 06: pg-m06-t06 - Decoding EXPLAIN (ANALYZE, BUFFERS): Costs, Loops & Buffer Hits
        ======================================================================== */
     {
       id: 'pg-m06-t06',
@@ -860,7 +860,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Capture a Live EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) Plan',
+          title: 'Step 1 - Capture a Live EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) Plan',
           mission: 'Prepend `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` to the warehouse shipment join query (`incident_shipments s` joined to `incident_warehouses w` on `warehouse_id` where `s.carrier_code = \'DHL\'` ordered by `s.shipped_at DESC`) so PostgreSQL 18 emits the full instrumented JSON execution tree with buffer counters.',
           setupSql: '',
           probeSql: '',
@@ -882,7 +882,7 @@
           ].join('\n'),
           hints: [
             'Add `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` directly above the `SELECT` keyword (no semicolon between `EXPLAIN (...)` and `SELECT`).',
-            'Make sure all three options—`ANALYZE`, `BUFFERS`, and `FORMAT JSON`—are enabled inside the parentheses.',
+            'Make sure all three options, `ANALYZE`, `BUFFERS`, and `FORMAT JSON`, are enabled inside the parentheses.',
             'Keep the join between `incident_shipments s` and `incident_warehouses w` intact.'
           ],
           assertions: {
@@ -904,7 +904,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Multiply Per-Loop Timings & Spot Cardinality Q-Error Skew',
+          title: 'Step 2 - Multiply Per-Loop Timings & Spot Cardinality Q-Error Skew',
           mission: 'Query `captured_plan_nodes` (extracted from an incident `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` trace) and project 6 columns in exact order: `node_id`, `node_type`, `relation_name`, `true_total_ms` (`ROUND(per_loop_ms * actual_loops, 2)`), `row_est_ratio` (`ROUND(actual_rows::numeric / GREATEST(plan_rows, 1), 2)`), and `total_shared_blks` (`shared_hit_blks + shared_read_blks`). Filter to problem nodes where `per_loop_ms * actual_loops >= 10` OR `actual_rows::numeric / GREATEST(plan_rows, 1) >= 10`, sorted by `true_total_ms DESC, node_id ASC`.',
           setupSql: [
             'CREATE TEMP TABLE captured_plan_nodes (',
@@ -949,7 +949,7 @@
             'ORDER BY true_total_ms DESC, node_id ASC;'
           ].join('\n'),
           hints: [
-            'Multiply `per_loop_ms * actual_loops` inside `ROUND(..., 2) AS true_total_ms`—notice node `4` (`0.048 ms × 8400 loops = 403.20 ms`!) accounts for 98% of query latency.',
+            'Multiply `per_loop_ms * actual_loops` inside `ROUND(..., 2) AS true_total_ms`, notice node `4` (`0.048 ms × 8400 loops = 403.20 ms`!) accounts for 98% of query latency.',
             'Compute `ROUND(actual_rows::numeric / GREATEST(plan_rows, 1), 2) AS row_est_ratio` and `(shared_hit_blks + shared_read_blks) AS total_shared_blks`.',
             'Filter `WHERE (per_loop_ms * actual_loops) >= 10 OR (actual_rows::numeric / GREATEST(plan_rows, 1)) >= 10` and sort by `true_total_ms DESC, node_id ASC`.'
           ],
@@ -966,7 +966,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Audit 8 KiB Shared Buffer Hit % & Temp Disk Spills in cluster_stat_statements',
+          title: 'Step 3 - Audit 8 KiB Shared Buffer Hit % & Temp Disk Spills in cluster_stat_statements',
           mission: 'Query `cluster_stat_statements` for I/O-heavy or spilling queries where `(shared_blks_hit + shared_blks_read) > 0` AND `(shared_blks_read >= 10000 OR temp_blks_written > 0)`. Project 5 columns in exact order: `queryid`, `rolname`, `calls`, `shared_hit_pct` (`ROUND(100.0 * shared_blks_hit / (shared_blks_hit + shared_blks_read), 2)`), and `temp_spill_mb` (`temp_blks_written` converted from 8 KiB PostgreSQL blocks to exact MiB via `ROUND((temp_blks_written * 8.0) / 1024, 2)`). Sort by `shared_blks_read DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1010,7 +1010,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m06-t07 — Physical Join Operators: Nested Loop (Memoize), Hash Join & Merge Join
+       LAB 07: pg-m06-t07 - Physical Join Operators: Nested Loop (Memoize), Hash Join & Merge Join
        ======================================================================== */
     {
       id: 'pg-m06-t07',
@@ -1023,7 +1023,7 @@
       clauses: ['SET LOCAL enable_hashjoin', 'Nested Loop', 'Hash Join', 'Merge Join'],
       tags: ['nested-loop', 'hash-join', 'merge-join', 'memoize', 'optimizer'],
       guide: {
-        mentalModel: 'Logical `JOIN` syntax specifies *what* tuples match; PostgreSQL\'s dynamic-programming / GEQO optimizer chooses *how* to execute each join from three physical operators:\n\n1. **`Nested Loop` (+ `Memoize`)**: For each outer row ($N$), probes the inner relation ($M$). Ideal (`O(N log M)`) when $N$ is tiny and the inner join key is indexed—and the **only** operator supporting arbitrary non-equi predicates (`<`, `BETWEEN`, `LATERAL`). In PG 14–18, **`Memoize`** sits between `Nested Loop` and the inner `Index Scan`, caching inner lookups in an LRU hash table when outer join keys repeat!\n2. **`Hash Join`**: Scans the smaller inner input once to build an in-memory hash table inside `work_mem * hash_mem_multiplier`, then streams the larger outer input probing hash buckets in `O(N + M)`. Workhorse for large, unfiltered equi-joins (`=`), but spills multi-batch temp files to disk if `work_mem` is exceeded.\n3. **`Merge Join`**: Walks both inputs in sorted join-key order like a zipper (`O(N + M)` with zero `work_mem` hash buildup once inputs are pre-sorted by B-Tree indexes).',
+        mentalModel: 'Logical `JOIN` syntax specifies *what* tuples match; PostgreSQL\'s dynamic-programming / GEQO optimizer chooses *how* to execute each join from three physical operators:\n\n1. **`Nested Loop` (+ `Memoize`)**: For each outer row ($N$), probes the inner relation ($M$). Ideal (`O(N log M)`) when $N$ is tiny and the inner join key is indexed, and the **only** operator supporting arbitrary non-equi predicates (`<`, `BETWEEN`, `LATERAL`). In PG 14–18, **`Memoize`** sits between `Nested Loop` and the inner `Index Scan`, caching inner lookups in an LRU hash table when outer join keys repeat!\n2. **`Hash Join`**: Scans the smaller inner input once to build an in-memory hash table inside `work_mem * hash_mem_multiplier`, then streams the larger outer input probing hash buckets in `O(N + M)`. Workhorse for large, unfiltered equi-joins (`=`), but spills multi-batch temp files to disk if `work_mem` is exceeded.\n3. **`Merge Join`**: Walks both inputs in sorted join-key order like a zipper (`O(N + M)` with zero `work_mem` hash buildup once inputs are pre-sorted by B-Tree indexes).',
         syntaxAnatomy: [
           '-- Diagnose alternative join plans safely inside a transaction with SET LOCAL:',
           'BEGIN;',
@@ -1037,7 +1037,7 @@
           'ROLLBACK;'
         ].join('\n'),
         internalsAndGotchas: [
-          '`SET LOCAL enable_hashjoin = off` does not strictly forbid a `Hash Join`—it adds `disable_cost` (`1.0e10`) so PostgreSQL still falls back to it if no other physical path exists (unlike `Nested Loop`, neither `Hash Join` nor `Merge Join` can execute `<` or `&&` range joins).',
+          '`SET LOCAL enable_hashjoin = off` does not strictly forbid a `Hash Join`, it adds `disable_cost` (`1.0e10`) so PostgreSQL still falls back to it if no other physical path exists (unlike `Nested Loop`, neither `Hash Join` nor `Merge Join` can execute `<` or `&&` range joins).',
           'Never leave `enable_* = off` in production `postgresql.conf`; use `SET LOCAL` exclusively in diagnostic transactions to test whether stale statistics or `random_page_cost` caused a suboptimal join choice.',
           'When `Hash Join` shows `Batches: 16` in `EXPLAIN (ANALYZE, BUFFERS)`, the inner hash table overflowed `work_mem * hash_mem_multiplier` and spilled temporary batch files to disk.',
           '`Memoize` dramatically accelerates `Nested Loop` joins when a high-row-count fact stream joins a low-cardinality dimension PK (`8` distinct `product_id`s across thousands of events).'
@@ -1052,7 +1052,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Parameterized Nested Loop (+ Memoize) on Repeating Foreign Keys',
+          title: 'Step 1 - Parameterized Nested Loop (+ Memoize) on Repeating Foreign Keys',
           mission: 'Join the 400-row `order_line_stream s` table (containing repeated references to just 8 `product_id`s) with `products p` on `product_id`. Project `p.category_id`, `COUNT(*)::int AS line_count`, and `SUM(s.qty * p.price_cents)::bigint AS gross_cents`, grouped by `p.category_id` and sorted by `p.category_id ASC`.',
           setupSql: [
             'CREATE TEMP TABLE order_line_stream AS',
@@ -1102,7 +1102,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Bulk Equi-Join Aggregation Powered by Hash Join',
+          title: 'Step 2 - Bulk Equi-Join Aggregation Powered by Hash Join',
           mission: 'Join `customers c` with `orders o` on `customer_id` filtered to `WHERE o.status = \'completed\'`. Project 3 columns in exact order: `c.tier`, `COUNT(*)::int AS completed_orders`, and `SUM(o.total_cents)::bigint AS tier_revenue_cents`, grouped by `c.tier` and sorted by `tier_revenue_cents DESC, c.tier ASC` via an in-memory `Hash Join`.',
           setupSql: 'ANALYZE customers; ANALYZE orders; SET LOCAL enable_nestloop = off; SET LOCAL enable_mergejoin = off;',
           probeSql: '',
@@ -1142,7 +1142,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Steer an Ordered Join into Merge Join with SET LOCAL GUCs',
+          title: 'Step 3 - Steer an Ordered Join into Merge Join with SET LOCAL GUCs',
           mission: 'Use transaction-scoped planner GUCs (`SET LOCAL enable_hashjoin = off;` and `SET LOCAL enable_nestloop = off;`) followed by an equi-join between `orders o` and `payments p` on `order_id` projecting `o.order_id`, `o.customer_id`, `o.total_cents`, `p.payment_id`, and `p.method`, sorted by `o.order_id ASC, p.payment_id ASC` so `Merge Join` streams aligned keys.',
           setupSql: 'ANALYZE orders; ANALYZE payments;',
           probeSql: '',
@@ -1165,7 +1165,7 @@
           hints: [
             'Start your script with `SET LOCAL enable_hashjoin = off;` and `SET LOCAL enable_nestloop = off;` so the planner evaluates the `Merge Join` path without leaking session-wide GUC state.',
             'Add `p.method` as the 5th projected column in `SELECT`.',
-            'Add `ORDER BY o.order_id ASC, p.payment_id ASC;`—notice `Merge Join` naturally preserves `order_id ASC` order!'
+            'Add `ORDER BY o.order_id ASC, p.payment_id ASC;`, notice `Merge Join` naturally preserves `order_id ASC` order!'
           ],
           assertions: {
             orderMatters: true,
@@ -1185,7 +1185,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m06-t08 — pg_stats Histograms, Multivariate CREATE STATISTICS & Keyset Pagination
+       LAB 08: pg-m06-t08, pg_stats Histograms, Multivariate CREATE STATISTICS & Keyset Pagination
        ======================================================================== */
     {
       id: 'pg-m06-t08',
@@ -1198,7 +1198,7 @@
       clauses: ['pg_stats', 'CREATE STATISTICS', 'ANALYZE', '(a, b) < (x, y)'],
       tags: ['pg-stats', 'extended-statistics', 'keyset-pagination', 'cursor', 'performance'],
       guide: {
-        mentalModel: 'At Staff level, fixing chronic optimizer pathology and deep-page latency degrades down to two architectural primitives:\n\n1. **Single-Column `pg_stats` vs Multivariate `CREATE STATISTICS`**: By default, `ANALYZE` collects **independent** per-column summaries in `pg_statistic` (exposed via `pg_stats`: `null_frac`, `n_distinct`, `most_common_vals`/`most_common_freqs`, `histogram_bounds`, and physical heap-order `correlation` in `[-1, +1]`). When two columns are functionally correlated—e.g., `tenant_id = \'acme\'` ALWAYS lives in `region = \'us-east-1\'`—multiplying independent selectivities (`0.25 × 0.25 = 0.0625` instead of `0.25`) underestimates rows by 4×–1000×! **`CREATE STATISTICS ... (dependencies, ndistinct, mcv)` + `ANALYZE`** teaches the planner cross-column functional dependencies, `GROUP BY` distinct counts, and joint MCV lists.\n2. **Row-Value Keyset (Seek) Pagination**: `OFFSET 100000 LIMIT 20` forces PostgreSQL to scan and discard `100,000` tuples (`O(N)`). Using SQL row-constructor comparison `(created_at, event_id) < ($last_ts, $last_id)` backed by a composite B-Tree `(created_at DESC, event_id DESC)` jumps directly to the cursor boundary in **`O(log N)`** with zero skipped or duplicated tie-timestamp rows!',
+        mentalModel: 'At Staff level, fixing chronic optimizer pathology and deep-page latency degrades down to two architectural primitives:\n\n1. **Single-Column `pg_stats` vs Multivariate `CREATE STATISTICS`**: By default, `ANALYZE` collects **independent** per-column summaries in `pg_statistic` (exposed via `pg_stats`: `null_frac`, `n_distinct`, `most_common_vals`/`most_common_freqs`, `histogram_bounds`, and physical heap-order `correlation` in `[-1, +1]`). When two columns are functionally correlated, e.g., `tenant_id = \'acme\'` ALWAYS lives in `region = \'us-east-1\'`, multiplying independent selectivities (`0.25 × 0.25 = 0.0625` instead of `0.25`) underestimates rows by 4×–1000×! **`CREATE STATISTICS ... (dependencies, ndistinct, mcv)` + `ANALYZE`** teaches the planner cross-column functional dependencies, `GROUP BY` distinct counts, and joint MCV lists.\n2. **Row-Value Keyset (Seek) Pagination**: `OFFSET 100000 LIMIT 20` forces PostgreSQL to scan and discard `100,000` tuples (`O(N)`). Using SQL row-constructor comparison `(created_at, event_id) < ($last_ts, $last_id)` backed by a composite B-Tree `(created_at DESC, event_id DESC)` jumps directly to the cursor boundary in **`O(log N)`** with zero skipped or duplicated tie-timestamp rows!',
         syntaxAnatomy: [
           '-- 1. Inspect column selectivity & physical heap correlation:',
           'SELECT attname, null_frac, n_distinct, correlation',
@@ -1217,9 +1217,9 @@
           'LIMIT 3;'
         ].join('\n'),
         internalsAndGotchas: [
-          '`CREATE STATISTICS` ONLY writes a catalog definition in `pg_statistic_ext`—it collects **zero** data until the next `ANALYZE` (or autoanalyze) runs on the table!',
+          '`CREATE STATISTICS` ONLY writes a catalog definition in `pg_statistic_ext`, it collects **zero** data until the next `ANALYZE` (or autoanalyze) runs on the table!',
           'In `pg_stats`, a negative `n_distinct` (for example `-1.0`) is NOT an error: PostgreSQL encodes `n_distinct < 0` as a ratio of total rows (`-1.0` means 100% unique, like a primary key), whereas positive values are fixed distinct counts.',
-          'Never write keyset pagination as `WHERE created_at < $last_ts` alone when multiple events can share the same microsecond/second timestamp—any tie rows at `$last_ts` after the page cut are permanently lost! Always include a unique tie-breaker key `(created_at, event_id) < ($last_ts, $last_id)`.',
+          'Never write keyset pagination as `WHERE created_at < $last_ts` alone when multiple events can share the same microsecond/second timestamp, any tie rows at `$last_ts` after the page cut are permanently lost! Always include a unique tie-breaker key `(created_at, event_id) < ($last_ts, $last_id)`.',
           'PostgreSQL pushes native row-constructor `ROW(a, b) < ROW(x, y)` directly into a single B-Tree `Index Cond` only when both columns share the **same sort direction** (`(a DESC, b DESC)` for `<`, or `(a ASC, b ASC)` for `>`).'
         ],
         whenToUse: 'Inspect `pg_stats` + `CREATE STATISTICS` whenever `EXPLAIN ANALYZE` shows multi-column `WHERE` or `GROUP BY` row underestimates, and replace `OFFSET` with `(ts, id) < (...)` keyset cursors on all infinite-scroll or API feed endpoints.'
@@ -1232,7 +1232,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Inspect Selectivity & Physical Correlation in pg_stats',
+          title: 'Step 1 - Inspect Selectivity & Physical Correlation in pg_stats',
           mission: 'Query `pg_stats` for `schemaname = \'pg_ops\'` and `tablename = \'skewed_audit_log\'`. Project 4 columns in exact order: `attname`, `ROUND(null_frac::numeric, 2) AS null_frac`, `n_distinct`, and `ROUND(correlation::numeric, 2) AS physical_correlation`, sorted by `attname ASC`.',
           setupSql: [
             'DROP TABLE IF EXISTS pg_ops.skewed_audit_log CASCADE;',
@@ -1265,7 +1265,7 @@
           hints: [
             '`null_frac` and `correlation` are `REAL` (`float4`) columns in `pg_stats`; cast them with `::numeric` inside `ROUND(..., 2)`.',
             'Filter `WHERE schemaname = \'pg_ops\' AND tablename = \'skewed_audit_log\'`.',
-            'Sort by `attname ASC`—notice `event_id` has `n_distinct = -1` (100% unique) and `physical_correlation = 1.00` (perfect BRIN/range-scan locality).'
+            'Sort by `attname ASC`, notice `event_id` has `n_distinct = -1` (100% unique) and `physical_correlation = 1.00` (perfect BRIN/range-scan locality).'
           ],
           assertions: {
             orderMatters: true,
@@ -1276,11 +1276,11 @@
               { pattern: '\\bcorrelation\\b', flags: 'i', message: 'Project `ROUND(correlation::numeric, 2) AS physical_correlation`.' }
             ]
           },
-          solutionExplanation: '`pg_stats` reveals `error_code` has `null_frac = 0.75`, `event_id` has `n_distinct = -1` (100% distinct) with `physical_correlation = 1.00`, and both `tenant_id` and `region` have `n_distinct = 4`—yet single-column stats hide their 1-to-1 coupling!'
+          solutionExplanation: '`pg_stats` reveals `error_code` has `null_frac = 0.75`, `event_id` has `n_distinct = -1` (100% distinct) with `physical_correlation = 1.00`, and both `tenant_id` and `region` have `n_distinct = 4`, yet single-column stats hide their 1-to-1 coupling!'
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Cure Correlated Skew with CREATE STATISTICS & ANALYZE',
+          title: 'Step 2 - Cure Correlated Skew with CREATE STATISTICS & ANALYZE',
           mission: 'On `pg_ops.skewed_audit_log` (where each `tenant_id` maps deterministically to a single `region`), create an extended statistics object named `stat_skewed_tenant_region` tracking `(dependencies, ndistinct)` on `tenant_id, region`, and immediately run `ANALYZE skewed_audit_log;` so `pg_stats_ext` is populated.',
           setupSql: [
             'DROP TABLE IF EXISTS pg_ops.skewed_audit_log CASCADE;',
@@ -1313,7 +1313,7 @@
           ].join('\n'),
           hints: [
             'Syntax: `CREATE STATISTICS stat_skewed_tenant_region (dependencies, ndistinct) ON tenant_id, region FROM skewed_audit_log;`.',
-            'Follow immediately with `ANALYZE skewed_audit_log;`—without `ANALYZE`, `dependencies` and `n_distinct` in `pg_stats_ext` remain `NULL`!',
+            'Follow immediately with `ANALYZE skewed_audit_log;`, without `ANALYZE`, `dependencies` and `n_distinct` in `pg_stats_ext` remain `NULL`!',
             'Keep the kinds ordered as `(dependencies, ndistinct)` on columns `tenant_id, region`.'
           ],
           assertions: {
@@ -1330,7 +1330,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Tie-Safe O(log N) Row-Value Keyset Pagination',
+          title: 'Step 3 - Tie-Safe O(log N) Row-Value Keyset Pagination',
           mission: 'An additional audit row (`event_id = 1011`) shares the exact timestamp `\'2025-03-15 14:15:05+00\'` with `event_id = 1007`. Replace the `OFFSET` query on `api_audit_events` with row-value keyset pagination seeking the `3` rows strictly older than cursor `(TIMESTAMPTZ \'2025-03-15 14:15:05+00\', 1011)` using `(created_at, event_id) < (...)`, projecting `event_id`, `tenant_id`, `endpoint`, and `created_at` ordered by `created_at DESC, event_id DESC LIMIT 3`.',
           setupSql: [
             'INSERT INTO pg_ops.api_audit_events VALUES',

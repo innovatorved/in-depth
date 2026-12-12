@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M12: Physical Join Algorithms & Execution Pipelines
+// SQL In Depth - Question Bank M12: Physical Join Algorithms & Execution Pipelines
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["nested-loop-join-indexed-nlj"] = [
   {
     "id": "nested-loop-join-indexed-nlj-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ — Core Relational Invariant",
+    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["nested-loop-join-indexed-nlj"] = [
     "id": "nested-loop-join-indexed-nlj-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ — Execution Order & NULL Semantics",
+    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ (nested-loop-join, inlj, join-algorithms), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ (nested-loop-join, inlj, join-algorithms), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["nested-loop-join-indexed-nlj"] = [
     "id": "nested-loop-join-indexed-nlj-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ — Physical Plan & SARGability Analysis",
+    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["nested-loop-join-indexed-nlj"] = [
     "id": "nested-loop-join-indexed-nlj-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ — Staff Database Architecture Trade-Off",
+    "title": "Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Nested Loop Join: Naive O(N×M) vs Block Nested Loop vs Indexed NLJ across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["hash-join-build-probe-grace"] = [
     "id": "hash-join-build-probe-grace-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills — Core Relational Invariant",
+    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["hash-join-build-probe-grace"] = [
     "id": "hash-join-build-probe-grace-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills — Execution Order & NULL Semantics",
+    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills (hash-join, grace-hash-join, work-mem), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills (hash-join, grace-hash-join, work-mem), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["hash-join-build-probe-grace"] = [
     "id": "hash-join-build-probe-grace-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills — Physical Plan & SARGability Analysis",
+    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["hash-join-build-probe-grace"] = [
     "id": "hash-join-build-probe-grace-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills — Staff Database Architecture Trade-Off",
+    "title": "Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hash Join Internals: In-Memory Build/Probe Phases, Skew & Grace Hash Disk Spills across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["sort-merge-join-zipper-mechanics"] = [
     "id": "sort-merge-join-zipper-mechanics-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding — Core Relational Invariant",
+    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["sort-merge-join-zipper-mechanics"] = [
     "id": "sort-merge-join-zipper-mechanics-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding — Execution Order & NULL Semantics",
+    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding (sort-merge-join, merge-join, sorted-streams), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding (sort-merge-join, merge-join, sorted-streams), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["sort-merge-join-zipper-mechanics"] = [
     "id": "sort-merge-join-zipper-mechanics-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding — Physical Plan & SARGability Analysis",
+    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["sort-merge-join-zipper-mechanics"] = [
     "id": "sort-merge-join-zipper-mechanics-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding — Staff Database Architecture Trade-Off",
+    "title": "Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Sort-Merge Join: Dual Sorted Streams, Zipper Merge & Duplicate Rewinding across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["join-order-search-dynamic-programming"] = [
     "id": "join-order-search-dynamic-programming-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees — Core Relational Invariant",
+    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["join-order-search-dynamic-programming"] = [
     "id": "join-order-search-dynamic-programming-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees — Execution Order & NULL Semantics",
+    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees (join-ordering, selinger, dynamic-programming), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees (join-ordering, selinger, dynamic-programming), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["join-order-search-dynamic-programming"] = [
     "id": "join-order-search-dynamic-programming-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees — Physical Plan & SARGability Analysis",
+    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["join-order-search-dynamic-programming"] = [
     "id": "join-order-search-dynamic-programming-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees — Staff Database Architecture Trade-Off",
+    "title": "Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Join Ordering Search Space (N!): Selinger Dynamic Programming & Left-Deep vs Bushy Trees across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["predicate-pushdown-projection-pruning"] = [
     "id": "predicate-pushdown-projection-pruning-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination — Core Relational Invariant",
+    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["predicate-pushdown-projection-pruning"] = [
     "id": "predicate-pushdown-projection-pruning-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination — Execution Order & NULL Semantics",
+    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination (predicate-pushdown, projection-pruning, query-rewrites), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination (predicate-pushdown, projection-pruning, query-rewrites), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["predicate-pushdown-projection-pruning"] = [
     "id": "predicate-pushdown-projection-pruning-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination — Physical Plan & SARGability Analysis",
+    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["predicate-pushdown-projection-pruning"] = [
     "id": "predicate-pushdown-projection-pruning-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination — Staff Database Architecture Trade-Off",
+    "title": "Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Logical Plan Rewrites: Predicate Pushdown, Projection Pruning & Join Elimination across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["subquery-unnesting-semi-anti-physical"] = [
     "id": "subquery-unnesting-semi-anti-physical-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators — Core Relational Invariant",
+    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["subquery-unnesting-semi-anti-physical"] = [
     "id": "subquery-unnesting-semi-anti-physical-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators — Execution Order & NULL Semantics",
+    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators (subquery-unnesting, hash-semi-join, anti-join), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators (subquery-unnesting, hash-semi-join, anti-join), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["subquery-unnesting-semi-anti-physical"] = [
     "id": "subquery-unnesting-semi-anti-physical-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators — Physical Plan & SARGability Analysis",
+    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["subquery-unnesting-semi-anti-physical"] = [
     "id": "subquery-unnesting-semi-anti-physical-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators — Staff Database Architecture Trade-Off",
+    "title": "Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Subquery Unnesting: Physical Hash Semi-Join & Merge Anti-Join Operators across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["execution-models-volcano-vectorized"] = [
     "id": "execution-models-volcano-vectorized-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT — Core Relational Invariant",
+    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["execution-models-volcano-vectorized"] = [
     "id": "execution-models-volcano-vectorized-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT — Execution Order & NULL Semantics",
+    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT (volcano-model, vectorized-execution, jit), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT (volcano-model, vectorized-execution, jit), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["execution-models-volcano-vectorized"] = [
     "id": "execution-models-volcano-vectorized-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT — Physical Plan & SARGability Analysis",
+    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["execution-models-volcano-vectorized"] = [
     "id": "execution-models-volcano-vectorized-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT — Staff Database Architecture Trade-Off",
+    "title": "Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Execution Models: Volcano Iterator (Next) vs Vectorized Batches vs LLVM JIT across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["parallel-query-execution-workers"] = [
     "id": "parallel-query-execution-workers-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes — Core Relational Invariant",
+    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["parallel-query-execution-workers"] = [
     "id": "parallel-query-execution-workers-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes — Execution Order & NULL Semantics",
+    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes (parallel-query, parallel-hash-join, workers), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes (parallel-query, parallel-hash-join, workers), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["parallel-query-execution-workers"] = [
     "id": "parallel-query-execution-workers-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes — Physical Plan & SARGability Analysis",
+    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["parallel-query-execution-workers"] = [
     "id": "parallel-query-execution-workers-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes — Staff Database Architecture Trade-Off",
+    "title": "Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Parallel Query Execution: Parallel Seq Scan, Parallel Hash Join & Gather Nodes across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-hash-join-oom-work-mem-spill"] = [
     "id": "case-hash-join-oom-work-mem-spill-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills — Core Relational Invariant",
+    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-hash-join-oom-work-mem-spill"] = [
     "id": "case-hash-join-oom-work-mem-spill-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills (work-mem, hash-join-spill, temp-files), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills (work-mem, hash-join-spill, temp-files), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-hash-join-oom-work-mem-spill"] = [
     "id": "case-hash-join-oom-work-mem-spill-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-hash-join-oom-work-mem-spill"] = [
     "id": "case-hash-join-oom-work-mem-spill-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Diagnosing Multi-Gigabyte Hash Join Temp File Spills across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-physical-join-execution-engine"] = [
     "id": "build-physical-join-execution-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join — Core Relational Invariant",
+    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-physical-join-execution-engine"] = [
     "id": "build-physical-join-execution-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join (build, join-algorithms, hash-join), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join (build, join-algorithms, hash-join), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-physical-join-execution-engine"] = [
     "id": "build-physical-join-execution-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-physical-join-execution-engine"] = [
     "id": "build-physical-join-execution-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Implement & Benchmark Nested Loop, Hash Join & Sort-Merge Join across OLTP and OLAP workloads?",
     "options": [

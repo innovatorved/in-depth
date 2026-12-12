@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Interactive Whiteboard & Capacity Sandbox Dataset
+ * System Design in Depth - Interactive Whiteboard & Capacity Sandbox Dataset
  * Contains:
  * - 12 Architectural Building Blocks
  * - 4 Reference Blueprints (URL Shortener, Twitter Feed, WhatsApp Chat, Stripe Ledger)

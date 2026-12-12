@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — Prerequisite DAG, 18-Module Progression & 4 Curated Study Tracks
+ * DSA In Depth - Prerequisite DAG, 18-Module Progression & 4 Curated Study Tracks
  * Exposes window.ROADMAP_DATA with stages, nodes, edges, paths, careerPaths, and modules.
  */
 (function(root) {

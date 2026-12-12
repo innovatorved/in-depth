@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Incident Troubleshooting Challenges Controller
+ * System Design in Depth - Incident Troubleshooting Challenges Controller
  * Handles /challenges view: Break/Fix incident rooms across 4 difficulty tiers.
  */
 (function(root) {
@@ -356,7 +356,7 @@
         verifyBanner =
           '<div class="incident-verify-banner ' + (ok ? 'verify--success' : 'verify--error') + '" id="incident-verify-result">' +
             '<div class="verify-banner__title">' +
-              (ok ? '✓ INCIDENT RESOLVED — SYSTEM RECOVERED (+' + (ch.xp || 100) + ' XP)' : '⚠ SLO BREACH PERSISTS — RE-TUNE PARAMETERS') +
+              (ok ? '✓ INCIDENT RESOLVED - SYSTEM RECOVERED (+' + (ch.xp || 100) + ' XP)' : '⚠ SLO BREACH PERSISTS - RE-TUNE PARAMETERS') +
             '</div>' +
             '<p class="verify-banner__msg">' + escapeHtml(this._lastVerifyResult.message) + '</p>' +
           '</div>';

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Interactive Visual Simulator Engine, Audio/Voice
+   DSA In Depth - Interactive Visual Simulator Engine, Audio/Voice
    Synthesizer & Universal Custom Input Dispatcher
    ═══════════════════════════════════════════════════════════════ */
 
@@ -52,7 +52,7 @@ window.Simulators = (() => {
   }[c]));
 
   /* ─────────────────────────────────────────────────────────────
-     1. SimAudio — Web Audio API Procedural SFX + SpeechSynthesis Voice
+     1. SimAudio - Web Audio API Procedural SFX + SpeechSynthesis Voice
      ───────────────────────────────────────────────────────────── */
   const sound = (() => {
     let ctx = null;
@@ -525,7 +525,7 @@ window.Simulators = (() => {
           ],
           log: isMatch
             ? `Exact match of "${pat}" detected at index i = ${i}!`
-            : `Scanned T[${i}]='${chars[i]}' against pattern "${pat}" — ${activeIndices.length} prefix char(s) aligned.`
+            : `Scanned T[${i}]='${chars[i]}' against pattern "${pat}" - ${activeIndices.length} prefix char(s) aligned.`
         });
       }
       return out;
@@ -626,7 +626,7 @@ window.Simulators = (() => {
           { label: 'Running Extremum', value: `${best}` }
         ],
         log: isHit
-          ? `Step ${i + 1}: Inspected A[${i}] = ${val} — matches target ${target}! Prefix sum = ${acc}.`
+          ? `Step ${i + 1}: Inspected A[${i}] = ${val} - matches target ${target}! Prefix sum = ${acc}.`
           : `Step ${i + 1}: Processed A[${i}] = ${val}; updated invariant state (sum=${acc}, max=${best}).`
       });
     }
@@ -697,7 +697,7 @@ window.Simulators = (() => {
         `,
         invariant: lastOrig.invariant || lastSynth.invariant,
         metrics: lastOrig.metrics?.length ? lastOrig.metrics : lastSynth.metrics,
-        log: `${lastOrig.log || ''} — ${lastSynth.log || 'Trace verified.'}`
+        log: `${lastOrig.log || ''} - ${lastSynth.log || 'Trace verified.'}`
       });
     }
     return combined;
@@ -905,7 +905,7 @@ window.Simulators = (() => {
     return `
       <div class="dsa-sim__visual-canvas">
         <div class="dsa-sim__visual-label">
-          <span>Live Magnitude &amp; Pointer Stage — ${esc(title)}</span>
+          <span>Live Magnitude &amp; Pointer Stage - ${esc(title)}</span>
           <span class="dsa-sim__legend">
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:var(--accent, #18181B)"></span>Active</span>
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:#71717a"></span>Pivot</span>
@@ -969,7 +969,7 @@ window.Simulators = (() => {
     return `
       <div class="dsa-sim__visual-canvas">
         <div class="dsa-sim__visual-label">
-          <span>Live 2D Hierarchical Tree Topology — ${esc(title)}</span>
+          <span>Live 2D Hierarchical Tree Topology - ${esc(title)}</span>
           <span class="dsa-sim__legend">
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:var(--accent, #18181B)"></span>Visited/Active</span>
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:#71717a"></span>Pivot/Root</span>
@@ -1031,7 +1031,7 @@ window.Simulators = (() => {
     const rowsSvg = slots.map((c, i) => {
       const pal = cellPalette(c);
       const ry = 22 + i * rowH;
-      const isOccupied = c.val !== '—' && c.val !== '-' && c.val !== 'empty' && c.val !== '0';
+      const isOccupied = c.val !== '-' && c.val !== 'empty' && c.val !== '0';
       const fillW = isOccupied ? Math.min(200, Math.max(55, (Math.abs(c.num) % 160) + 45)) : 24;
       return `
         <g transform="translate(${rightX}, ${ry})">
@@ -1045,7 +1045,7 @@ window.Simulators = (() => {
     return `
       <div class="dsa-sim__visual-canvas">
         <div class="dsa-sim__visual-label">
-          <span>Live Hash Ring &amp; Bucket Probe Telemetry — ${esc(title)}</span>
+          <span>Live Hash Ring &amp; Bucket Probe Telemetry - ${esc(title)}</span>
           <span class="dsa-sim__legend">
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:var(--accent, #18181B)"></span>Probe</span>
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:#f59e0b"></span>Collision/Swap</span>
@@ -1125,7 +1125,7 @@ window.Simulators = (() => {
     return `
       <div class="dsa-sim__visual-canvas">
         <div class="dsa-sim__visual-label">
-          <span>Live Pointer &amp; State Transition Graph — ${esc(title)}</span>
+          <span>Live Pointer &amp; State Transition Graph - ${esc(title)}</span>
           <span class="dsa-sim__legend">
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:var(--accent, #18181B)"></span>Active Pointer</span>
             <span class="dsa-sim__legend-item"><span class="dsa-sim__legend-dot" style="background:#71717a"></span>Jump/Transition</span>

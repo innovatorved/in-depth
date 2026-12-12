@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Spaced Repetition (SRS) Flashcards Dataset
+ * System Design in Depth - Spaced Repetition (SRS) Flashcards Dataset
  * Derived from 200 unit key takeaways and 600 curriculum questions.
  * Total cards: 1237
  */
@@ -151,7 +151,7 @@
     "id": "srs-takeaway-non-functional-requirements-3",
     "type": "takeaway",
     "prompt": "In Non-functional requirements, what is a fundamental rule regarding: Error budgets balance feature velocity against reliability ?",
-    "answer": "Error budgets balance feature velocity against reliability — excessive burn triggers release freezes.",
+    "answer": "Error budgets balance feature velocity against reliability, excessive burn triggers release freezes.",
     "category": "Foundations & System Invariants",
     "track": "Architectural Foundations & Workload Modeling",
     "topicSlug": "non-functional-requirements",

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track IV Simulators (Strings, Automata, Suffix & Compression)
+   DSA In Depth - Track IV Simulators (Strings, Automata, Suffix & Compression)
    1. sim-trie-radix-bitwise (aliases: sim-trie-radix, sim-trie-radix-art)
    2. sim-rabin-karp-rolling-hash
    3. sim-kmp-z-automaton (alias: sim-kmp-z-rabin-karp)
@@ -726,7 +726,7 @@ window.SIMULATORS = window.SIMULATORS || {};
           log: 'Step 2 (prepend \'n\'): sp = C[\'n\'] + Occ(\'n\', 1) = 5 + 0 = 5; ep = C[\'n\'] + Occ(\'n\', 4) − 1 = 5 + 2 − 1 = 6 -> range [5..6] ("na$..", "nana$..").'
         },
         {
-          sp: 2, ep: 3, pat: '"ana" (P[0..2]) — 2 Matches!',
+          sp: 2, ep: 3, pat: '"ana" (P[0..2]) - 2 Matches!',
           match: [2, 3],
           inv: 'Prepend \'a\': sp = C[\'a\'] + Occ(\'a\', 5) = 1 + 1 = 2; ep = C[\'a\'] + Occ(\'a\', 7) − 1 = 1 + 3 − 1 = 3. Count = ep − sp + 1 = 2 matches (SA[2]=3, SA[3]=1)!',
           log: 'Step 3 (prepend \'a\'): range narrows to [2..3] ("ana$ba", "anana$"). Found 2 occurrences in O(|P|) = 3 steps independent of text length N!'
@@ -844,7 +844,7 @@ window.SIMULATORS = window.SIMULATORS || {};
       const steps = [
         {
           d: 0, k: 0, xy: '(0,0) → (0,0)',
-          diag: ['k=-1: —', 'k=0: V[0]=0', 'k=+1: —'],
+          diag: ['k=-1: -', 'k=0: V[0]=0', 'k=+1: -'],
           match: [1],
           inv: 'Myers Edit Graph (A="ABCABBA", B="CBABAC"): diagonal k = x − y. At d=0 edits, start at (0,0); A[0]=\'A\' != B[0]=\'C\' so snake length = 0.',
           log: 'd = 0: start at (0,0) on diagonal k = 0. No immediate diagonal match.'
@@ -868,7 +868,7 @@ window.SIMULATORS = window.SIMULATORS || {};
       return steps.map((st) => {
         const svg = `
           <svg viewBox="0 0 620 110" style="width:100%;max-height:115px;display:block;margin-bottom:8px;background:rgba(15,23,42,0.45);border:1px solid var(--border-subtle,#334155);border-radius:8px;">
-            <text x="16" y="22" fill="#38bdf8" font-size="11" font-family="monospace" font-weight="bold">Myers Edit Graph (k = x − y Diagonals) — Edit Distance Budget d = ${st.d}</text>
+            <text x="16" y="22" fill="#38bdf8" font-size="11" font-family="monospace" font-weight="bold">Myers Edit Graph (k = x − y Diagonals) - Edit Distance Budget d = ${st.d}</text>
             <line x1="60" y1="38" x2="140" y2="38" stroke="#64748b" stroke-width="1.5"/>
             <line x1="60" y1="38" x2="60" y2="85" stroke="#f59e0b" stroke-width="2"/>
             <line x1="60" y1="85" x2="220" y2="85" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 2"/>

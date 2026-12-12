@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M03: Relational Algebra & Multi-Table Joins
+// SQL In Depth - Question Bank M03: Relational Algebra & Multi-Table Joins
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["relational-algebra-set-theory"] = [
   {
     "id": "relational-algebra-set-theory-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) — Core Relational Invariant",
+    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ)?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["relational-algebra-set-theory"] = [
     "id": "relational-algebra-set-theory-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) — Execution Order & NULL Semantics",
+    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) (relational-algebra, set-theory, codd), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) (relational-algebra, set-theory, codd), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["relational-algebra-set-theory"] = [
     "id": "relational-algebra-set-theory-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) — Physical Plan & SARGability Analysis",
+    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["relational-algebra-set-theory"] = [
     "id": "relational-algebra-set-theory-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) — Staff Database Architecture Trade-Off",
+    "title": "Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relational Algebra: Selection (σ), Projection (π), Product (×) & Rename (ρ) across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["inner-join-equi-joins"] = [
     "id": "inner-join-equi-joins-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal — Core Relational Invariant",
+    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["inner-join-equi-joins"] = [
     "id": "inner-join-equi-joins-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal — Execution Order & NULL Semantics",
+    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal (inner-join, equi-join, foreign-key), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal (inner-join, equi-join, foreign-key), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["inner-join-equi-joins"] = [
     "id": "inner-join-equi-joins-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal — Physical Plan & SARGability Analysis",
+    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["inner-join-equi-joins"] = [
     "id": "inner-join-equi-joins-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal — Staff Database Architecture Trade-Off",
+    "title": "INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting INNER JOIN, Equi-Joins, ON vs USING & Foreign-Key Graph Traversal across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["left-right-full-outer-joins"] = [
     "id": "left-right-full-outer-joins-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension — Core Relational Invariant",
+    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["left-right-full-outer-joins"] = [
     "id": "left-right-full-outer-joins-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension — Execution Order & NULL Semantics",
+    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension (left-join, outer-join, null-extension), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension (left-join, outer-join, null-extension), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["left-right-full-outer-joins"] = [
     "id": "left-right-full-outer-joins-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension — Physical Plan & SARGability Analysis",
+    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["left-right-full-outer-joins"] = [
     "id": "left-right-full-outer-joins-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension — Staff Database Architecture Trade-Off",
+    "title": "Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Outer Joins: LEFT, RIGHT & FULL OUTER JOIN with NULL Extension across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["join-where-vs-on-filter-trap"] = [
     "id": "join-where-vs-on-filter-trap-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE — Core Relational Invariant",
+    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["join-where-vs-on-filter-trap"] = [
     "id": "join-where-vs-on-filter-trap-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE — Execution Order & NULL Semantics",
+    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE (outer-join-trap, left-join, where-vs-on), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE (outer-join-trap, left-join, where-vs-on), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["join-where-vs-on-filter-trap"] = [
     "id": "join-where-vs-on-filter-trap-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE — Physical Plan & SARGability Analysis",
+    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["join-where-vs-on-filter-trap"] = [
     "id": "join-where-vs-on-filter-trap-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE — Staff Database Architecture Trade-Off",
+    "title": "The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The Classic Outer Join Trap: Filtering in ON vs Filtering in WHERE across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["self-joins-non-equi-joins"] = [
     "id": "self-joins-non-equi-joins-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) — Core Relational Invariant",
+    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN)?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["self-joins-non-equi-joins"] = [
     "id": "self-joins-non-equi-joins-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) — Execution Order & NULL Semantics",
+    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) (self-join, non-equi-join, range-join), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) (self-join, non-equi-join, range-join), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["self-joins-non-equi-joins"] = [
     "id": "self-joins-non-equi-joins-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) — Physical Plan & SARGability Analysis",
+    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["self-joins-non-equi-joins"] = [
     "id": "self-joins-non-equi-joins-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) — Staff Database Architecture Trade-Off",
+    "title": "Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Self-Joins, Hierarchical Pairs & Non-Equi Range Joins (<, >, BETWEEN) across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["cross-join-cartesian-products"] = [
     "id": "cross-join-cartesian-products-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions — Core Relational Invariant",
+    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["cross-join-cartesian-products"] = [
     "id": "cross-join-cartesian-products-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions — Execution Order & NULL Semantics",
+    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions (cross-join, cartesian-product, combinatorics), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions (cross-join, cartesian-product, combinatorics), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["cross-join-cartesian-products"] = [
     "id": "cross-join-cartesian-products-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions — Physical Plan & SARGability Analysis",
+    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["cross-join-cartesian-products"] = [
     "id": "cross-join-cartesian-products-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions — Staff Database Architecture Trade-Off",
+    "title": "CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting CROSS JOIN, Combinatorial Grids & Accidental Cartesian Explosions across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["semi-joins-anti-joins"] = [
     "id": "semi-joins-anti-joins-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) — Core Relational Invariant",
+    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL)?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["semi-joins-anti-joins"] = [
     "id": "semi-joins-anti-joins-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) — Execution Order & NULL Semantics",
+    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) (semi-join, anti-join, exists), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) (semi-join, anti-join, exists), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["semi-joins-anti-joins"] = [
     "id": "semi-joins-anti-joins-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) — Physical Plan & SARGability Analysis",
+    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["semi-joins-anti-joins"] = [
     "id": "semi-joins-anti-joins-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) — Staff Database Architecture Trade-Off",
+    "title": "Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relational Semi-Join (EXISTS / IN) & Anti-Join (NOT EXISTS / LEFT JOIN IS NULL) across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["set-operations-union-intersect-except"] = [
     "id": "set-operations-union-intersect-except-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT — Core Relational Invariant",
+    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["set-operations-union-intersect-except"] = [
     "id": "set-operations-union-intersect-except-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT — Execution Order & NULL Semantics",
+    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT (union, intersect, except), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT (union, intersect, except), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["set-operations-union-intersect-except"] = [
     "id": "set-operations-union-intersect-except-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT — Physical Plan & SARGability Analysis",
+    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["set-operations-union-intersect-except"] = [
     "id": "set-operations-union-intersect-except-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT — Staff Database Architecture Trade-Off",
+    "title": "Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-missing-null-notin-outage"] = [
     "id": "case-missing-null-notin-outage-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows — Core Relational Invariant",
+    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: How a Single NULL in NOT IN Returned Zero Rows?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: How a Single NULL in NOT IN Returned Zero Rows?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-missing-null-notin-outage"] = [
     "id": "case-missing-null-notin-outage-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows — Execution Order & NULL Semantics",
+    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: How a Single NULL in NOT IN Returned Zero Rows (not-in-trap, null, anti-join), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: How a Single NULL in NOT IN Returned Zero Rows (not-in-trap, null, anti-join), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-missing-null-notin-outage"] = [
     "id": "case-missing-null-notin-outage-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: How a Single NULL in NOT IN Returned Zero Rows degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: How a Single NULL in NOT IN Returned Zero Rows degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-missing-null-notin-outage"] = [
     "id": "case-missing-null-notin-outage-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: How a Single NULL in NOT IN Returned Zero Rows - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: How a Single NULL in NOT IN Returned Zero Rows across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: How a Single NULL in NOT IN Returned Zero Rows across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-multi-table-order-reconciler"] = [
     "id": "build-multi-table-order-reconciler-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine — Core Relational Invariant",
+    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-multi-table-order-reconciler"] = [
     "id": "build-multi-table-order-reconciler-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine (build, joins, reconciliation), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine (build, joins, reconciliation), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-multi-table-order-reconciler"] = [
     "id": "build-multi-table-order-reconciler-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-multi-table-order-reconciler"] = [
     "id": "build-multi-table-order-reconciler-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Table Order, Payment & Shipment Reconciliation Engine across OLTP and OLAP workloads?",
     "options": [

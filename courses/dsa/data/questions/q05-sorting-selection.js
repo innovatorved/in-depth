@@ -140,7 +140,7 @@ Object.assign(window.QUESTION_BANK, {
       type: "mcq",
       difficulty: "recall",
       title: "Why Hoare Partitioning Stops on Elements Equal to the Pivot",
-      prompt: "In Hoare's two-pointer partition scheme with pivot $v$, the inner loops are written `while (A[i] < v) ++i;` and `while (v < A[j]) --j;`—meaning both pointers **stop** and swap whenever $A[i] == v$ and $A[j] == v$.",
+      prompt: "In Hoare's two-pointer partition scheme with pivot $v$, the inner loops are written `while (A[i] < v) ++i;` and `while (v < A[j]) --j;`, meaning both pointers **stop** and swap whenever $A[i] == v$ and $A[j] == v$.",
       question: "What happens if a developer 'optimizes' the loops to skip equal keys via `while (A[i] <= v) ++i;` on an input where all $n$ keys are identical?",
       options: [
         "First, `i` walks off the end of the array unless guarded; second, even with bounds checks, skipping equal keys produces a maximally unbalanced 1 : (n - 1) split on all-equal inputs, degrading Quicksort from Θ(n log n) to Θ(n²)!",
@@ -165,7 +165,7 @@ Object.assign(window.QUESTION_BANK, {
         "Increment `i++` only, because `A[gt]` is known to be `<= v`."
       ],
       answer: 0,
-      explanation: "When `A[i] < v`, we swap `A[lt++]` with `A[i++]` because `A[lt]` was already known to equal `v`. By contrast, when `A[i] > v`, we swap `A[i]` with `A[gt--]`, where the old value of `A[gt]` was in the unexamined `[i..gt]` window—so the next loop iteration must inspect the new `A[i]` before advancing `i`!"
+      explanation: "When `A[i] < v`, we swap `A[lt++]` with `A[i++]` because `A[lt]` was already known to equal `v`. By contrast, when `A[i] > v`, we swap `A[i]` with `A[gt--]`, where the old value of `A[gt]` was in the unexamined `[i..gt]` window, so the next loop iteration must inspect the new `A[i]` before advancing `i`!"
     },
     {
       id: "m05-qs-q3",
@@ -315,7 +315,7 @@ Object.assign(window.QUESTION_BANK, {
         "Θ(n / 3) comparisons."
       ],
       answer: 0,
-      explanation: "When keys have multiplicities f₁, ..., f_k, indistinguishable permutations of identical keys do not need separate leaves (or under 3-way <, =, > comparisons, equal keys collapse). There are only n! / (f₁! ... f_k!) distinct multiset permutations. Taking log₂ via Stirling's approximation gives n H(p₁,...,p_k) = n log₂ k comparisons when frequencies are equal—linear in n for constant k!"
+      explanation: "When keys have multiplicities f₁, ..., f_k, indistinguishable permutations of identical keys do not need separate leaves (or under 3-way <, =, > comparisons, equal keys collapse). There are only n! / (f₁! ... f_k!) distinct multiset permutations. Taking log₂ via Stirling's approximation gives n H(p₁,...,p_k) = n log₂ k comparisons when frequencies are equal, linear in n for constant k!"
     },
     {
       id: "m05-dt-q4",
@@ -531,7 +531,7 @@ Object.assign(window.QUESTION_BANK, {
         "Because a Loser Tree only maintains approximate order and fixes inversions with Insertion Sort afterward."
       ],
       answer: 0,
-      explanation: "When updating a tournament tree from a fixed leaf upward, the winner of the sibling subtree from the previous round is invariant! Storing the *loser* of each match in the internal node (rather than the winner) means the sibling subtree's champion is sitting right at the parent node waiting to be compared—requiring just 1 comparison per tree level and deterministic parent-index arithmetic `p >>= 1`."
+      explanation: "When updating a tournament tree from a fixed leaf upward, the winner of the sibling subtree from the previous round is invariant! Storing the *loser* of each match in the internal node (rather than the winner) means the sibling subtree's champion is sitting right at the parent node waiting to be compared, requiring just 1 comparison per tree level and deterministic parent-index arithmetic `p >>= 1`."
     }
   ],
 
@@ -560,7 +560,7 @@ Object.assign(window.QUESTION_BANK, {
       prompt: "Suppose $N = 2{,}112 = 33 \\times 64$ vs. $N = 2{,}050 = 32 \\times 64 + 2$.",
       question: "Why does TimSort's `compute_minrun(N)` choose a minimum run length in $[32, 64]$ such that $N / \\text{minrun}$ is a power of 2 (or slightly less than a power of 2), rather than hardcoding `minrun = 64`?",
       options: [
-        "If `minrun` were hardcoded to 64 on N = 2,050, random data would produce 32 runs of size 64 plus 1 tiny leftover run of size 2—forcing an unbalanced final merge of size 2,048 with size 2! Choosing `minrun = 33` yields 62 balanced runs that merge in a nearly complete binary tree.",
+        "If `minrun` were hardcoded to 64 on N = 2,050, random data would produce 32 runs of size 64 plus 1 tiny leftover run of size 2, forcing an unbalanced final merge of size 2,048 with size 2! Choosing `minrun = 33` yields 62 balanced runs that merge in a nearly complete binary tree.",
         "Because Binary Insertion Sort is only mathematically valid when the array length is a prime number.",
         "Because CPU cache lines are 33 bytes wide on 64-bit architectures.",
         "Because `minrun` must equal the recursion depth limit of Introsort."
@@ -598,7 +598,7 @@ Object.assign(window.QUESTION_BANK, {
         "Because `merge_at` pushed two new runs onto the stack instead of popping one."
       ],
       answer: 0,
-      explanation: "For example, if the stack held runs `[120, 80, 25, 20, 30]`, `25 <= 20 + 30` triggers a merge of `80` and `25` into `105`, leaving `[120, 105, 20, 30]`. Now the top 3 runs `[105, 20, 30]` satisfy `105 > 20 + 30` so the loop stops—leaving `120 <= 105 + 20` violated deeper in the stack! Checking `L[s-4] <= L[s-3] + L[s-2]` (or switching to Powersort) permanently eliminates the bug."
+      explanation: "For example, if the stack held runs `[120, 80, 25, 20, 30]`, `25 <= 20 + 30` triggers a merge of `80` and `25` into `105`, leaving `[120, 105, 20, 30]`. Now the top 3 runs `[105, 20, 30]` satisfy `105 > 20 + 30` so the loop stops, leaving `120 <= 105 + 20` violated deeper in the stack! Checking `L[s-4] <= L[s-3] + L[s-2]` (or switching to Powersort) permanently eliminates the bug."
     }
   ],
 
@@ -617,7 +617,7 @@ Object.assign(window.QUESTION_BANK, {
         "Using `lower_bound` on both would cause an out-of-bounds read at `A[base2]`."
       ],
       answer: 0,
-      explanation: "If an element at the start of Run 1 equals `A[base2]`, stability dictates that Run 1's copy must stay *before* `A[base2]`—so it is already in its final position (`upper_bound` skips `<= A[base2]`). Symmetrically, if an element at the end of Run 2 equals `A[last1]`, stability dictates that Run 2's copy must stay *after* `A[last1]` (`lower_bound` trims from the first element `>= A[last1]` onward)."
+      explanation: "If an element at the start of Run 1 equals `A[base2]`, stability dictates that Run 1's copy must stay *before* `A[base2]`, so it is already in its final position (`upper_bound` skips `<= A[base2]`). Symmetrically, if an element at the end of Run 2 equals `A[last1]`, stability dictates that Run 2's copy must stay *after* `A[last1]` (`lower_bound` trims from the first element `>= A[last1]` onward)."
     },
     {
       id: "m05-build-q2",

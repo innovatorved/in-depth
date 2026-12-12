@@ -553,7 +553,7 @@ window.QUESTION_BANK["collaborative-editing-system-design"] = [
     "answer": 10000,
     "tolerance": 0.25,
     "hint": "50 editors × 4 ops/sec = 200 inbound ops/sec. Multiply by ~50 recipients (or 49 exact = 9,800).",
-    "explanation": "With `N = 50` active editors each sending 4 ops/sec, inbound traffic is 200 ops/sec, and outbound broadcast scales quadratically (`O(N^2)`): `200 × 49 = 9,800 msg/s` (~10,000 msg/s)—which is why active editors per document are capped (e.g., ~100 writers + read-only viewers).",
+    "explanation": "With `N = 50` active editors each sending 4 ops/sec, inbound traffic is 200 ops/sec, and outbound broadcast scales quadratically (`O(N^2)`): `200 × 49 = 9,800 msg/s` (~10,000 msg/s), which is why active editors per document are capped (e.g., ~100 writers + read-only viewers).",
     "tags": [
       "collaborative-editing-system-design",
       "numeric",

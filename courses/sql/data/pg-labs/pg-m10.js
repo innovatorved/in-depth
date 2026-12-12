@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 10 (`pg-m10`): Real-Life Production PostgreSQL Troubleshooting Clinics
  * 8 SEV-1 Incident Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,20 +10,20 @@
 
   root.PG_LAB_MODULES['pg-m10'] = [
     /* ========================================================================
-       LAB 01: pg-m10-t01 — Clinic 01: Checkout Outage — Root-Blocker Lock Convoy Triage
+       LAB 01: pg-m10-t01 - Clinic 01: Checkout Outage - Root-Blocker Lock Convoy Triage
        ======================================================================== */
     {
       id: 'pg-m10-t01',
       slug: 'clinic-lock-convoy-blocker-tree',
       moduleId: 'pg-m10',
-      title: 'Clinic 01 — Checkout Outage: Root-Blocker Lock Convoy Triage',
+      title: 'Clinic 01 - Checkout Outage: Root-Blocker Lock Convoy Triage',
       difficulty: 'Staff',
       estimatedMinutes: 20,
       datasetId: 'pg_ops_telemetry',
       clauses: ['WITH RECURSIVE', 'cluster_locks', 'cluster_stat_activity', 'AccessExclusiveLock'],
       tags: ['troubleshooting', 'locks', 'lock-convoy', 'ddl', 'incident-response'],
       guide: {
-        mentalModel: 'PostgreSQL\'s heavy-weight lock manager enforces **strict FIFO fairness** inside each relation\'s wait queue (`PROCLOCK`). Normally, `SELECT` (`AccessShareLock`) and `INSERT`/`UPDATE` (`RowExclusiveLock`) never block one another. A **lock convoy** erupts the instant a migration backend (`ALTER TABLE`) requests `AccessExclusiveLock` behind a long-running reader or an `idle in transaction` writer: because `AccessExclusiveLock` conflicts with *every* lock mode, PostgreSQL queues all subsequent `AccessShareLock` and `RowExclusiveLock` OLTP requests *behind* the waiting `ALTER TABLE`.\n\nDuring a SEV-1 outage, killing victim `SELECT` backends achieves nothing, and naively assuming the `ALTER TABLE` is the root cause misses why it stalled. Staff DBREs walk the directed lock dependency graph (`WITH RECURSIVE`) from true root blockers—sessions holding `granted = true` locks with zero ungranted waits—through middle DDL waiters down to leaf OLTP victims.',
+        mentalModel: 'PostgreSQL\'s heavy-weight lock manager enforces **strict FIFO fairness** inside each relation\'s wait queue (`PROCLOCK`). Normally, `SELECT` (`AccessShareLock`) and `INSERT`/`UPDATE` (`RowExclusiveLock`) never block one another. A **lock convoy** erupts the instant a migration backend (`ALTER TABLE`) requests `AccessExclusiveLock` behind a long-running reader or an `idle in transaction` writer: because `AccessExclusiveLock` conflicts with *every* lock mode, PostgreSQL queues all subsequent `AccessShareLock` and `RowExclusiveLock` OLTP requests *behind* the waiting `ALTER TABLE`.\n\nDuring a SEV-1 outage, killing victim `SELECT` backends achieves nothing, and naively assuming the `ALTER TABLE` is the root cause misses why it stalled. Staff DBREs walk the directed lock dependency graph (`WITH RECURSIVE`) from true root blockers, sessions holding `granted = true` locks with zero ungranted waits, through middle DDL waiters down to leaf OLTP victims.',
         syntaxAnatomy: [
           'WITH RECURSIVE lock_tree AS (',
           '  SELECT DISTINCT l.blocking_pid AS root_pid, l.pid AS victim_pid, 1 AS chain_depth',
@@ -41,21 +41,21 @@
         ].join('\n'),
         internalsAndGotchas: [
           'An ungranted `AccessExclusiveLock` (`granted = false`) blocks incoming `AccessShareLock` readers even though the DDL statement has not started executing.',
-          'A single queued DDL backend can depend on *multiple* upstream holders simultaneously (e.g., an `idle in transaction` writer AND a slow BI `SELECT`), creating multiple root-to-victim paths in `cluster_locks`—always use `COUNT(DISTINCT victim_pid)`.',
+          'A single queued DDL backend can depend on *multiple* upstream holders simultaneously (e.g., an `idle in transaction` writer AND a slow BI `SELECT`), creating multiple root-to-victim paths in `cluster_locks`, always use `COUNT(DISTINCT victim_pid)`.',
           'Every migration tool (`Flyway`, `Liquibase`, `Alembic`) must set `SET LOCAL lock_timeout = \'2s\'` so `ALTER TABLE` aborts fast instead of forming a multi-minute checkout convoy.',
           'Killing the queued `ALTER TABLE` (`pg_cancel_backend`) drains the reader convoy immediately without aborting upstream transactions, whereas `pg_terminate_backend` is required for abandoned `idle in transaction` blockers.'
         ],
         whenToUse: 'Run lock-convoy blocker-tree queries immediately whenever OLTP latency spikes vertically alongside `wait_event_type = \'Lock\'` and `wait_event = \'relation\'` during a schema deployment.'
       },
       scenario: {
-        role: 'On-Call Staff DBRE — Payments & Checkout',
+        role: 'On-Call Staff DBRE - Payments & Checkout',
         incidentOrGoal: 'PagerDuty SEV-1 at 14:27 UTC: checkout API pods timed out seconds after `flyway-migrator` began `ALTER TABLE orders ADD COLUMN risk_score`.',
         stakeholderNeed: 'Inspect lock modes on `orders`, map immediate waiter-to-blocker edges, and run a `WITH RECURSIVE` blocker tree to separate true root blockers from the middle DDL waiter.'
       },
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Inspect Granted vs Waiting Locks on orders',
+          title: 'Step 1 - Inspect Granted vs Waiting Locks on orders',
           mission: 'Join `cluster_locks l` to `cluster_stat_activity a` on `pid` for `l.relation_name = \'orders\'`. Project 7 columns in exact order: `lock_id`, `pid` (`l.pid`), `application_name`, `locktype`, `mode`, `granted`, and `blocking_pid`. Sort by `granted ASC, lock_id ASC` so waiting locks surface first.',
           setupSql: '',
           probeSql: '',
@@ -99,7 +99,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Pair Blocked Waiters with Immediate Blockers',
+          title: 'Step 2 - Pair Blocked Waiters with Immediate Blockers',
           mission: 'Across all relations in `cluster_locks l` where `NOT l.granted`, join `cluster_stat_activity w` (`w.pid = l.pid`) and `cluster_stat_activity b` (`b.pid = l.blocking_pid`). Project 8 columns in exact order: `lock_id`, `relation_name`, `blocked_pid` (`w.pid`), `blocked_app` (`w.application_name`), `requested_mode` (`l.mode`), `blocker_pid` (`b.pid`), `blocker_app` (`b.application_name`), and `blocker_state` (`b.state`). Sort by `l.wait_start ASC, l.lock_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -145,8 +145,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — WITH RECURSIVE Root-Blocker Victim Tree',
-          mission: 'Write a `WITH RECURSIVE` query over `cluster_locks` starting from true root blockers—`l.blocking_pid` values on ungranted locks (`NOT l.granted`) that have NO ungranted lock of their own (`NOT EXISTS (SELECT 1 FROM cluster_locks w WHERE w.pid = l.blocking_pid AND NOT w.granted)`), starting at `chain_depth = 1`—and recursively walking downstream ungranted locks (`c.blocking_pid = t.victim_pid AND NOT c.granted`, capped at `chain_depth < 10`). Join `cluster_stat_activity r` on `r.pid = root_pid` and project 5 columns in exact order: `root_pid`, `root_app` (`r.application_name`), `root_state` (`r.state`), `victim_count` (`COUNT(DISTINCT victim_pid)`), and `max_depth` (`MAX(chain_depth)`). Sort by `victim_count DESC, root_pid ASC`.',
+          title: 'Step 3 - WITH RECURSIVE Root-Blocker Victim Tree',
+          mission: 'Write a `WITH RECURSIVE` query over `cluster_locks` starting from true root blockers - `l.blocking_pid` values on ungranted locks (`NOT l.granted`) that have NO ungranted lock of their own (`NOT EXISTS (SELECT 1 FROM cluster_locks w WHERE w.pid = l.blocking_pid AND NOT w.granted)`), starting at `chain_depth = 1`, and recursively walking downstream ungranted locks (`c.blocking_pid = t.victim_pid AND NOT c.granted`, capped at `chain_depth < 10`). Join `cluster_stat_activity r` on `r.pid = root_pid` and project 5 columns in exact order: `root_pid`, `root_app` (`r.application_name`), `root_state` (`r.state`), `victim_count` (`COUNT(DISTINCT victim_pid)`), and `max_depth` (`MAX(chain_depth)`). Sort by `victim_count DESC, root_pid ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -205,13 +205,13 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m10-t02 — Clinic 02: Connection Pool Exhausted — Zombie idle in transaction Hunt
+       LAB 02: pg-m10-t02 - Clinic 02: Connection Pool Exhausted - Zombie idle in transaction Hunt
        ======================================================================== */
     {
       id: 'pg-m10-t02',
       slug: 'clinic-idle-in-transaction-pool-exhaustion',
       moduleId: 'pg-m10',
-      title: 'Clinic 02 — Connection Pool Exhausted: Zombie idle in transaction Hunt',
+      title: 'Clinic 02 - Connection Pool Exhausted: Zombie idle in transaction Hunt',
       difficulty: 'Advanced',
       estimatedMinutes: 18,
       datasetId: 'pg_ops_telemetry',
@@ -242,7 +242,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Connection Breakdown by Role, Application & State',
+          title: 'Step 1 - Connection Breakdown by Role, Application & State',
           mission: 'Aggregate `cluster_stat_activity` by `usename`, `application_name`, and `state`. Project 5 columns in exact order: `usename`, `application_name`, `state`, `session_count` (`COUNT(*)`), and `waiting_on_lock` (`COUNT(*) FILTER (WHERE wait_event_type = \'Lock\')`). Sort by `state ASC, application_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -282,7 +282,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Measure Open Transaction & Idle-Client Duration',
+          title: 'Step 2 - Measure Open Transaction & Idle-Client Duration',
           mission: 'Filter `cluster_stat_activity` to `state = \'idle in transaction\'` using snapshot reference timestamp `TIMESTAMPTZ \'2025-03-15 14:30:00+00\'`. Project 7 columns in exact order: `pid`, `usename`, `application_name`, `wait_event`, `xact_open_sec` (whole seconds since `xact_start` via `EXTRACT(EPOCH FROM ...)::bigint`), `idle_in_xact_sec` (whole seconds since `state_change` via `EXTRACT(EPOCH FROM ...)::bigint`), and `last_sql` (`query`). Sort by `xact_open_sec DESC, pid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -325,7 +325,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Rank Zombie Sessions by Held Locks, xmin Horizon & Kill Action',
+          title: 'Step 3 - Rank Zombie Sessions by Held Locks, xmin Horizon & Kill Action',
           mission: 'For every `state = \'idle in transaction\'` session in `cluster_stat_activity a`, count its granted locks in `cluster_locks` (`granted_lock_count`) and direct blocked waiters (`direct_waiters`, rows in `cluster_locks w` where `w.blocking_pid = a.pid AND NOT w.granted`). Project 7 columns in exact order: `pid`, `application_name`, `backend_xmin`, `granted_lock_count`, `direct_waiters`, `xact_open_sec` (against `TIMESTAMPTZ \'2025-03-15 14:30:00+00\'` cast to `bigint`), and `remediation` (`\'TERMINATE_IMMEDIATELY\'` when `backend_xmin <= 842100` or `xact_open_sec >= 900`, otherwise `\'TERMINATE_AFTER_ALERT\'`). Sort by `backend_xmin ASC, pid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -369,19 +369,19 @@
               { pattern: 'TERMINATE_IMMEDIATELY', flags: 'i', message: 'Classify critical zombies with `\'TERMINATE_IMMEDIATELY\'`.' }
             ]
           },
-          solutionExplanation: 'PID `4101` holds 2 granted locks, blocks `flyway-migrator` directly, and pins the cluster\'s oldest `backend_xmin` (`842095`—matching the wraparound autovacuum worker\'s horizon!), making `SELECT pg_terminate_backend(4101)` the top surgical action.'
+          solutionExplanation: 'PID `4101` holds 2 granted locks, blocks `flyway-migrator` directly, and pins the cluster\'s oldest `backend_xmin` (`842095`, matching the wraparound autovacuum worker\'s horizon!), making `SELECT pg_terminate_backend(4101)` the top surgical action.'
         }
       ]
     },
 
     /* ========================================================================
-       LAB 03: pg-m10-t03 — Clinic 03: 99% Primary CPU — Query Workload Triage
+       LAB 03: pg-m10-t03 - Clinic 03: 99% Primary CPU - Query Workload Triage
        ======================================================================== */
     {
       id: 'pg-m10-t03',
       slug: 'clinic-cpu-saturation-stat-statements',
       moduleId: 'pg-m10',
-      title: 'Clinic 03 — 99% Primary CPU: Query Workload Triage in stat_statements',
+      title: 'Clinic 03 - 99% Primary CPU: Query Workload Triage in stat_statements',
       difficulty: 'Staff',
       estimatedMinutes: 18,
       datasetId: 'pg_ops_telemetry',
@@ -411,8 +411,8 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Attribute % of Total Cluster Execution Time',
-          mission: 'Query `cluster_stat_statements` and project 6 columns in exact order: `queryid`, `rolname`, `calls`, `total_exec_time_ms`, `mean_exec_time_ms`, and `pct_cluster_time` — each query\'s percentage share (`0`–`100`) of total `total_exec_time_ms` across all rows using `SUM(total_exec_time_ms) OVER ()`, rounded to 2 decimal places. Sort by `total_exec_time_ms DESC, queryid ASC`.',
+          title: 'Step 1 - Attribute % of Total Cluster Execution Time',
+          mission: 'Query `cluster_stat_statements` and project 6 columns in exact order: `queryid`, `rolname`, `calls`, `total_exec_time_ms`, `mean_exec_time_ms`, and `pct_cluster_time`, each query\'s percentage share (`0`–`100`) of total `total_exec_time_ms` across all rows using `SUM(total_exec_time_ms) OVER ()`, rounded to 2 decimal places. Sort by `total_exec_time_ms DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -454,7 +454,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Buffer Cache Hit Ratio & Physical Read Amplification per Call',
+          title: 'Step 2 - Buffer Cache Hit Ratio & Physical Read Amplification per Call',
           mission: 'Query `cluster_stat_statements` and project 6 columns in exact order: `queryid`, `rolname`, `calls`, `shared_blks_read`, `cache_hit_pct` (`100.0 * shared_blks_hit / NULLIF(shared_blks_hit + shared_blks_read, 0)` rounded to 2 decimal places), and `blks_read_per_call` (`shared_blks_read::numeric / NULLIF(calls, 0)` rounded to 2 decimal places). Sort by `shared_blks_read DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -492,11 +492,11 @@
               { pattern: '\\bAS\\s+blks_read_per_call\\b', flags: 'i', message: 'Alias per-call physical reads `AS blks_read_per_call`.' }
             ]
           },
-          solutionExplanation: 'Query `900102` has a dismal `29.09%` cache hit ratio and reads `97.50` uncached 8 KB blocks (`780 KB`) per call because `LOWER(customer_email)` forces a scan on `orders`—explaining why the previous on-call engineer attempted (and failed) `idx_orders_email_lower_ccnew`!'
+          solutionExplanation: 'Query `900102` has a dismal `29.09%` cache hit ratio and reads `97.50` uncached 8 KB blocks (`780 KB`) per call because `LOWER(customer_email)` forces a scan on `orders`, explaining why the previous on-call engineer attempted (and failed) `idx_orders_email_lower_ccnew`!'
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Classify Workload Offenders for Surgical Mitigation',
+          title: 'Step 3 - Classify Workload Offenders for Surgical Mitigation',
           mission: 'Query `cluster_stat_statements` and project 6 columns in exact order: `queryid`, `rolname`, `calls`, `mean_exec_time_ms`, `workload_profile`, and `short_sql` (`LEFT(query_text, 64)`). Evaluate `workload_profile` in exact `CASE` priority: `\'SINGLE_SLOW_CALL\'` when `mean_exec_time_ms >= 1000`, `\'IO_BOUND_SCAN\'` when `(shared_blks_read::numeric / NULLIF(calls, 0)) >= 50`, `\'HIGH_FREQ_CPU\'` when `calls >= 500000`, else `\'HEALTHY\'`. Sort by `total_exec_time_ms DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -544,20 +544,20 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m10-t04 — Clinic 04: NVMe Temp I/O Spike — Diagnosing work_mem Disk Spills
+       LAB 04: pg-m10-t04 - Clinic 04: NVMe Temp I/O Spike - Diagnosing work_mem Disk Spills
        ======================================================================== */
     {
       id: 'pg-m10-t04',
       slug: 'clinic-temp-disk-sort-hash-spills',
       moduleId: 'pg-m10',
-      title: 'Clinic 04 — NVMe Temp I/O Spike: Diagnosing work_mem Disk Spills',
+      title: 'Clinic 04 - NVMe Temp I/O Spike: Diagnosing work_mem Disk Spills',
       difficulty: 'Advanced',
       estimatedMinutes: 18,
       datasetId: 'pg_ops_telemetry',
       clauses: ['temp_blks_written', 'pg_size_pretty', 'SET LOCAL work_mem'],
       tags: ['troubleshooting', 'work-mem', 'temp-files', 'external-sort', 'incident-response'],
       guide: {
-        mentalModel: 'Every `Sort`, `HashJoin`, `HashAggregate`, `Materialize`, or `Memoize` plan node in PostgreSQL 18 gets its own memory budget equal to `work_mem` (default `4MB`). Unlike `shared_buffers`, `work_mem` is allocated **per plan node, per parallel worker, per active query**—meaning a single complex query with 4 hash/sort nodes across 200 concurrent connections could theoretically allocate `4 × 200 × work_mem`.\n\nWhen an operator\'s tuple state exceeds `work_mem`, PostgreSQL switches from in-memory quicksort/hashing to **external merge disk tapes** (`Sort Method: external merge Disk` / multi-batch hash join) under `base/pgsql_tmp`, incrementing `temp_blks_written` and `temp_blks_read` in **8,192-byte (`8 KB`) block units**. Rather than raising global `work_mem` in `postgresql.conf` and risking Linux OOM-killer crashes, Staff DBREs calculate per-call spill size and apply transaction-scoped `SET LOCAL work_mem` (or `ALTER ROLE analytics_ro SET work_mem`) strictly where needed.',
+        mentalModel: 'Every `Sort`, `HashJoin`, `HashAggregate`, `Materialize`, or `Memoize` plan node in PostgreSQL 18 gets its own memory budget equal to `work_mem` (default `4MB`). Unlike `shared_buffers`, `work_mem` is allocated **per plan node, per parallel worker, per active query** - meaning a single complex query with 4 hash/sort nodes across 200 concurrent connections could theoretically allocate `4 × 200 × work_mem`.\n\nWhen an operator\'s tuple state exceeds `work_mem`, PostgreSQL switches from in-memory quicksort/hashing to **external merge disk tapes** (`Sort Method: external merge Disk` / multi-batch hash join) under `base/pgsql_tmp`, incrementing `temp_blks_written` and `temp_blks_read` in **8,192-byte (`8 KB`) block units**. Rather than raising global `work_mem` in `postgresql.conf` and risking Linux OOM-killer crashes, Staff DBREs calculate per-call spill size and apply transaction-scoped `SET LOCAL work_mem` (or `ALTER ROLE analytics_ro SET work_mem`) strictly where needed.',
         syntaxAnatomy: [
           'SELECT queryid, rolname, calls, temp_blks_written,',
           '       pg_size_pretty(temp_blks_written * 8192) AS pretty_spill,',
@@ -567,7 +567,7 @@
           'ORDER BY temp_blks_written DESC;'
         ].join('\n'),
         internalsAndGotchas: [
-          '`temp_blks_written` counts **8 KB blocks**, NOT bytes and NOT megabytes—multiply by `8192` for bytes (`pg_size_pretty(temp_blks_written * 8192)`) or divide by `128.0` for exact MiB (`1024 * 1024 / 8192 = 128`).',
+          '`temp_blks_written` counts **8 KB blocks**, NOT bytes and NOT megabytes, multiply by `8192` for bytes (`pg_size_pretty(temp_blks_written * 8192)`) or divide by `128.0` for exact MiB (`1024 * 1024 / 8192 = 128`).',
           'Never set global `work_mem = \'256MB\'` on an OLTP cluster with `max_connections = 500`; use `BEGIN; SET LOCAL work_mem = \'64MB\'; ... COMMIT;` so memory resets automatically at transaction end.',
           'Enable `log_temp_files = 0` during incidents to capture exact temporary file byte sizes and offending SQL statements in the PostgreSQL server log.'
         ],
@@ -581,7 +581,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Convert 8 KB temp_blks_written into Spilled Bytes & MB',
+          title: 'Step 1 - Convert 8 KB temp_blks_written into Spilled Bytes & MB',
           mission: 'Filter `cluster_stat_statements` to queries with `temp_blks_written > 0`. Project 6 columns in exact order: `queryid`, `rolname`, `calls`, `temp_blks_written`, `total_spill_mb` (`(temp_blks_written * 8192.0) / (1024 * 1024)` rounded to 2 decimal places), and `pretty_spill` (`pg_size_pretty(temp_blks_written * 8192)`). Sort by `temp_blks_written DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -624,7 +624,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Compute Per-Execution Temp Spill Footprint',
+          title: 'Step 2 - Compute Per-Execution Temp Spill Footprint',
           mission: 'For queries in `cluster_stat_statements` where `temp_blks_written > 0`, project 6 columns in exact order: `queryid`, `rolname`, `calls`, `spill_kb_per_call` (`(temp_blks_written * 8.0) / NULLIF(calls, 0)` rounded to 2 decimal places), `spill_mb_per_call` (`(temp_blks_written * 8192.0) / NULLIF(calls, 0) / (1024 * 1024)` rounded to 2 decimal places), and `short_sql` (`LEFT(query_text, 60)`). Sort by `spill_mb_per_call DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
@@ -666,8 +666,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Size Safe Transaction-Scoped SET LOCAL work_mem Tiers',
-          mission: 'For queries in `cluster_stat_statements` where `temp_blks_written > 0`, add 25% tuple-header overhead (`* 1.25`) to per-call spilled KB and project 5 columns in exact order: `queryid`, `rolname`, `calls`, `headroom_kb` (`CEIL((temp_blks_written * 8.0 / NULLIF(calls, 0)) * 1.25)::bigint`), and `work_mem_directive` — `\'SET LOCAL work_mem = \'\'4MB\'\'\'` when `headroom_kb <= 512`, `\'SET LOCAL work_mem = \'\'16MB\'\'\'` when `headroom_kb <= 2048`, else `\'SET LOCAL work_mem = \'\'64MB\'\'\'`. Sort by `headroom_kb DESC, queryid ASC`.',
+          title: 'Step 3 - Size Safe Transaction-Scoped SET LOCAL work_mem Tiers',
+          mission: 'For queries in `cluster_stat_statements` where `temp_blks_written > 0`, add 25% tuple-header overhead (`* 1.25`) to per-call spilled KB and project 5 columns in exact order: `queryid`, `rolname`, `calls`, `headroom_kb` (`CEIL((temp_blks_written * 8.0 / NULLIF(calls, 0)) * 1.25)::bigint`), and `work_mem_directive` - `\'SET LOCAL work_mem = \'\'4MB\'\'\'` when `headroom_kb <= 512`, `\'SET LOCAL work_mem = \'\'16MB\'\'\'` when `headroom_kb <= 2048`, else `\'SET LOCAL work_mem = \'\'64MB\'\'\'`. Sort by `headroom_kb DESC, queryid ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -725,20 +725,20 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m10-t05 — Clinic 05: Autovacuum Starvation & Dead-Tuple Bloat Remediation
+       LAB 05: pg-m10-t05 - Clinic 05: Autovacuum Starvation & Dead-Tuple Bloat Remediation
        ======================================================================== */
     {
       id: 'pg-m10-t05',
       slug: 'clinic-autovacuum-starvation-table-bloat',
       moduleId: 'pg-m10',
-      title: 'Clinic 05 — Autovacuum Starvation & Dead-Tuple Bloat Remediation',
+      title: 'Clinic 05 - Autovacuum Starvation & Dead-Tuple Bloat Remediation',
       difficulty: 'Staff',
       estimatedMinutes: 20,
       datasetId: 'pg_ops_telemetry',
       clauses: ['cluster_table_health', 'dead_tup', 'vacuum_scale_factor', 'n_mod_since_analyze'],
       tags: ['troubleshooting', 'autovacuum', 'bloat', 'dead-tuples', 'incident-response'],
       guide: {
-        mentalModel: 'Under PostgreSQL MVCC, `UPDATE` and `DELETE` never overwrite tuples in place—they stamp `xmax` on the old version, leaving a **dead tuple** in the 8 KB heap page and every non-HOT B-Tree index. Autovacuum launches a worker on a table only when:\n`dead_tup >= autovacuum_vacuum_threshold (50) + vacuum_scale_factor * live_tup`\n\nOn small tables, the default `0.200` (`20%`) scale factor works fine. On an 84-million-row table (`audit_events_raw`), `20%` means **16.8 million dead tuples** (`~8–12 GB` of heap/index bloat) accumulate before autovacuum even *wakes up*! Worse, autoanalyze uses `50 + 0.10 * live_tup` against `n_mod_since_analyze`, leaving `pg_statistic` histograms days out of date on high-write tables.',
+        mentalModel: 'Under PostgreSQL MVCC, `UPDATE` and `DELETE` never overwrite tuples in place, they stamp `xmax` on the old version, leaving a **dead tuple** in the 8 KB heap page and every non-HOT B-Tree index. Autovacuum launches a worker on a table only when:\n`dead_tup >= autovacuum_vacuum_threshold (50) + vacuum_scale_factor * live_tup`\n\nOn small tables, the default `0.200` (`20%`) scale factor works fine. On an 84-million-row table (`audit_events_raw`), `20%` means **16.8 million dead tuples** (`~8–12 GB` of heap/index bloat) accumulate before autovacuum even *wakes up*! Worse, autoanalyze uses `50 + 0.10 * live_tup` against `n_mod_since_analyze`, leaving `pg_statistic` histograms days out of date on high-write tables.',
         syntaxAnatomy: [
           'SELECT table_name, live_tup, dead_tup,',
           '       ROUND(100.0 * dead_tup / NULLIF(live_tup + dead_tup, 0), 2) AS dead_tup_pct,',
@@ -749,7 +749,7 @@
         internalsAndGotchas: [
           'Notice how well-tuned `ledger_entries` (`112M` rows, `vacuum_scale_factor = 0.020`) stays healthy (`1.06%` dead tuples), whereas `0.200` tables (`audit_events_raw`, `session_events`, `orders`) drown in millions of dead tuples.',
           'Queue tables (`job_queue_live`: `42k` live rows vs `14.8M` dead rows, `99.72%` dead!) bloat catastrophically between vacuum passes unless configured with fixed tuple thresholds (`autovacuum_vacuum_scale_factor = 0.0, autovacuum_vacuum_threshold = 5000`) and aggressive `autovacuum_vacuum_cost_limit`.',
-          'Disabling `autovacuum_enabled = false` (`legacy_webhook_archive`) does NOT stop emergency anti-wraparound vacuum—it guarantees emergency vacuum will strike at peak traffic when `age_relfrozenxid` crosses `autovacuum_freeze_max_age`!'
+          'Disabling `autovacuum_enabled = false` (`legacy_webhook_archive`) does NOT stop emergency anti-wraparound vacuum, it guarantees emergency vacuum will strike at peak traffic when `age_relfrozenxid` crosses `autovacuum_freeze_max_age`!'
         ],
         whenToUse: 'Audit `pg_stat_user_tables` (`cluster_table_health`) whenever sequential scan latency degrades, table disk footprint grows faster than row count, or query plans regress from stale `n_mod_since_analyze` statistics.'
       },
@@ -761,7 +761,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Quantify Dead-Tuple Bloat Ratio & Footprint Across Tables',
+          title: 'Step 1 - Quantify Dead-Tuple Bloat Ratio & Footprint Across Tables',
           mission: 'Query `cluster_table_health` and project 6 columns in exact order: `table_name`, `live_tup`, `dead_tup`, `dead_tup_pct` (`100.0 * dead_tup / NULLIF(live_tup + dead_tup, 0)` rounded to 2 decimal places), `pretty_heap` (`pg_size_pretty(table_bytes)`), and `autovacuum_enabled`. Sort by `dead_tup_pct DESC, table_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -797,11 +797,11 @@
               { pattern: '\\bpg_size_pretty\\s*\\(\\s*table_bytes\\s*\\)', flags: 'i', message: 'Format heap bytes with `pg_size_pretty(table_bytes)`.' }
             ]
           },
-          solutionExplanation: '`job_queue_live` is `99.72%` dead tuples (`6144 MB` heap for just `42,000` live rows—explaining the `640,000` slow scans in Clinic 03!), while `orders` (`28.57%`), `audit_events_raw` (`27.27%`), and `session_events` (`21.88%`) carry tens of gigabytes of unreclaimed dead tuples.'
+          solutionExplanation: '`job_queue_live` is `99.72%` dead tuples (`6144 MB` heap for just `42,000` live rows, explaining the `640,000` slow scans in Clinic 03!), while `orders` (`28.57%`), `audit_events_raw` (`27.27%`), and `session_events` (`21.88%`) carry tens of gigabytes of unreclaimed dead tuples.'
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Evaluate PostgreSQL\'s Exact Autovacuum Trigger Formula',
+          title: 'Step 2 - Evaluate PostgreSQL\'s Exact Autovacuum Trigger Formula',
           mission: 'Using PostgreSQL\'s base `autovacuum_vacuum_threshold = 50`, query `cluster_table_health` and project 6 columns in exact order: `table_name`, `live_tup`, `dead_tup`, `vacuum_scale_factor`, `vacuum_trigger_tup` (`ROUND(50 + vacuum_scale_factor * live_tup, 0)::bigint`), and `eligible_for_vacuum` (`autovacuum_enabled AND dead_tup >= ROUND(50 + vacuum_scale_factor * live_tup, 0)::bigint`). Sort by `dead_tup DESC, table_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -838,11 +838,11 @@
               { pattern: '\\bautovacuum_enabled\\b', flags: 'i', message: 'Factor `autovacuum_enabled` into `eligible_for_vacuum`.' }
             ]
           },
-          solutionExplanation: 'Four tables (`audit_events_raw`, `session_events`, `job_queue_live`, `orders`) are already `eligible_for_vacuum = true`—backed up behind `autovacuum_max_workers` saturation and PID `4101`\'s `backend_xmin` horizon—while `legacy_webhook_archive` has `4.1M` dead tuples ignored because `autovacuum_enabled = false`.'
+          solutionExplanation: 'Four tables (`audit_events_raw`, `session_events`, `job_queue_live`, `orders`) are already `eligible_for_vacuum = true`, backed up behind `autovacuum_max_workers` saturation and PID `4101`\'s `backend_xmin` horizon, while `legacy_webhook_archive` has `4.1M` dead tuples ignored because `autovacuum_enabled = false`.'
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Detect Stale Analyzer Stats & Prescribe Per-Table Tuning',
+          title: 'Step 3 - Detect Stale Analyzer Stats & Prescribe Per-Table Tuning',
           mission: 'Filter `cluster_table_health` to bloated tables with `dead_tup >= 1000000`. Using PostgreSQL\'s default autoanalyze formula (`ROUND(50 + 0.10 * live_tup, 0)::bigint`), project 5 columns in exact order: `table_name`, `n_mod_since_analyze`, `analyze_trigger_tup`, `stats_stale` (`n_mod_since_analyze >= ROUND(50 + 0.10 * live_tup, 0)::bigint`), and `tuning_plan` (`\'RE_ENABLE_AUTOVACUUM\'` when `NOT autovacuum_enabled`, `\'QUEUE_FIXED_5000_THRESHOLD\'` when `dead_tup > live_tup`, `\'LOWER_SCALE_FACTOR_TO_0.01\'` when `vacuum_scale_factor >= 0.100`, else `\'SCALE_FACTOR_ALREADY_TUNED\'`). Sort by `n_mod_since_analyze DESC, table_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -890,13 +890,13 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m10-t06 — Clinic 06: Transaction ID Wraparound Countdown
+       LAB 06: pg-m10-t06 - Clinic 06: Transaction ID Wraparound Countdown
        ======================================================================== */
     {
       id: 'pg-m10-t06',
       slug: 'clinic-xid-wraparound-emergency',
       moduleId: 'pg-m10',
-      title: 'Clinic 06 — Transaction ID Wraparound Countdown (age_relfrozenxid > 1.8B)',
+      title: 'Clinic 06 - Transaction ID Wraparound Countdown (age_relfrozenxid > 1.8B)',
       difficulty: 'Staff',
       estimatedMinutes: 20,
       datasetId: 'pg_ops_telemetry',
@@ -912,21 +912,21 @@
           'ORDER BY age_relfrozenxid DESC;'
         ].join('\n'),
         internalsAndGotchas: [
-          'Running `VACUUM FREEZE` while an orphaned replication slot or `idle in transaction` session pins an old `xmin` wastes hours of disk I/O without advancing `relfrozenxid` past that pinned `xmin`—always clear `xmin` blockers *first*!',
+          'Running `VACUUM FREEZE` while an orphaned replication slot or `idle in transaction` session pins an old `xmin` wastes hours of disk I/O without advancing `relfrozenxid` past that pinned `xmin`, always clear `xmin` blockers *first*!',
           'In PostgreSQL 14–18, emergency wraparound recovery should use `VACUUM (FREEZE, INDEX_CLEANUP OFF, TRUNCATE OFF)` (or PostgreSQL\'s automatic `vacuum_failsafe_age = 1.6B` failsafe mode), skipping expensive B-Tree index sweeps so `relfrozenxid` advances 5–10x faster.',
           'Never run `VACUUM FULL` during a wraparound emergency: `VACUUM FULL` takes an `AccessExclusiveLock`, copies the entire table to new disk space, and consumes *new* XIDs!'
         ],
         whenToUse: 'Execute this emergency playbook the moment `MAX(age(relfrozenxid))` crosses `1.5B` XIDs or `autovacuum: VACUUM ... (to prevent wraparound)` appears in `pg_stat_activity`.'
       },
       scenario: {
-        role: 'Incident Commander — Core Database Reliability',
+        role: 'Incident Commander - Core Database Reliability',
         incidentOrGoal: 'PagerDuty SEV-1: `MAX(age_relfrozenxid)` reached `1,942,000,000` (`97.10%` of the `2B` emergency write-shutdown cliff), and anti-wraparound worker PID `4112` is failing to advance `relfrozenxid`.',
         stakeholderNeed: 'Rank tables against the `2,000,000,000` XID shutdown cliff, unify all session and replication-slot `xmin` blockers in one view, and generate fast failsafe `VACUUM (FREEZE, INDEX_CLEANUP OFF)` commands.'
       },
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Rank Tables Against the 2-Billion XID Shutdown Cliff',
+          title: 'Step 1 - Rank Tables Against the 2-Billion XID Shutdown Cliff',
           mission: 'Query `cluster_table_health` against the `2000000000` (`2B`) operational shutdown cliff and project 6 columns in exact order: `table_name`, `age_relfrozenxid`, `pct_to_cliff` (`100.0 * age_relfrozenxid / 2000000000` rounded to 2 decimal places), `xids_remaining` (`2000000000 - age_relfrozenxid`), `autovacuum_enabled`, and `heap_plus_toast` (`pg_size_pretty(table_bytes + toast_bytes)`). Sort by `age_relfrozenxid DESC, table_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -966,7 +966,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Correlate All Cluster-Wide xmin Horizon Blockers (Sessions + Slots)',
+          title: 'Step 2 - Correlate All Cluster-Wide xmin Horizon Blockers (Sessions + Slots)',
           mission: 'Combine `xmin` horizon holders across `cluster_stat_activity` (`WHERE backend_xmin IS NOT NULL AND pid <> 4112`, excluding the autovacuum worker itself) and `cluster_replication_slots` (`WHERE catalog_xmin IS NOT NULL`) using `UNION ALL`. Project 4 columns in exact order: `holder_type` (`\'backend_session\'` vs `\'replication_slot\'`), `holder_id` (`application_name` for sessions, `slot_name` for slots), `holder_state` (`state` for sessions, `CASE WHEN active THEN \'active\' ELSE \'inactive\' END` for slots), and `xmin_horizon` (`backend_xmin` vs `catalog_xmin`). Sort by `xmin_horizon ASC, holder_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1014,7 +1014,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Generate Ordered Failsafe VACUUM FREEZE Runbook',
+          title: 'Step 3 - Generate Ordered Failsafe VACUUM FREEZE Runbook',
           mission: 'Filter `cluster_table_health` to tables exceeding `autovacuum_freeze_max_age` (`age_relfrozenxid >= 200000000`). Project 5 columns in exact order: `table_name`, `age_relfrozenxid`, `severity` (`\'CRITICAL_FAILSAFE\'` when `age_relfrozenxid >= 1600000000`, else `\'PREVENTIVE_FREEZE\'`), `total_size_gb` (`ROUND((table_bytes + index_bytes + toast_bytes) / (1024.0 * 1024 * 1024), 2)`), and `freeze_sql` (`\'VACUUM (FREEZE, INDEX_CLEANUP OFF, TRUNCATE OFF) \' || schema_name || \'.\' || table_name || \';\'` when `age_relfrozenxid >= 1600000000`, else `\'VACUUM (FREEZE) \' || schema_name || \'.\' || table_name || \';\'`). Sort by `age_relfrozenxid DESC, table_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1064,20 +1064,20 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m10-t07 — Clinic 07: Write Amplification — Unused, INVALID & Prefix-Redundant Indexes
+       LAB 07: pg-m10-t07 - Clinic 07: Write Amplification - Unused, INVALID & Prefix-Redundant Indexes
        ======================================================================== */
     {
       id: 'pg-m10-t07',
       slug: 'clinic-unused-duplicate-invalid-indexes',
       moduleId: 'pg-m10',
-      title: 'Clinic 07 — Write Amplification: Unused, INVALID & Prefix-Redundant Indexes',
+      title: 'Clinic 07 - Write Amplification: Unused, INVALID & Prefix-Redundant Indexes',
       difficulty: 'Staff',
       estimatedMinutes: 20,
       datasetId: 'pg_ops_telemetry',
       clauses: ['cluster_index_health', 'is_valid', 'idx_scan', 'key_columns'],
       tags: ['troubleshooting', 'redundant-indexes', 'unused-indexes', 'write-amplification', 'incident-response'],
       guide: {
-        mentalModel: 'Every secondary B-Tree index on a table imposes a permanent **write-amplification tax**: every `INSERT` must insert an index entry into all indexes, and any `UPDATE` that modifies *even one* indexed column disables PostgreSQL\'s **HOT (Heap-Only Tuple)** fast path—forcing fresh index entries across **every** index on the table plus extra WAL generation and shared-buffer eviction.\n\nProduction index audits hunt three distinct pathologies in `pg_index` + `pg_stat_user_indexes` (`cluster_index_health`):\n1. **`INVALID` leftover indexes (`NOT is_valid`)**: left behind when `CREATE INDEX CONCURRENTLY` hits a deadlock, unique violation, or cancellation—ignored by the planner for `SELECT`s, yet **still updated by every `INSERT`/`UPDATE`**!\n2. **Unused non-constraint indexes (`idx_scan = 0 AND NOT is_unique AND NOT is_primary`)**: burning gigabytes of RAM/WAL for zero reads.\n3. **Leftmost-prefix redundant indexes**: a narrower non-unique B-Tree on `(customer_id)` is 100% shadowed for equality/range scans by a valid B-Tree on `(customer_id, created_at)`.',
+        mentalModel: 'Every secondary B-Tree index on a table imposes a permanent **write-amplification tax**: every `INSERT` must insert an index entry into all indexes, and any `UPDATE` that modifies *even one* indexed column disables PostgreSQL\'s **HOT (Heap-Only Tuple)** fast path, forcing fresh index entries across **every** index on the table plus extra WAL generation and shared-buffer eviction.\n\nProduction index audits hunt three distinct pathologies in `pg_index` + `pg_stat_user_indexes` (`cluster_index_health`):\n1. **`INVALID` leftover indexes (`NOT is_valid`)**: left behind when `CREATE INDEX CONCURRENTLY` hits a deadlock, unique violation, or cancellation, ignored by the planner for `SELECT`s, yet **still updated by every `INSERT`/`UPDATE`**!\n2. **Unused non-constraint indexes (`idx_scan = 0 AND NOT is_unique AND NOT is_primary`)**: burning gigabytes of RAM/WAL for zero reads.\n3. **Leftmost-prefix redundant indexes**: a narrower non-unique B-Tree on `(customer_id)` is 100% shadowed for equality/range scans by a valid B-Tree on `(customer_id, created_at)`.',
         syntaxAnatomy: [
           'SELECT n.table_name,',
           '       n.index_name AS redundant_index,',
@@ -1095,7 +1095,7 @@
         internalsAndGotchas: [
           'Never drop a `0`-scan index where `is_unique = true` (`idx_orders_merchant_ref_uniq`): PostgreSQL uses unique indexes to enforce idempotency/uniqueness on `INSERT` without necessarily incrementing `idx_scan` on `SELECT` queries!',
           'An `INVALID` index (`is_valid = false`) cannot be fixed with `ALTER INDEX`; drop it non-blockingly via `DROP INDEX CONCURRENTLY` (or `REINDEX INDEX CONCURRENTLY` in PG 12+ if rebuilding an existing valid index).',
-          'Before dropping a `0`-scan index in multi-node clusters, verify `idx_scan` across **all read replicas** as well—reporting workloads running exclusively on standbys increment `pg_stat_user_indexes` on the standby, not the primary!'
+          'Before dropping a `0`-scan index in multi-node clusters, verify `idx_scan` across **all read replicas** as well, reporting workloads running exclusively on standbys increment `pg_stat_user_indexes` on the standby, not the primary!'
         ],
         whenToUse: 'Run this 3-stage index hygiene audit whenever WAL generation (`wal_bytes`), buffer cache churn, or `UPDATE` latency climbs on write-heavy OLTP tables.'
       },
@@ -1107,7 +1107,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Isolate Broken INVALID Leftover Indexes',
+          title: 'Step 1 - Isolate Broken INVALID Leftover Indexes',
           mission: 'Filter `cluster_index_health` to invalid indexes (`NOT is_valid`). Project 5 columns in exact order: `table_name`, `index_name`, `key_columns`, `wasted_size` (`pg_size_pretty(index_bytes)`), and `cleanup_sql` (`\'DROP INDEX CONCURRENTLY \' || schema_name || \'.\' || index_name || \';\'`). Sort by `index_bytes DESC, index_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1143,11 +1143,11 @@
               { pattern: 'DROP INDEX CONCURRENTLY', flags: 'i', message: 'Generate non-blocking `DROP INDEX CONCURRENTLY` DDL.' }
             ]
           },
-          solutionExplanation: '`idx_orders_email_lower_ccnew` (`1536 MB`) is a failed `REINDEX`/`CREATE INDEX CONCURRENTLY` artifact—PostgreSQL\'s planner refuses to use it (causing Clinic 03\'s `LOWER(customer_email)` sequential scan!), yet every `orders` write still pays to maintain it.'
+          solutionExplanation: '`idx_orders_email_lower_ccnew` (`1536 MB`) is a failed `REINDEX`/`CREATE INDEX CONCURRENTLY` artifact - PostgreSQL\'s planner refuses to use it (causing Clinic 03\'s `LOWER(customer_email)` sequential scan!), yet every `orders` write still pays to maintain it.'
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Find Safe-to-Drop Unused (0-Scan) Non-Unique Indexes',
+          title: 'Step 2 - Find Safe-to-Drop Unused (0-Scan) Non-Unique Indexes',
           mission: 'Filter `cluster_index_health` to valid (`is_valid`), non-primary (`NOT is_primary`), non-unique (`NOT is_unique`) indexes with `idx_scan = 0`. Project 5 columns in exact order: `table_name`, `index_name`, `key_columns`, `idx_scan`, and `reclaimable_size` (`pg_size_pretty(index_bytes)`). Sort by `index_bytes DESC, index_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1191,7 +1191,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Detect Exact Leftmost-Prefix Redundant B-Tree Indexes',
+          title: 'Step 3 - Detect Exact Leftmost-Prefix Redundant B-Tree Indexes',
           mission: 'Self-join `cluster_index_health n` (narrower index) with `cluster_index_health w` (wider covering index) on `schema_name` and `table_name` (`w.index_name <> n.index_name`) where both `n.is_valid` and `w.is_valid`, `NOT n.is_unique`, `NOT n.is_primary`, `array_length(n.key_columns, 1) < array_length(w.key_columns, 1)`, and `w.key_columns[1:array_length(n.key_columns, 1)] = n.key_columns`. Project 6 columns in exact order: `table_name` (`n.table_name`), `redundant_index` (`n.index_name`), `narrow_keys` (`n.key_columns`), `covering_index` (`w.index_name`), `wide_keys` (`w.key_columns`), and `reclaimable_size` (`pg_size_pretty(n.index_bytes)`). Sort by `n.index_bytes DESC, n.index_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1247,20 +1247,20 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m10-t08 — Clinic 08: pg_wal Disk 96% Full — Orphaned Replication Slot Triage
+       LAB 08: pg-m10-t08 - Clinic 08: pg_wal Disk 96% Full - Orphaned Replication Slot Triage
        ======================================================================== */
     {
       id: 'pg-m10-t08',
       slug: 'clinic-orphaned-slots-wal-disk-full',
       moduleId: 'pg-m10',
-      title: 'Clinic 08 — pg_wal Disk 96% Full: Orphaned Replication Slot Triage',
+      title: 'Clinic 08, pg_wal Disk 96% Full: Orphaned Replication Slot Triage',
       difficulty: 'Staff',
       estimatedMinutes: 18,
       datasetId: 'pg_ops_telemetry',
       clauses: ['cluster_replication_slots', 'pg_wal_lsn_diff', 'restart_lsn', 'confirmed_flush_lsn'],
       tags: ['troubleshooting', 'replication-slots', 'wal', 'cdc', 'disk-full', 'incident-response'],
       guide: {
-        mentalModel: 'A PostgreSQL replication slot (`pg_replication_slots`) is a **durable server-side retention contract**: PostgreSQL promises **never to recycle or delete any `16 MB` WAL segment** in `pg_wal/` at or after `restart_lsn` (and never to vacuum system catalog tuples at or after `catalog_xmin`) until the downstream standby or logical CDC consumer (`Debezium`, `Snowflake`, `Flink`) reconnects and advances its LSN.\n\nIf a staging CDC pipeline is decommissioned without calling `pg_drop_replication_slot()`, `active` flips to `false`, `restart_lsn` freezes forever, and `pg_wal/` fills until the filesystem hits `100%` (`ENOSPC`)—at which point PostgreSQL immediately **PANICs and crashes** because it cannot flush commit WAL! Using PostgreSQL\'s native `PG_LSN` type and `pg_wal_lsn_diff(lsn1, lsn2)`, DBREs compute exact byte retention in SQL and enforce `max_slot_wal_keep_size` guardrails.',
+        mentalModel: 'A PostgreSQL replication slot (`pg_replication_slots`) is a **durable server-side retention contract**: PostgreSQL promises **never to recycle or delete any `16 MB` WAL segment** in `pg_wal/` at or after `restart_lsn` (and never to vacuum system catalog tuples at or after `catalog_xmin`) until the downstream standby or logical CDC consumer (`Debezium`, `Snowflake`, `Flink`) reconnects and advances its LSN.\n\nIf a staging CDC pipeline is decommissioned without calling `pg_drop_replication_slot()`, `active` flips to `false`, `restart_lsn` freezes forever, and `pg_wal/` fills until the filesystem hits `100%` (`ENOSPC`), at which point PostgreSQL immediately **PANICs and crashes** because it cannot flush commit WAL! Using PostgreSQL\'s native `PG_LSN` type and `pg_wal_lsn_diff(lsn1, lsn2)`, DBREs compute exact byte retention in SQL and enforce `max_slot_wal_keep_size` guardrails.',
         syntaxAnatomy: [
           'SELECT slot_name, slot_type, active,',
           '       pg_wal_lsn_diff(current_wal_lsn, restart_lsn)::bigint AS retained_wal_bytes,',
@@ -1277,14 +1277,14 @@
         whenToUse: 'Run replication-slot LSN diff queries first whenever `pg_wal` disk utilization climbs linearly without a matching spike in write throughput or archive failures.'
       },
       scenario: {
-        role: 'Primary On-Call DBRE — Storage & CDC',
+        role: 'Primary On-Call DBRE - Storage & CDC',
         incidentOrGoal: 'Alert `PGWalDiskCritical`: `pg_wal` volume hit `96%` (`73.4 GB` retained) and will crash the primary with `PANIC: No space left on device` in 28 minutes.',
         stakeholderNeed: 'Measure retained WAL bytes per slot via `pg_wal_lsn_diff`, separate restart retention from consumer `confirmed_flush_lsn` lag on logical slots, and generate safe `pg_drop_replication_slot` actions.'
       },
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Quantify Retained WAL Bytes & Pretty Size per Slot',
+          title: 'Step 1 - Quantify Retained WAL Bytes & Pretty Size per Slot',
           mission: 'Query `cluster_replication_slots` and project 6 columns in exact order: `slot_name`, `slot_type`, `active`, `restart_lsn`, `retained_wal_bytes` (`pg_wal_lsn_diff(current_wal_lsn, restart_lsn)::bigint`), and `retained_wal_pretty` (`pg_size_pretty(pg_wal_lsn_diff(current_wal_lsn, restart_lsn))`). Sort by `retained_wal_bytes DESC, slot_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1324,7 +1324,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Compare Restart WAL Retention vs Consumer Flush Lag on Logical Slots',
+          title: 'Step 2 - Compare Restart WAL Retention vs Consumer Flush Lag on Logical Slots',
           mission: 'Filter `cluster_replication_slots` to `slot_type = \'logical\'`. Project 6 columns in exact order: `slot_name`, `plugin`, `active`, `retained_wal_mb` (`ROUND(pg_wal_lsn_diff(current_wal_lsn, restart_lsn) / (1024.0 * 1024), 2)`), `flush_lag_mb` (`ROUND(pg_wal_lsn_diff(current_wal_lsn, confirmed_flush_lsn) / (1024.0 * 1024), 2)`), and `catalog_xmin`. Sort by `flush_lag_mb DESC, slot_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1366,7 +1366,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Triage Slots & Generate Safe pg_drop_replication_slot Runbook',
+          title: 'Step 3 - Triage Slots & Generate Safe pg_drop_replication_slot Runbook',
           mission: 'Across all rows in `cluster_replication_slots`, project 5 columns in exact order: `slot_name`, `active`, `retained_wal_bytes` (`pg_wal_lsn_diff(current_wal_lsn, restart_lsn)::bigint`), `triage_action` (`\'DROP_ORPHANED_SLOT\'` when `NOT active AND pg_wal_lsn_diff(current_wal_lsn, restart_lsn) >= 1073741824`, `\'INVESTIGATE_LAG\'` when `active AND pg_wal_lsn_diff(current_wal_lsn, restart_lsn) >= 33554432`, else `\'HEALTHY\'`), and `remediation_sql` (`\'SELECT pg_drop_replication_slot(\'\'\' || slot_name || \'\'\');\'` when `NOT active AND pg_wal_lsn_diff(current_wal_lsn, restart_lsn) >= 1073741824`, else `\'-- retain slot\'`). Sort by `retained_wal_bytes DESC, slot_name ASC`.',
           setupSql: '',
           probeSql: '',

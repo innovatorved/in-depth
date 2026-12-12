@@ -1,5 +1,5 @@
 /**
- * In-Depth Engineering Series — Synchronous Head Initializer
+ * In-Depth Engineering Series - Synchronous Head Initializer
  * Runs in <head> right after `window.COURSE` + `course-context.js` + `storage.js`
  * to eliminate FOUC, enforce canonical host, configure Google Consent Mode v2,
  * and hydrate landing shell progress before first paint.

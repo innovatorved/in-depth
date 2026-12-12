@@ -47,7 +47,7 @@ window.QUESTION_BANK["static-range-queries-sparse-table"] = [
       "Binary search across all H levels for the midpoint M in [L, R]"
     ],
     answer: 0,
-    explanation: "In a binary divide-and-conquer tree over [0, 2^H - 1], the bit at position b (from MSB to LSB) determines whether an index goes into the left half (bit = 0) or right half (bit = 1) at depth h = H - 1 - b. The highest bit where L and R differ—given by MSB(L ^ R)—identifies the exact depth where L and R first split across a block's midpoint!"
+    explanation: "In a binary divide-and-conquer tree over [0, 2^H - 1], the bit at position b (from MSB to LSB) determines whether an index goes into the left half (bit = 0) or right half (bit = 1) at depth h = H - 1 - b. The highest bit where L and R differ, given by MSB(L ^ R), identifies the exact depth where L and R first split across a block's midpoint!"
   },
   {
     id: "q-st-4",
@@ -149,7 +149,7 @@ window.QUESTION_BANK["segment-trees-bottom-up-monoids"] = [
       "Iterative segment trees compress values into 16-bit integers"
     ],
     answer: 0,
-    explanation: "When N = 2^k + 1, a top-down tree splits down to depth k + 1, creating a sparse bottom level whose rightmost leaves sit near index 4N. In contrast, the ZKW bottom-up layout places the N leaves contiguously at [N .. 2N-1] and pairs every (2i, 2i+1) into parent i for i = N-1 down to 1—using every single slot in [1 .. 2N-1] with zero holes."
+    explanation: "When N = 2^k + 1, a top-down tree splits down to depth k + 1, creating a sparse bottom level whose rightmost leaves sit near index 4N. In contrast, the ZKW bottom-up layout places the N leaves contiguously at [N .. 2N-1] and pairs every (2i, 2i+1) into parent i for i = N-1 down to 1, using every single slot in [1 .. 2N-1] with zero holes."
   },
   {
     id: "q-seg-2",
@@ -181,14 +181,14 @@ window.QUESTION_BANK["segment-trees-bottom-up-monoids"] = [
       "S = max(S_L, S_R); P = P_L; Q = Q_R; M = max(M_L, M_R)"
     ],
     answer: 0,
-    explanation: "A contiguous subarray in the union of L and R lies either (1) entirely inside L (up to M_L), (2) entirely inside R (up to M_R), or (3) straddles the midpoint—which is the union of a suffix of L and a prefix of R (maximized by Q_L + P_R). Similarly, the best prefix of L U R is either a prefix of L (P_L) or all of L plus a prefix of R (S_L + P_R)."
+    explanation: "A contiguous subarray in the union of L and R lies either (1) entirely inside L (up to M_L), (2) entirely inside R (up to M_R), or (3) straddles the midpoint, which is the union of a suffix of L and a prefix of R (maximized by Q_L + P_R). Similarly, the best prefix of L U R is either a prefix of L (P_L) or all of L plus a prefix of R (S_L + P_R)."
   },
   {
     id: "q-seg-4",
     type: "mcq",
     difficulty: "staff",
     title: "Why Non-Power-of-Two 2N Iterative Segment Trees Still Work for Disjoint Associative Queries",
-    prompt: "When $N$ is not a power of two (say $N = 6$), node $1$ in an iterative $2N$ segment tree is not the root of a single binary tree—the structure is actually a forest of $\\text{popcount}(N)$ complete binary trees arranged in a circular shift. Yet `query(l, r)` still works for any non-commutative monoid!",
+    prompt: "When $N$ is not a power of two (say $N = 6$), node $1$ in an iterative $2N$ segment tree is not the root of a single binary tree, the structure is actually a forest of $\\text{popcount}(N)$ complete binary trees arranged in a circular shift. Yet `query(l, r)` still works for any non-commutative monoid!",
     question: "Why does `query(l, r)` remain 100% valid for non-commutative monoids even when $N$ is not a power of two?",
     options: [
       "Because for every internal node i in [1..N-1], tree[i] combines two adjacent intervals tree[2i] and tree[2i+1]; the loop invariants on a = l+N and b = r+N+1 only ever fold sibling pairs (2i, 2i+1) into parent i when both lie inside [a, b), never crossing wrap-around boundaries",
@@ -366,7 +366,7 @@ window.QUESTION_BANK["sqrt-decomposition-mos-algorithm"] = [
       "Nothing goes wrong because additions and removals cancel out"
     ],
     answer: 0,
-    explanation: "If `[curL, curR] = [2, 4]` and `[L, R] = [7, 9]`, running `while (curL < 7) remove(curL++)` first removes indices 2, 3, 4, 5, and 6—even though 5 and 6 were never added to `[2, 4]`! During those steps `curL > curR + 1` (an inverted window with negative size), driving `freq[A[5]]` to `-1`. Expanding first (`while (curR < 9) add(++curR)` -> `[2, 9]`) ensures the window is always a valid superset before contracting (`curL` -> `7`)."
+    explanation: "If `[curL, curR] = [2, 4]` and `[L, R] = [7, 9]`, running `while (curL < 7) remove(curL++)` first removes indices 2, 3, 4, 5, and 6, even though 5 and 6 were never added to `[2, 4]`! During those steps `curL > curR + 1` (an inverted window with negative size), driving `freq[A[5]]` to `-1`. Expanding first (`while (curR < 9) add(++curR)` -> `[2, 9]`) ensures the window is always a valid superset before contracting (`curL` -> `7`)."
   },
   {
     id: "q-mo-3",

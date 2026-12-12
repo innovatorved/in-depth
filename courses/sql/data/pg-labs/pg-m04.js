@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 04 (`pg-m04`): Aggregations, Rollups & Window Functions Mastery
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m04'] = [
     /* ========================================================================
-       LAB 01: pg-m04-t01 — COUNT(*) vs COUNT(col), Core Aggregates & PK GROUP BY
+       LAB 01: pg-m04-t01 - COUNT(*) vs COUNT(col), Core Aggregates & PK GROUP BY
        ======================================================================== */
     {
       id: 'pg-m04-t01',
@@ -23,7 +23,7 @@
       clauses: ['GROUP BY', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX'],
       tags: ['group-by', 'count', 'aggregates', 'functional-dependency'],
       guide: {
-        mentalModel: 'PostgreSQL executes `GROUP BY` via either a **HashAggregate** (building an in-memory hash table of transition states sized by `hash_mem_multiplier * work_mem`) or a **GroupAggregate** over pre-sorted tuples (for example, directly off a B-Tree index scan). Every aggregate maintains an internal state value updated by its transition function (`sfunc`) per non-null input, except `COUNT(*)`, which increments on **every input tuple regardless of NULL columns**.\n\nUnder the SQL:1999 functional dependency rule implemented in PostgreSQL, when `GROUP BY` includes a table\'s **PRIMARY KEY** (such as `GROUP BY c.customer_id`), every other column of `customers` (`c.name`, `c.tier`, `c.country`) is mathematically determined by that key—so PostgreSQL lets you project them directly without bloating the hash key with redundant text columns.',
+        mentalModel: 'PostgreSQL executes `GROUP BY` via either a **HashAggregate** (building an in-memory hash table of transition states sized by `hash_mem_multiplier * work_mem`) or a **GroupAggregate** over pre-sorted tuples (for example, directly off a B-Tree index scan). Every aggregate maintains an internal state value updated by its transition function (`sfunc`) per non-null input, except `COUNT(*)`, which increments on **every input tuple regardless of NULL columns**.\n\nUnder the SQL:1999 functional dependency rule implemented in PostgreSQL, when `GROUP BY` includes a table\'s **PRIMARY KEY** (such as `GROUP BY c.customer_id`), every other column of `customers` (`c.name`, `c.tier`, `c.country`) is mathematically determined by that key, so PostgreSQL lets you project them directly without bloating the hash key with redundant text columns.',
         syntaxAnatomy: [
           'SELECT c.customer_id,',
           '       c.name,                                       -- Legal via PK functional dependency!',
@@ -36,7 +36,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'After a `LEFT JOIN`, `COUNT(*)` returns `1` for an unmatched parent row because the NULL-padded joined tuple still exists; always count a NOT NULL right-table key (`COUNT(o.order_id)`) to get `0`.',
-          '`SUM`, `AVG`, `MIN`, and `MAX` ignore `NULL` inputs, returning `NULL` (not `0`) when all inputs in a group are `NULL`—wrap `SUM(...)` in `COALESCE(..., 0)` on outer joins.',
+          '`SUM`, `AVG`, `MIN`, and `MAX` ignore `NULL` inputs, returning `NULL` (not `0`) when all inputs in a group are `NULL`, wrap `SUM(...)` in `COALESCE(..., 0)` on outer joins.',
           'Functional dependency in PostgreSQL requires an actual `PRIMARY KEY` constraint (not merely a `UNIQUE` index on nullable columns) to omit dependent columns from `GROUP BY`.',
           '`COUNT(DISTINCT col)` forces per-group deduplication (sorting or hashing distinct datums) and cannot share the fast single-pass transition state of plain `HashAggregate` in older plans.'
         ],
@@ -50,7 +50,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Tuple Counting COUNT(*) vs Non-Null Attribute COUNT(col)',
+          title: 'Step 1 - Tuple Counting COUNT(*) vs Non-Null Attribute COUNT(col)',
           mission: 'Query `orders` grouped by `status` and project 5 columns in exact order: `status`, `total_orders` (`COUNT(*)`), `discounted_orders` (number of orders with a non-null `discount_code`), `distinct_customers` (number of distinct `customer_id` values), and `avg_order_usd` (average `total_cents` converted to USD and rounded to 2 decimal places). Sort by `total_orders DESC, status ASC`.',
           setupSql: '',
           probeSql: '',
@@ -90,7 +90,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — LEFT JOIN Zero-Order Safety & PK Functional Dependency GROUP BY',
+          title: 'Step 2 - LEFT JOIN Zero-Order Safety & PK Functional Dependency GROUP BY',
           mission: 'Left-join `customers c` to `orders o` on `customer_id`, group **only** by `c.customer_id` (relying on PostgreSQL primary-key functional dependency), and project 5 columns in exact order: `customer_id`, `name`, `tier`, `order_count` (`0` for customers without orders), and `gross_cents` (`0` when a customer has no orders). Sort by `gross_cents DESC, c.customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -134,7 +134,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Carrier Delivery Completion & In-Transit Gap via NULL Counting',
+          title: 'Step 3 - Carrier Delivery Completion & In-Transit Gap via NULL Counting',
           mission: 'Query `shipments` grouped by `carrier` and project 4 columns in exact order: `carrier`, `shipments_dispatched` (all shipments for that carrier), `shipments_delivered` (shipments with a non-null `delivered_at`), and `in_transit_count` (`shipments_dispatched` minus `shipments_delivered`). Sort by `shipments_dispatched DESC, carrier ASC`.',
           setupSql: '',
           probeSql: '',
@@ -174,7 +174,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m04-t02 — HAVING Post-Group Predicates vs WHERE Pushdown
+       LAB 02: pg-m04-t02 - HAVING Post-Group Predicates vs WHERE Pushdown
        ======================================================================== */
     {
       id: 'pg-m04-t02',
@@ -200,7 +200,7 @@
           'ORDER BY completed_spend_usd DESC;'
         ].join('\n'),
         internalsAndGotchas: [
-          'PostgreSQL evaluates `HAVING` before `SELECT` projection, so `SELECT` column aliases (`HAVING completed_spend_usd >= 800`) fail with `column "completed_spend_usd" does not exist`—repeat the aggregate expression in `HAVING`.',
+          'PostgreSQL evaluates `HAVING` before `SELECT` projection, so `SELECT` column aliases (`HAVING completed_spend_usd >= 800`) fail with `column "completed_spend_usd" does not exist`, repeat the aggregate expression in `HAVING`.',
           'Putting an aggregate inside `WHERE` (`WHERE COUNT(*) > 1`) immediately raises `aggregate functions are not allowed in WHERE`.',
           '`HAVING` without `GROUP BY` treats the entire filtered table as a single implicit group, returning either 1 summary row or 0 rows depending on whether the predicate holds.',
           'Filtering `WHERE o.status = \'completed\'` can leverage `idx_orders_customer_status` before aggregation; hiding status logic inside post-group filters scans cancelled and refunded rows needlessly.'
@@ -215,7 +215,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Active Catalog Depth with WHERE Pushdown + HAVING Count',
+          title: 'Step 1 - Active Catalog Depth with WHERE Pushdown + HAVING Count',
           mission: 'Filter `products` to active items only (`is_active = 1`), group by `category_id`, retain only categories with at least `2` active products via `HAVING`, and project 4 columns in exact order: `category_id`, `active_sku_count`, `total_stock_units`, and `avg_price_usd` (average `price_cents` in USD rounded to 2 decimal places). Sort by `avg_price_usd DESC, category_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -257,7 +257,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — VIP Settled Spend Thresholds (WHERE Status + HAVING SUM)',
+          title: 'Step 2 - VIP Settled Spend Thresholds (WHERE Status + HAVING SUM)',
           mission: 'Join `customers c` and `orders o` on `customer_id`, push `o.status = \'completed\'` into `WHERE`, group by `c.customer_id`, and keep only customers whose completed `total_cents` sum is at least `80000` (`$800.00`). Project 5 columns in exact order: `customer_id`, `name`, `tier`, `completed_orders`, and `completed_spend_usd` (rounded to 2 decimals). Sort by `completed_spend_usd DESC, c.customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -303,7 +303,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Compound Multi-Aggregate HAVING Guards on SKU Velocity',
+          title: 'Step 3 - Compound Multi-Aggregate HAVING Guards on SKU Velocity',
           mission: 'Join `products p` and `order_items oi` on `product_id`, group by `p.product_id`, and retain only products appearing in at least `2` distinct orders (`COUNT(DISTINCT oi.order_id) >= 2`) **and** selling at least `2` total units (`SUM(oi.quantity) >= 2`). Project 5 columns in exact order: `product_id`, `sku`, `orders_containing`, `units_sold`, and `gross_item_usd` (`SUM(oi.quantity * oi.unit_price_cents)` in USD rounded to 2 decimals). Sort by `gross_item_usd DESC, p.product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -349,7 +349,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m04-t03 — Single-Pass Pivoting & Funnels with FILTER (WHERE ...)
+       LAB 03: pg-m04-t03 - Single-Pass Pivoting & Funnels with FILTER (WHERE ...)
        ======================================================================== */
     {
       id: 'pg-m04-t03',
@@ -362,7 +362,7 @@
       clauses: ['FILTER (WHERE ...)', 'COUNT', 'SUM', 'AVG'],
       tags: ['filter-clause', 'pivoting', 'conditional-aggregation', 'funnels'],
       guide: {
-        mentalModel: 'SQL:2003\'s `agg(...) FILTER (WHERE predicate)` clause—natively optimized in PostgreSQL\'s `ExecInterpExpr` expression VM—attaches a boolean gate directly in front of an aggregate\'s state transition function (`transfn`). During a **single sequential or index scan**, PostgreSQL routes each tuple to multiple independent aggregate transition slots in the same `HashAggregate` node, advancing only the slots whose `FILTER` evaluates to `TRUE`.\n\nCompared to legacy `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` workarounds, `FILTER (WHERE ...)` works uniformly across **every** aggregate (`COUNT(*)`, `COUNT(DISTINCT ...)`, `AVG(...)`, `ARRAY_AGG(...)`), preserves natural `NULL` behavior when zero rows match an `AVG` or `MIN`, and reads cleanly as declarative intent.',
+        mentalModel: 'SQL:2003\'s `agg(...) FILTER (WHERE predicate)` clause, natively optimized in PostgreSQL\'s `ExecInterpExpr` expression VM, attaches a boolean gate directly in front of an aggregate\'s state transition function (`transfn`). During a **single sequential or index scan**, PostgreSQL routes each tuple to multiple independent aggregate transition slots in the same `HashAggregate` node, advancing only the slots whose `FILTER` evaluates to `TRUE`.\n\nCompared to legacy `SUM(CASE WHEN ... THEN 1 ELSE 0 END)` workarounds, `FILTER (WHERE ...)` works uniformly across **every** aggregate (`COUNT(*)`, `COUNT(DISTINCT ...)`, `AVG(...)`, `ARRAY_AGG(...)`), preserves natural `NULL` behavior when zero rows match an `AVG` or `MIN`, and reads cleanly as declarative intent.',
         syntaxAnatomy: [
           'SELECT u.cohort_month,',
           '       COUNT(DISTINCT u.user_id) AS signed_up_users,',
@@ -376,7 +376,7 @@
           'GROUP BY u.cohort_month;'
         ].join('\n'),
         internalsAndGotchas: [
-          '`COUNT(*) FILTER (WHERE cond)` returns `0` when no rows match `cond`, whereas `SUM(...) FILTER (WHERE cond)` and `AVG(...) FILTER (WHERE cond)` return `NULL` when zero rows match—wrap `SUM` in `COALESCE(..., 0)` if zero is required.',
+          '`COUNT(*) FILTER (WHERE cond)` returns `0` when no rows match `cond`, whereas `SUM(...) FILTER (WHERE cond)` and `AVG(...) FILTER (WHERE cond)` return `NULL` when zero rows match, wrap `SUM` in `COALESCE(..., 0)` if zero is required.',
           'Never confuse aggregate `FILTER (WHERE ...)` with a window `OVER (...)` filter: `FILTER` attaches immediately after the aggregate call (`COUNT(*) FILTER (WHERE ...) OVER (...)`), before `OVER`.',
           'Integer division still applies to two `BIGINT` counts returned by `COUNT(...) FILTER (...)`; cast the numerator with `::numeric` before dividing to compute conversion percentages.',
           'Replacing 4 self-joined stage CTEs with one `GROUP BY` + 4 `FILTER (WHERE ...)` aggregates cuts heap scans from 4 passes to 1.'
@@ -391,7 +391,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Plan-Tier Telemetry Pivot with COUNT(*) FILTER (WHERE ...)',
+          title: 'Step 1 - Plan-Tier Telemetry Pivot with COUNT(*) FILTER (WHERE ...)',
           mission: 'Left-join `saas_users u` to `user_events e` on `user_id`, group by `u.plan_tier`, and project 5 columns in exact order using `FILTER (WHERE ...)`: `plan_tier`, `total_orgs` (`COUNT(DISTINCT u.user_id)`), `signup_events` (`event_type = \'signup\'`), `query_events` (`event_type = \'query_run\'`), and `upgrade_events` (`event_type = \'upgrade_pro\'`). Sort by `total_orgs DESC, u.plan_tier ASC`.',
           setupSql: '',
           probeSql: '',
@@ -432,7 +432,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Cohort Funnel Conversion Rate (%) with Filtered COUNT(DISTINCT)',
+          title: 'Step 2 - Cohort Funnel Conversion Rate (%) with Filtered COUNT(DISTINCT)',
           mission: 'Left-join `saas_users u` to `user_events e` on `user_id`, group by `u.cohort_month`, and project 5 columns in exact order: `cohort_month`, `signed_up_users` (`COUNT(DISTINCT u.user_id)`), `query_active_users` (distinct `e.user_id` with `event_type = \'query_run\'`), `upgraded_users` (distinct `e.user_id` with `event_type = \'upgrade_pro\'`), and `query_activation_pct` (`query_active_users / signed_up_users * 100` rounded to 2 decimal places). Sort by `u.cohort_month ASC`.',
           setupSql: '',
           probeSql: '',
@@ -478,7 +478,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Split Latency Benchmarks with AVG(...) FILTER (WHERE ...)',
+          title: 'Step 3 - Split Latency Benchmarks with AVG(...) FILTER (WHERE ...)',
           mission: 'Join `saas_users u` and `user_events e` on `user_id`, group by `u.user_id`, and project 5 columns in exact order: `user_id`, `org_name`, `avg_query_ms` (average `latency_ms` rounded to 2 decimals only for `event_type = \'query_run\'`, remaining `NULL` if none), `avg_onboarding_ms` (average `latency_ms` rounded to 2 decimals for `event_type IN (\'signup\', \'schema_connect\')`), and `max_event_ms` (`MAX(e.latency_ms)` across all events). Sort by `u.user_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -522,7 +522,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m04-t04 — Ordered Collection Builders: STRING_AGG, ARRAY_AGG & JSONB_AGG
+       LAB 04: pg-m04-t04 - Ordered Collection Builders: STRING_AGG, ARRAY_AGG & JSONB_AGG
        ======================================================================== */
     {
       id: 'pg-m04-t04',
@@ -535,7 +535,7 @@
       clauses: ['STRING_AGG', 'ARRAY_AGG', 'JSONB_AGG', 'JSONB_OBJECT_AGG'],
       tags: ['string-agg', 'array-agg', 'jsonb-agg', 'aggregates', 'api-payloads'],
       guide: {
-        mentalModel: 'Unlike scalar aggregates that collapse N rows into one number, PostgreSQL\'s **collection aggregates** (`STRING_AGG`, `ARRAY_AGG`, `JSONB_AGG`, `JSONB_OBJECT_AGG`) accumulate per-group tuples into structured arrays, delimited text, or binary `JSONB` documents right inside the database engine—eliminating N+1 ORM queries and application-side hydration loops.\n\nBecause heap scans and hash joins emit tuples in arbitrary physical order, collection aggregates accept an **intra-aggregate `ORDER BY` clause** (`ARRAY_AGG(p.sku ORDER BY oi.order_item_id ASC)`). PostgreSQL buffers each group\'s datums into a `tuplesort` state (bounded by `work_mem`) and runs the sort before invoking the finalizer, guaranteeing deterministic arrays and API payloads.',
+        mentalModel: 'Unlike scalar aggregates that collapse N rows into one number, PostgreSQL\'s **collection aggregates** (`STRING_AGG`, `ARRAY_AGG`, `JSONB_AGG`, `JSONB_OBJECT_AGG`) accumulate per-group tuples into structured arrays, delimited text, or binary `JSONB` documents right inside the database engine, eliminating N+1 ORM queries and application-side hydration loops.\n\nBecause heap scans and hash joins emit tuples in arbitrary physical order, collection aggregates accept an **intra-aggregate `ORDER BY` clause** (`ARRAY_AGG(p.sku ORDER BY oi.order_item_id ASC)`). PostgreSQL buffers each group\'s datums into a `tuplesort` state (bounded by `work_mem`) and runs the sort before invoking the finalizer, guaranteeing deterministic arrays and API payloads.',
         syntaxAnatomy: [
           'SELECT o.order_id,',
           '       STRING_AGG(p.sku, \', \' ORDER BY p.sku ASC) AS sku_csv,',
@@ -565,7 +565,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Deterministic Manifests with STRING_AGG & ARRAY_AGG',
+          title: 'Step 1 - Deterministic Manifests with STRING_AGG & ARRAY_AGG',
           mission: 'Join `orders o`, `order_items oi`, and `products p`, group by `o.order_id`, and project 4 columns in exact order: `order_id`, `line_count` (`COUNT(*)`), `sku_csv` (`p.sku` joined with `\', \'` sorted by `p.sku ASC`), and `quantities_by_sku` (`ARRAY_AGG` of `oi.quantity` sorted by `p.sku ASC`). Sort the outer result by `o.order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -608,8 +608,8 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Nested REST Line-Item Payloads with JSONB_AGG & jsonb_build_object',
-          mission: 'Join `orders o`, `order_items oi`, and `products p`, filter to `o.status = \'completed\'`, group by `o.order_id`, and project 4 columns in exact order: `order_id`, `customer_id`, `total_cents`, and `items_json` — a `JSONB_AGG` ordered by `oi.order_item_id ASC` where each element is `jsonb_build_object(\'sku\', p.sku, \'qty\', oi.quantity, \'line_cents\', oi.quantity * oi.unit_price_cents)`. Sort by `o.order_id ASC`.',
+          title: 'Step 2 - Nested REST Line-Item Payloads with JSONB_AGG & jsonb_build_object',
+          mission: 'Join `orders o`, `order_items oi`, and `products p`, filter to `o.status = \'completed\'`, group by `o.order_id`, and project 4 columns in exact order: `order_id`, `customer_id`, `total_cents`, and `items_json`, a `JSONB_AGG` ordered by `oi.order_item_id ASC` where each element is `jsonb_build_object(\'sku\', p.sku, \'qty\', oi.quantity, \'line_cents\', oi.quantity * oi.unit_price_cents)`. Sort by `o.order_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -660,8 +660,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — NULL-Safe Key-Value Maps with JSONB_OBJECT_AGG & FILTER',
-          mission: 'Left-join `categories cat` to `products p` on `category_id`, group by `cat.category_id`, and project 4 columns in exact order: `category_id`, `category_name` (`cat.name`), `active_count` (count of products with `p.is_active = 1`), and `sku_price_map` — a `JSONB` object mapping `p.sku` to `p.price_cents` for active products (`p.is_active = 1`), defaulting to `\'\{\}\'::jsonb` when a category has zero active products (such as `Hardware`). Sort by `cat.category_id ASC`.',
+          title: 'Step 3 - NULL-Safe Key-Value Maps with JSONB_OBJECT_AGG & FILTER',
+          mission: 'Left-join `categories cat` to `products p` on `category_id`, group by `cat.category_id`, and project 4 columns in exact order: `category_id`, `category_name` (`cat.name`), `active_count` (count of products with `p.is_active = 1`), and `sku_price_map`, a `JSONB` object mapping `p.sku` to `p.price_cents` for active products (`p.is_active = 1`), defaulting to `\'\{\}\'::jsonb` when a category has zero active products (such as `Hardware`). Sort by `cat.category_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -706,7 +706,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m04-t05 — Tail-Latency Analytics: PERCENTILE_CONT, PERCENTILE_DISC & MODE
+       LAB 05: pg-m04-t05 - Tail-Latency Analytics: PERCENTILE_CONT, PERCENTILE_DISC & MODE
        ======================================================================== */
     {
       id: 'pg-m04-t05',
@@ -732,7 +732,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           '`PERCENTILE_CONT` always returns `DOUBLE PRECISION` (or `INTERVAL`), so calling two-argument `ROUND(val, 2)` requires an explicit `::numeric` cast around the `PERCENTILE_CONT(...) WITHIN GROUP (...)` expression.',
-          'Ordered-set aggregates **cannot** be used directly as window functions with `OVER (...)` in PostgreSQL—compute them per group in a `GROUP BY` or `LATERAL` subquery.',
+          'Ordered-set aggregates **cannot** be used directly as window functions with `OVER (...)` in PostgreSQL, compute them per group in a `GROUP BY` or `LATERAL` subquery.',
           '`NULL` values in the `WITHIN GROUP (ORDER BY col)` sort column are ignored completely before computing quantile positions.',
           'Passing an array `PERCENTILE_CONT(ARRAY[0.50, 0.95, 0.99]) WITHIN GROUP (ORDER BY latency_ms)` computes multiple percentiles in a **single sort pass**, returning `FLOAT8[]`.'
         ],
@@ -746,7 +746,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Continuous vs Discrete Latency Quantiles on api_audit_events',
+          title: 'Step 1 - Continuous vs Discrete Latency Quantiles on api_audit_events',
           mission: 'Filter `api_audit_events` to `env = \'prod\'`, group by `endpoint`, and project 5 columns in exact order: `endpoint`, `sample_count` (`COUNT(*)`), `p50_cont_ms` (interpolated `PERCENTILE_CONT(0.50)` over `latency_ms` cast to `numeric` and rounded to 2 decimals), `p50_disc_ms` (`PERCENTILE_DISC(0.50)` over `latency_ms`), and `p95_cont_ms` (`PERCENTILE_CONT(0.95)` over `latency_ms` cast to `numeric` and rounded to 2 decimals). Sort by `p95_cont_ms DESC, endpoint ASC`.',
           setupSql: '',
           probeSql: '',
@@ -772,7 +772,7 @@
           ].join('\n'),
           hints: [
             'Wrap `PERCENTILE_CONT(...) WITHIN GROUP (ORDER BY latency_ms)` in parentheses before casting `::numeric` inside `ROUND(..., 2)`.',
-            '`PERCENTILE_DISC(0.50) WITHIN GROUP (ORDER BY latency_ms)` preserves `INTEGER` directly—no `ROUND` needed.',
+            '`PERCENTILE_DISC(0.50) WITHIN GROUP (ORDER BY latency_ms)` preserves `INTEGER` directly, no `ROUND` needed.',
             'Sort by `p95_cont_ms DESC, endpoint ASC`.'
           ],
           assertions: {
@@ -788,7 +788,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Regional Host Telemetry Quantiles & MODE() Dominant Host',
+          title: 'Step 2 - Regional Host Telemetry Quantiles & MODE() Dominant Host',
           mission: 'Query `telemetry_partitioned` grouped by `region` and project 5 columns in exact order: `region`, `samples` (`COUNT(*)`), `median_cpu_pct` (`PERCENTILE_CONT(0.50)` over `cpu_pct` cast to `numeric` and rounded to 2 decimals), `p95_mem_mb` (`PERCENTILE_DISC(0.95)` over `mem_used_mb`), and `modal_host` (most frequent `host_name` via `MODE()`). Sort by `median_cpu_pct DESC, region ASC`.',
           setupSql: '',
           probeSql: '',
@@ -827,8 +827,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Multi-Quantile Array & Hypothetical RANK() on cluster_stat_statements',
-          mission: 'Group `cluster_stat_statements` by `CASE WHEN temp_blks_written > 0 THEN \'disk_spill\' ELSE \'in_memory\' END` aliased as `workload_class`, and project 5 columns in exact order: `workload_class`, `statement_count` (`COUNT(*)`), `p50_mean_ms` (`PERCENTILE_CONT(0.50)` over `mean_exec_time_ms` cast to `numeric` and rounded to 2 decimals), `p95_mean_ms` (`PERCENTILE_CONT(0.95)` over `mean_exec_time_ms` cast to `numeric` and rounded to 2 decimals), and `hypothetical_rank_100ms` — where a hypothetical `100.0` ms query would rank in ascending `mean_exec_time_ms` order using `RANK(100.0) WITHIN GROUP (ORDER BY mean_exec_time_ms ASC)`. Sort by `workload_class ASC`.',
+          title: 'Step 3 - Multi-Quantile Array & Hypothetical RANK() on cluster_stat_statements',
+          mission: 'Group `cluster_stat_statements` by `CASE WHEN temp_blks_written > 0 THEN \'disk_spill\' ELSE \'in_memory\' END` aliased as `workload_class`, and project 5 columns in exact order: `workload_class`, `statement_count` (`COUNT(*)`), `p50_mean_ms` (`PERCENTILE_CONT(0.50)` over `mean_exec_time_ms` cast to `numeric` and rounded to 2 decimals), `p95_mean_ms` (`PERCENTILE_CONT(0.95)` over `mean_exec_time_ms` cast to `numeric` and rounded to 2 decimals), and `hypothetical_rank_100ms`, where a hypothetical `100.0` ms query would rank in ascending `mean_exec_time_ms` order using `RANK(100.0) WITHIN GROUP (ORDER BY mean_exec_time_ms ASC)`. Sort by `workload_class ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -868,7 +868,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m04-t06 — OLAP Subtotals: GROUPING SETS, ROLLUP, CUBE & GROUPING()
+       LAB 06: pg-m04-t06 - OLAP Subtotals: GROUPING SETS, ROLLUP, CUBE & GROUPING()
        ======================================================================== */
     {
       id: 'pg-m04-t06',
@@ -881,7 +881,7 @@
       clauses: ['GROUPING SETS', 'ROLLUP', 'CUBE', 'GROUPING'],
       tags: ['grouping-sets', 'rollup', 'cube', 'olap', 'subtotals'],
       guide: {
-        mentalModel: 'Before OLAP grouping extensions, generating detail rows plus tier subtotals plus a grand total forced `N` separate `GROUP BY` queries stitched together with `UNION ALL`, scanning the underlying join `N` times. PostgreSQL\'s **MixedAggregate / GroupAggregate** engine executes `GROUPING SETS`, `ROLLUP`, and `CUBE` in a **single base-query pass**, simultaneously feeding multiple hash tables or multi-phase sort chains.\n\n`ROLLUP(a, b)` expands to hierarchical prefix sets `((a, b), (a), ())`; `CUBE(a, b)` expands to all $2^k$ combinations `((a, b), (a), (b), ())`. Because omitted dimensions are padded with `NULL` in subtotal rows, **never use `COALESCE(col, \'TOTAL\')` on nullable columns**—use `GROUPING(col)` (returns `1` when `col` is aggregated away, `0` when `col` is an actual group key, even if its real data value is `NULL`!).',
+        mentalModel: 'Before OLAP grouping extensions, generating detail rows plus tier subtotals plus a grand total forced `N` separate `GROUP BY` queries stitched together with `UNION ALL`, scanning the underlying join `N` times. PostgreSQL\'s **MixedAggregate / GroupAggregate** engine executes `GROUPING SETS`, `ROLLUP`, and `CUBE` in a **single base-query pass**, simultaneously feeding multiple hash tables or multi-phase sort chains.\n\n`ROLLUP(a, b)` expands to hierarchical prefix sets `((a, b), (a), ())`; `CUBE(a, b)` expands to all $2^k$ combinations `((a, b), (a), (b), ())`. Because omitted dimensions are padded with `NULL` in subtotal rows, **never use `COALESCE(col, \'TOTAL\')` on nullable columns** - use `GROUPING(col)` (returns `1` when `col` is aggregated away, `0` when `col` is an actual group key, even if its real data value is `NULL`!).',
         syntaxAnatomy: [
           'SELECT CASE WHEN GROUPING(c.tier) = 1 THEN \'ALL_TIERS\' ELSE c.tier END AS tier_label,',
           '       CASE WHEN GROUPING(o.status) = 1 THEN \'ALL_STATUSES\' ELSE o.status END AS status_label,',
@@ -908,7 +908,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Multi-Axis Summaries in One Scan with GROUPING SETS',
+          title: 'Step 1 - Multi-Axis Summaries in One Scan with GROUPING SETS',
           mission: 'Join `customers c` and `orders o` on `customer_id`, filter `WHERE o.status = \'completed\'`, and aggregate with `GROUP BY GROUPING SETS ((c.tier), (c.country), ())`. Project 5 columns in exact order: `tier_label` (`\'ALL_TIERS\'` when `GROUPING(c.tier) = 1` else `c.tier`), `country_label` (`\'ALL_COUNTRIES\'` when `GROUPING(c.country) = 1` else `c.country`), `grouping_mask` (`GROUPING(c.tier, c.country)`), `completed_orders` (`COUNT(*)`), and `revenue_usd` (`SUM(o.total_cents)` in USD rounded to 2 decimals). Sort by `grouping_mask ASC, revenue_usd DESC, tier_label ASC, country_label ASC`.',
           setupSql: '',
           probeSql: '',
@@ -935,7 +935,7 @@
             'ORDER BY grouping_mask ASC, revenue_usd DESC, tier_label ASC, country_label ASC;'
           ].join('\n'),
           hints: [
-            'Write `GROUP BY GROUPING SETS ((c.tier), (c.country), ())`—the empty `()` produces the grand total row.',
+            'Write `GROUP BY GROUPING SETS ((c.tier), (c.country), ())`, the empty `()` produces the grand total row.',
             '`GROUPING(c.tier, c.country)` returns bitmask `1` for `(c.tier)` rows, `2` for `(c.country)` rows, and `3` for `()`.',
             'Sort by `grouping_mask ASC, revenue_usd DESC, tier_label ASC, country_label ASC`.'
           ],
@@ -952,7 +952,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Hierarchical Tier -> Status Drilldown with ROLLUP',
+          title: 'Step 2 - Hierarchical Tier -> Status Drilldown with ROLLUP',
           mission: 'Join `customers c` and `orders o` on `customer_id`, group with `GROUP BY ROLLUP (c.tier, o.status)`, and project 5 columns in exact order: `tier_level` (`\'GRAND_TOTAL\'` when `GROUPING(c.tier) = 1` else `c.tier`), `status_level` (`\'ALL_STATUSES\'` when `GROUPING(c.tier) = 1`, `\'TIER_SUBTOTAL\'` when `GROUPING(o.status) = 1`, else `o.status`), `is_subtotal` (`GROUPING(o.status)`), `order_count` (`COUNT(*)`), and `gross_usd` (`SUM(o.total_cents)` in USD rounded to 2 decimals). Sort by `GROUPING(c.tier) ASC, c.tier ASC NULLS LAST, GROUPING(o.status) ASC, o.status ASC NULLS LAST`.',
           setupSql: '',
           probeSql: '',
@@ -997,7 +997,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — CUBE Cross-Tab & Disambiguating Real NULLs with GROUPING()',
+          title: 'Step 3 - CUBE Cross-Tab & Disambiguating Real NULLs with GROUPING()',
           mission: 'Join `payments p` and `orders o` on `order_id` where `p.status = \'settled\'`, and cross-tabulate with `GROUP BY CUBE (p.method, o.discount_code)`. Because `o.discount_code` has real `NULL`s, use `GROUPING()` to project 5 columns in exact order: `method_dim` (`\'ALL_METHODS\'` when `GROUPING(p.method) = 1` else `p.method`), `promo_dim` (`\'ALL_PROMOS\'` when `GROUPING(o.discount_code) = 1` else `COALESCE(o.discount_code, \'NO_PROMO\')`), `grouping_id` (`GROUPING(p.method, o.discount_code)`), `payment_count` (`COUNT(*)`), and `settled_usd` (`SUM(p.amount_cents)` in USD rounded to 2 decimals). Sort by `grouping_id ASC, method_dim ASC, promo_dim ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1046,7 +1046,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m04-t07 — Window Ranking & LAG / LEAD Navigation
+       LAB 07: pg-m04-t07 - Window Ranking & LAG / LEAD Navigation
        ======================================================================== */
     {
       id: 'pg-m04-t07',
@@ -1072,7 +1072,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'Window functions are **illegal in `WHERE` and `HAVING`** because `WindowAgg` runs after both clauses; wrap ranked rows in a CTE or subquery and filter `WHERE dept_rank <= 2` in the outer query.',
-          '`ROW_NUMBER()` over non-unique sort columns is non-deterministic across ties—always append a unique tie-breaker key (`ORDER BY allocation_pct DESC, emp_id ASC, project_id ASC`).',
+          '`ROW_NUMBER()` over non-unique sort columns is non-deterministic across ties, always append a unique tie-breaker key (`ORDER BY allocation_pct DESC, emp_id ASC, project_id ASC`).',
           'Declaring a named `WINDOW w AS (PARTITION BY ... ORDER BY ...)` avoids copy-paste drift across 3+ window calls and helps PostgreSQL share a single `Sort` + `WindowAgg` pass.',
           'Three-argument `LAG(col, 1, fallback)` and `LEAD(col, 1, fallback)` require `fallback` to be type-compatible with `col` (for example, `0` or `e.salary_usd` for `INTEGER`).'
         ],
@@ -1086,7 +1086,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Tie Semantics Showdown: ROW_NUMBER vs RANK vs DENSE_RANK',
+          title: 'Step 1 - Tie Semantics Showdown: ROW_NUMBER vs RANK vs DENSE_RANK',
           mission: 'Join `employee_projects ep` with `projects p` on `project_id` and project 6 columns in exact order: `emp_id` (`ep.emp_id`), `project_code` (`p.code`), `allocation_pct` (`ep.allocation_pct`), `row_num` (`ROW_NUMBER()` ordered by `ep.allocation_pct DESC, ep.emp_id ASC, ep.project_id ASC`), `gap_rank` (`RANK()` ordered by `ep.allocation_pct DESC`), and `dense_alloc_rank` (`DENSE_RANK()` ordered by `ep.allocation_pct DESC`). Sort the result by `row_num ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1129,7 +1129,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Department Compensation Gaps with LAG, LEAD & Named WINDOW',
+          title: 'Step 2 - Department Compensation Gaps with LAG, LEAD & Named WINDOW',
           mission: 'Join `employees e` and `departments d` on `dept_id`, declare a named window `WINDOW dept_sal_w AS (PARTITION BY e.dept_id ORDER BY e.salary_usd DESC, e.emp_id ASC)`, and project 6 columns in exact order: `dept_name` (`d.name`), `emp_id` (`e.emp_id`), `name` (`e.name`), `salary_usd` (`e.salary_usd`), `higher_peer_salary` (`LAG(e.salary_usd) OVER dept_sal_w`), and `lead_over_next_usd` (`e.salary_usd - LEAD(e.salary_usd, 1, e.salary_usd) OVER dept_sal_w`, yielding `0` for the lowest earner in each department). Sort by `d.name ASC, e.salary_usd DESC, e.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1174,7 +1174,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Top-2 Department Earners & Payroll Share via CTE Window Filtering',
+          title: 'Step 3 - Top-2 Department Earners & Payroll Share via CTE Window Filtering',
           mission: 'Because `WHERE` runs before window functions, use a CTE over `employees e JOIN departments d ON d.dept_id = e.dept_id` to compute each employee\'s within-department `DENSE_RANK()` by `salary_usd DESC` and their percentage share of department payroll (`e.salary_usd * 100 / SUM(e.salary_usd) OVER (PARTITION BY e.dept_id)` rounded to 2 decimals). Filter the outer query to the top `2` salary ranks per department and project 5 columns in exact order: `dept_name`, `emp_id`, `name`, `salary_usd`, and `dept_payroll_pct`. Sort by `dept_name ASC, salary_usd DESC, emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1226,13 +1226,13 @@
               { pattern: '\\bWHERE\\s+dept_rank\\s*<=\\s*2\\b|\\bDENSE_RANK\\s*\\(\\s*\\)\\s*OVER', flags: 'i', message: 'Rank with `DENSE_RANK()` inside a CTE/subquery and filter top 2 in outer `WHERE`.' }
             ]
           },
-          solutionExplanation: 'Computing `SUM(e.salary_usd) OVER (PARTITION BY e.dept_id)` inside the CTE measures share against 100% of department payroll (including rank-3 engineers) before the outer `WHERE dept_rank <= 2` trims lower ranks—and in PostgreSQL 15+, the planner activates a `WindowAgg` **Run Condition** optimization to stop scanning partitions early when safe!'
+          solutionExplanation: 'Computing `SUM(e.salary_usd) OVER (PARTITION BY e.dept_id)` inside the CTE measures share against 100% of department payroll (including rank-3 engineers) before the outer `WHERE dept_rank <= 2` trims lower ranks, and in PostgreSQL 15+, the planner activates a `WindowAgg` **Run Condition** optimization to stop scanning partitions early when safe!'
         }
       ]
     },
 
     /* ========================================================================
-       LAB 08: pg-m04-t08 — Window Frames, Running Totals & Gaps-and-Islands
+       LAB 08: pg-m04-t08 - Window Frames, Running Totals & Gaps-and-Islands
        ======================================================================== */
     {
       id: 'pg-m04-t08',
@@ -1245,7 +1245,7 @@
       clauses: ['ROWS BETWEEN', 'RANGE BETWEEN', 'EXCLUDE', 'UNBOUNDED PRECEDING'],
       tags: ['window-frames', 'running-totals', 'gaps-and-islands', 'sessionization', 'last-value'],
       guide: {
-        mentalModel: 'Every ordered window specification (`OVER (... ORDER BY k)`) silently attaches the SQL-standard default frame **`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`**. In `RANGE` mode, `CURRENT ROW` means **"all peer rows sharing the current `ORDER BY` key value"**—causing two classic production bugs:\n1. **Running-total jumps**: duplicate timestamps or `billing_month` keys merge into identical stepped sums instead of row-by-row accumulation (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`).\n2. **Broken `LAST_VALUE()`**: `LAST_VALUE(col) OVER (PARTITION BY p ORDER BY k)` stops at the current peer group and merely echoes the current row unless you widen the frame to `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`!\n\nPostgreSQL 11+ supports all three frame units—`ROWS` (physical tuple offsets), `RANGE` (value/interval offsets such as `RANGE BETWEEN INTERVAL \'5 minutes\' PRECEDING AND CURRENT ROW`), and `GROUPS` (peer-group counts)—plus `EXCLUDE CURRENT ROW | GROUP | TIES`. Combining `LAG()` gap detection with a `ROWS UNBOUNDED PRECEDING` running `SUM()` solves **Gaps-and-Islands** clickstream sessionization in pure linear SQL.',
+        mentalModel: 'Every ordered window specification (`OVER (... ORDER BY k)`) silently attaches the SQL-standard default frame **`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`**. In `RANGE` mode, `CURRENT ROW` means **"all peer rows sharing the current `ORDER BY` key value"** - causing two classic production bugs:\n1. **Running-total jumps**: duplicate timestamps or `billing_month` keys merge into identical stepped sums instead of row-by-row accumulation (`ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`).\n2. **Broken `LAST_VALUE()`**: `LAST_VALUE(col) OVER (PARTITION BY p ORDER BY k)` stops at the current peer group and merely echoes the current row unless you widen the frame to `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`!\n\nPostgreSQL 11+ supports all three frame units - `ROWS` (physical tuple offsets), `RANGE` (value/interval offsets such as `RANGE BETWEEN INTERVAL \'5 minutes\' PRECEDING AND CURRENT ROW`), and `GROUPS` (peer-group counts), plus `EXCLUDE CURRENT ROW | GROUP | TIES`. Combining `LAG()` gap detection with a `ROWS UNBOUNDED PRECEDING` running `SUM()` solves **Gaps-and-Islands** clickstream sessionization in pure linear SQL.',
         syntaxAnatomy: [
           '-- 1. Row-exact running total vs peer-grouped RANGE:',
           'SUM(amount_usd) OVER (ORDER BY billing_month, invoice_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)',
@@ -1273,7 +1273,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Exposing the Implicit RANGE Peer Trap on Invoice Running Totals',
+          title: 'Step 1 - Exposing the Implicit RANGE Peer Trap on Invoice Running Totals',
           mission: 'Query `invoices` and project 5 columns in exact order to contrast physical `ROWS` framing against peer-grouped `RANGE` framing: `invoice_id`, `billing_month`, `amount_usd`, `row_running_usd` (`SUM(amount_usd)` ordered by `billing_month ASC, invoice_id ASC` with `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`), and `month_peer_range_usd` (`SUM(amount_usd)` ordered by `billing_month ASC` with `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`). Sort by `billing_month ASC, invoice_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1318,7 +1318,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Sliding 2-Event Moving Average & Fixing LAST_VALUE Frame Bounds',
+          title: 'Step 2 - Sliding 2-Event Moving Average & Fixing LAST_VALUE Frame Bounds',
           mission: 'Query `user_events` and project 6 columns in exact order: `user_id`, `event_id`, `event_type`, `latency_ms`, `rolling_2evt_ms` (2-event sliding `AVG(latency_ms)` rounded to 2 decimals partitioned by `user_id`, ordered by `event_ts::timestamptz ASC, event_id ASC` over `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`), and `final_user_event` (`LAST_VALUE(event_type)` over the entire user partition ordered by `event_ts::timestamptz ASC, event_id ASC` using `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`). Sort by `user_id ASC, event_ts::timestamptz ASC, event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1371,7 +1371,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Clickstream Sessionization via Gaps-and-Islands (10-Minute Timeout)',
+          title: 'Step 3 - Clickstream Sessionization via Gaps-and-Islands (10-Minute Timeout)',
           mission: 'Sessionize `user_events` per `user_id` (ordered by `event_ts::timestamptz ASC, event_id ASC`) where a new session starts whenever `prev_ts IS NULL` or `(event_ts::timestamptz - prev_ts) > INTERVAL \'10 minutes\'`. Accumulate a 1-based `user_session_num` per user via a running `SUM()` of new-session flags, then group by `(user_id, user_session_num)` and project 5 columns in exact order: `user_id`, `user_session_num`, `events_in_session` (`COUNT(*)`), `session_start_ts` (`MIN(event_ts)`), and `session_duration_sec` (`EXTRACT(EPOCH FROM (MAX(event_ts::timestamptz) - MIN(event_ts::timestamptz)))::bigint`). Sort by `user_id ASC, user_session_num ASC`.',
           setupSql: '',
           probeSql: '',

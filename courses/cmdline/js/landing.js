@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Landing page (home route):
+   Command Line In Depth - Landing page (home route):
    Split hero with a stepped shell trace above the fold, internals
    case studies, live visualizers, the 6-track curriculum map, and
    the from-scratch builds.
@@ -44,7 +44,7 @@ window.Landing = (() => {
       ].join('\n'),
       columns: ['step', 'syscall', 'fd 1 →', 'fd 2 →'],
       steps: [
-        ['start', '—', '/dev/pts/0', '/dev/pts/0'],
+        ['start', '-', '/dev/pts/0', '/dev/pts/0'],
         ['>out.log', 'open + dup2(3, 1)', 'out.log', '/dev/pts/0'],
         ['2>&1', 'dup2(1, 2)', 'out.log', 'out.log'],
         ['exec cmd', 'execve()', 'out.log', 'out.log (both captured)']

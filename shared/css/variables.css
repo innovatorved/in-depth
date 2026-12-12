@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Design Tokens — In-Depth Engineering Series (Shared Design System v1.2)
+   Design Tokens - In-Depth Engineering Series (Shared Design System v1.2)
    Self-hosted Geist + Geist Mono · Warm neutral light · Charcoal dark
    Unified Brand Palette: Monochrome Ink & Charcoal (#18181B light / #F4F4F5 dark)
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -108,7 +108,7 @@
   --z-toast: 60;
 }
 
-/* ── Dark Theme — Neutral Charcoal + Monochrome Crisp Ink (Zero Blue) ──── */
+/* ── Dark Theme - Neutral Charcoal + Monochrome Crisp Ink (Zero Blue) ──── */
 [data-theme="dark"], :root {
   --bg: #0F0F10;
   --bg-alt: #141415;
@@ -233,7 +233,7 @@
   color-scheme: dark;
 }
 
-/* ── Light Theme — Warm Neutral Paper + Monochrome Dark Ink (Zero Blue) ── */
+/* ── Light Theme - Warm Neutral Paper + Monochrome Dark Ink (Zero Blue) ── */
 [data-theme="light"] {
   --bg: #F7F7F5;
   --bg-alt: #F1F1EE;

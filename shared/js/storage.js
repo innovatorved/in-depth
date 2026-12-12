@@ -1,5 +1,5 @@
 /**
- * In-Depth Engineering Series — Unified Storage Key Schema & Helpers
+ * In-Depth Engineering Series - Unified Storage Key Schema & Helpers
  * Namespaces all localStorage / sessionStorage keys under `indepth:*` so all
  * 4 courses coexist cleanly on `in-depth.vedgupta.in`, with legacy import support.
  */

@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — Dedicated Web Worker SQL Runtime (`shared/js/plugins/sql-plugin/sql-worker.js`)
+ * SQL In Depth - Dedicated Web Worker SQL Runtime (`shared/js/plugins/sql-plugin/sql-worker.js`)
  * Runs SQLite 3 (`sql.js` WASM) and PostgreSQL 18.6 (`@electric-sql/pglite` WASM)
  * off the main UI thread so complex joins, recursive CTEs, and WASM compilation
  * never block scrolling, typing, or animations.

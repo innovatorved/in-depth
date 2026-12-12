@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Markdown Renderer — Lesson Markdown-to-HTML, Code Blocks & Copy
+   Markdown Renderer - Lesson Markdown-to-HTML, Code Blocks & Copy
    ═══════════════════════════════════════════════════════════════ */
 
 window.MarkdownRenderer = (() => {

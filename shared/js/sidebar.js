@@ -1,5 +1,5 @@
 /**
- * In-Depth Engineering Series — Sidebar, Topbar Course Switcher & Footer Links
+ * In-Depth Engineering Series - Sidebar, Topbar Course Switcher & Footer Links
  */
 (function (root) {
   'use strict';

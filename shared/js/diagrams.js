@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Diagram Manager — Mermaid rendering, accessibility & pan/zoom modal
+   Diagram Manager - Mermaid rendering, accessibility & pan/zoom modal
    ═══════════════════════════════════════════════════════════════ */
 
 window.DiagramManager = (() => {

@@ -13,12 +13,12 @@ window.MODULE_CONTENT["m03"] = {
       length: "22m",
       why: "Deep-dive lecture covering Singly, Doubly & Intrusive Linked Lists (Linux Kernel list_head)."
     },
-    intuition: "Standard library linked lists (<code>std::list<T></code>) invert ownership by wrapping every payload inside a separately heap-allocated node—doubling allocator traffic, fragmenting L1 cache lines, and restricting an object to one list at a time. Intrusive linked lists (like the Linux kernel's <code>struct list_head</code>) embed the <code>next</code>/<code>prev</code> hooks directly inside the domain struct, recovering the parent struct via compile-time <code>offsetof</code> pointer arithmetic (<code>container_of</code>) with zero dynamic allocations.",
+    intuition: "Standard library linked lists (<code>std::list<T></code>) invert ownership by wrapping every payload inside a separately heap-allocated node, doubling allocator traffic, fragmenting L1 cache lines, and restricting an object to one list at a time. Intrusive linked lists (like the Linux kernel's <code>struct list_head</code>) embed the <code>next</code>/<code>prev</code> hooks directly inside the domain struct, recovering the parent struct via compile-time <code>offsetof</code> pointer arithmetic (<code>container_of</code>) with zero dynamic allocations.",
     content: `
       <h2>Pointer-to-Pointer (<code>Node**</code>) &amp; Circular Sentinel Elimination</h2>
       <p>In a naive singly or doubly linked list, every insertion or deletion checks a special-case branch: <code>if (prev == nullptr) head = curr-&gt;next; else prev-&gt;next = curr-&gt;next;</code>. As Linus Torvalds famously demonstrated, there are two complementary techniques that completely eliminate special-case boundary branches:</p>
       <ol>
-        <li><strong>Indirect Pointer-to-Pointer (<code>Node** pp = &amp;head</code>) for Singly Linked Lists:</strong> Instead of tracking a predecessor node pointer <code>Node* prev</code>, track the <em>address of the pointer field</em> that points to the current node: <code>Node** indirect = &amp;head</code>. Advancing moves to <code>indirect = &amp;((*indirect)-&gt;next)</code>, and unlinking the target node executes <code>*indirect = (*indirect)-&gt;next</code> uniformly—whether the node is the head of the list or in the middle!</li>
+        <li><strong>Indirect Pointer-to-Pointer (<code>Node** pp = &amp;head</code>) for Singly Linked Lists:</strong> Instead of tracking a predecessor node pointer <code>Node* prev</code>, track the <em>address of the pointer field</em> that points to the current node: <code>Node** indirect = &amp;head</code>. Advancing moves to <code>indirect = &amp;((*indirect)-&gt;next)</code>, and unlinking the target node executes <code>*indirect = (*indirect)-&gt;next</code> uniformly, whether the node is the head of the list or in the middle!</li>
         <li><strong>Circular Dummy Sentinel Node for Doubly Linked Lists:</strong> By maintaining a permanent sentinel node <code>sentinel</code> initialized to point to itself (<code>sentinel.next = sentinel.prev = &amp;sentinel</code>), the list is never physically empty. Every real node sits strictly between two valid <code>Node</code> structs (<code>sentinel.next</code> is <code>front()</code>, <code>sentinel.prev</code> is <code>back()</code>), reducing <code>insert_between(prev, next, node)</code> and <code>unlink(node)</code> to 4 and 2 unconditional pointer stores respectively.</li>
       </ol>
 
@@ -26,7 +26,7 @@ window.MODULE_CONTENT["m03"] = {
         <div class="invariant-title">Systems Invariant: Intrusive <code>list_head</code> &amp; The <code>container_of</code> Offset Identity</div>
         <p>In a non-intrusive list (<code>std::list&lt;Task&gt;</code>), inserting a <code>Task</code> allocates a separate heap node containing <code>{prev, next, Task}</code>, and removing a <code>Task*</code> given only its address is $O(N)$ unless you also store a <code>std::list::iterator</code> alongside it. In the Linux kernel's <strong>intrusive</strong> design, the 16-byte hook <code>struct list_head { list_head *next, *prev; }</code> is embedded directly as a member inside <code>struct Task</code>:</p>
         <p>$$\\text{addr}(\\text{Task}) = \\text{addr}(\\text{member\\_ptr}) - \\text{offsetof}(\\text{Task},\\; \\text{member})$$</p>
-        <p>Because the byte offset of a struct field is a compile-time constant known to the compiler, <code>container_of(ptr, Task, run_list)</code> subtracts that constant integer offset from the <code>list_head*</code> address—recovering the enclosing <code>Task*</code> in <strong>zero memory dereferences</strong>! Even better, a single <code>Task</code> struct can embed <em>multiple</em> <code>list_head</code> fields (<code>run_queue</code>, <code>all_tasks</code>, <code>wait_list</code>), participating in three doubly linked lists simultaneously with zero heap allocations.</p>
+        <p>Because the byte offset of a struct field is a compile-time constant known to the compiler, <code>container_of(ptr, Task, run_list)</code> subtracts that constant integer offset from the <code>list_head*</code> address, recovering the enclosing <code>Task*</code> in <strong>zero memory dereferences</strong>! Even better, a single <code>Task</code> struct can embed <em>multiple</em> <code>list_head</code> fields (<code>run_queue</code>, <code>all_tasks</code>, <code>wait_list</code>), participating in three doubly linked lists simultaneously with zero heap allocations.</p>
       </div>
 
       <h2>Non-Intrusive vs. Intrusive vs. Arena-Indexed Linked Lists</h2>
@@ -183,7 +183,7 @@ void remove_first_matching(SinglyNode** head_ref, int target) noexcept {
     keyTakeaways: [
       "Intrusive linked lists (like Linux's struct list_head) embed link pointers directly inside the domain object, eliminating per-node heap allocations and enabling O(1) unlinking from an object pointer.",
       "The container_of macro recovers the enclosing struct pointer from a member pointer in zero memory reads by subtracting compile-time offsetof(Type, member).",
-      "Using a circular dummy sentinel node in a doubly linked list—or a Node** pointer-to-pointer in a singly linked list—eliminates all null-check boundary branches on head/tail updates.",
+      "Using a circular dummy sentinel node in a doubly linked list, or a Node** pointer-to-pointer in a singly linked list, eliminates all null-check boundary branches on head/tail updates.",
       "Always cache next = curr->next before unlinking, moving, or freeing curr during list traversal (the list_for_each_safe pattern)."
     ],
     furtherReading: [
@@ -208,7 +208,7 @@ void remove_first_matching(SinglyNode** head_ref, int target) noexcept {
       url: "https://www.youtube.com/embed/PvrxZaH_eZ4",
       id: "PvrxZaH_eZ4",
       url: "https://www.youtube.com/embed/PvrxZaH_eZ4",
-      title: "Floyd's Cycle Detection Algorithm (Tortoise and Hare) — Visual Proof",
+      title: "Floyd's Cycle Detection Algorithm (Tortoise and Hare) - Visual Proof",
       channel: "Inside code",
       duration: "14 min"
     },
@@ -219,13 +219,13 @@ void remove_first_matching(SinglyNode** head_ref, int target) noexcept {
       <ul>
         <li><strong>Phase 1 (Cycle Detection &amp; Meeting Point):</strong> Once $k \\ge \\mu$, both pointers are inside the cycle of length $\\lambda$. Since $H$ closes the gap to $T$ by exactly $2 - 1 = 1$ edge per iteration, $H$ cannot jump over $T$ without landing on it. They meet at the smallest step $k \\ge \\mu$ where the distance between them $2k - k = k$ is an exact multiple of the cycle length $\\lambda$:
         $$k = m \\cdot \\lambda \\quad \\text{for some integer } m \\ge 1$$</li>
-        <li><strong>Phase 2 (Finding the Exact Cycle Entrance $\\mu$):</strong> At the meeting step $k = m \\lambda$, the Tortoise is at position $\\mu + (k - \\mu) \\bmod \\lambda$—meaning it has traveled $(k - \\mu) \\equiv -\\mu \\pmod \\lambda$ steps past the cycle entrance $E$. Therefore, advancing a further $\\mu$ steps along the cycle reaches offset $(k - \\mu) + \\mu = k = m \\lambda \\equiv 0 \\pmod \\lambda$, which is <strong>precisely the cycle entrance $E$</strong>! Resetting one pointer to <code>head</code> (distance $\\mu$ from $E$) and advancing both pointers at speed 1 causes them to collide at $E$ after exactly $\\mu$ steps.</li>
+        <li><strong>Phase 2 (Finding the Exact Cycle Entrance $\\mu$):</strong> At the meeting step $k = m \\lambda$, the Tortoise is at position $\\mu + (k - \\mu) \\bmod \\lambda$ - meaning it has traveled $(k - \\mu) \\equiv -\\mu \\pmod \\lambda$ steps past the cycle entrance $E$. Therefore, advancing a further $\\mu$ steps along the cycle reaches offset $(k - \\mu) + \\mu = k = m \\lambda \\equiv 0 \\pmod \\lambda$, which is <strong>precisely the cycle entrance $E$</strong>! Resetting one pointer to <code>head</code> (distance $\\mu$ from $E$) and advancing both pointers at speed 1 causes them to collide at $E$ after exactly $\\mu$ steps.</li>
       </ul>
 
       <div class="invariant-box">
         <div class="invariant-title">Algorithmic Invariant: Brent's Power-of-Two Teleporting Turtle (1980)</div>
-        <p>In Floyd's algorithm, every iteration advances $T$ by 1 step and $H$ by 2 steps—costing <strong>3 pointer dereferences (or $f(x)$ evaluations) per step</strong>, and requiring a post-processing loop to count the cycle length $\\lambda$. Richard P. Brent (1980) asked: why move both pointers continuously when we can keep the Tortoise stationary and teleport it to the Hare's position at exponentially growing powers of two ($2^0, 2^1, 2^2, \\dots, 2^i$)?</p>
-        <p>In Brent's algorithm, the Hare advances 1 step at a time while incrementing the current segment length $\\lambda$. Whenever $H == T$, the exact cycle length $\\lambda$ is already known! Whenever $\\lambda$ reaches the current power-of-two limit $P = 2^i$, we teleport $T \\leftarrow H$, reset $\\lambda \\leftarrow 0$, and double $P \\leftarrow 2P$. Once the first power of two $2^i \\ge \\max(\\mu, \\lambda)$ is reached, $T$ is parked inside the cycle and $H$ is guaranteed to collide with $T$ in exactly $\\lambda$ steps—performing only <strong>1 function evaluation per step</strong> and directly yielding $\\lambda$!</p>
+        <p>In Floyd's algorithm, every iteration advances $T$ by 1 step and $H$ by 2 steps, costing <strong>3 pointer dereferences (or $f(x)$ evaluations) per step</strong>, and requiring a post-processing loop to count the cycle length $\\lambda$. Richard P. Brent (1980) asked: why move both pointers continuously when we can keep the Tortoise stationary and teleport it to the Hare's position at exponentially growing powers of two ($2^0, 2^1, 2^2, \\dots, 2^i$)?</p>
+        <p>In Brent's algorithm, the Hare advances 1 step at a time while incrementing the current segment length $\\lambda$. Whenever $H == T$, the exact cycle length $\\lambda$ is already known! Whenever $\\lambda$ reaches the current power-of-two limit $P = 2^i$, we teleport $T \\leftarrow H$, reset $\\lambda \\leftarrow 0$, and double $P \\leftarrow 2P$. Once the first power of two $2^i \\ge \\max(\\mu, \\lambda)$ is reached, $T$ is parked inside the cycle and $H$ is guaranteed to collide with $T$ in exactly $\\lambda$ steps, performing only <strong>1 function evaluation per step</strong> and directly yielding $\\lambda$!</p>
       </div>
 
       <h2>Comparative Analysis of Cycle Detection Algorithms</h2>
@@ -315,7 +315,7 @@ void remove_first_matching(SinglyNode** head_ref, int target) noexcept {
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Why Brent's Algorithm Dominates Pollard's Rho &amp; Pointer Chasing</div>
-        <p>In pointer-chasing workloads where nodes do not fit in L1/L2 cache, every pointer dereference stalls the CPU for ~60–100 ns waiting on DRAM. In Floyd's algorithm, the Tortoise lags behind the Hare by $k / 2$ nodes; if the cycle exceeds L2 cache capacity, the Hare's cache lines are evicted before the Tortoise reaches them, so <strong>all 3 pointer dereferences per iteration miss cache</strong>! In Brent's algorithm, the Tortoise sits completely stationary in a CPU register while only the Hare advances 1 step per iteration—cutting DRAM traffic and ALU evaluations by up to $3\\times$ per step.</p>
+        <p>In pointer-chasing workloads where nodes do not fit in L1/L2 cache, every pointer dereference stalls the CPU for ~60–100 ns waiting on DRAM. In Floyd's algorithm, the Tortoise lags behind the Hare by $k / 2$ nodes; if the cycle exceeds L2 cache capacity, the Hare's cache lines are evicted before the Tortoise reaches them, so <strong>all 3 pointer dereferences per iteration miss cache</strong>! In Brent's algorithm, the Tortoise sits completely stationary in a CPU register while only the Hare advances 1 step per iteration, cutting DRAM traffic and ALU evaluations by up to $3\\times$ per step.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-linked-list-floyd"></div>
@@ -399,12 +399,12 @@ std::pair&lt;ListNode*, std::size_t&gt; brent_find_cycle(ListNode* head) noexcep
     ],
     furtherReading: [
       {
-        title: "Richard P. Brent — An Improved Monte Carlo Factorization Algorithm (BIT Numerical Mathematics, 1980)",
+        title: "Richard P. Brent - An Improved Monte Carlo Factorization Algorithm (BIT Numerical Mathematics, 1980)",
         url: "https://maths-people.anu.edu.au/~brent/pd/rpb051i.pdf",
         type: "Seminal Paper"
       },
       {
-        title: "Donald E. Knuth — The Art of Computer Programming, Vol. 2: Seminumerical Algorithms (Section 3.1, Exercise 6: Floyd's Cycle Detection)",
+        title: "Donald E. Knuth - The Art of Computer Programming, Vol. 2: Seminumerical Algorithms (Section 3.1, Exercise 6: Floyd's Cycle Detection)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html",
         type: "Seminal Book"
       }
@@ -424,7 +424,7 @@ std::pair&lt;ListNode*, std::size_t&gt; brent_find_cycle(ListNode* head) noexcep
       length: "14m",
       why: "Deep-dive lecture covering Unrolled Linked Lists & Gap Buffers: Defeating Pointer Chasing."
     },
-    intuition: "A standard linked list pays 16 bytes of pointer overhead and a full 64-byte cache-line miss for every single element. Packing $B$ elements into each node's inline array (an Unrolled Linked List, sized so each node equals 1–2 cache lines) amortizes pointer overhead by $B\\times$ and turns pointer chasing into sequential SIMD/cache-line streaming—while Gap Buffers and Ropes apply the same cache-locality principle to text editors.",
+    intuition: "A standard linked list pays 16 bytes of pointer overhead and a full 64-byte cache-line miss for every single element. Packing $B$ elements into each node's inline array (an Unrolled Linked List, sized so each node equals 1–2 cache lines) amortizes pointer overhead by $B\\times$ and turns pointer chasing into sequential SIMD/cache-line streaming, while Gap Buffers and Ropes apply the same cache-locality principle to text editors.",
     content: `
       <h2>Defeating the Pointer Tax: Unrolled Linked Lists</h2>
       <p>Consider storing 4-byte <code>int32_t</code> integers in a 64-bit doubly linked list (<code>std::list&lt;int32_t&gt;</code>). Each node contains 8B <code>prev</code> + 8B <code>next</code> + 4B <code>val</code> + 4B alignment padding + 8B–16B <code>malloc</code> chunk header = <strong>32 to 40 bytes per 4-byte integer</strong> ($800\\% - 1000\\%$ memory bloat!), and traversing $N$ elements incurs $N$ dependent pointer-chasing cache misses.</p>
@@ -627,12 +627,12 @@ public:
     ],
     furtherReading: [
       {
-        title: "Hans-J. Boehm, Russ Atkinson, Michael Plass — Ropes: An Alternative to Strings (Software: Practice and Experience, 1995)",
+        title: "Hans-J. Boehm, Russ Atkinson, Michael Plass - Ropes: An Alternative to Strings (Software: Practice and Experience, 1995)",
         url: "https://dl.acm.org/doi/10.1002/spe.4380251203",
         type: "Seminal Paper"
       },
       {
-        title: "Pat Morin — Open Data Structures, Chapter 3.3: SEList (A Space-Efficient Unrolled Linked List)",
+        title: "Pat Morin - Open Data Structures, Chapter 3.3: SEList (A Space-Efficient Unrolled Linked List)",
         url: "https://opendatastructures.org/ods-cpp/3_3_SEList_Space_Efficient_.html",
         type: "Textbook"
       }
@@ -643,14 +643,14 @@ public:
     title: "Skip Lists: Probabilistic Multi-Level Indexing & O(log N) Search Proof",
     video: {
       youtubeId: "kBwUoWpeH_Q",
-      title: "MIT 6.046J Lecture 12: Skip Lists — Probabilistic Indexing & High-Probability O(log N) Proof",
+      title: "MIT 6.046J Lecture 12: Skip Lists - Probabilistic Indexing & High-Probability O(log N) Proof",
       channel: "MIT OpenCourseWare (Erik Demaine)",
       duration: "1:19:16",
       start: 0,
       length: "79m",
       why: "Erik Demaine builds Skip Lists from linked lists of express lanes and proves with high probability (via backwards coin-flip analysis) that search takes O(log N) steps."
     },
-    intuition: "William Pugh invented the Skip List in 1989 as a probabilistic alternative to complex self-balancing BST rotations. By promoting each inserted node to level $h+1$ with independent coin-flip probability $p$, a Skip List builds a hierarchy of express lanes where the reverse search path climbs $O(\\log N)$ levels in expectation with high probability—and supports lock-free <code>CAS</code> concurrency far more easily than Red-Black Trees.",
+    intuition: "William Pugh invented the Skip List in 1989 as a probabilistic alternative to complex self-balancing BST rotations. By promoting each inserted node to level $h+1$ with independent coin-flip probability $p$, a Skip List builds a hierarchy of express lanes where the reverse search path climbs $O(\\log N)$ levels in expectation with high probability, and supports lock-free <code>CAS</code> concurrency far more easily than Red-Black Trees.",
     content: `
       <h2>Probabilistic Express Lanes &amp; The Backwards Search Proof</h2>
       <p>In a sorted singly linked list, even though the keys are ordered, binary search is impossible because we lack random access. Suppose we construct a hierarchy of linked lists $L_0, L_1, \\dots, L_{H}$: level $L_0$ contains all $N$ elements, and each element present in level $L_k$ is independently promoted to level $L_{k+1}$ with probability $p \\in (0, 1)$ (typically $p = 1/2$ or $p = 1/4$). Search starts at the highest level of the sentinel head node: at the current node $u$ and level $k$, we advance horizontally (<code>u = u-&gt;forward[k]</code>) as long as <code>u-&gt;forward[k]-&gt;key &lt; target</code>; when the next key would overshoot <code>target</code> (or is <code>nullptr</code>), we drop down vertically to level $k - 1$.</p>
@@ -666,7 +666,7 @@ public:
         <p>$$C(K) = 1 + p \\cdot C(K - 1) + (1 - p) \\cdot C(K) \\implies p \\cdot C(K) = 1 + p \\cdot C(K - 1) \\implies C(K) = \\frac{K}{p}$$</p>
         <p>Since the expected number of nodes at level $L = \\log_{1/p} N$ is $N \\cdot p^L = 1$, setting $K = \\log_{1/p} N$ yields an expected search path length of $\\frac{\\log_{1/p} N}{p} = O(\\log N)$! Meanwhile, the number of forward pointers in a node's tower follows a Geometric($1 - p$) distribution with expected height:</p>
         <p>$$\\mathbb{E}[\\text{height}] = \\sum_{k=0}^{\\infty} p^k = \\frac{1}{1 - p}$$</p>
-        <p>For $p = 1/2$, each node stores on average $\\frac{1}{1 - 1/2} = 2.0$ pointers. For $p = 1/4$ (used by <strong>Redis <code>zskiplist</code></strong> and <strong>LevelDB / RocksDB <code>MemTable</code></strong>), each node stores on average only $\\frac{1}{1 - 1/4} = 1.333$ pointers—less pointer overhead than a binary tree ($2.0$ pointers/node)!</p>
+        <p>For $p = 1/2$, each node stores on average $\\frac{1}{1 - 1/2} = 2.0$ pointers. For $p = 1/4$ (used by <strong>Redis <code>zskiplist</code></strong> and <strong>LevelDB / RocksDB <code>MemTable</code></strong>), each node stores on average only $\\frac{1}{1 - 1/4} = 1.333$ pointers, less pointer overhead than a binary tree ($2.0$ pointers/node)!</p>
       </div>
 
       <h2>Skip List Parameter Trade-Offs ($p = 1/2$ vs. $p = 1/4$ vs. Balanced BSTs)</h2>
@@ -864,7 +864,7 @@ public:
 
       <div class="callout callout-warning">
         <div class="callout-title">Production Pitfall: Unbounded <code>MAX_LEVEL</code> &amp; Adversarial Seed Attacks</div>
-        <p>Never allow <code>random_level()</code> to grow unboundedly without a hard cap <code>MAX_LEVEL</code> (e.g., 16 or 32), or a lucky streak of coin flips on a 10-element list can create a 25-level tower where 20 levels contain only a single node—wasting vertical steps on every query. Furthermore, if you use a fixed deterministic PRNG seed while exposing a Skip List to untrusted external keys, an adversary who knows your PRNG sequence can time insertions so that high towers are assigned to useless keys and level-0 towers are assigned to hot keys; always seed the level generator from hardware entropy (<code>getrandom</code> / <code>std::random_device</code>).</p>
+        <p>Never allow <code>random_level()</code> to grow unboundedly without a hard cap <code>MAX_LEVEL</code> (e.g., 16 or 32), or a lucky streak of coin flips on a 10-element list can create a 25-level tower where 20 levels contain only a single node, wasting vertical steps on every query. Furthermore, if you use a fixed deterministic PRNG seed while exposing a Skip List to untrusted external keys, an adversary who knows your PRNG sequence can time insertions so that high towers are assigned to useless keys and level-0 towers are assigned to hot keys; always seed the level generator from hardware entropy (<code>getrandom</code> / <code>std::random_device</code>).</p>
       </div>
     `,
     keyTakeaways: [
@@ -875,12 +875,12 @@ public:
     ],
     furtherReading: [
       {
-        title: "William Pugh — Skip Lists: A Probabilistic Alternative to Balanced Trees (Communications of the ACM, 1990)",
+        title: "William Pugh - Skip Lists: A Probabilistic Alternative to Balanced Trees (Communications of the ACM, 1990)",
         url: "https://15721.courses.cs.cmu.edu/spring2018/papers/08-oltpindexes1/pugh-skiplists-cacm1990.pdf",
         type: "Seminal Paper"
       },
       {
-        title: "Pat Morin — Open Data Structures, Chapter 4: Skiplists (SkiplistSSet & SkiplistList)",
+        title: "Pat Morin - Open Data Structures, Chapter 4: Skiplists (SkiplistSSet & SkiplistList)",
         url: "https://opendatastructures.org/ods-cpp/4_Skiplists.html",
         type: "Textbook"
       }
@@ -1007,7 +1007,7 @@ public:
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: The Hardware Return Stack Buffer (RSB) &amp; Explicit Heap Stacks</div>
-        <p>When a program executes a machine <code>CALL</code> instruction, x86-64 and ARM64 CPUs push the return address not only onto the architectural stack in L1d (<code>[RSP]</code>), but also into a dedicated 16-to-32 entry hardware cache inside the branch predictor called the <strong>Return Stack Buffer (RSB)</strong>—allowing <code>RET</code> instructions to predict their jump target in 0 cycles! However, each OS thread's call stack is fixed to a contiguous 1 MB–8 MB virtual memory guard region. Recursive AST evaluation or DFS on a degenerate tree of depth $D = 200,000$ overflows the OS thread stack (<code>SIGSEGV</code> stack overflow), whereas an explicit <code>std::vector</code>-backed state stack grows dynamically on the heap up to available RAM and uses $4\\times$ less memory per frame than an ABI function call frame.</p>
+        <p>When a program executes a machine <code>CALL</code> instruction, x86-64 and ARM64 CPUs push the return address not only onto the architectural stack in L1d (<code>[RSP]</code>), but also into a dedicated 16-to-32 entry hardware cache inside the branch predictor called the <strong>Return Stack Buffer (RSB)</strong>, allowing <code>RET</code> instructions to predict their jump target in 0 cycles! However, each OS thread's call stack is fixed to a contiguous 1 MB–8 MB virtual memory guard region. Recursive AST evaluation or DFS on a degenerate tree of depth $D = 200,000$ overflows the OS thread stack (<code>SIGSEGV</code> stack overflow), whereas an explicit <code>std::vector</code>-backed state stack grows dynamically on the heap up to available RAM and uses $4\\times$ less memory per frame than an ABI function call frame.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-monotonic-stack-queue"></div>
@@ -1141,12 +1141,12 @@ public:
     ],
     furtherReading: [
       {
-        title: "Edsger W. Dijkstra — Algol 60 Translation: An Algol 60 Translator for the X1 (Mathematisch Centrum, 1961 — Original Shunting-Yard Paper)",
+        title: "Edsger W. Dijkstra - Algol 60 Translation: An Algol 60 Translator for the X1 (Mathematisch Centrum, 1961 - Original Shunting-Yard Paper)",
         url: "https://www.cs.utexas.edu/~EWD/MCReps/MR35.PDF",
         type: "Seminal Paper"
       },
       {
-        title: "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman — Compilers: Principles, Techniques, and Tools (Dragon Book, Chapter 2)",
+        title: "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman - Compilers: Principles, Techniques, and Tools (Dragon Book, Chapter 2)",
         url: "https://suif.stanford.edu/dragonbook/",
         type: "Textbook"
       }
@@ -1159,14 +1159,14 @@ public:
       youtubeId: "zx5Sw9130L0",
       id: "zx5Sw9130L0",
       url: "https://www.youtube.com/embed/zx5Sw9130L0",
-      title: "Largest Rectangle in Histogram — Monotonic Stack Invariants in O(N)",
+      title: "Largest Rectangle in Histogram - Monotonic Stack Invariants in O(N)",
       channel: "NeetCode",
       duration: "14:42",
       start: 0,
       length: "14m",
       why: "Deep-dive lecture covering Monotonic Stacks: Next Greater Element, Histogram & Subarray Mins."
     },
-    intuition: "A monotonic stack maintains indices whose values are strictly ordered from bottom to top by evicting every dominated index as soon as a new element arrives. When an index $m$ is popped by incoming index $R$, $R$ is provably the first element to the right that breaks $m$'s dominance, while the element sitting immediately below $m$ on the stack ($L$) is the first element to the left that breaks $m$'s dominance—yielding both nearest-smaller/greater boundaries $[L+1, R-1]$ in a single $O(N)$ pass!",
+    intuition: "A monotonic stack maintains indices whose values are strictly ordered from bottom to top by evicting every dominated index as soon as a new element arrives. When an index $m$ is popped by incoming index $R$, $R$ is provably the first element to the right that breaks $m$'s dominance, while the element sitting immediately below $m$ on the stack ($L$) is the first element to the left that breaks $m$'s dominance, yielding both nearest-smaller/greater boundaries $[L+1, R-1]$ in a single $O(N)$ pass!",
     content: `
       <h2>Dominance Pruning &amp; Two-Sided Boundary Discovery</h2>
       <p>Suppose we want to find, for every bar $H[m]$ in a histogram $H[0 \\dots N-1]$, the largest rectangle of height $H[m]$ that can be formed using $m$ as the shortest (limiting) bar. That rectangle extends left to the nearest index $L &lt; m$ with $H[L] &lt; H[m]$, and extends right to the nearest index $R &gt; m$ with $H[R] &lt; H[m]$, giving width $(R - L - 1)$ and area $H[m] \\cdot (R - L - 1)$.</p>
@@ -1277,7 +1277,7 @@ public:
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Why You Should Never Use <code>std::stack&lt;int&gt;</code> in Hot Loops</div>
-        <p>In the C++ Standard Template Library, <code>std::stack&lt;T&gt;</code> is a container adapter whose default underlying container is <code>std::deque&lt;T&gt;</code>—not <code>std::vector&lt;T&gt;</code>! As we saw in Module 2, <code>std::deque</code> allocates segmented heap chunks through a pointer-map directory. In a monotonic stack where indices are pushed and popped millions of times inside a tight $O(N)$ loop, using <code>std::vector&lt;int&gt; st; st.reserve(N);</code> (with <code>st.back()</code>, <code>st.push_back()</code>, and <code>st.pop_back()</code>) keeps the entire stack in a single L1-resident contiguous buffer with zero allocations and single-cycle register indexing.</p>
+        <p>In the C++ Standard Template Library, <code>std::stack&lt;T&gt;</code> is a container adapter whose default underlying container is <code>std::deque&lt;T&gt;</code>, not <code>std::vector&lt;T&gt;</code>! As we saw in Module 2, <code>std::deque</code> allocates segmented heap chunks through a pointer-map directory. In a monotonic stack where indices are pushed and popped millions of times inside a tight $O(N)$ loop, using <code>std::vector&lt;int&gt; st; st.reserve(N);</code> (with <code>st.back()</code>, <code>st.push_back()</code>, and <code>st.pop_back()</code>) keeps the entire stack in a single L1-resident contiguous buffer with zero allocations and single-cycle register indexing.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-monotonic-stack-queue"></div>
@@ -1345,7 +1345,7 @@ std::int64_t sum_of_subarray_minimums(const std::vector&lt;int&gt;&amp; arr) {
     ],
     furtherReading: [
       {
-        title: "Antti Laaksonen — Competitive Programmer's Handbook, Chapter 8: Nearest Smaller Elements & Histogram Area",
+        title: "Antti Laaksonen - Competitive Programmer's Handbook, Chapter 8: Nearest Smaller Elements & Histogram Area",
         url: "https://cses.fi/book/book.pdf",
         type: "Textbook"
       },
@@ -1365,11 +1365,11 @@ std::int64_t sum_of_subarray_minimums(const std::vector&lt;int&gt;&amp; arr) {
       url: "https://www.youtube.com/embed/DfljaUwZsOk",
       id: "DfljaUwZsOk",
       url: "https://www.youtube.com/embed/DfljaUwZsOk",
-      title: "Sliding Window Maximum — Monotonic Queue / Deque",
+      title: "Sliding Window Maximum - Monotonic Queue / Deque",
       channel: "NeetCode",
       duration: "14 min"
     },
-    intuition: "A Monotonic Deque is a Monotonic Stack with an expiration door at the front: when a new element $A[R]$ enters the sliding window $[R - K + 1, R]$, it pops all older, worse elements from the back (because $A[R]$ is both better and lives longer than them), while expired indices $< R - K + 1$ are evicted from the front—keeping the current window's exact extremum pinned at <code>deque.front()</code> in $O(1)$ time.",
+    intuition: "A Monotonic Deque is a Monotonic Stack with an expiration door at the front: when a new element $A[R]$ enters the sliding window $[R - K + 1, R]$, it pops all older, worse elements from the back (because $A[R]$ is both better and lives longer than them), while expired indices $< R - K + 1$ are evicted from the front, keeping the current window's exact extremum pinned at <code>deque.front()</code> in $O(1)$ time.",
     content: `
       <h2>The Pareto Dominance Invariant: Value vs. Expiration Time</h2>
       <p>Consider computing the maximum of every contiguous window of length $K$ across $A[0 \\dots N-1]$. A balanced BST (<code>std::multiset</code>) or Binary Heap takes $O(N \\log K)$ time because it retains every element in the window. Why is retaining all $K$ elements wasteful? Suppose index $i &lt; R$ is currently inside the window, and the newly arriving element at index $R$ satisfies $A[i] \\le A[R]$.</p>
@@ -1550,7 +1550,7 @@ int shortest_subarray_sum_at_least_k(const std::vector&lt;int&gt;&amp; nums, std
     ],
     furtherReading: [
       {
-        title: "Antti Laaksonen — Competitive Programmer's Handbook, Chapter 8: Sliding Window Minimum (Monotonic Queue)",
+        title: "Antti Laaksonen - Competitive Programmer's Handbook, Chapter 8: Sliding Window Minimum (Monotonic Queue)",
         url: "https://cses.fi/book/book.pdf",
         type: "Textbook"
       },
@@ -1589,7 +1589,7 @@ int shortest_subarray_sum_at_least_k(const std::vector&lt;int&gt;&amp; nums, std
         <p>In an <strong>LFU (Least Frequently Used)</strong> cache, eviction removes the item with the smallest access count <code>freq</code> (breaking ties by Least Recently Used among items of that same <code>freq</code>). Using a Min-Heap of frequencies would cost $O(\\log C)$ per access. In 2010, Shah, Mitra, and Matani proved how to achieve <strong>strictly $O(1)$ LFU</strong> by grouping nodes into a hash map of doubly linked lists indexed by frequency (<code>freq_lists[f]</code>) and maintaining a single scalar integer <code>min_freq</code>:</p>
         <ol>
           <li><strong>On <code>put(new_key)</code> (after evicting <code>freq_lists[min_freq].back()</code> if full):</strong> The new key starts with frequency $1$, so we insert it into <code>freq_lists[1]</code> and set <code>min_freq = 1</code> in $O(1)$ time!</li>
-          <li><strong>On <code>get(key)</code> or updating an existing key of frequency $f$:</strong> We unlink the node from <code>freq_lists[f]</code> and push it to the MRU front of <code>freq_lists[f + 1]</code>. What if $f == \\text{min\\_freq}$ and <code>freq_lists[f]</code> just became empty? Then the node we just promoted was the <em>last</em> item at <code>min_freq</code>, and its new frequency is $f + 1$—so we simply increment <code>++min_freq</code> in $O(1)$ time!</li>
+          <li><strong>On <code>get(key)</code> or updating an existing key of frequency $f$:</strong> We unlink the node from <code>freq_lists[f]</code> and push it to the MRU front of <code>freq_lists[f + 1]</code>. What if $f == \\text{min\\_freq}$ and <code>freq_lists[f]</code> just became empty? Then the node we just promoted was the <em>last</em> item at <code>min_freq</code>, and its new frequency is $f + 1$ - so we simply increment <code>++min_freq</code> in $O(1)$ time!</li>
         </ol>
         <p>Because frequency only ever jumps to $1$ (on new insert) or increments by $+1$ (on access), <code>min_freq</code> <strong>never needs to search for the next minimum</strong>!</p>
       </div>
@@ -1684,7 +1684,7 @@ int shortest_subarray_sum_at_least_k(const std::vector&lt;int&gt;&amp; nums, std
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Multi-Core Lock Contention on the LRU Head Pointer</div>
-        <p>In a multi-threaded server with 64 CPU cores, textbook strict LRU is a scalability disaster: even on a <strong>100% read-only workload</strong>, every <code>get(key)</code> cache hit mutates the doubly linked list's <code>head</code> pointers—requiring an exclusive mutex lock and causing L1 cache-line bouncing (MESI invalidation storms) on the sentinel node across all 64 cores! Production systems solve this in three ways:
+        <p>In a multi-threaded server with 64 CPU cores, textbook strict LRU is a scalability disaster: even on a <strong>100% read-only workload</strong>, every <code>get(key)</code> cache hit mutates the doubly linked list's <code>head</code> pointers, requiring an exclusive mutex lock and causing L1 cache-line bouncing (MESI invalidation storms) on the sentinel node across all 64 cores! Production systems solve this in three ways:
         <ol>
           <li><strong>Sharded Caches (RocksDB BlockCache):</strong> Partition keys by hash prefix into 64 independent LRU shards, reducing lock contention by $64\\times$.</li>
           <li><strong>CLOCK / Approximate LRU (Linux Page Cache, Redis):</strong> Only set an atomic 1-bit reference flag on read hits (or sample 5 random keys at eviction time in Redis) so read hits never mutate linked list pointers.</li>
@@ -1791,12 +1791,12 @@ public:
     ],
     furtherReading: [
       {
-        title: "Ketan Shah, Anirban Mitra, Dhruv Matani — An O(1) Algorithm for Implementing the LFU Cache Eviction Scheme (2010)",
+        title: "Ketan Shah, Anirban Mitra, Dhruv Matani - An O(1) Algorithm for Implementing the LFU Cache Eviction Scheme (2010)",
         url: "https://dhruvbird.com/lfu.pdf",
         type: "Seminal Paper"
       },
       {
-        title: "Gil Einziger, Roy Friedman, Ben Manes — TinyLFU: A Highly Efficient Cache Admission Policy (ACM Transactions on Storage, 2017)",
+        title: "Gil Einziger, Roy Friedman, Ben Manes - TinyLFU: A Highly Efficient Cache Admission Policy (ACM Transactions on Storage, 2017)",
         url: "https://arxiv.org/abs/1512.00727",
         type: "Research Paper"
       }
@@ -1919,7 +1919,7 @@ public:
 
       <div class="hardware-box">
         <div class="hardware-title">Hardware Reality: Why Redis Eliminated <code>ziplist</code> Cascade Updates with <code>listpack</code></div>
-        <p>To support reverse iteration (<code>ZREVRANGE</code>), Redis's original compact format (<code>ziplist</code>) stored a variable-length field <code>prevrawlen</code> at the start of each entry: 1 byte if the previous entry was $&lt; 254$ bytes, or 5 bytes if $\\ge 254$ bytes. Imagine a <code>ziplist</code> where thousands of consecutive entries are each 253 bytes long. Inserting a single 300-byte entry before them forced the next entry's <code>prevrawlen</code> to expand from 1 byte to 5 bytes—growing that entry from 253 bytes to 257 bytes ($\ge 254$), which forced the <em>next</em> entry to expand to 5 bytes, triggering a catastrophic <strong>$O(N^2)$ cascading reallocation storm</strong>! Salvatore Sanfilippo solved this in <code>listpack</code>: each entry stores <em>its own</em> length at the <strong>end</strong> of the entry (<code>[encoding | data | backlen]</code>), so forward scans read left-to-right and backward scans read <code>backlen</code> right-to-left, making every entry's byte size 100% independent of its neighbors!</p>
+        <p>To support reverse iteration (<code>ZREVRANGE</code>), Redis's original compact format (<code>ziplist</code>) stored a variable-length field <code>prevrawlen</code> at the start of each entry: 1 byte if the previous entry was $&lt; 254$ bytes, or 5 bytes if $\\ge 254$ bytes. Imagine a <code>ziplist</code> where thousands of consecutive entries are each 253 bytes long. Inserting a single 300-byte entry before them forced the next entry's <code>prevrawlen</code> to expand from 1 byte to 5 bytes, growing that entry from 253 bytes to 257 bytes ($\ge 254$), which forced the <em>next</em> entry to expand to 5 bytes, triggering a catastrophic <strong>$O(N^2)$ cascading reallocation storm</strong>! Salvatore Sanfilippo solved this in <code>listpack</code>: each entry stores <em>its own</em> length at the <strong>end</strong> of the entry (<code>[encoding | data | backlen]</code>), so forward scans read left-to-right and backward scans read <code>backlen</code> right-to-left, making every entry's byte size 100% independent of its neighbors!</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-skiplist-lanes"></div>
@@ -2011,7 +2011,7 @@ public:
         type: "Production Source Code"
       },
       {
-        title: "Salvatore Sanfilippo (antirez) — Listpack Specification: A Binary Serialized List Format Replacing Ziplist",
+        title: "Salvatore Sanfilippo (antirez) - Listpack Specification: A Binary Serialized List Format Replacing Ziplist",
         url: "https://github.com/antirez/listpack/blob/master/listpack.md",
         type: "Design Specification"
       }
@@ -2044,10 +2044,10 @@ public:
       <div class="invariant-box">
         <div class="invariant-title">Verification Checklist: The 4 Invariant Transitions of O(1) LFU</div>
         <ol>
-          <li><strong>Transition 1 — Cache Hit on <code>get(key)</code>:</strong> Find node $u$ with frequency $f = u.\\text{freq}$. Unlink $u$ from <code>freq_table[f]</code>. If <code>freq_table[f].empty()</code> and $f == \\text{min\\_freq}$, set $\\text{min\\_freq} = f + 1$. Set $u.\\text{freq} = f + 1$ and push $u$ to the MRU front of <code>freq_table[f + 1]</code>. Return $u.\\text{value}$.</li>
-          <li><strong>Transition 2 — Cache Hit on <code>put(key, new_val)</code>:</strong> Overwrite $u.\\text{value} = \\text{new\\_val}$, and execute the <strong>exact same frequency promotion logic</strong> as Transition 1!</li>
-          <li><strong>Transition 3 — Cache Miss on <code>put(key, val)</code> when Full (<code>size == capacity</code>):</strong> Look up bucket <code>freq_table[min_freq]</code>. Pop its <strong>LRU tail node</strong> $v$, and erase $v.\\text{key}$ from <code>key_table</code>. (Note: we do NOT need to update <code>min_freq</code> based on $v$'s removal because we are about to reset <code>min_freq = 1</code> in Transition 4!)</li>
-          <li><strong>Transition 4 — Inserting the New Node on <code>put(key, val)</code>:</strong> Initialize node $w$ with $\\text{freq} = 1$, push $w$ to the MRU front of <code>freq_table[1]</code>, insert <code>key_table[key] = w</code>, and unconditionally set <code>min_freq = 1</code>.</li>
+          <li><strong>Transition 1 - Cache Hit on <code>get(key)</code>:</strong> Find node $u$ with frequency $f = u.\\text{freq}$. Unlink $u$ from <code>freq_table[f]</code>. If <code>freq_table[f].empty()</code> and $f == \\text{min\\_freq}$, set $\\text{min\\_freq} = f + 1$. Set $u.\\text{freq} = f + 1$ and push $u$ to the MRU front of <code>freq_table[f + 1]</code>. Return $u.\\text{value}$.</li>
+          <li><strong>Transition 2 - Cache Hit on <code>put(key, new_val)</code>:</strong> Overwrite $u.\\text{value} = \\text{new\\_val}$, and execute the <strong>exact same frequency promotion logic</strong> as Transition 1!</li>
+          <li><strong>Transition 3 - Cache Miss on <code>put(key, val)</code> when Full (<code>size == capacity</code>):</strong> Look up bucket <code>freq_table[min_freq]</code>. Pop its <strong>LRU tail node</strong> $v$, and erase $v.\\text{key}$ from <code>key_table</code>. (Note: we do NOT need to update <code>min_freq</code> based on $v$'s removal because we are about to reset <code>min_freq = 1</code> in Transition 4!)</li>
+          <li><strong>Transition 4 - Inserting the New Node on <code>put(key, val)</code>:</strong> Initialize node $w$ with $\\text{freq} = 1$, push $w$ to the MRU front of <code>freq_table[1]</code>, insert <code>key_table[key] = w</code>, and unconditionally set <code>min_freq = 1</code>.</li>
         </ol>
       </div>
 
@@ -2271,12 +2271,12 @@ public:
     ],
     furtherReading: [
       {
-        title: "Ketan Shah, Anirban Mitra, Dhruv Matani — An O(1) Algorithm for Implementing the LFU Cache Eviction Scheme",
+        title: "Ketan Shah, Anirban Mitra, Dhruv Matani - An O(1) Algorithm for Implementing the LFU Cache Eviction Scheme",
         url: "https://dhruvbird.com/lfu.pdf",
         type: "Seminal Paper"
       },
       {
-        title: "Ben Manes — Design of a Modern Cache (Java Caffeine & W-TinyLFU Architecture)",
+        title: "Ben Manes - Design of a Modern Cache (Java Caffeine & W-TinyLFU Architecture)",
         url: "https://highscalability.com/design-of-a-modern-cache/",
         type: "Engineering Article"
       }

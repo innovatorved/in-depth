@@ -13,7 +13,7 @@ window.MODULE_CONTENT["m05"] = {
       length: "11m",
       why: "Srini Devadas establishes the prefix-sorted loop invariant of Insertion Sort, contrasts comparison cost with element movement cost, and explains why small subarrays favor Insertion Sort on modern hardware."
     },
-    intuition: "Every adjacent swap in Insertion Sort removes at most one inversion—an out-of-order pair $(i < j, A[i] > A[j])$—making any adjacent-exchange sort $\\Omega(N^2)$ on average. Shellsort shatters this barrier by $h$-sorting strided subsequences first, allowing a single long-range swap to annihilate up to $2h - 1$ inversions at once.",
+    intuition: "Every adjacent swap in Insertion Sort removes at most one inversion, an out-of-order pair $(i < j, A[i] > A[j])$, making any adjacent-exchange sort $\\Omega(N^2)$ on average. Shellsort shatters this barrier by $h$-sorting strided subsequences first, allowing a single long-range swap to annihilate up to $2h - 1$ inversions at once.",
     content: `
       <div class="lesson-content">
         <h2>The Combinatorics of Disorder: Inversions</h2>
@@ -28,7 +28,7 @@ window.MODULE_CONTENT["m05"] = {
 
         <div class="invariant-box">
           <div class="invariant-title">Theorem (Adjacent-Swap Lower Bound &amp; Insertion Sort Exact Cost)</div>
-          <p>Swapping two adjacent elements $A[k]$ and $A[k+1]$ changes the relative order of <em>only</em> the pair $(k, k+1)$ while leaving their relative order with all other elements $m \\notin \\{k, k+1\\}$ invariant. Consequently, a single adjacent swap decreases $I(A)$ by at most $1$. Any sorting algorithm that only exchanges adjacent elements (Insertion Sort, Bubble Sort, Cocktail Shaker Sort) must perform at least $I(A)$ swaps—requiring $\\ge \\frac{n(n-1)}{4} = \\Omega(n^2)$ operations in expectation and $\\frac{n(n-1)}{2}$ in the worst case.</p>
+          <p>Swapping two adjacent elements $A[k]$ and $A[k+1]$ changes the relative order of <em>only</em> the pair $(k, k+1)$ while leaving their relative order with all other elements $m \\notin \\{k, k+1\\}$ invariant. Consequently, a single adjacent swap decreases $I(A)$ by at most $1$. Any sorting algorithm that only exchanges adjacent elements (Insertion Sort, Bubble Sort, Cocktail Shaker Sort) must perform at least $I(A)$ swaps, requiring $\\ge \\frac{n(n-1)}{4} = \\Omega(n^2)$ operations in expectation and $\\frac{n(n-1)}{2}$ in the worst case.</p>
           <p>Furthermore, in <strong>Insertion Sort</strong>, inserting $A[i]$ into the sorted prefix $A[0 \\dots i-1]$ shifts rightwards every element $A[j]$ ($j < i$) satisfying $A[j] > A[i]$. Thus the number of element shifts equals $I(A)$ <em>exactly</em>, and total comparisons equal $I(A) + O(n)$.</p>
         </div>
 
@@ -138,7 +138,7 @@ flowchart LR
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Why Insertion Sort Beats $O(N \\log N)$ for $N \\le 32$</div>
-          <p>Every production standard library sort—<code>std::sort</code> (libstdc++/libc++), Rust's <code>pdqsort</code>, and Python/V8's <code>TimSort</code>—switches to <strong>Insertion Sort</strong> (specifically <em>unguarded insertion sort</em> once the minimum element sits in $A[0]$ as a sentinel) when subarray size drops below $16\\text{–}32$ elements:</p>
+          <p>Every production standard library sort, <code>std::sort</code> (libstdc++/libc++), Rust's <code>pdqsort</code>, and Python/V8's <code>TimSort</code>, switches to <strong>Insertion Sort</strong> (specifically <em>unguarded insertion sort</em> once the minimum element sits in $A[0]$ as a sentinel) when subarray size drops below $16\\text{–}32$ elements:</p>
           <ul>
             <li><strong>Single Cache Line Residency:</strong> $16$ 32-bit integers ($64\\text{ B}$) or $16$ 64-bit integers ($128\\text{ B}$) fit entirely within 1–2 L1d cache lines ($4$-cycle latency) or even CPU registers.</li>
             <li><strong>Predictable Loop Branches &amp; Zero Recursion Overhead:</strong> Function call frames, pivot selection, and 3-way partition branches incur 15-cycle branch misprediction penalties, whereas a tight linear scan with <strong>unguarded</strong> inner condition (<code>while (v &lt; *--j)</code> without checking <code>j &gt;= first</code>) executes at 1–2 cycles per element.</li>
@@ -212,21 +212,21 @@ void shellsort_ciura(std::vector&lt;T&gt;&amp; a) noexcept {
     `,
     keyTakeaways: [
       "An inversion is an out-of-order pair (i < j, A[i] > A[j]); a random permutation has n(n-1)/4 inversions on average, and any adjacent-swap sort requires at least I(A) swaps.",
-      "Insertion Sort runs in exact Θ(n + I(A)) time—making it O(n) on k-nearly-sorted arrays where each element is within k slots of its sorted destination.",
+      "Insertion Sort runs in exact Θ(n + I(A)) time, making it O(n) on k-nearly-sorted arrays where each element is within k slots of its sorted destination.",
       "Unguarded Insertion Sort uses A[0] as a sentinel whenever val >= A[0], eliminating the bounds-check branch (j > 0) from the hot inner loop.",
       "Shellsort h-sorts strided subsequences using coprime increments (Knuth 3^k-1, Sedgewick, or Ciura) so single swaps remove up to 2h-1 inversions; an h-sort preserves prior g-sorted order."
     ],
     furtherReading: [
       {
-        title: "Knuth — The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.2.1 Sorting by Insertion & Shell's Method)",
+        title: "Knuth - The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.2.1 Sorting by Insertion & Shell's Method)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "Sedgewick & Wayne — Algorithms (4th Ed.), §2.1 Elementary Sorts",
+        title: "Sedgewick & Wayne - Algorithms (4th Ed.), §2.1 Elementary Sorts",
         url: "https://algs4.cs.princeton.edu/21elementary/"
       },
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), Chapter 2: Getting Started (Insertion Sort & Inversions)",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), Chapter 2: Getting Started (Insertion Sort & Inversions)",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -300,7 +300,7 @@ void shellsort_ciura(std::vector&lt;T&gt;&amp; a) noexcept {
         <ol>
           <li><strong>Single Pre-Allocated Scratch Buffer:</strong> Allocate one auxiliary buffer <code>aux</code> of size $n$ (or $n/2$) at the top level and pass pointers down.</li>
           <li><strong>Ping-Pong Role Reversal (Zero Copy-Back):</strong> Instead of copying merged elements into <code>aux</code> and immediately copying them back into <code>a</code> on every level (which doubles memory bandwidth to $2n \\log_2 n$ writes), alternate the source and destination roles between <code>a</code> and <code>aux</code> at each recursion depth, cutting total element moves in half to $n \\log_2 n$.</li>
-          <li><strong>Already-Sorted Skip Check:</strong> Before merging $A[lo \\dots mid]$ and $A[mid+1 \\dots hi]$, check if $A[mid] \\le A[mid+1]$. If true, the two halves are already globally ordered and the merge step can be skipped in $O(1)$ time—making Merge Sort run in $O(n)$ time on sorted inputs!</li>
+          <li><strong>Already-Sorted Skip Check:</strong> Before merging $A[lo \\dots mid]$ and $A[mid+1 \\dots hi]$, check if $A[mid] \\le A[mid+1]$. If true, the two halves are already globally ordered and the merge step can be skipped in $O(1)$ time, making Merge Sort run in $O(n)$ time on sorted inputs!</li>
           <li><strong>Bottom-Up Iterative Merge Sort:</strong> Eliminates recursion stack frames entirely by sweeping width $w = 1, 2, 4, 8, \\dots$ across the array. It is the canonical choice for sorting linked lists in $O(1)$ auxiliary space.</li>
         </ol>
 
@@ -450,15 +450,15 @@ void mergesort_bottom_up_pingpong(std::vector&lt;T&gt;&amp; a) {
     ],
     furtherReading: [
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), §2.3 Designing Algorithms & Problem 2-4 (Inversions)",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), §2.3 Designing Algorithms & Problem 2-4 (Inversions)",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Sedgewick & Wayne — Algorithms (4th Ed.), §2.2 Mergesort (Top-Down, Bottom-Up, and Optimizations)",
+        title: "Sedgewick & Wayne - Algorithms (4th Ed.), §2.2 Mergesort (Top-Down, Bottom-Up, and Optimizations)",
         url: "https://algs4.cs.princeton.edu/22mergesort/"
       },
       {
-        title: "Kleinberg & Tardos — Algorithm Design, §5.3 Counting Inversions",
+        title: "Kleinberg & Tardos - Algorithm Design, §5.3 Counting Inversions",
         url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/"
       }
     ]
@@ -477,7 +477,7 @@ void mergesort_bottom_up_pingpong(std::vector&lt;T&gt;&amp; a) {
       length: "16m",
       why: "Robert Sedgewick traces Hoare's two-pointer crossing scheme, demonstrates why duplicate keys trigger quadratic degradation without 3-way partitioning, and presents Dijkstra's Dutch National Flag and Bentley-McIlroy partitioning."
     },
-    intuition: "Quicksort's speed—and its Achilles' heel—lives entirely inside its partitioning loop. Lomuto's single-direction scan performs $3\\times$ more swaps than Hoare's bidirectional pointers and degrades to $\\Theta(N^2)$ when all keys are equal; Hoare's crossing pointers stay balanced on duplicates by swapping equal keys; and Dijkstra / Bentley-McIlroy 3-way partitioning groups duplicates into a dead-center band that finishes in $O(N)$ linear time when key entropy is low.",
+    intuition: "Quicksort's speed, and its Achilles' heel, lives entirely inside its partitioning loop. Lomuto's single-direction scan performs $3\\times$ more swaps than Hoare's bidirectional pointers and degrades to $\\Theta(N^2)$ when all keys are equal; Hoare's crossing pointers stay balanced on duplicates by swapping equal keys; and Dijkstra / Bentley-McIlroy 3-way partitioning groups duplicates into a dead-center band that finishes in $O(N)$ linear time when key entropy is low.",
     content: `
       <div class="lesson-content">
         <h2>Anatomy of the Three Partition Schemes</h2>
@@ -570,7 +570,7 @@ void mergesort_bottom_up_pingpong(std::vector&lt;T&gt;&amp; a) {
         </svg>
 
         <h2>Entropy-Optimal Sorting &amp; Pivot Selection</h2>
-        <p>Suppose an array of $n$ elements has $k$ distinct values occurring with frequencies $f_1, f_2, \\dots, f_k$ and empirical probabilities $p_i = f_i / n$. The Shannon entropy of the multiset is $H = -\\sum_{i=1}^k p_i \\log_2 p_i \\le \\log_2 k$. Sedgewick and Bentley proved that 3-way Quicksort uses $O(n H + n)$ comparisons—matching the information-theoretic lower bound $\\log_2\\!\\left(\\frac{n!}{f_1! f_2! \\cdots f_k!}\\right) = n H - O(k \\log n)$ up to a constant factor!</p>
+        <p>Suppose an array of $n$ elements has $k$ distinct values occurring with frequencies $f_1, f_2, \\dots, f_k$ and empirical probabilities $p_i = f_i / n$. The Shannon entropy of the multiset is $H = -\\sum_{i=1}^k p_i \\log_2 p_i \\le \\log_2 k$. Sedgewick and Bentley proved that 3-way Quicksort uses $O(n H + n)$ comparisons, matching the information-theoretic lower bound $\\log_2\\!\\left(\\frac{n!}{f_1! f_2! \\cdots f_k!}\\right) = n H - O(k \\log n)$ up to a constant factor!</p>
         <p>To prevent adversarial inputs (sorted, reverse-sorted, or "organ-pipe" arrays) from picking extreme pivots, production implementations use:</p>
         <ul>
           <li><strong>Median-of-Three ($n \\le 128$):</strong> Median of $(A[lo], A[mid], A[hi])$, which also places sentinels at the ends.</li>
@@ -588,7 +588,7 @@ flowchart TD
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Branch Mispredictions &amp; BlockQuicksort (Edelkamp &amp; Weiß, 2016)</div>
-          <p>On a random array, the comparison <code>A[i] &lt; pivot</code> inside Lomuto or Hoare partitioning has a $50\\%$ probability of being true—the exact worst-case entropy for a CPU branch predictor! Every mispredicted branch flushes the 14–20 stage out-of-order pipeline, costing ~15 cycles (often $5\\times$ slower than the comparison and L1 load combined). <strong>BlockQuicksort</strong> (used in Rust's <code>pdqsort</code> and modern C++ stdlibs) eliminates branches from partitioning by evaluating <code>A[i] &lt; pivot</code> across a block of 64 elements, storing the matching offsets into two small 64-byte index buffers using branchless pointer increments (<code>offsets[num++] = i</code> where <code>num += (A[i] &lt; pivot)</code>), and then performing a tight cyclic permutation of the mismatched pairs!</p>
+          <p>On a random array, the comparison <code>A[i] &lt; pivot</code> inside Lomuto or Hoare partitioning has a $50\\%$ probability of being true, the exact worst-case entropy for a CPU branch predictor! Every mispredicted branch flushes the 14–20 stage out-of-order pipeline, costing ~15 cycles (often $5\\times$ slower than the comparison and L1 load combined). <strong>BlockQuicksort</strong> (used in Rust's <code>pdqsort</code> and modern C++ stdlibs) eliminates branches from partitioning by evaluating <code>A[i] &lt; pivot</code> across a block of 64 elements, storing the matching offsets into two small 64-byte index buffers using branchless pointer increments (<code>offsets[num++] = i</code> where <code>num += (A[i] &lt; pivot)</code>), and then performing a tight cyclic permutation of the mismatched pairs!</p>
         </div>
 
         <h2>Production C++20 Implementation: Hoare, 3-Way &amp; Tail-Call Bounded Quicksort</h2>
@@ -674,15 +674,15 @@ void quicksort_3way(T* a, std::size_t lo, std::size_t hi) noexcept {
     ],
     furtherReading: [
       {
-        title: "Bentley & McIlroy (1993) — Engineering a Sort Function (Software: Practice and Experience)",
+        title: "Bentley & McIlroy (1993) - Engineering a Sort Function (Software: Practice and Experience)",
         url: "https://doi.org/10.1002/spe.4380231105"
       },
       {
-        title: "Hoare (1961) — Algorithm 64: Quicksort (Communications of the ACM)",
+        title: "Hoare (1961) - Algorithm 64: Quicksort (Communications of the ACM)",
         url: "https://doi.org/10.1145/366622.366644"
       },
       {
-        title: "Sedgewick & Wayne — Algorithms (4th Ed.), §2.3 Quicksort & 3-Way Partitioning",
+        title: "Sedgewick & Wayne - Algorithms (4th Ed.), §2.3 Quicksort & 3-Way Partitioning",
         url: "https://algs4.cs.princeton.edu/23quicksort/"
       }
     ]
@@ -699,7 +699,7 @@ void quicksort_3way(T* a, std::size_t lo, std::size_t hi) noexcept {
       length: "78m",
       why: "Charles Leiserson derives Hoare/Lomuto partitioning and proves the exact 2N ln N ≈ 1.386 N log₂ N expected comparison bound via indicator random variables X_ij."
     },
-    intuition: "Instead of solving a messy recurrence over all $n$ possible partition sizes, track each pair of elements $z_i < z_j$ in sorted rank order. Two elements are compared at most once—only if one is chosen as a pivot—and they are compared if and only if the very first pivot chosen from the contiguous rank interval $\\{z_i, z_{i+1}, \\dots, z_j\\}$ is either $z_i$ or $z_j$, an event of exact probability $\\frac{2}{j - i + 1}$.",
+    intuition: "Instead of solving a messy recurrence over all $n$ possible partition sizes, track each pair of elements $z_i < z_j$ in sorted rank order. Two elements are compared at most once, only if one is chosen as a pivot, and they are compared if and only if the very first pivot chosen from the contiguous rank interval $\\{z_i, z_{i+1}, \\dots, z_j\\}$ is either $z_i$ or $z_j$, an event of exact probability $\\frac{2}{j - i + 1}$.",
     content: `
       <div class="lesson-content">
         <h2>Why Randomize Pivot Selection?</h2>
@@ -875,15 +875,15 @@ inline double theoretical_expected_comparisons(std::size_t n) noexcept {
     ],
     furtherReading: [
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), §7.4.2 Expected Running Time of Randomized Quicksort",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), §7.4.2 Expected Running Time of Randomized Quicksort",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Musser (1997) — Introspective Sorting and Selection Algorithms (Software: Practice and Experience)",
+        title: "Musser (1997) - Introspective Sorting and Selection Algorithms (Software: Practice and Experience)",
         url: "https://doi.org/10.1002/(SICI)1097-024X(199708)27:8%3C983::AID-SPE117%3E3.0.CO;2-%23"
       },
       {
-        title: "Erickson — Algorithms, Chapter 1: Recursion & Randomized Quicksort",
+        title: "Erickson - Algorithms, Chapter 1: Recursion & Randomized Quicksort",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/"
       }
     ]
@@ -894,14 +894,14 @@ inline double theoretical_expected_comparisons(std::size_t n) noexcept {
       youtubeId: "WffUZk1pgXE",
       id: "WffUZk1pgXE",
       url: "https://www.youtube.com/embed/WffUZk1pgXE",
-      title: "Why Comparison-Based Sorting Algorithms Require Ω(N log N) — Decision Tree Proof",
+      title: "Why Comparison-Based Sorting Algorithms Require Ω(N log N) - Decision Tree Proof",
       channel: "Back To Back SWE",
       duration: "12:55",
       start: 0,
       length: "12m",
       why: "Erik Demaine formulates the comparison decision-tree model, proves why any correct comparison sort must have at least n! reachable leaves, and derives the n log_2 n - 1.443n lower bound."
     },
-    intuition: "Every binary comparison $A[i] \\lessgtr A[j]$ yields at most $1$ bit of information—splitting the set of remaining consistent input permutations in at most half. Because $n$ distinct items can arrive in $n!$ possible relative orders and a deterministic comparison sort must distinguish all $n!$ permutations at its leaves, the tree height must be at least $\\lceil \\log_2(n!) \\rceil = n \\log_2 n - \\frac{n}{\\ln 2} + \\Theta(\\log n)$.",
+    intuition: "Every binary comparison $A[i] \\lessgtr A[j]$ yields at most $1$ bit of information, splitting the set of remaining consistent input permutations in at most half. Because $n$ distinct items can arrive in $n!$ possible relative orders and a deterministic comparison sort must distinguish all $n!$ permutations at its leaves, the tree height must be at least $\\lceil \\log_2(n!) \\rceil = n \\log_2 n - \\frac{n}{\\ln 2} + \\Theta(\\log n)$.",
     content: `
       <div class="lesson-content">
         <h2>The Comparison Decision-Tree Model</h2>
@@ -1118,15 +1118,15 @@ void sort5_branchless_network(T* v) noexcept {
     ],
     furtherReading: [
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), §8.1 Lower Bounds for Sorting",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), §8.1 Lower Bounds for Sorting",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Knuth — The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.3.1 Minimum-Comparison Sorting & Ford-Johnson)",
+        title: "Knuth - The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.3.1 Minimum-Comparison Sorting & Ford-Johnson)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "Erickson — Algorithms, Note on Decision Trees & Adversary Lower Bounds",
+        title: "Erickson - Algorithms, Note on Decision Trees & Adversary Lower Bounds",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/"
       }
     ]
@@ -1143,7 +1143,7 @@ void sort5_branchless_network(T* v) noexcept {
       length: "50m",
       why: "Erik Demaine proves the Ω(N log N) decision-tree lower bound and shows how Counting Sort and LSD Radix Sort achieve O(N + K) and O(d(N + b)) linear time."
     },
-    intuition: "Comparison sorts extract only $1$ bit of ordering per operation. Counting Sort and Radix Sort use the key's bits directly as a $b$-way array index—extracting $\\log_2 b$ bits of information per array lookup—reducing the tree height from $\\Omega(n \\log_2 n)$ to $\\Theta\\!\\left(\\frac{w}{\\log_2 b}(n + b)\\right)$.",
+    intuition: "Comparison sorts extract only $1$ bit of ordering per operation. Counting Sort and Radix Sort use the key's bits directly as a $b$-way array index, extracting $\\log_2 b$ bits of information per array lookup, reducing the tree height from $\\Omega(n \\log_2 n)$ to $\\Theta\\!\\left(\\frac{w}{\\log_2 b}(n + b)\\right)$.",
     content: `
       <div class="lesson-content">
         <h2>Counting Sort &amp; Prefix-Sum Stability</h2>
@@ -1160,7 +1160,7 @@ void sort5_branchless_network(T* v) noexcept {
           <p><strong>Loop Invariant (Induction on Digit $j$):</strong> After pass $j$, the array is sorted by the suffix of the lowest $j + 1$ digits. On pass $j$, two elements $x$ and $y$ either:</p>
           <ul>
             <li>Have <strong>different</strong> $j$-th digits ($x_j < y_j$): Counting Sort places $x$ before $y$, correctly ordering them regardless of lower digits.</li>
-            <li>Have <strong>equal</strong> $j$-th digits ($x_j = y_j$): Their true order is determined by their lower $j$ digits—which were <em>already in sorted order</em> from pass $j - 1$! <strong>Stability</strong> of Counting Sort guarantees that $x$ and $y$ preserve their relative order from pass $j - 1$. Without stability, pass $j$ scrambles lower-digit ties and produces an unsorted output!</li>
+            <li>Have <strong>equal</strong> $j$-th digits ($x_j = y_j$): Their true order is determined by their lower $j$ digits, which were <em>already in sorted order</em> from pass $j - 1$! <strong>Stability</strong> of Counting Sort guarantees that $x$ and $y$ preserve their relative order from pass $j - 1$. Without stability, pass $j$ scrambles lower-digit ties and produces an unsorted output!</li>
           </ul>
         </div>
 
@@ -1210,7 +1210,7 @@ void sort5_branchless_network(T* v) noexcept {
 
         <h2>Choosing the Optimal Radix $b = 2^r$ &amp; Sorting Signed/Floating-Point Keys</h2>
         <p>Given $n$ keys of $w$ bits, if we extract $r$ bits per pass ($b = 2^r$ buckets), we perform $d = w/r$ passes of cost $\\Theta(n + 2^r)$. Theoretically, choosing $r = \\lfloor \\log_2 n \\rfloor$ ($b = \\Theta(n)$) minimizes $\\frac{w}{r}(n + 2^r)$ to $\\Theta\\!\\left(\\frac{w}{\\log_2 n} \\cdot n\\right)$. In hardware practice, however, $r = 8$ ($b = 256$ buckets, 4 passes for 32-bit ints, 8 passes for 64-bit ints) is almost universally used because a $256 \\times 4\\text{ B} = 1\\text{ KB}$ histogram array stays permanently pinned in L1d cache and avoids TLB thrashing!</p>
-        <p>Can Radix Sort handle negative two's-complement integers and IEEE-754 <code>float</code>/<code>double</code> values? <strong>Yes—via bijective order-preserving bit flips in $O(1)$ instructions:</strong></p>
+        <p>Can Radix Sort handle negative two's-complement integers and IEEE-754 <code>float</code>/<code>double</code> values? <strong>Yes, via bijective order-preserving bit flips in $O(1)$ instructions:</strong></p>
         <ul>
           <li><strong>Signed Two's-Complement <code>int32_t</code> / <code>int64_t</code>:</strong> Flipping the sign bit (<code>uint64_t(x) ^ (1ULL &lt;&lt; 63)</code>) maps $-2^{63} \\mapsto 0$, $-1 \\mapsto 2^{63}-1$, $0 \\mapsto 2^{63}$, and $2^{63}-1 \\mapsto 2^{64}-1$, turning signed order into unsigned lexicographical order!</li>
           <li><strong>IEEE-754 <code>double</code> (Sign-Magnitude Exponent + Mantissa):</strong> Positive floats already sort identically to unsigned integers ($+0.0 < +1.0 < +\\infty$). Negative floats have MSB = $1$ and increase in magnitude as they become <em>more negative</em> (reversed order). Michael Herf's <strong>FloatFlip</strong> bijection flips all 64 bits if the sign bit is $1$, and flips <em>only</em> the sign bit if the sign bit is $0$: <code>uint64_t mask = -int64_t(u &gt;&gt; 63) | (1ULL &lt;&lt; 63); return u ^ mask;</code>.</li>
@@ -1349,15 +1349,15 @@ void radix_sort_u64(std::vector&lt;std::uint64_t&gt;&amp; a) {
     ],
     furtherReading: [
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), §8.2 Counting Sort, §8.3 Radix Sort, §8.4 Bucket Sort",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), §8.2 Counting Sort, §8.3 Radix Sort, §8.4 Bucket Sort",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Sedgewick & Wayne — Algorithms (4th Ed.), §5.1 String Sorts (LSD, MSD, and 3-Way String Quicksort)",
+        title: "Sedgewick & Wayne - Algorithms (4th Ed.), §5.1 String Sorts (LSD, MSD, and 3-Way String Quicksort)",
         url: "https://algs4.cs.princeton.edu/51radix/"
       },
       {
-        title: "Knuth — The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.2.5 Sorting by Distribution)",
+        title: "Knuth - The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.2.5 Sorting by Distribution)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       }
     ]
@@ -1374,7 +1374,7 @@ void radix_sort_u64(std::vector&lt;std::uint64_t&gt;&amp; a) {
       length: "32m",
       why: "Proves why grouping elements into columns of 5 guarantees a 30/70 partition split and solves T(n) <= T(n/5) + T(7n/10) + O(n) = O(n)."
     },
-    intuition: "Quicksort recurses on <em>both</em> partitions ($T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n)$), whereas finding the $k$-th smallest element only needs to recurse on the <em>one</em> partition containing index $k$, turning the geometric series $n + \\frac{n}{2} + \\frac{n}{4} + \\dots$ into $\\Theta(n)$ expected time. And by grouping elements into columns of $5$ and recursively selecting the median of those column medians (BFPRT), we guarantee a pivot that eliminates at least $30\\%$ of elements in the worst case—yielding deterministic $O(n)$ selection because $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10} < 1$!",
+    intuition: "Quicksort recurses on <em>both</em> partitions ($T(n) = 2T(n/2) + \\Theta(n) = \\Theta(n \\log n)$), whereas finding the $k$-th smallest element only needs to recurse on the <em>one</em> partition containing index $k$, turning the geometric series $n + \\frac{n}{2} + \\frac{n}{4} + \\dots$ into $\\Theta(n)$ expected time. And by grouping elements into columns of $5$ and recursively selecting the median of those column medians (BFPRT), we guarantee a pivot that eliminates at least $30\\%$ of elements in the worst case, yielding deterministic $O(n)$ selection because $\\frac{1}{5} + \\frac{7}{10} = \\frac{9}{10} < 1$!",
     content: `
       <div class="lesson-content">
         <h2>Hoare's Quickselect (<code>FIND</code>, 1961): Expected $\\Theta(N)$ Selection</h2>
@@ -1395,7 +1395,7 @@ void radix_sort_u64(std::vector&lt;std::uint64_t&gt;&amp; a) {
           <p><strong>How many elements are guaranteed to be $\\le x$ (and symmetrically $\\ge x$)?</strong></p>
           <ul>
             <li>At least half of the $\\lceil n/5 \\rceil$ group medians are $\\le x$ (that is, $\\ge \\frac{1}{2}\\lceil n/5 \\rceil$ groups).</li>
-            <li>In every such group of $5$ (ignoring the one partial group and the pivot's own group), the group median and the $2$ smaller elements in its column of $5$ are all $\\le x$—contributing <strong>$3$ elements per group</strong>!</li>
+            <li>In every such group of $5$ (ignoring the one partial group and the pivot's own group), the group median and the $2$ smaller elements in its column of $5$ are all $\\le x$ - contributing <strong>$3$ elements per group</strong>!</li>
             <li>Therefore, at least $3\\left(\\left\\lceil \\frac{1}{2}\\left\\lceil \\frac{n}{5} \\right\\rceil \\right\\rceil - 2\\right) \\ge \\frac{3n}{10} - 6$ elements are $\\le x$, and symmetrically at least $\\frac{3n}{10} - 6$ elements are $\\ge x$.</li>
             <li>Consequently, whichever side of $x$ we recurse into after partitioning contains <strong>at most $\\frac{7n}{10} + 6$ elements</strong>!</li>
           </ul>
@@ -1423,14 +1423,14 @@ void radix_sort_u64(std::vector&lt;std::uint64_t&gt;&amp; a) {
               <td>$T(n / 3)$</td>
               <td>$T\\!\\left((1 - \\frac{2}{6})n\\right) = T(2n / 3)$</td>
               <td>$\\frac{1}{3} + \\frac{2}{3} = 1.00$ (No decay!)</td>
-              <td>$\\Theta(n \\log n)$ — <strong>Fails!</strong></td>
+              <td>$\\Theta(n \\log n)$ - <strong>Fails!</strong></td>
             </tr>
             <tr>
               <td><strong>$g = 5$ (BFPRT Canonical)</strong></td>
               <td>$T(n / 5)$</td>
               <td>$T\\!\\left((1 - \\frac{3}{10})n\\right) = T(7n / 10)$</td>
               <td>$\\frac{1}{5} + \\frac{7}{10} = 0.90 < 1$</td>
-              <td>$\\Theta(n)$ — <strong>Smallest odd $g$ that works!</strong></td>
+              <td>$\\Theta(n)$ - <strong>Smallest odd $g$ that works!</strong></td>
             </tr>
             <tr>
               <td><strong>$g = 7$</strong></td>
@@ -1524,7 +1524,7 @@ flowchart TD
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Why <code>std::nth_element</code> Uses Introselect Instead of Pure BFPRT</div>
-          <p>Although BFPRT runs in strict worst-case $O(n)$ time, its constant factor is $\\approx 16n\\text{–}24n$ comparisons and requires recursive median-of-medians passes that touch memory multiple times—making pure BFPRT <strong>slower than sorting the entire array with <code>std::sort</code></strong> up to $n \\approx 10^6$! Consequently, C++ standard libraries (<code>libstdc++</code> and <code>libc++</code>) implement David Musser's <strong>Introselect</strong> (or Alexandrescu's <em>Adaptive Quickselect / Median of Ninthers</em>): it runs standard Median-of-Three Hoare Quickselect in a tight iterative loop ($\approx 3n$ comparisons) and only invokes BFPRT (or Heapselect) if the recursion depth/bad-split counter exceeds a logarithmic threshold.</p>
+          <p>Although BFPRT runs in strict worst-case $O(n)$ time, its constant factor is $\\approx 16n\\text{–}24n$ comparisons and requires recursive median-of-medians passes that touch memory multiple times, making pure BFPRT <strong>slower than sorting the entire array with <code>std::sort</code></strong> up to $n \\approx 10^6$! Consequently, C++ standard libraries (<code>libstdc++</code> and <code>libc++</code>) implement David Musser's <strong>Introselect</strong> (or Alexandrescu's <em>Adaptive Quickselect / Median of Ninthers</em>): it runs standard Median-of-Three Hoare Quickselect in a tight iterative loop ($\approx 3n$ comparisons) and only invokes BFPRT (or Heapselect) if the recursion depth/bad-split counter exceeds a logarithmic threshold.</p>
         </div>
 
         <h2>Production C++20 Implementation: Iterative 3-Way Quickselect &amp; In-Place BFPRT</h2>
@@ -1587,7 +1587,7 @@ void bfprt_select(T* a, std::size_t lo, std::size_t hi, std::size_t k) noexcept 
 
         <div class="callout callout-warning">
           <div class="callout-title">Why BFPRT Must Use 3-Way Partitioning on Duplicate Keys</div>
-          <p>In the classical textbook proof of BFPRT, all elements are assumed to be distinct. If an input array contains $n$ identical elements and you use a 2-way Lomuto partition inside BFPRT, the median-of-medians pivot $x$ is equal to every element, yet 2-way Lomuto places all $n - 1$ equal elements on one side—breaking the $\\le 7n/10$ size bound and degrading BFPRT to $\\Theta(n^2)$! Using <strong>3-way Dutch National Flag partitioning</strong> inside BFPRT and Quickselect guarantees that all elements strictly $< x$ ($\ge 3n/10$ minus duplicates) and strictly $> x$ are separated while all duplicates equal to $x$ are coalesced into $[lt \\dots gt]$ in one linear pass.</p>
+          <p>In the classical textbook proof of BFPRT, all elements are assumed to be distinct. If an input array contains $n$ identical elements and you use a 2-way Lomuto partition inside BFPRT, the median-of-medians pivot $x$ is equal to every element, yet 2-way Lomuto places all $n - 1$ equal elements on one side, breaking the $\\le 7n/10$ size bound and degrading BFPRT to $\\Theta(n^2)$! Using <strong>3-way Dutch National Flag partitioning</strong> inside BFPRT and Quickselect guarantees that all elements strictly $< x$ ($\ge 3n/10$ minus duplicates) and strictly $> x$ are separated while all duplicates equal to $x$ are coalesced into $[lt \\dots gt]$ in one linear pass.</p>
         </div>
       </div>
     `,
@@ -1599,15 +1599,15 @@ void bfprt_select(T* a, std::size_t lo, std::size_t hi, std::size_t k) noexcept 
     ],
     furtherReading: [
       {
-        title: "Blum, Floyd, Pratt, Rivest, Tarjan (1973) — Time Bounds for Selection (JCSS)",
+        title: "Blum, Floyd, Pratt, Rivest, Tarjan (1973) - Time Bounds for Selection (JCSS)",
         url: "https://doi.org/10.1016/S0022-0000(73)80033-9"
       },
       {
-        title: "Hoare (1961) — Algorithm 65: Find (Communications of the ACM)",
+        title: "Hoare (1961) - Algorithm 65: Find (Communications of the ACM)",
         url: "https://doi.org/10.1145/366622.366647"
       },
       {
-        title: "CLRS — Introduction to Algorithms (4th Ed.), Chapter 9: Medians and Order Statistics",
+        title: "CLRS - Introduction to Algorithms (4th Ed.), Chapter 9: Medians and Order Statistics",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -1625,7 +1625,7 @@ void bfprt_select(T* a, std::size_t lo, std::size_t hi, std::size_t k) noexcept 
       length: "75m",
       why: "Erik Demaine introduces the Aggarwal-Vitter External-Memory (DAM) I/O model, proves why binary Merge Sort is suboptimal on disk/SSD, and derives the optimal multi-way merge bound Θ((N/B) log_{M/B}(N/B))."
     },
-    intuition: "When sorting $100\\text{ GB}$ of records with only $1\\text{ GB}$ of RAM, CPU comparisons are virtually free compared to $4\\text{ KB}$ disk/NVMe block transfers. By merging $K = \\lfloor M / B \\rfloor - 1$ sorted runs simultaneously through a Tournament Loser Tree—and generating initial runs of average length $2M$ via Knuth's Replacement Selection—an entire multi-terabyte dataset sorts in just <em>two</em> sequential disk passes.",
+    intuition: "When sorting $100\\text{ GB}$ of records with only $1\\text{ GB}$ of RAM, CPU comparisons are virtually free compared to $4\\text{ KB}$ disk/NVMe block transfers. By merging $K = \\lfloor M / B \\rfloor - 1$ sorted runs simultaneously through a Tournament Loser Tree, and generating initial runs of average length $2M$ via Knuth's Replacement Selection, an entire multi-terabyte dataset sorts in just <em>two</em> sequential disk passes.",
     content: `
       <div class="lesson-content">
         <h2>The Aggarwal-Vitter External-Memory (DAM) Model</h2>
@@ -1635,20 +1635,20 @@ void bfprt_select(T* a, std::size_t lo, std::size_t hi, std::size_t k) noexcept 
           <li>$M$: Number of records that fit in fast internal memory (RAM).</li>
           <li>$B$: Number of records transferred in a single contiguous block I/O ($1 \\le B \\le M/2$, e.g., a $4\\text{ KB}$ or $64\\text{ KB}$ page).</li>
         </ul>
-        <p>The cost metric is purely the <strong>number of block I/O transfers</strong> between disk and RAM. Notice why naive binary Merge Sort is disastrous here: a 2-way Merge Sort performs $\\log_2(N/M)$ merge passes over the entire file, costing $2\\frac{N}{B}\\log_2\\!\\left(\\frac{N}{M}\\right)$ block I/Os. Instead, by allocating $K = \\lfloor M / B \\rfloor - 1$ input block buffers ($1$ block buffer per sorted run) and $1$ output block buffer in RAM, <strong>$K$-Way External Merge Sort</strong> merges $K = \\Theta(M/B)$ runs in a single pass—shrinking the logarithm base from $2$ to $M/B$!</p>
+        <p>The cost metric is purely the <strong>number of block I/O transfers</strong> between disk and RAM. Notice why naive binary Merge Sort is disastrous here: a 2-way Merge Sort performs $\\log_2(N/M)$ merge passes over the entire file, costing $2\\frac{N}{B}\\log_2\\!\\left(\\frac{N}{M}\\right)$ block I/Os. Instead, by allocating $K = \\lfloor M / B \\rfloor - 1$ input block buffers ($1$ block buffer per sorted run) and $1$ output block buffer in RAM, <strong>$K$-Way External Merge Sort</strong> merges $K = \\Theta(M/B)$ runs in a single pass, shrinking the logarithm base from $2$ to $M/B$!</p>
 
         <div class="invariant-box">
           <div class="invariant-title">External Sorting I/O Complexity &amp; Knuth's $2M$ Snowplow Theorem</div>
           <p><strong>1. Optimal I/O Lower &amp; Upper Bound (Aggarwal &amp; Vitter):</strong> External Multi-Way Merge Sort achieves the information-theoretically optimal I/O complexity:</p>
           $$\\text{I/Os} = \\Theta\\!\\left(\\frac{N}{B} \\log_{M/B}\\!\\left(\\frac{N}{B}\\right)\\right)$$
-          <p>In practice, with $M = 1\\text{ GB}$ of RAM and $B = 1\\text{ MB}$ read-ahead blocks, the fan-in is $K \\approx 1{,}000$. Thus $(M/B)^2 \\approx 10^6$ initial runs—up to <strong>$1\\text{ PB}$ of data</strong>—can be sorted in just <strong>$1$ run-generation pass + $1$ or $2$ merge passes</strong>!</p>
+          <p>In practice, with $M = 1\\text{ GB}$ of RAM and $B = 1\\text{ MB}$ read-ahead blocks, the fan-in is $K \\approx 1{,}000$. Thus $(M/B)^2 \\approx 10^6$ initial runs, up to <strong>$1\\text{ PB}$ of data</strong>, can be sorted in just <strong>$1$ run-generation pass + $1$ or $2$ merge passes</strong>!</p>
           <p><strong>2. Replacement Selection ($2M$ Expected Run Length, Knuth TAOCP Vol. 3):</strong> Standard run generation loads $M$ records into RAM, sorts them, and flushes a run of exact length $M$. Can a priority queue of capacity $M$ produce runs <em>longer</em> than $M$? Maintain a min-heap of size $M$ in RAM and track the <code>last_key_output</code>:</p>
           <ul>
             <li>Pop the minimum element $x$ from the heap and write it to the current output run ($\\text{last\\_key} \\leftarrow x$).</li>
             <li>Read the next record $y$ from the input stream. If $y \\ge \\text{last\\_key}$, insert $y$ directly into the active min-heap (it can still belong to the <em>current</em> sorted run!).</li>
             <li>If $y < \\text{last\\_key}$, $y$ is too small for the current run; place $y$ in the "dead space" at the back of the heap array (shrinking the active heap size by 1) to seed the <em>next</em> run.</li>
           </ul>
-          <p>By Knuth's <strong>Snowplow Analogy</strong> (modeling a snowplow driving around a circular track of circumference $M$ while snow falls uniformly), for random input keys the steady-state volume swept before the active heap empties is <strong>$2M$ records on average</strong>—cutting the number of initial runs in half!</p>
+          <p>By Knuth's <strong>Snowplow Analogy</strong> (modeling a snowplow driving around a circular track of circumference $M$ while snow falls uniformly), for random input keys the steady-state volume swept before the active heap empties is <strong>$2M$ records on average</strong>, cutting the number of initial runs in half!</p>
         </div>
 
         <div class="simulator-mount" data-sim="sim-external-loser-tree"></div>
@@ -1726,7 +1726,7 @@ void bfprt_select(T* a, std::size_t lo, std::size_t hi, std::size_t k) noexcept 
         </svg>
 
         <h2>Why Tournament Loser Trees Beat Binary Heaps in $K$-Way Merging</h2>
-        <p>When merging $K$ sorted runs, every step extracts the global minimum from run $r^*$ and replaces it with the next key from run $r^*$. In a standard binary min-heap, sifting the replacement element down requires comparing the two children against each other and then against the parent—<strong>$2 \\log_2 K$ comparisons per element</strong>.</p>
+        <p>When merging $K$ sorted runs, every step extracts the global minimum from run $r^*$ and replaces it with the next key from run $r^*$. In a standard binary min-heap, sifting the replacement element down requires comparing the two children against each other and then against the parent - <strong>$2 \\log_2 K$ comparisons per element</strong>.</p>
         <p>In Knuth's <strong>Tournament Loser Tree</strong>, the $K$ current run heads sit at the leaves of a complete binary tree, while each internal node stores the <strong>loser</strong> of the match played at that node (and the overall winner is stored in <code>tree[0]</code> above the root). When the winner from leaf $r^*$ is replaced by a new element, we walk strictly upward from leaf $r^*$ to the root: at each ancestor node, the previous winner of the <em>other</em> subtree is already sitting right there as the stored loser! Thus we perform <strong>exactly $1$ comparison per level ($\log_2 K$ total)</strong> and never touch sibling nodes in memory.</p>
 
         <div class="mermaid">
@@ -1842,15 +1842,15 @@ std::vector&lt;T&gt; k_way_merge(const std::vector&lt;std::vector&lt;T&gt;&gt;&a
     ],
     furtherReading: [
       {
-        title: "Knuth — The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.4.1 Multiway Merging and Replacement Selection)",
+        title: "Knuth - The Art of Computer Programming, Vol. 3: Sorting and Searching (§5.4.1 Multiway Merging and Replacement Selection)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "Frigo, Leiserson, Prokop, Ramachandran (1999) — Cache-Oblivious Algorithms (Funnel Sort)",
+        title: "Frigo, Leiserson, Prokop, Ramachandran (1999) - Cache-Oblivious Algorithms (Funnel Sort)",
         url: "https://doi.org/10.1109/SFFCS.1999.814600"
       },
       {
-        title: "MIT 6.851 Lecture Notes — Memory Hierarchy & External-Memory Sorting",
+        title: "MIT 6.851 Lecture Notes - Memory Hierarchy & External-Memory Sorting",
         url: "https://ocw.mit.edu/"
       }
     ]
@@ -1869,10 +1869,10 @@ std::vector&lt;T&gt; k_way_merge(const std::vector&lt;std::vector&lt;T&gt;&gt;&a
       length: "15m",
       why: "Explains how production standard-library sorts exploit natural sorted runs, branchless partitioning, and cache-friendly merge buffers to outperform textbook sorts by 3-10x on real-world data."
     },
-    intuition: "Real-world arrays are almost never uniform random noise—they contain ascending timestamps, appended logs, or low-cardinality status codes. <strong>TimSort</strong> (Python, Java, V8) harvests natural monotonic runs, maintains a Fibonacci-like run stack invariant, and switches to exponential 'galloping' search when one run dominates another; <strong>pdqsort</strong> (Rust, Go) augments Introsort with branchless block partitioning and adaptive pattern-busting to achieve $O(N)$ best case and strict $O(N \\log N)$ worst case in $O(\\log N)$ space.",
+    intuition: "Real-world arrays are almost never uniform random noise, they contain ascending timestamps, appended logs, or low-cardinality status codes. <strong>TimSort</strong> (Python, Java, V8) harvests natural monotonic runs, maintains a Fibonacci-like run stack invariant, and switches to exponential 'galloping' search when one run dominates another; <strong>pdqsort</strong> (Rust, Go) augments Introsort with branchless block partitioning and adaptive pattern-busting to achieve $O(N)$ best case and strict $O(N \\log N)$ worst case in $O(\\log N)$ space.",
     content: `
       <div class="lesson-content">
-        <h2>Part I: TimSort (Tim Peters, 2002) — Adaptive Stable Merging</h2>
+        <h2>Part I: TimSort (Tim Peters, 2002) - Adaptive Stable Merging</h2>
         <p>Designed by Tim Peters in 2002 for CPython (and subsequently adopted by Java <code>Arrays.sort(Object[])</code>, Android, and V8's <code>Array.prototype.sort</code>), <strong>TimSort</strong> is a natural adaptive Merge Sort built around four hardware-tuned mechanisms:</p>
         <ol>
           <li><strong>Natural Run Detection &amp; Reverse-Run Inversion:</strong> A linear scan identifies the longest prefix starting at index $i$ that is either non-decreasing ($A[0] \\le A[1] \\le \\dots$) or <em>strictly</em> decreasing ($A[0] > A[1] > \\dots$). Why strictly decreasing? Reversing a non-strictly decreasing run ($A[0] \\ge A[1]$) in place would flip equal keys and violate stability!</li>
@@ -1891,7 +1891,7 @@ std::vector&lt;T&gt; k_way_merge(const std::vector&lt;std::vector&lt;T&gt;&gt;&a
         <h2>Part II: Pattern-Defeating Quicksort (<code>pdqsort</code>, Orson Peters 2021)</h2>
         <p>When stability is not required (sorting primitive slices in Rust's <code>slice::sort_unstable</code> or Go 1.19+'s <code>slices.Sort</code>), allocating $O(N)$ merge space is undesirable. Orson Peters's <strong>pdqsort</strong> upgrades Musser's Introsort into an adaptive, branchless $O(1)$-auxiliary-space engine:</p>
         <ul>
-          <li><strong>Adaptive $O(N)$ Fast Paths on Pre-Sorted / Equal Data:</strong> When a partition moves <em>zero</em> elements (meaning no keys crossed the pivot), the subarray might already be sorted! <code>pdqsort</code> runs a bounded speculative Insertion Sort (<code>partial_insertion_sort</code> allowing up to 8 misplaced elements)—finishing in $O(N)$ time on sorted and nearly-sorted arrays.</li>
+          <li><strong>Adaptive $O(N)$ Fast Paths on Pre-Sorted / Equal Data:</strong> When a partition moves <em>zero</em> elements (meaning no keys crossed the pivot), the subarray might already be sorted! <code>pdqsort</code> runs a bounded speculative Insertion Sort (<code>partial_insertion_sort</code> allowing up to 8 misplaced elements), finishing in $O(N)$ time on sorted and nearly-sorted arrays.</li>
           <li><strong>3-Way Left-Partitioning on Duplicates:</strong> If the chosen pivot equals the predecessor element from the parent partition ($v == A[lo - 1]$), all keys strictly less than $v$ were already partitioned to the left. A single PartitionEqual pass packs all keys equal to $v$ and skips them!</li>
           <li><strong>Branchless BlockQuicksort + Pattern Busting:</strong> Uses 64-element offset blocks to avoid branch mispredictions when types have branchless comparators, and deterministically shuffles endpoint elements when a highly unbalanced split ($< N/8$) occurs before falling back to Heapsort after $\\log_2 N$ bad splits.</li>
         </ul>
@@ -2057,7 +2057,7 @@ bool partial_insertion_sort(T* first, T* last) noexcept {
 
         <div class="callout callout-warning">
           <div class="callout-title">When Galloping Hurts: Adaptive <code>min_gallop</code> Adjustment</div>
-          <p>On uniformly random data, galloping performs $\\approx 2\\log_2 k$ comparisons to advance just $k = 1$ or $2$ elements—more comparisons than a simple linear merge! To prevent galloping from slowing down random inputs, TimSort dynamically adjusts its threshold <code>min_gallop</code>: every time galloping succeeds in copying at least <code>MIN_GALLOP = 7</code> elements, <code>min_gallop</code> is decremented by $1$ (making re-entry into galloping easier); every time galloping exits early because both runs failed to yield a block of $\\ge 7$ elements, <code>min_gallop</code> is <em>incremented</em> by $1$, smoothly disabling galloping on noisy data.</p>
+          <p>On uniformly random data, galloping performs $\\approx 2\\log_2 k$ comparisons to advance just $k = 1$ or $2$ elements, more comparisons than a simple linear merge! To prevent galloping from slowing down random inputs, TimSort dynamically adjusts its threshold <code>min_gallop</code>: every time galloping succeeds in copying at least <code>MIN_GALLOP = 7</code> elements, <code>min_gallop</code> is decremented by $1$ (making re-entry into galloping easier); every time galloping exits early because both runs failed to yield a block of $\\ge 7$ elements, <code>min_gallop</code> is <em>incremented</em> by $1$, smoothly disabling galloping on noisy data.</p>
         </div>
       </div>
     `,
@@ -2069,15 +2069,15 @@ bool partial_insertion_sort(T* first, T* last) noexcept {
     ],
     furtherReading: [
       {
-        title: "Tim Peters (2002) — Original Timsort Design Specification (CPython listsort.txt)",
+        title: "Tim Peters (2002) - Original Timsort Design Specification (CPython listsort.txt)",
         url: "https://github.com/python/cpython/blob/main/Objects/listsort.txt"
       },
       {
-        title: "Orson Peters (2021) — Pattern-Defeating Quicksort (pdqsort)",
+        title: "Orson Peters (2021) - Pattern-Defeating Quicksort (pdqsort)",
         url: "https://arxiv.org/abs/2106.05123"
       },
       {
-        title: "V8 Engine Blog — Getting Things Sorted in V8 (Torque TimSort Implementation)",
+        title: "V8 Engine Blog - Getting Things Sorted in V8 (Torque TimSort Implementation)",
         url: "https://v8.dev/blog/array-sort"
       }
     ]
@@ -2087,23 +2087,23 @@ bool partial_insertion_sort(T* first, T* last) noexcept {
     title: "Build Lab: Hybrid Adaptive Sort (Run Detection + Insertion + Galloping Merge)",
     video: {
       youtubeId: "GhP5WbE4GYo",
-      title: "TimSort Explained and Implemented — Adaptive Runs, Insertion Sort & Galloping Merge",
+      title: "TimSort Explained and Implemented - Adaptive Runs, Insertion Sort & Galloping Merge",
       channel: "Geekific",
       duration: "5:38",
       start: 0,
       length: "6m",
       why: "Illustrates how TimSort detects natural monotonic runs, extends short runs via binary insertion sort, and merges run stacks to beat pure MergeSort."
     },
-    intuition: "In this build lab, you will assemble a production-grade <strong>Hybrid Adaptive Stable Sort</strong> from scratch—combining strict-descending run reversal, binary insertion sort to extend short runs to <code>minrun</code>, Powersort/TimSort stack invariants, and galloping-assisted smaller-half buffer merging.",
+    intuition: "In this build lab, you will assemble a production-grade <strong>Hybrid Adaptive Stable Sort</strong> from scratch, combining strict-descending run reversal, binary insertion sort to extend short runs to <code>minrun</code>, Powersort/TimSort stack invariants, and galloping-assisted smaller-half buffer merging.",
     content: `
       <div class="lesson-content">
         <h2>Lab Architecture &amp; Design Specification</h2>
         <p>Textbook sorting algorithms optimize for a single regime: Insertion Sort wins for $N \\le 32$, Merge Sort guarantees stability and $\\Theta(N \\log N)$ worst-case comparisons, and Exponential Galloping wins when merging clustered runs. In this lab (corresponding to the interactive workbench <code>build-hybrid-introsort-timsort</code>), we engineer a self-contained C++20 <code>HybridAdaptiveSort</code> engine that unifies all four stages:</p>
         <ol>
-          <li><strong>Stage 1 — Dynamic <code>compute_minrun(n)</code>:</strong> Shifts $n$ right until $n \\in [32, 64)$, setting the lowest bit to $1$ if any shifted-out bit was $1$, so $\\lceil N / \\text{minrun} \\rceil$ is close to or slightly below a power of two.</li>
-          <li><strong>Stage 2 — Stability-Safe Run Scanner (<code>count_run_and_make_ascending</code>):</strong> Scans from <code>lo</code>: if $A[lo+1] < A[lo]$, continues scanning while $A[i] < A[i-1]$ (strictly descending) and reverses the slice in-place; otherwise scans while $A[i] \\ge A[i-1]$ (non-decreasing).</li>
-          <li><strong>Stage 3 — Binary Insertion Extension:</strong> If the natural run length is $< \\text{minrun}$, uses Binary Insertion Sort starting at the end of the already-sorted prefix <code>lo + run_len</code> to extend the run to $\\min(n - lo, \\text{minrun})$.</li>
-          <li><strong>Stage 4 — Smaller-Half Galloping Merge &amp; 4-Condition Stack Collapse:</strong> Maintains the corrected 4-condition TimSort invariant (De Gouw et al. fix) and merges adjacent runs by copying only the smaller run into a reusable scratch buffer.</li>
+          <li><strong>Stage 1 - Dynamic <code>compute_minrun(n)</code>:</strong> Shifts $n$ right until $n \\in [32, 64)$, setting the lowest bit to $1$ if any shifted-out bit was $1$, so $\\lceil N / \\text{minrun} \\rceil$ is close to or slightly below a power of two.</li>
+          <li><strong>Stage 2 - Stability-Safe Run Scanner (<code>count_run_and_make_ascending</code>):</strong> Scans from <code>lo</code>: if $A[lo+1] < A[lo]$, continues scanning while $A[i] < A[i-1]$ (strictly descending) and reverses the slice in-place; otherwise scans while $A[i] \\ge A[i-1]$ (non-decreasing).</li>
+          <li><strong>Stage 3 - Binary Insertion Extension:</strong> If the natural run length is $< \\text{minrun}$, uses Binary Insertion Sort starting at the end of the already-sorted prefix <code>lo + run_len</code> to extend the run to $\\min(n - lo, \\text{minrun})$.</li>
+          <li><strong>Stage 4 - Smaller-Half Galloping Merge &amp; 4-Condition Stack Collapse:</strong> Maintains the corrected 4-condition TimSort invariant (De Gouw et al. fix) and merges adjacent runs by copying only the smaller run into a reusable scratch buffer.</li>
         </ol>
 
         <div class="invariant-box">
@@ -2189,7 +2189,7 @@ flowchart LR
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Why Binary Insertion Sort Beats Linear Insertion Sort for <code>minrun</code> Extension</div>
-          <p>When extending a natural run of length $r$ up to $\\text{minrun} \\in [32, 64]$, the first $r$ elements are <em>already sorted</em>. Using binary search to locate the insertion point for element $i$ takes at most $\\lceil \\log_2 64 \\rceil = 6$ comparisons (instead of up to 64 in linear Insertion Sort)—a crucial win when comparing composite structs, strings, or user-defined comparator closures—while moving the suffix via <code>std::move_backward</code> compiles to a single vectorized <code>memmove</code> over L1-resident cache lines.</p>
+          <p>When extending a natural run of length $r$ up to $\\text{minrun} \\in [32, 64]$, the first $r$ elements are <em>already sorted</em>. Using binary search to locate the insertion point for element $i$ takes at most $\\lceil \\log_2 64 \\rceil = 6$ comparisons (instead of up to 64 in linear Insertion Sort), a crucial win when comparing composite structs, strings, or user-defined comparator closures, while moving the suffix via <code>std::move_backward</code> compiles to a single vectorized <code>memmove</code> over L1-resident cache lines.</p>
         </div>
 
         <h2>Complete From-Scratch C++20 Implementation: <code>HybridAdaptiveSort</code></h2>
@@ -2346,11 +2346,11 @@ private:
     ],
     furtherReading: [
       {
-        title: "Tim Peters (2002) — Timsort Specification & Merge At / Gallop Details",
+        title: "Tim Peters (2002) - Timsort Specification & Merge At / Gallop Details",
         url: "https://github.com/python/cpython/blob/main/Objects/listsort.txt"
       },
       {
-        title: "Munro & Wild (2018) — Nearly-Optimal Mergesorts: Fast, Practical Sorting Methods That Optimally Adapt to Existing Runs (Powersort)",
+        title: "Munro & Wild (2018) - Nearly-Optimal Mergesorts: Fast, Practical Sorting Methods That Optimally Adapt to Existing Runs (Powersort)",
         url: "https://arxiv.org/abs/1805.04154"
       }
     ]

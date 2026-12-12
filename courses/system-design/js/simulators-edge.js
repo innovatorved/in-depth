@@ -368,7 +368,7 @@
       return `stale-while-revalidate served the ${sim.city.pop} user in ${em.lcp} ms (LCP) from the local PoP while an async background refresh (${sim.bgRevalidateMs} ms) updated the cache from ${sim.origin.short}. The user never waited on the ocean round-trip.`;
     }
     if (sim.htmlCacheStatus === 'SHIELD HIT') {
-      return `The local ${sim.city.pop} PoP was cold, but the Regional Origin Shield absorbed the miss without waking ${sim.origin.short}—cutting cold-start TTFB to ${em.ttfb} ms and keeping origin QPS at 0.`;
+      return `The local ${sim.city.pop} PoP was cold, but the Regional Origin Shield absorbed the miss without waking ${sim.origin.short} - cutting cold-start TTFB to ${em.ttfb} ms and keeping origin QPS at 0.`;
     }
     if (sim.htmlCacheStatus === 'MISS') {
       return `Cold PoP MISS: ${sim.city.pop} had to fetch from ${sim.origin.short}, yet it still beat Direct Origin by ${savedMs} ms because TCP/TLS terminated locally at the PoP and reused a warm Edge-to-Origin connection. Click "Load Page" again to feel the warm HIT!`;

@@ -350,9 +350,9 @@
       {
         "id": "step-4",
         "title": "Step 4: Linear-Time 3-Way Quickselect",
-        "explanation": "Implement `quickselect(arr, k, cmp)` using `partition3Way`. If `k >= lt && k <= gt`, `work[k]` is in the equal-pivot band—return it immediately! Otherwise recurse/loop into `[lo, lt - 1]` if `k < lt`, or `[gt + 1, hi]` if `k > gt`.",
+        "explanation": "Implement `quickselect(arr, k, cmp)` using `partition3Way`. If `k >= lt && k <= gt`, `work[k]` is in the equal-pivot band, return it immediately! Otherwise recurse/loop into `[lo, lt - 1]` if `k < lt`, or `[gt + 1, hi]` if `k > gt`.",
         "concept": "Pruning One Partition per Step to Find the k-th Order Statistic in O(N)",
-        "instructions": "### Goal\nImplement `quickselect(arr, k, cmp)` using `partition3Way`.\n\n### Algorithm\nIf `k >= lt && k <= gt`, `work[k]` is in the equal-pivot band—return it immediately! Otherwise recurse/loop into `[lo, lt - 1]` if `k < lt`, or `[gt + 1, hi]` if `k > gt`.",
+        "instructions": "### Goal\nImplement `quickselect(arr, k, cmp)` using `partition3Way`.\n\n### Algorithm\nIf `k >= lt && k <= gt`, `work[k]` is in the equal-pivot band, return it immediately! Otherwise recurse/loop into `[lo, lt - 1]` if `k < lt`, or `[gt + 1, hi]` if `k > gt`.",
         "hint": "if (k >= lt && k <= gt) return work[k]; if (k < lt) hi = lt - 1; else lo = gt + 1;",
         "targetFile": "index.js",
         "targetSymbol": "quickselect",
@@ -1386,9 +1386,9 @@
       {
         "id": "step-4",
         "title": "Step 4: Algorithm X Recursive Search",
-        "explanation": "When `this.header.R === this.header`, all columns are covered—record the solution! Otherwise cover the minimum column, try each row, cover its columns, recurse, and uncover in reverse.",
+        "explanation": "When `this.header.R === this.header`, all columns are covered, record the solution! Otherwise cover the minimum column, try each row, cover its columns, recurse, and uncover in reverse.",
         "concept": "Algorithm X Recursive Search",
-        "instructions": "### Goal\nWhen `this.header.R === this.header`, all columns are covered—record the solution! Otherwise cover the minimum column, try each row, cover its columns, recurse, and uncover in reverse.\n\n### Verification\nRun `node test.js` to verify Step 4 invariants and edge cases.",
+        "instructions": "### Goal\nWhen `this.header.R === this.header`, all columns are covered, record the solution! Otherwise cover the minimum column, try each row, cover its columns, recurse, and uncover in reverse.\n\n### Verification\nRun `node test.js` to verify Step 4 invariants and edge cases.",
         "hint": "Inspect Step 4 TODO markers in index.js and maintain class invariants.",
         "targetFile": "index.js",
         "targetSymbol": "Step4",

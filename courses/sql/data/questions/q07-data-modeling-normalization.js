@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M07: Relational Data Modeling & Normalization (1NF to BCNF/5NF)
+// SQL In Depth - Question Bank M07: Relational Data Modeling & Normalization (1NF to BCNF/5NF)
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["entity-relationship-modeling"] = [
   {
     "id": "entity-relationship-modeling-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables — Core Relational Invariant",
+    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["entity-relationship-modeling"] = [
     "id": "entity-relationship-modeling-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables — Execution Order & NULL Semantics",
+    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables (erd, data-modeling, junction-table), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables (erd, data-modeling, junction-table), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["entity-relationship-modeling"] = [
     "id": "entity-relationship-modeling-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables — Physical Plan & SARGability Analysis",
+    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["entity-relationship-modeling"] = [
     "id": "entity-relationship-modeling-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables — Staff Database Architecture Trade-Off",
+    "title": "Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Entity-Relationship Modeling: Cardinality (1:1, 1:N, M:N) & Junction Tables across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["functional-dependencies-keys"] = [
     "id": "functional-dependencies-keys-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure — Core Relational Invariant",
+    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["functional-dependencies-keys"] = [
     "id": "functional-dependencies-keys-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure — Execution Order & NULL Semantics",
+    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure (functional-dependency, candidate-key, armstrong-axioms), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure (functional-dependency, candidate-key, armstrong-axioms), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["functional-dependencies-keys"] = [
     "id": "functional-dependencies-keys-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure — Physical Plan & SARGability Analysis",
+    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["functional-dependencies-keys"] = [
     "id": "functional-dependencies-keys-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure — Staff Database Architecture Trade-Off",
+    "title": "Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Functional Dependencies (X → Y), Superkeys, Candidate Keys & Closure across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["first-normal-form-atomicity"] = [
     "id": "first-normal-form-atomicity-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns — Core Relational Invariant",
+    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["first-normal-form-atomicity"] = [
     "id": "first-normal-form-atomicity-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns — Execution Order & NULL Semantics",
+    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns (1nf, normalization, atomicity), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns (1nf, normalization, atomicity), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["first-normal-form-atomicity"] = [
     "id": "first-normal-form-atomicity-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns — Physical Plan & SARGability Analysis",
+    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["first-normal-form-atomicity"] = [
     "id": "first-normal-form-atomicity-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns — Staff Database Architecture Trade-Off",
+    "title": "First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting First Normal Form (1NF): Atomic Domains & Repeating Group Anti-Patterns across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["second-third-normal-form"] = [
     "id": "second-third-normal-form-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies — Core Relational Invariant",
+    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["second-third-normal-form"] = [
     "id": "second-third-normal-form-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies — Execution Order & NULL Semantics",
+    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies (2nf, 3nf, normalization), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies (2nf, 3nf, normalization), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["second-third-normal-form"] = [
     "id": "second-third-normal-form-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies — Physical Plan & SARGability Analysis",
+    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["second-third-normal-form"] = [
     "id": "second-third-normal-form-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies — Staff Database Architecture Trade-Off",
+    "title": "Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Second & Third Normal Form (2NF & 3NF): Eliminating Partial & Transitive Dependencies across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["boyce-codd-fourth-fifth-normal-form"] = [
     "id": "boyce-codd-fourth-fifth-normal-form-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) — Core Relational Invariant",
+    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF)?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["boyce-codd-fourth-fifth-normal-form"] = [
     "id": "boyce-codd-fourth-fifth-normal-form-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) — Execution Order & NULL Semantics",
+    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) (bcnf, 4nf, 5nf), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) (bcnf, 4nf, 5nf), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["boyce-codd-fourth-fifth-normal-form"] = [
     "id": "boyce-codd-fourth-fifth-normal-form-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) — Physical Plan & SARGability Analysis",
+    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["boyce-codd-fourth-fifth-normal-form"] = [
     "id": "boyce-codd-fourth-fifth-normal-form-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) — Staff Database Architecture Trade-Off",
+    "title": "Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Boyce-Codd Normal Form (BCNF), Multi-Valued (4NF) & Join Dependencies (5NF) across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["update-insertion-deletion-anomalies"] = [
     "id": "update-insertion-deletion-anomalies-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas — Core Relational Invariant",
+    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["update-insertion-deletion-anomalies"] = [
     "id": "update-insertion-deletion-anomalies-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas — Execution Order & NULL Semantics",
+    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas (anomalies, data-integrity, normalization), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas (anomalies, data-integrity, normalization), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["update-insertion-deletion-anomalies"] = [
     "id": "update-insertion-deletion-anomalies-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas — Physical Plan & SARGability Analysis",
+    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["update-insertion-deletion-anomalies"] = [
     "id": "update-insertion-deletion-anomalies-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas — Staff Database Architecture Trade-Off",
+    "title": "Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Visualizing Update, Insertion & Deletion Anomalies in Unnormalized Schemas across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["strategic-denormalization-tradeoffs"] = [
     "id": "strategic-denormalization-tradeoffs-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters — Core Relational Invariant",
+    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Strategic Denormalization: Read vs Write Amplification & Cached Counters?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Strategic Denormalization: Read vs Write Amplification & Cached Counters?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["strategic-denormalization-tradeoffs"] = [
     "id": "strategic-denormalization-tradeoffs-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters — Execution Order & NULL Semantics",
+    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Strategic Denormalization: Read vs Write Amplification & Cached Counters (denormalization, tradeoffs, materialized-columns), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Strategic Denormalization: Read vs Write Amplification & Cached Counters (denormalization, tradeoffs, materialized-columns), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["strategic-denormalization-tradeoffs"] = [
     "id": "strategic-denormalization-tradeoffs-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters — Physical Plan & SARGability Analysis",
+    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Strategic Denormalization: Read vs Write Amplification & Cached Counters degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Strategic Denormalization: Read vs Write Amplification & Cached Counters degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["strategic-denormalization-tradeoffs"] = [
     "id": "strategic-denormalization-tradeoffs-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters — Staff Database Architecture Trade-Off",
+    "title": "Strategic Denormalization: Read vs Write Amplification & Cached Counters - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Strategic Denormalization: Read vs Write Amplification & Cached Counters across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Strategic Denormalization: Read vs Write Amplification & Cached Counters across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["schema-anti-patterns-eav-god-tables"] = [
     "id": "schema-anti-patterns-eav-god-tables-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables — Core Relational Invariant",
+    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["schema-anti-patterns-eav-god-tables"] = [
     "id": "schema-anti-patterns-eav-god-tables-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables — Execution Order & NULL Semantics",
+    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables (anti-patterns, eav, polymorphic-associations), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables (anti-patterns, eav, polymorphic-associations), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["schema-anti-patterns-eav-god-tables"] = [
     "id": "schema-anti-patterns-eav-god-tables-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables — Physical Plan & SARGability Analysis",
+    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["schema-anti-patterns-eav-god-tables"] = [
     "id": "schema-anti-patterns-eav-god-tables-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables — Staff Database Architecture Trade-Off",
+    "title": "Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Schema Anti-Patterns: Entity-Attribute-Value (EAV), Polymorphic FKs & God Tables across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-shopify-multi-tenant-schema"] = [
     "id": "case-shopify-multi-tenant-schema-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale — Core Relational Invariant",
+    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Multi-Tenant Schema Architecture at Scale?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Multi-Tenant Schema Architecture at Scale?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-shopify-multi-tenant-schema"] = [
     "id": "case-shopify-multi-tenant-schema-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Multi-Tenant Schema Architecture at Scale (multi-tenancy, sharding, row-level-security), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Multi-Tenant Schema Architecture at Scale (multi-tenancy, sharding, row-level-security), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-shopify-multi-tenant-schema"] = [
     "id": "case-shopify-multi-tenant-schema-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Multi-Tenant Schema Architecture at Scale degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Multi-Tenant Schema Architecture at Scale degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-shopify-multi-tenant-schema"] = [
     "id": "case-shopify-multi-tenant-schema-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Multi-Tenant Schema Architecture at Scale - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Multi-Tenant Schema Architecture at Scale across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Multi-Tenant Schema Architecture at Scale across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-normalized-booking-schema"] = [
     "id": "build-normalized-booking-schema-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System — Core Relational Invariant",
+    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-normalized-booking-schema"] = [
     "id": "build-normalized-booking-schema-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System (build, normalization, bcnf), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System (build, normalization, bcnf), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-normalized-booking-schema"] = [
     "id": "build-normalized-booking-schema-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-normalized-booking-schema"] = [
     "id": "build-normalized-booking-schema-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Normalize a Legacy Flat Spreadsheet into a 3NF/BCNF System across OLTP and OLAP workloads?",
     "options": [

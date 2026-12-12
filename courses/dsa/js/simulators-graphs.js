@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track V Simulators (Graphs, Shortest Paths, MST & Flow)
+   DSA In Depth - Track V Simulators (Graphs, Shortest Paths, MST & Flow)
    1. sim-csr-eulerian-hierholzer
    2. sim-bfs-dfs-tarjan-scc
    3. sim-toposort-kahn-2sat
@@ -334,7 +334,7 @@ window.SIMULATORS = window.SIMULATORS || {};
             stageHtml: svgGraphBox(eSvg + nSvg, 660, 225),
             invariant: st.inv,
             metrics: [
-              { label: 'Bridge Criterion', value: 'low[v] > tin[u] (v2—v3: 4 > 3)' },
+              { label: 'Bridge Criterion', value: 'low[v] > tin[u] (v2, v3: 4 > 3)' },
               { label: 'Articulation Criterion', value: 'low[v] ≥ tin[u] (v2, v3)' },
               { label: 'Biconnected Comps', value: '2 BCCs: {v0,v1,v2} & {v3,v4,v5}' }
             ],
@@ -711,21 +711,21 @@ window.SIMULATORS = window.SIMULATORS || {};
           parent: '[0, 0, 0, 3, 4]',
           cost: 3,
           comps: 3,
-          inv: 'Accepted (v0—v1, w=1) and (v1—v2, w=2) by Cut Property (find(u) != find(v)). Merged {v0,v1,v2} into root 0.'
+          inv: 'Accepted (v0, v1, w=1) and (v1, v2, w=2) by Cut Property (find(u) != find(v)). Merged {v0,v1,v2} into root 0.'
         },
         {
           eState: ['match', 'match', 'warn', 'default', 'default', 'default'],
           parent: '[0, 0, 0, 3, 4]',
           cost: 3,
           comps: 3,
-          inv: 'Inspect (v0—v2, w=3): find(0) == find(2) == 0! By Cycle Property, (v0—v2, w=3) is the heaviest edge on cycle v0-v1-v2 ⇒ REJECTED!'
+          inv: 'Inspect (v0, v2, w=3): find(0) == find(2) == 0! By Cycle Property, (v0, v2, w=3) is the heaviest edge on cycle v0-v1-v2 ⇒ REJECTED!'
         },
         {
           eState: ['match', 'match', 'warn', 'match', 'match', 'warn'],
           parent: '[0, 0, 0, 0, 0]',
           cost: 12,
           comps: 1,
-          inv: 'Accepted (v2—v3, w=4) and (v3—v4, w=5); rejected (v1—v3, w=6). V-1 = 4 edges chosen ⇒ Unique MST of total weight 12!'
+          inv: 'Accepted (v2, v3, w=4) and (v3, v4, w=5); rejected (v1, v3, w=6). V-1 = 4 edges chosen ⇒ Unique MST of total weight 12!'
         }
       ];
 

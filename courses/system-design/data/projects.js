@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Projects Data — Top & Pinned Open Source Projects by @innovatorved
+   Projects Data - Top & Pinned Open Source Projects by @innovatorved
    ═══════════════════════════════════════════════════════════════ */
 
 window.PROJECTS_DATA = [
@@ -90,7 +90,7 @@ window.PROJECTS_DATA = [
   {
     id: 'sayitflow',
     name: 'sayItflow',
-    title: 'SayItFlow — Voice Dictation',
+    title: 'SayItFlow - Voice Dictation',
     description: '100% on-device push-to-talk voice dictation for macOS. Near-zero idle footprint. Powered by Voz + S1-mini for whisper-quiet privacy.',
     stars: 'Latest',
     starsCount: 40,
@@ -103,7 +103,7 @@ window.PROJECTS_DATA = [
     liveUrl: null,
     tags: ['Swift', 'macOS Native', 'On-Device AI', 'Push-to-Talk', 'Privacy'],
     highlights: [
-      'Completely offline — zero audio leaves the machine',
+      'Completely offline, zero audio leaves the machine',
       'Near-zero idle CPU & memory footprint',
       'Global hotkey push-to-talk integration'
     ]
@@ -111,8 +111,8 @@ window.PROJECTS_DATA = [
   {
     id: 'sayitdev',
     name: 'sayitdev',
-    title: 'SayItDev — Local AI Voice CLI',
-    description: 'On-device AI and voice for Mac. UNIX tool, OpenAI-compatible server, speak/listen/transcribe — no cloud, no API keys, zero latency overhead.',
+    title: 'SayItDev - Local AI Voice CLI',
+    description: 'On-device AI and voice for Mac. UNIX tool, OpenAI-compatible server, speak/listen/transcribe, no cloud, no API keys, zero latency overhead.',
     stars: 'Latest',
     starsCount: 35,
     forks: 0,
@@ -132,7 +132,7 @@ window.PROJECTS_DATA = [
   {
     id: 'code-lab',
     name: 'code-lab',
-    title: 'code-lab — Browser IDE, POSIX Shell & Node/Bun/C++20 WASI Runtime',
+    title: 'code-lab - Browser IDE, POSIX Shell & Node/Bun/C++20 WASI Runtime',
     description: 'Zero-server, browser-native JS/TS/C++20 IDE with public GitHub repository cloning (git clone), a full POSIX shell (pipes, redirects, 67 UNIX coreutils including g++, clang++, hey, chaos, sqlite3, redis-cli), Node.js v22 + Bun v1.1 + Clang/LLVM WebAssembly C++20 runtime, Chaos & Load Engine, and modular Guided Lab extensions.',
     stars: 'v0.7.4',
     starsCount: 60,

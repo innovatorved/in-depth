@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Exercises & Concept Reinforcement Engine — DSA In Depth
+   Exercises & Concept Reinforcement Engine - DSA In Depth
    ═══════════════════════════════════════════════════════════════ */
 
 window.Exercises = (() => {

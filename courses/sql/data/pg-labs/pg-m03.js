@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 03 (`pg-m03`): All Joins, Set Operations, Subqueries, LATERAL & CTEs
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m03'] = [
     /* ========================================================================
-       LAB 01: pg-m03-t01 — INNER JOIN, Multi-Table Chains & Preventing Join Fan-Out
+       LAB 01: pg-m03-t01 - INNER JOIN, Multi-Table Chains & Preventing Join Fan-Out
        ======================================================================== */
     {
       id: 'pg-m03-t01',
@@ -23,7 +23,7 @@
       clauses: ['INNER JOIN', 'ON', 'USING', 'WITH', 'GROUP BY'],
       tags: ['inner-join', 'using', 'fan-out', 'chasm-trap', 'multi-table-join'],
       guide: {
-        mentalModel: 'In PostgreSQL 18, an `INNER JOIN` compiles to one of three physical join operators chosen by the dynamic-programming cost optimizer (`join_collapse_limit`, default `8`): **Nested Loop** (ideal for small outer inputs probing an indexed inner relation), **Hash Join** (builds an in-memory or batched hash table in `work_mem` on the smaller relation), or **Merge Join** (zips two pre-sorted streams in linear time). Because `INNER JOIN` is both commutative and associative, PostgreSQL freely reorders multi-table inner joins to minimize intermediate tuple cardinality.\n\nHowever, relational algebra multiplies cardinalities across independent 1-to-N child branches—a classic **chasm trap (join fan-out)**. Joining `orders` (1 row) to `order_items` (`M` rows) and `payments` (`K` rows) produces `M × K` intermediate tuples per order, silently inflating `SUM(o.total_cents)` or `SUM(p.amount_cents)`. Pre-aggregating child tables to the parent grain (`GROUP BY order_id`) inside a CTE before joining restores strict 1-to-1 cardinality.',
+        mentalModel: 'In PostgreSQL 18, an `INNER JOIN` compiles to one of three physical join operators chosen by the dynamic-programming cost optimizer (`join_collapse_limit`, default `8`): **Nested Loop** (ideal for small outer inputs probing an indexed inner relation), **Hash Join** (builds an in-memory or batched hash table in `work_mem` on the smaller relation), or **Merge Join** (zips two pre-sorted streams in linear time). Because `INNER JOIN` is both commutative and associative, PostgreSQL freely reorders multi-table inner joins to minimize intermediate tuple cardinality.\n\nHowever, relational algebra multiplies cardinalities across independent 1-to-N child branches, a classic **chasm trap (join fan-out)**. Joining `orders` (1 row) to `order_items` (`M` rows) and `payments` (`K` rows) produces `M × K` intermediate tuples per order, silently inflating `SUM(o.total_cents)` or `SUM(p.amount_cents)`. Pre-aggregating child tables to the parent grain (`GROUP BY order_id`) inside a CTE before joining restores strict 1-to-1 cardinality.',
         syntaxAnatomy: [
           'WITH item_rollup AS (',
           '  SELECT order_id, COUNT(*) AS item_lines, SUM(quantity * unit_price_cents) AS items_cents',
@@ -39,7 +39,7 @@
         internalsAndGotchas: [
           'Joining two independent 1-to-N child tables (`order_items` and `payments`) directly to `orders` creates an `M × K` Cartesian explosion per `order_id`; pre-aggregate `1-to-N` children before joining.',
           '`JOIN ... USING (order_id)` merges both join key columns into a single unqualified output column `order_id`, whereas `JOIN ... ON a.order_id = b.order_id` retains both `a.order_id` and `b.order_id` in scope.',
-          'Never use `NATURAL JOIN` in production PostgreSQL schemas—adding an audit column like `status` or `created_at` to a second table silently alters the join predicate (`orders.status = payments.status`) and drops valid rows.',
+          'Never use `NATURAL JOIN` in production PostgreSQL schemas, adding an audit column like `status` or `created_at` to a second table silently alters the join predicate (`orders.status = payments.status`) and drops valid rows.',
           'When chaining more than `join_collapse_limit` (default `8`) tables, PostgreSQL switches to heuristic/GEQO planning unless join order is structured deliberately.'
         ],
         whenToUse: 'Use `INNER JOIN` with `ON` or `USING` when every entity must match across tables, and wrap `1-to-N` detail tables in pre-aggregated CTEs before joining sibling facts to prevent double counting.'
@@ -52,7 +52,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Three-Table INNER JOIN Across Orders, Items & Catalog',
+          title: 'Step 1 - Three-Table INNER JOIN Across Orders, Items & Catalog',
           mission: 'Join `order_items oi`, `orders o`, and `products p` using `INNER JOIN ... ON` for completed orders only (`o.status = \'completed\'`). Project 5 columns in exact order: `order_item_id`, `order_id`, `sku`, `quantity`, and `line_total_usd` (`oi.quantity * oi.unit_price_cents` converted to USD and rounded to 2 decimal places). Sort by `order_item_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -95,7 +95,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Clean Equi-Join Chains with USING (...) Without Column Ambiguity',
+          title: 'Step 2 - Clean Equi-Join Chains with USING (...) Without Column Ambiguity',
           mission: 'Chain `customers`, `orders`, and `payments` with `INNER JOIN ... USING (customer_id)` and `INNER JOIN ... USING (order_id)` for settled payments (`payments.status = \'settled\'`). Note that both `orders` and `payments` have a `status` column! Project 6 columns in exact order: `payment_id`, `order_id`, `customer_id`, `customer_name` (`customers.name`), `method`, and `settled_usd` (`payments.amount_cents` in USD rounded to 2 decimal places). Sort by `payment_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -138,7 +138,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Eliminating 1-to-N Join Fan-Out via Pre-Aggregated CTEs',
+          title: 'Step 3 - Eliminating 1-to-N Join Fan-Out via Pre-Aggregated CTEs',
           mission: 'Prevent double-counting settled payments on multi-item orders (`1001`, `1006`): write a `WITH` CTE that pre-aggregates `order_items` per `order_id` into `item_lines` (`COUNT(*)`), `units_sold` (`SUM(quantity)`), and `items_subtotal_cents` (`SUM(quantity * unit_price_cents)`), then `INNER JOIN` `orders o`, your CTE, and `payments p` (`p.status = \'settled\'`). Project 5 columns in exact order: `order_id`, `item_lines`, `units_sold`, `items_subtotal_cents`, and `settled_cents` (`p.amount_cents`). Sort by `order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -190,7 +190,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m03-t02 — LEFT / RIGHT OUTER JOIN, Anti-Joins & ON vs WHERE Placement
+       LAB 02: pg-m03-t02 - LEFT / RIGHT OUTER JOIN, Anti-Joins & ON vs WHERE Placement
        ======================================================================== */
     {
       id: 'pg-m03-t02',
@@ -203,7 +203,7 @@
       clauses: ['LEFT JOIN', 'RIGHT JOIN', 'ON', 'WHERE', 'IS NULL', 'COALESCE'],
       tags: ['left-join', 'right-join', 'anti-join', 'on-vs-where', 'outer-join'],
       guide: {
-        mentalModel: 'In PostgreSQL 18, `A LEFT OUTER JOIN B ON P` executes in two logical phases: first, match tuples `(a, b)` where predicate `P` evaluates to `TRUE`; second, for every left tuple `a` that matched zero rows in `B`, emit `(a, NULL, NULL, ...)` with all `B` columns padded with `NULL`. Critically, outer joins are **neither commutative nor freely associative with inner predicates**.\n\nIf you place a strict filter on the nullable right table inside `WHERE` (for example, `WHERE o.status = \'completed\'`), `NULL = \'completed\'` evaluates to `UNKNOWN` for every `NULL`-padded customer row, **silently reducing the `LEFT JOIN` to an `INNER JOIN`**—PostgreSQL\'s planner (`reduce_outer_joins` in `prepjointree.c`) literally rewrites it into an `INNER JOIN`! Moving `AND o.status = \'completed\'` into the `ON` clause filters `orders` *before* `NULL`-padding, preserving every customer. Conversely, `LEFT JOIN ... WHERE b.pk IS NULL` tests for `NULL`-padded rows deliberately, which PostgreSQL recognizes when `b.pk` cannot otherwise be null and compiles into a fast **Hash Anti Join** or **Nested Loop Anti Join** that short-circuits on the first match.',
+        mentalModel: 'In PostgreSQL 18, `A LEFT OUTER JOIN B ON P` executes in two logical phases: first, match tuples `(a, b)` where predicate `P` evaluates to `TRUE`; second, for every left tuple `a` that matched zero rows in `B`, emit `(a, NULL, NULL, ...)` with all `B` columns padded with `NULL`. Critically, outer joins are **neither commutative nor freely associative with inner predicates**.\n\nIf you place a strict filter on the nullable right table inside `WHERE` (for example, `WHERE o.status = \'completed\'`), `NULL = \'completed\'` evaluates to `UNKNOWN` for every `NULL`-padded customer row, **silently reducing the `LEFT JOIN` to an `INNER JOIN`** - PostgreSQL\'s planner (`reduce_outer_joins` in `prepjointree.c`) literally rewrites it into an `INNER JOIN`! Moving `AND o.status = \'completed\'` into the `ON` clause filters `orders` *before* `NULL`-padding, preserving every customer. Conversely, `LEFT JOIN ... WHERE b.pk IS NULL` tests for `NULL`-padded rows deliberately, which PostgreSQL recognizes when `b.pk` cannot otherwise be null and compiles into a fast **Hash Anti Join** or **Nested Loop Anti Join** that short-circuits on the first match.',
         syntaxAnatomy: [
           '-- Filter right-side column in ON to preserve unmatched left rows:',
           'SELECT c.customer_id, c.name, COUNT(o.order_id) AS completed_orders',
@@ -218,7 +218,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'Putting `WHERE right_tbl.col = \'x\'` after `LEFT JOIN right_tbl` rejects `NULL`-padded rows (`NULL = \'x\'` is `UNKNOWN`), silently converting your `LEFT JOIN` into an `INNER JOIN`.',
-          'Always use `COUNT(right_tbl.pk)` rather than `COUNT(*)` after a `LEFT JOIN`—`COUNT(*)` counts the `NULL`-padded row as `1` instead of `0`!',
+          'Always use `COUNT(right_tbl.pk)` rather than `COUNT(*)` after a `LEFT JOIN` - `COUNT(*)` counts the `NULL`-padded row as `1` instead of `0`!',
           'In anti-joins (`LEFT JOIN b ON ... WHERE b.col IS NULL`), always test a `NOT NULL` column (such as `b`\'s primary key or the join key), otherwise genuine `NULL` data values in `b.col` look like non-matches.',
           '`A RIGHT OUTER JOIN B` is algebraically identical to `B LEFT OUTER JOIN A`; PostgreSQL normalizes right joins internally, though `RIGHT JOIN` remains useful when extending an existing pipeline without rewriting the `FROM` anchor.'
         ],
@@ -232,7 +232,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — LEFT JOIN ON vs WHERE: Full Customer Cohort Spend Scorecard',
+          title: 'Step 1 - LEFT JOIN ON vs WHERE: Full Customer Cohort Spend Scorecard',
           mission: 'Preserve ALL 8 rows from `customers c` while joining `orders o` for completed orders only (`o.status = \'completed\'` placed inside `ON`, NOT `WHERE`). Project 5 columns in exact order: `customer_id`, `name`, `tier`, `completed_orders` (`COUNT(o.order_id)`), and `completed_spend_usd` (`COALESCE(SUM(o.total_cents), 0)` converted to USD rounded to 2 decimal places). Sort by `completed_spend_usd DESC, customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -277,7 +277,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — LEFT JOIN ... IS NULL Anti-Join: Unordered Dead-Stock Catalog Audit',
+          title: 'Step 2 - LEFT JOIN ... IS NULL Anti-Join: Unordered Dead-Stock Catalog Audit',
           mission: 'Use a `LEFT JOIN ... WHERE ... IS NULL` anti-join between `products p` and `order_items oi` to find products that have never appeared on any order line. Project 5 columns in exact order: `product_id`, `sku`, `name`, `price_cents`, and `is_active`. Sort by `product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -321,7 +321,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — RIGHT OUTER JOIN: Auditing Unshipped & In-Transit Completed Orders',
+          title: 'Step 3 - RIGHT OUTER JOIN: Auditing Unshipped & In-Transit Completed Orders',
           mission: 'Start `FROM shipments s` and use `RIGHT OUTER JOIN orders o ON s.order_id = o.order_id` filtered to `WHERE o.status = \'completed\'` so every completed order appears even if no shipment record exists yet. Project 5 columns in exact order: `order_id` (`o.order_id`), `customer_id` (`o.customer_id`), `total_cents` (`o.total_cents`), `carrier` (`COALESCE(s.carrier, \'UNSHIPPED\')`), and `delivery_state` (`\'UNSHIPPED\'` when `s.shipment_id IS NULL`, `\'IN_TRANSIT\'` when `s.delivered_at IS NULL`, else `\'DELIVERED\'`). Sort by `o.order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -371,7 +371,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m03-t03 — FULL OUTER JOIN Reconciliation & CROSS JOIN Grids
+       LAB 03: pg-m03-t03 - FULL OUTER JOIN Reconciliation & CROSS JOIN Grids
        ======================================================================== */
     {
       id: 'pg-m03-t03',
@@ -384,7 +384,7 @@
       clauses: ['FULL OUTER JOIN', 'CROSS JOIN', 'COALESCE', 'VALUES', 'LEFT JOIN'],
       tags: ['full-outer-join', 'cross-join', 'reconciliation', 'cartesian-grid', 'ledger'],
       guide: {
-        mentalModel: 'In PostgreSQL 18, `A FULL OUTER JOIN B ON P` preserves unmatched tuples from **both** inputs—emitting `(a, b)` for matches, `(a, NULL)` for left-only rows, and `(NULL, b)` for right-only rows. Physically, PostgreSQL can execute an equi-condition `FULL OUTER JOIN` only via **Hash Full Join** or **Merge Full Join** (a standard Nested Loop cannot easily track unprobed inner tuples without extra bookkeeping; non-equi `FULL JOIN` conditions force a Merge/Hash fallback error or expensive materialization).\n\nBecause either side\'s join key can be `NULL` in the output, you must project `COALESCE(a.key, b.key)` (or use `FULL OUTER JOIN ... USING (key)`) when identifying or sorting rows. Complementarily, `A CROSS JOIN B` computes the unconditional Cartesian product (`|A| × |B|` rows via Nested Loop). Paired with a subsequent `LEFT JOIN` to sparse fact tables, `CROSS JOIN` generates **dense reporting matrices** (every account × every direction or calendar bucket) with zero-filled cells instead of missing rows.',
+        mentalModel: 'In PostgreSQL 18, `A FULL OUTER JOIN B ON P` preserves unmatched tuples from **both** inputs, emitting `(a, b)` for matches, `(a, NULL)` for left-only rows, and `(NULL, b)` for right-only rows. Physically, PostgreSQL can execute an equi-condition `FULL OUTER JOIN` only via **Hash Full Join** or **Merge Full Join** (a standard Nested Loop cannot easily track unprobed inner tuples without extra bookkeeping; non-equi `FULL JOIN` conditions force a Merge/Hash fallback error or expensive materialization).\n\nBecause either side\'s join key can be `NULL` in the output, you must project `COALESCE(a.key, b.key)` (or use `FULL OUTER JOIN ... USING (key)`) when identifying or sorting rows. Complementarily, `A CROSS JOIN B` computes the unconditional Cartesian product (`|A| × |B|` rows via Nested Loop). Paired with a subsequent `LEFT JOIN` to sparse fact tables, `CROSS JOIN` generates **dense reporting matrices** (every account × every direction or calendar bucket) with zero-filled cells instead of missing rows.',
         syntaxAnatomy: [
           '-- Two-sided reconciliation with FULL OUTER JOIN:',
           'SELECT COALESCE(o.account_id, i.account_id) AS account_id,',
@@ -415,7 +415,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — FULL OUTER JOIN: Outbound vs Inbound Transfer Flow Reconciliation',
+          title: 'Step 1 - FULL OUTER JOIN: Outbound vs Inbound Transfer Flow Reconciliation',
           mission: 'Build two CTEs from `transfers`: `outbound` (`from_account_id AS account_id, SUM(amount_cents) AS sent_cents GROUP BY from_account_id`) and `inbound` (`to_account_id AS account_id, SUM(amount_cents) AS received_cents GROUP BY to_account_id`). Reconcile them with `FULL OUTER JOIN` and project 4 columns in exact order: `account_id` (`COALESCE` of both keys), `sent_cents` (`0` if missing), `received_cents` (`0` if missing), and `net_transfer_cents` (`received_cents - sent_cents` after zero-filling). Sort by `account_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -466,7 +466,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — FULL OUTER JOIN Channel Classification: Wire Outflows vs Card Spend',
+          title: 'Step 2 - FULL OUTER JOIN Channel Classification: Wire Outflows vs Card Spend',
           mission: 'Build two CTEs: `wire_out` (`from_account_id AS account_id, SUM(amount_cents) AS wire_cents` from `transfers GROUP BY from_account_id`) and `card_out` (`c.account_id, SUM(m.amount_cents) AS card_cents` from `cards c INNER JOIN merchant_txns m ON m.card_id = c.card_id GROUP BY c.account_id`). Combine them with `FULL OUTER JOIN` and project 4 columns in exact order: `account_id`, `wire_cents` (`0` if null), `card_cents` (`0` if null), and `channel_profile` (`\'WIRE_ONLY\'` when `card_out` is null, `\'CARD_ONLY\'` when `wire_out` is null, else `\'WIRE_AND_CARD\'`). Sort by `account_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -522,7 +522,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — CROSS JOIN + LEFT JOIN: Dense Zero-Filled Account × Direction Grid',
+          title: 'Step 3 - CROSS JOIN + LEFT JOIN: Dense Zero-Filled Account × Direction Grid',
           mission: 'Generate all 8 `(account_id, direction)` combinations by `CROSS JOIN`-ing `accounts a` with `(VALUES (\'credit\'), (\'debit\')) AS d(direction)`, then `LEFT JOIN journal_entries j` matching both `account_id` and `direction`. Project 5 columns in exact order: `account_id`, `owner_name`, `direction`, `entry_count` (`COUNT(j.entry_id)`), and `total_cents` (`COALESCE(SUM(j.amount_cents), 0)`). Sort by `a.account_id ASC, d.direction ASC`.',
           setupSql: '',
           probeSql: '',
@@ -571,7 +571,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m03-t04 — SELF JOIN Hierarchies & Non-Equi / Temporal Range Joins
+       LAB 04: pg-m03-t04 - SELF JOIN Hierarchies & Non-Equi / Temporal Range Joins
        ======================================================================== */
     {
       id: 'pg-m03-t04',
@@ -584,7 +584,7 @@
       clauses: ['LEFT JOIN', 'INNER JOIN', 'ON', 'COALESCE', 'ABS'],
       tags: ['self-join', 'non-equi-join', 'temporal-join', 'hierarchy', 'pair-dedup'],
       guide: {
-        mentalModel: 'A **self-join** is not a distinct SQL keyword—it simply scans the same physical heap (`employees`) twice under two mandatory correlation aliases (`employees e` and `employees m`), giving each range-table entry (`RangeTblEntry`) its own independent tuple slot in PostgreSQL\'s executor. For adjacency-list hierarchies (`e.manager_id = m.emp_id`), using `LEFT JOIN` ensures root nodes (`manager_id IS NULL`) are preserved rather than silently dropped.\n\nWhen pairing peers within the same group (`e1.dept_id = e2.dept_id`), an unrestricted equality join matches every row with itself `(a, a)` and emits symmetric mirror pairs `(a, b)` plus `(b, a)`; adding the strict inequality `AND e1.emp_id < e2.emp_id` yields the exact `N(N - 1)/2` unordered combinations. More generally, **non-equi joins** (`ON h.hired_at::date > sh.effective_date::date AND h.hired_at::date <= sh.effective_date::date + 180`) cannot use Hash Join (which hashes equality keys only), so PostgreSQL executes them via **Nested Loop** (with an index range scan on the inner B-Tree when indexed) or **Merge Join** boundaries.',
+        mentalModel: 'A **self-join** is not a distinct SQL keyword, it simply scans the same physical heap (`employees`) twice under two mandatory correlation aliases (`employees e` and `employees m`), giving each range-table entry (`RangeTblEntry`) its own independent tuple slot in PostgreSQL\'s executor. For adjacency-list hierarchies (`e.manager_id = m.emp_id`), using `LEFT JOIN` ensures root nodes (`manager_id IS NULL`) are preserved rather than silently dropped.\n\nWhen pairing peers within the same group (`e1.dept_id = e2.dept_id`), an unrestricted equality join matches every row with itself `(a, a)` and emits symmetric mirror pairs `(a, b)` plus `(b, a)`; adding the strict inequality `AND e1.emp_id < e2.emp_id` yields the exact `N(N - 1)/2` unordered combinations. More generally, **non-equi joins** (`ON h.hired_at::date > sh.effective_date::date AND h.hired_at::date <= sh.effective_date::date + 180`) cannot use Hash Join (which hashes equality keys only), so PostgreSQL executes them via **Nested Loop** (with an index range scan on the inner B-Tree when indexed) or **Merge Join** boundaries.',
         syntaxAnatomy: [
           '-- 1. Adjacency hierarchy self-join (LEFT JOIN keeps root CEO):',
           'SELECT e.emp_id, e.name, COALESCE(m.name, \'BOARD_ROOT\') AS manager_name',
@@ -612,8 +612,8 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Root-Safe Manager Hierarchy Self-Join',
-          mission: 'Left-join `employees e` to `employees m` (`e.manager_id = m.emp_id`) so all 9 employees—including root `Dr. Kavita Sen`—appear. Project 5 columns in exact order: `emp_id` (`e.emp_id`), `employee_name` (`e.name`), `manager_name` (`COALESCE(m.name, \'BOARD_ROOT\')`), `employee_salary` (`e.salary_usd`), and `manager_gap_usd` (`COALESCE(m.salary_usd - e.salary_usd, 0)`). Sort by `e.emp_id ASC`.',
+          title: 'Step 1 - Root-Safe Manager Hierarchy Self-Join',
+          mission: 'Left-join `employees e` to `employees m` (`e.manager_id = m.emp_id`) so all 9 employees, including root `Dr. Kavita Sen`, appear. Project 5 columns in exact order: `emp_id` (`e.emp_id`), `employee_name` (`e.name`), `manager_name` (`COALESCE(m.name, \'BOARD_ROOT\')`), `employee_salary` (`e.salary_usd`), and `manager_gap_usd` (`COALESCE(m.salary_usd - e.salary_usd, 0)`). Sort by `e.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -653,7 +653,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Deduplicated Intra-Department Peer Salary Comparison (e1.emp_id < e2.emp_id)',
+          title: 'Step 2 - Deduplicated Intra-Department Peer Salary Comparison (e1.emp_id < e2.emp_id)',
           mission: 'Self-join `employees e1` and `employees e2` within the same `dept_id` using `e1.emp_id < e2.emp_id` so self-pairs and mirror duplicates are eliminated. Project 4 columns in exact order: `dept_id` (`e1.dept_id`), `emp_a` (`e1.name`), `emp_b` (`e2.name`), and `salary_diff_usd` (`ABS(e1.salary_usd - e2.salary_usd)`). Sort by `salary_diff_usd ASC, e1.emp_id ASC, e2.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -694,7 +694,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Non-Equi Temporal Range Join: Hires Within 180 Days After a Raise',
+          title: 'Step 3 - Non-Equi Temporal Range Join: Hires Within 180 Days After a Raise',
           mission: 'Use a non-equi temporal join between `salary_history sh` and `employees h` matching hires whose `h.hired_at::date` occurred strictly AFTER `sh.effective_date::date` and on or before `sh.effective_date::date + 180` (`180` days later). Project 5 columns in exact order: `history_id` (`sh.history_id`), `effective_date` (`sh.effective_date`), `new_hire_id` (`h.emp_id`), `new_hire_name` (`h.name`), and `days_after_raise` (`(h.hired_at::date - sh.effective_date::date)`). Sort by `sh.history_id ASC, h.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -738,7 +738,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m03-t05 — Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT
+       LAB 05: pg-m03-t05 - Set Operations: UNION vs UNION ALL, INTERSECT & EXCEPT
        ======================================================================== */
     {
       id: 'pg-m03-t05',
@@ -751,7 +751,7 @@
       clauses: ['UNION ALL', 'UNION', 'INTERSECT', 'EXCEPT'],
       tags: ['union-all', 'intersect', 'except', 'set-operations', 'graph-edges'],
       guide: {
-        mentalModel: 'PostgreSQL 18 implements relational algebra\'s vertical set operators (`UNION`, `INTERSECT`, `EXCEPT`) over compatible row schemas—matching **column count and compatible data types by position**, taking output column names from the **first** query branch. Crucially, `UNION ALL` compiles to a zero-overhead **`Append`** node that streams tuples directly from each child plan without buffering.\n\nBy contrast, `UNION`, `INTERSECT`, and `EXCEPT` enforce set uniqueness (treating two `NULL` values in corresponding columns as **not distinct**, i.e., equal for set membership!), forcing PostgreSQL to inject **`HashSetOp` / `HashAggregate`** or **`Sort` + `Unique` / `SetOp`** across the entire result stream. PostgreSQL also supports `INTERSECT ALL` and `EXCEPT ALL` multiset (bag) semantics, and binds `INTERSECT` with **higher operator precedence** than `UNION` and `EXCEPT`—always parenthesize mixed set expressions explicitly.',
+        mentalModel: 'PostgreSQL 18 implements relational algebra\'s vertical set operators (`UNION`, `INTERSECT`, `EXCEPT`) over compatible row schemas, matching **column count and compatible data types by position**, taking output column names from the **first** query branch. Crucially, `UNION ALL` compiles to a zero-overhead **`Append`** node that streams tuples directly from each child plan without buffering.\n\nBy contrast, `UNION`, `INTERSECT`, and `EXCEPT` enforce set uniqueness (treating two `NULL` values in corresponding columns as **not distinct**, i.e., equal for set membership!), forcing PostgreSQL to inject **`HashSetOp` / `HashAggregate`** or **`Sort` + `Unique` / `SetOp`** across the entire result stream. PostgreSQL also supports `INTERSECT ALL` and `EXCEPT ALL` multiset (bag) semantics, and binds `INTERSECT` with **higher operator precedence** than `UNION` and `EXCEPT`, always parenthesize mixed set expressions explicitly.',
         syntaxAnatomy: [
           '-- Zero-sort streaming concatenation with UNION ALL:',
           'SELECT author_id AS user_id, \'post\' AS kind, published_at AS ts FROM posts',
@@ -780,7 +780,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Zero-Overhead Unified Activity Feed with UNION ALL',
+          title: 'Step 1 - Zero-Overhead Unified Activity Feed with UNION ALL',
           mission: 'Stack two activity streams for users `1` and `3` (`user_id IN (1, 3)`) using `UNION ALL`: from `posts` emit `(author_id AS user_id, \'post_published\' AS activity_type, published_at AS activity_date)` and from `follows` emit `(follower_id AS user_id, \'followed_user\' AS activity_type, followed_at AS activity_date)`. Project those exact 3 columns (`user_id`, `activity_type`, `activity_date`) and sort the combined output by `activity_date ASC, user_id ASC, activity_type ASC`.',
           setupSql: '',
           probeSql: '',
@@ -825,7 +825,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Reciprocal Graph Edges via INTERSECT',
+          title: 'Step 2 - Reciprocal Graph Edges via INTERSECT',
           mission: 'Use `INTERSECT` on `follows` to find all directed edges `(user_a, user_b)` where `user_a` follows `user_b` AND `user_b` also follows `user_a` back (intersect `(follower_id AS user_a, followee_id AS user_b)` with the reversed projection `(followee_id AS user_a, follower_id AS user_b)`). Project 2 columns in exact order: `user_a`, `user_b`. Sort by `user_a ASC, user_b ASC`.',
           setupSql: '',
           probeSql: '',
@@ -864,7 +864,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Engaged Lurkers via EXCEPT Set Difference',
+          title: 'Step 3 - Engaged Lurkers via EXCEPT Set Difference',
           mission: 'Define a CTE `lurker_ids` using `EXCEPT` that finds `user_id` values present in `post_likes` (`SELECT user_id FROM post_likes`) minus `author_id` values present in `posts` (`SELECT author_id FROM posts`). Join `lurker_ids` to `profiles p` and project 3 columns in exact order: `user_id`, `handle`, and `reputation`. Sort by `p.user_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -909,7 +909,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m03-t06 — Scalar & Correlated Subqueries, EXISTS & The NOT IN (NULL) Trap
+       LAB 06: pg-m03-t06 - Scalar & Correlated Subqueries, EXISTS & The NOT IN (NULL) Trap
        ======================================================================== */
     {
       id: 'pg-m03-t06',
@@ -922,7 +922,7 @@
       clauses: ['EXISTS', 'NOT EXISTS', 'ALL', 'ANY', 'SELECT'],
       tags: ['subqueries', 'exists', 'not-exists', 'not-in-null-trap', 'semi-join'],
       guide: {
-        mentalModel: 'PostgreSQL\'s planner (`subselect.c` and `prepjointree.c`) distinguishes **uncorrelated sublinks** (evaluated once as an `InitPlan` or pulled up into a hash/semi-join) from **correlated `SubPlan`s** (parameterized by outer tuple columns). Whenever `EXISTS (SELECT 1 FROM ...)` appears in `WHERE`, PostgreSQL pulls it up into a physical **Semi Join** (`Hash Semi Join` or `Nested Loop Semi Join`) that **never duplicates outer rows** even when multiple inner rows match, and short-circuits on the first qualifying inner tuple.\n\nBy contrast, `x NOT IN (SELECT y FROM t)` harbors SQL\'s most infamous production outage bug: it expands to `x <> y1 AND x <> y2 AND ...`. If **even a single `y` in the subquery is `NULL`** (like `customers.referred_by` for unreferred signups!), `x <> NULL` evaluates to `UNKNOWN`, and `TRUE AND UNKNOWN` collapses to `UNKNOWN`—returning **0 rows across the entire query**! Furthermore, PostgreSQL cannot convert `NOT IN (subquery)` into a hashed anti-join unless nulls are handled (`Hashed SubPlan` still scans and tracks `NULL` flags). **`NOT EXISTS`** tests boolean row existence (`TRUE`/`FALSE`, never `UNKNOWN`), cleanly ignores `NULL` keys, and always compiles to a fast **Anti Join**.',
+        mentalModel: 'PostgreSQL\'s planner (`subselect.c` and `prepjointree.c`) distinguishes **uncorrelated sublinks** (evaluated once as an `InitPlan` or pulled up into a hash/semi-join) from **correlated `SubPlan`s** (parameterized by outer tuple columns). Whenever `EXISTS (SELECT 1 FROM ...)` appears in `WHERE`, PostgreSQL pulls it up into a physical **Semi Join** (`Hash Semi Join` or `Nested Loop Semi Join`) that **never duplicates outer rows** even when multiple inner rows match, and short-circuits on the first qualifying inner tuple.\n\nBy contrast, `x NOT IN (SELECT y FROM t)` harbors SQL\'s most infamous production outage bug: it expands to `x <> y1 AND x <> y2 AND ...`. If **even a single `y` in the subquery is `NULL`** (like `customers.referred_by` for unreferred signups!), `x <> NULL` evaluates to `UNKNOWN`, and `TRUE AND UNKNOWN` collapses to `UNKNOWN`, returning **0 rows across the entire query**! Furthermore, PostgreSQL cannot convert `NOT IN (subquery)` into a hashed anti-join unless nulls are handled (`Hashed SubPlan` still scans and tracks `NULL` flags). **`NOT EXISTS`** tests boolean row existence (`TRUE`/`FALSE`, never `UNKNOWN`), cleanly ignores `NULL` keys, and always compiles to a fast **Anti Join**.',
         syntaxAnatomy: [
           '-- Semi-join via EXISTS (zero outer row duplication):',
           'SELECT c.customer_id, c.name FROM customers c',
@@ -952,7 +952,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Duplicate-Free Semi-Join with EXISTS',
+          title: 'Step 1 - Duplicate-Free Semi-Join with EXISTS',
           mission: 'Find all `customers c` who have at least one settled wire payment (`payments.method = \'wire\'` AND `payments.status = \'settled\'` linked through `orders`) using `WHERE EXISTS (...)` so repeat wire buyer `Aravind Rao` (`customer_id = 1`, two wire orders) is emitted once without needing `DISTINCT`. Project 4 columns in exact order: `customer_id`, `name`, `tier`, and `country`. Sort by `c.customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -999,7 +999,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Fixing the NOT IN (NULL) Trap with NOT EXISTS',
+          title: 'Step 2 - Fixing the NOT IN (NULL) Trap with NOT EXISTS',
           mission: 'Run the starter query mentally or live: `c.customer_id NOT IN (SELECT referred_by FROM customers)` returns **0 rows** because `customers.referred_by` contains `NULL`! Rewrite the filter using `WHERE NOT EXISTS (...)` to find every customer who has never referred another customer (`r.referred_by = c.customer_id`). Project 4 columns in exact order: `customer_id`, `name`, `tier`, and `referred_by`. Sort by `c.customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1028,7 +1028,7 @@
             'ORDER BY c.customer_id ASC;'
           ].join('\n'),
           hints: [
-            'Remove `NOT IN (SELECT referred_by FROM customers)`—any `NULL` in `referred_by` makes `id <> NULL` evaluate to `UNKNOWN` for every row.',
+            'Remove `NOT IN (SELECT referred_by FROM customers)`, any `NULL` in `referred_by` makes `id <> NULL` evaluate to `UNKNOWN` for every row.',
             'Replace it with `WHERE NOT EXISTS (SELECT 1 FROM customers r WHERE r.referred_by = c.customer_id)`.',
             'Keep the 4 output columns and `ORDER BY c.customer_id ASC`.'
           ],
@@ -1044,8 +1044,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Quantified > ALL Comparison & Correlated Scalar Subquery',
-          mission: 'Find all `products p` priced strictly higher than EVERY product in Storage category `20` using `p.price_cents > ALL (SELECT p2.price_cents FROM products p2 WHERE p2.category_id = 20)`. Project 5 columns in exact order: `product_id`, `sku`, `category_id`, `price_cents`, and `category_avg_cents` — a correlated scalar subquery computing `ROUND(AVG(p3.price_cents), 2)` across all products in `p.category_id`. Sort by `p.price_cents DESC, p.product_id ASC`.',
+          title: 'Step 3 - Quantified > ALL Comparison & Correlated Scalar Subquery',
+          mission: 'Find all `products p` priced strictly higher than EVERY product in Storage category `20` using `p.price_cents > ALL (SELECT p2.price_cents FROM products p2 WHERE p2.category_id = 20)`. Project 5 columns in exact order: `product_id`, `sku`, `category_id`, `price_cents`, and `category_avg_cents`, a correlated scalar subquery computing `ROUND(AVG(p3.price_cents), 2)` across all products in `p.category_id`. Sort by `p.price_cents DESC, p.product_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -1094,7 +1094,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m03-t07 — LATERAL Joins: Correlated Per-Parent Top-N & Unnesting
+       LAB 07: pg-m03-t07 - LATERAL Joins: Correlated Per-Parent Top-N & Unnesting
        ======================================================================== */
     {
       id: 'pg-m03-t07',
@@ -1124,10 +1124,10 @@
           'CROSS JOIN LATERAL unnest(string_to_array(p.sku, \'-\')) WITH ORDINALITY AS tok(part, pos);'
         ].join('\n'),
         internalsAndGotchas: [
-          '`CROSS JOIN LATERAL` (or `, LATERAL`) acts like an `INNER JOIN`—any parent row whose lateral subquery returns `0` rows (such as `category_id = 10` `Hardware` or `customer_id = 7` `Chloe Moreau`) disappears! Use `LEFT JOIN LATERAL (...) alias ON true` to keep unmatched parents.',
+          '`CROSS JOIN LATERAL` (or `, LATERAL`) acts like an `INNER JOIN`, any parent row whose lateral subquery returns `0` rows (such as `category_id = 10` `Hardware` or `customer_id = 7` `Chloe Moreau`) disappears! Use `LEFT JOIN LATERAL (...) alias ON true` to keep unmatched parents.',
           '`LEFT JOIN LATERAL (...) alias` syntactically **requires** an `ON` clause in PostgreSQL; always write `ON true` at the end because correlation predicates already live inside the lateral `WHERE`.',
           '`LATERAL` forces a **Nested Loop** plan (`O(|Left|)` index probes); when `|Left|` is millions of rows and no inner index exists on `(foreign_key, sort_col)`, `ROW_NUMBER() OVER (...)` over a single sequential scan + sort will beat `LATERAL`.',
-          'Always attach `WITH ORDINALITY` when unnesting arrays via `LATERAL unnest(...)` if element order matters—PostgreSQL does not guarantee row order across downstream joins/aggregates without an explicit ordinal column.'
+          'Always attach `WITH ORDINALITY` when unnesting arrays via `LATERAL unnest(...)` if element order matters - PostgreSQL does not guarantee row order across downstream joins/aggregates without an explicit ordinal column.'
         ],
         whenToUse: 'Use `CROSS JOIN LATERAL` / `LEFT JOIN LATERAL (...) ON true` for index-backed Top-N-per-parent lookups, multi-column correlated calculations, and `unnest(...) WITH ORDINALITY` array/JSONB expansion.'
       },
@@ -1139,7 +1139,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — CROSS JOIN LATERAL: Top-2 Highest-Priced Products per Populated Category',
+          title: 'Step 1 - CROSS JOIN LATERAL: Top-2 Highest-Priced Products per Populated Category',
           mission: 'Use `CROSS JOIN LATERAL` from `categories cat` into `products p` correlated on `p.category_id = cat.category_id` (`ORDER BY p.price_cents DESC, p.product_id ASC LIMIT 2`) so empty parent category `10` (`Hardware`) is naturally skipped while populated categories emit up to 2 top SKUs. Project 5 columns in exact order: `category_id` (`cat.category_id`), `category_name` (`cat.name`), `product_id` (`top_p.product_id`), `sku` (`top_p.sku`), and `price_cents` (`top_p.price_cents`). Sort outer results by `cat.category_id ASC, top_p.price_cents DESC, top_p.product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1185,7 +1185,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — LEFT JOIN LATERAL ... ON true: Preserving Zero-Order Customers',
+          title: 'Step 2 - LEFT JOIN LATERAL ... ON true: Preserving Zero-Order Customers',
           mission: 'For ALL 8 `customers c`, fetch up to 2 most recent orders (`ORDER BY o.created_at DESC, o.order_id DESC LIMIT 2`) using `LEFT JOIN LATERAL (...) recent ON true` so zero-order customer `Chloe Moreau` (`customer_id = 7`) stays in the output. Project 5 columns in exact order: `customer_id` (`c.customer_id`), `name` (`c.name`), `order_id` (`recent.order_id`), `latest_status` (`COALESCE(recent.status, \'NO_ORDERS\')`), and `order_cents` (`COALESCE(recent.total_cents, 0)`). Sort by `c.customer_id ASC, recent.order_id DESC NULLS LAST`.',
           setupSql: '',
           probeSql: '',
@@ -1214,7 +1214,7 @@
             'ORDER BY c.customer_id ASC, recent.order_id DESC NULLS LAST;'
           ].join('\n'),
           hints: [
-            'Use `LEFT JOIN LATERAL (...) recent ON true` — do not forget the trailing `ON true` required by PostgreSQL\'s parser!',
+            'Use `LEFT JOIN LATERAL (...) recent ON true`, do not forget the trailing `ON true` required by PostgreSQL\'s parser!',
             'Inside the lateral subquery, filter `WHERE o.customer_id = c.customer_id` and sort `ORDER BY o.created_at DESC, o.order_id DESC LIMIT 2`.',
             'Default `NULL` columns for `Chloe Moreau` with `COALESCE(recent.status, \'NO_ORDERS\')` and `COALESCE(recent.total_cents, 0)`, then sort `ORDER BY c.customer_id ASC, recent.order_id DESC NULLS LAST`.'
           ],
@@ -1231,7 +1231,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — LATERAL unnest(...) WITH ORDINALITY: Structured SKU Tokenization',
+          title: 'Step 3 - LATERAL unnest(...) WITH ORDINALITY: Structured SKU Tokenization',
           mission: 'For Networking products (`p.category_id = 30`), split `p.sku` on `\'-\'` (`string_to_array(p.sku, \'-\')`) and expand each array via `CROSS JOIN LATERAL unnest(...) WITH ORDINALITY AS tok(segment, token_pos)`. Project 4 columns in exact order: `product_id` (`p.product_id`), `sku` (`p.sku`), `token_pos` (`tok.token_pos`), and `segment` (`tok.segment`). Sort by `p.product_id ASC, tok.token_pos ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1256,7 +1256,7 @@
           ].join('\n'),
           hints: [
             'Pass `string_to_array(p.sku, \'-\')` into `unnest(...)` inside `CROSS JOIN LATERAL`.',
-            'Attach `WITH ORDINALITY AS tok(segment, token_pos)`—note that PostgreSQL appends the `BIGINT` ordinality column *after* the function\'s value column!',
+            'Attach `WITH ORDINALITY AS tok(segment, token_pos)`, note that PostgreSQL appends the `BIGINT` ordinality column *after* the function\'s value column!',
             'Filter `WHERE p.category_id = 30` and sort by `p.product_id ASC, tok.token_pos ASC`.'
           ],
           assertions: {
@@ -1274,7 +1274,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m03-t08 — WITH CTEs, Writable Data-Modifying CTEs & WITH RECURSIVE
+       LAB 08: pg-m03-t08 - WITH CTEs, Writable Data-Modifying CTEs & WITH RECURSIVE
        ======================================================================== */
     {
       id: 'pg-m03-t08',
@@ -1287,7 +1287,7 @@
       clauses: ['WITH', 'AS MATERIALIZED', 'UPDATE ... RETURNING', 'WITH RECURSIVE', 'CYCLE'],
       tags: ['cte', 'materialized', 'writable-cte', 'with-recursive', 'cycle-detection'],
       guide: {
-        mentalModel: 'Since PostgreSQL 12 (and refined through PostgreSQL 18), non-recursive read-only CTEs referenced **once** are **inlined by default** so outer `WHERE` predicates push down into B-Tree indexes, whereas CTEs referenced **2+ times** (or marked **`AS MATERIALIZED`**) execute once into a `Tuplestore` (`CTE Scan`)—acting as an explicit optimization fence (`AS NOT MATERIALIZED` forces inlining even across multiple references).\n\nPostgreSQL also supports **writable (data-modifying) CTEs** (`WITH updated AS (UPDATE ... RETURNING *) SELECT ...`): critically, every sub-statement in a `WITH` query executes against the **exact same MVCC command snapshot**, so an outer `SELECT` scanning the target table still sees *pre-modification* tuples while reading post-modification tuples exclusively via `RETURNING`! Finally, **`WITH RECURSIVE`** evaluates an anchor term plus a `UNION ALL` recursive term against a swapping **`WorkTable`** until 0 new tuples are produced, with SQL-standard **`CYCLE col SET is_cycle USING path`** (PostgreSQL 14+) preventing infinite loops on cyclic graphs.',
+        mentalModel: 'Since PostgreSQL 12 (and refined through PostgreSQL 18), non-recursive read-only CTEs referenced **once** are **inlined by default** so outer `WHERE` predicates push down into B-Tree indexes, whereas CTEs referenced **2+ times** (or marked **`AS MATERIALIZED`**) execute once into a `Tuplestore` (`CTE Scan`), acting as an explicit optimization fence (`AS NOT MATERIALIZED` forces inlining even across multiple references).\n\nPostgreSQL also supports **writable (data-modifying) CTEs** (`WITH updated AS (UPDATE ... RETURNING *) SELECT ...`): critically, every sub-statement in a `WITH` query executes against the **exact same MVCC command snapshot**, so an outer `SELECT` scanning the target table still sees *pre-modification* tuples while reading post-modification tuples exclusively via `RETURNING`! Finally, **`WITH RECURSIVE`** evaluates an anchor term plus a `UNION ALL` recursive term against a swapping **`WorkTable`** until 0 new tuples are produced, with SQL-standard **`CYCLE col SET is_cycle USING path`** (PostgreSQL 14+) preventing infinite loops on cyclic graphs.',
         syntaxAnatomy: [
           '-- 1. Optimization fence: WITH stats AS MATERIALIZED (...)',
           '-- 2. Writable CTE sharing the same MVCC snapshot:',
@@ -1307,21 +1307,21 @@
           'SELECT * FROM tree WHERE NOT is_cycle;'
         ].join('\n'),
         internalsAndGotchas: [
-          '`AS MATERIALIZED` creates a planner optimization fence—predicates in the outer `WHERE` will NOT push into the CTE\'s scan, which is great for isolating expensive aggregations/functions from re-evaluation, but harmful on huge unindexed tables.',
-          'All data-modifying CTEs (`INSERT`/`UPDATE`/`DELETE` in `WITH`) run to completion even if the outer `SELECT` has a `LIMIT 1` or never references the CTE, and they share one MVCC snapshot (sibling CTEs cannot see each other\'s table mutations directly—chain via `RETURNING`!).',
+          '`AS MATERIALIZED` creates a planner optimization fence, predicates in the outer `WHERE` will NOT push into the CTE\'s scan, which is great for isolating expensive aggregations/functions from re-evaluation, but harmful on huge unindexed tables.',
+          'All data-modifying CTEs (`INSERT`/`UPDATE`/`DELETE` in `WITH`) run to completion even if the outer `SELECT` has a `LIMIT 1` or never references the CTE, and they share one MVCC snapshot (sibling CTEs cannot see each other\'s table mutations directly, chain via `RETURNING`!).',
           'In `WITH RECURSIVE`, the recursive self-reference may appear **at most once** in `FROM` and never inside an aggregate, `DISTINCT`, or the nullable side of an outer join causing infinite growth; always prefer `UNION ALL` + `CYCLE` (or depth cap `WHERE t.depth < 20`) over `UNION` unless state-space deduplication is required.'
         ],
         whenToUse: 'Use `AS MATERIALIZED` to compute shared rollups once, writable `UPDATE/DELETE ... RETURNING` CTEs to mutate and audit/archive in a single atomic statement, and `WITH RECURSIVE ... CYCLE` to traverse hierarchies and graphs.'
       },
       scenario: {
-        role: 'Staff Database Architect — HR Core Platform',
+        role: 'Staff Database Architect - HR Core Platform',
         incidentOrGoal: 'Compensation workflows needed single-pass materialized department benchmarks, atomic Site Reliability (`dept_id = 4`) retention adjustments returning before/after deltas in one round-trip, and cycle-safe org-chart breadcrumb paths.',
         stakeholderNeed: 'Author a `WITH ... AS MATERIALIZED` benchmark query, an atomic writable `UPDATE ... RETURNING` CTE demonstrating PostgreSQL\'s shared MVCC snapshot, and a `WITH RECURSIVE` hierarchy tree.'
       },
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — WITH ... AS MATERIALIZED: Department Salary Benchmark Fence',
+          title: 'Step 1 - WITH ... AS MATERIALIZED: Department Salary Benchmark Fence',
           mission: 'Define `WITH dept_bench AS MATERIALIZED (...)` grouping `employees` by `dept_id` to compute `dept_headcount` (`COUNT(*)`) and `dept_avg_usd` (`ROUND(AVG(salary_usd), 2)`). Join `employees e`, `departments d`, and `dept_bench db` for employees earning at or above their department average (`e.salary_usd >= db.dept_avg_usd`). Project 5 columns in exact order: `emp_id`, `name`, `dept_name` (`d.name`), `salary_usd`, and `dept_avg_usd` (`db.dept_avg_usd`). Sort by `e.salary_usd DESC, e.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1371,8 +1371,8 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Writable CTE & Shared MVCC Snapshot: Atomic Raise with Before/After Audit',
-          mission: 'Write a data-modifying CTE `WITH raised AS (UPDATE employees SET salary_usd = salary_usd + 15000 WHERE dept_id = 4 RETURNING emp_id, name, dept_id, salary_usd AS new_salary_usd)` and join `raised r` to `employees e` (`e.emp_id = r.emp_id` — which still reads the **pre-update MVCC snapshot**!) and `departments d` (`d.dept_id = r.dept_id`). Project 5 columns in exact order: `emp_id` (`r.emp_id`), `name` (`r.name`), `dept_name` (`d.name`), `old_salary_usd` (`e.salary_usd`), and `new_salary_usd` (`r.new_salary_usd`). Sort by `r.emp_id ASC`.',
+          title: 'Step 2 - Writable CTE & Shared MVCC Snapshot: Atomic Raise with Before/After Audit',
+          mission: 'Write a data-modifying CTE `WITH raised AS (UPDATE employees SET salary_usd = salary_usd + 15000 WHERE dept_id = 4 RETURNING emp_id, name, dept_id, salary_usd AS new_salary_usd)` and join `raised r` to `employees e` (`e.emp_id = r.emp_id`, which still reads the **pre-update MVCC snapshot**!) and `departments d` (`d.dept_id = r.dept_id`). Project 5 columns in exact order: `emp_id` (`r.emp_id`), `name` (`r.name`), `dept_name` (`d.name`), `old_salary_usd` (`e.salary_usd`), and `new_salary_usd` (`r.new_salary_usd`). Sort by `r.emp_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -1419,7 +1419,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — WITH RECURSIVE & CYCLE: Full Org Tree Depth & Reporting Breadcrumbs',
+          title: 'Step 3 - WITH RECURSIVE & CYCLE: Full Org Tree Depth & Reporting Breadcrumbs',
           mission: 'Write a `WITH RECURSIVE org_tree` query starting from root `WHERE manager_id IS NULL` (`0 AS depth`, `name AS reporting_path`) and recursively joining direct reports (`e.manager_id = t.emp_id`, incrementing `t.depth + 1` and concatenating `t.reporting_path || \' -> \' || e.name`), optionally guarded with PostgreSQL\'s `CYCLE emp_id SET is_cycle USING cycle_path` (`WHERE NOT is_cycle`). Project 5 columns in exact order: `emp_id`, `name`, `depth`, `salary_usd`, and `reporting_path`. Sort by `depth ASC, emp_id ASC`.',
           setupSql: '',
           probeSql: '',

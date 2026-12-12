@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — Rigorous Algorithmic, Mathematical & Systems Glossary
+ * DSA In Depth - Rigorous Algorithmic, Mathematical & Systems Glossary
  * Contains 276 alphabetically sorted definitions across all 6 tracks and 18 modules.
  * Exposes window.GLOSSARY_DATA and window.GLOSSARY.
  */
@@ -1597,7 +1597,7 @@
     "definition": "Zero-sum game evaluation, why optimal move ordering reduces branching factor from b^d to b^(d/2), iterative deepening, and 64-bit XOR Zobrist hashing. Core Invariant: `α` is the minimum score Max is guaranteed; `β` is the maximum score Min will allow. Whenever `α ≥ β`, the current node cannot influence the root decision and is pruned. Hardware & Production Note: Zobrist Hashing XORs 64-bit random keys `Z[square][piece]` in O(1) per move to index lockless transposition tables.",
     "cat": "Dynamic Programming · Module 6.1",
     "category": "Dynamic Programming · Module 6.1",
-    "complexity": "Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)) — doubles searchable depth!",
+    "complexity": "Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)), doubles searchable depth!",
     "trackId": "track-6",
     "moduleId": "m15",
     "relatedSlug": "minimax-alpha-beta-pruning"

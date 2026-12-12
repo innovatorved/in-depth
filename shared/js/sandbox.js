@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Interactive Excalidraw-Style Architecture Whiteboard & Capacity Studio
+ * System Design in Depth - Interactive Excalidraw-Style Architecture Whiteboard & Capacity Studio
  * Handles /sandbox view:
  * - Multi-Board Tabs (+ New Board, Switch, Rename, Duplicate, Close, localStorage persistence)
  * - Excalidraw-Style Floating Tool Dock: Select (V), Pan (H), Connect (C), Zone Frame (F), Sticky Note (T), Freehand Sketch (P), Undo/Redo, Delete
@@ -805,7 +805,7 @@
       ].join('\n') + '\n';
 
       var readme = [
-        '# ' + title + ' — Live CodeLab Cluster Simulation',
+        '# ' + title + ' - Live CodeLab Cluster Simulation',
         '',
         'Compiled directly from your **Architecture Whiteboard** (' + nodes.length + ' nodes, ' + edges.length + ' connections).',
         '',
@@ -818,7 +818,7 @@
       if (root.App && typeof root.App.openGlobalCodeLab === 'function') {
         root.App.openGlobalCodeLab({
           labId: 'whiteboard-' + (this._activeBlueprintId || 'cluster'),
-          title: title + ' — Live Cluster Simulation',
+          title: title + ' - Live Cluster Simulation',
           summary: 'Multi-node HTTP & SQLite topology compiled from the Architecture Whiteboard (' + nodes.length + ' services)',
           mode: 'sandbox',
           entry: 'cluster.js',

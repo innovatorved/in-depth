@@ -1,5 +1,5 @@
 /**
- * DSA in Depth — Learner Dashboard & Study Hub Controller
+ * DSA in Depth - Learner Dashboard & Study Hub Controller
  * Handles /dashboard view: Gamification stats, SRS flashcards queue, notes, bookmarks, and export/import.
  */
 (function(root) {

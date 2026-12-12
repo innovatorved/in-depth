@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M13: ACID Transactions, Concurrency Anomalies & Isolation Levels
+// SQL In Depth - Question Bank M13: ACID Transactions, Concurrency Anomalies & Isolation Levels
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["acid-properties-under-the-hood"] = [
   {
     "id": "acid-properties-under-the-hood-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) — Core Relational Invariant",
+    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL)?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["acid-properties-under-the-hood"] = [
     "id": "acid-properties-under-the-hood-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) — Execution Order & NULL Semantics",
+    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) (acid, transactions, wal), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) (acid, transactions, wal), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["acid-properties-under-the-hood"] = [
     "id": "acid-properties-under-the-hood-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) — Physical Plan & SARGability Analysis",
+    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["acid-properties-under-the-hood"] = [
     "id": "acid-properties-under-the-hood-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) — Staff Database Architecture Trade-Off",
+    "title": "ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting ACID Under the Hood: Atomicity (Undo), Consistency, Isolation & Durability (WAL) across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["transaction-lifecycle-savepoints"] = [
     "id": "transaction-lifecycle-savepoints-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards — Core Relational Invariant",
+    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["transaction-lifecycle-savepoints"] = [
     "id": "transaction-lifecycle-savepoints-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards — Execution Order & NULL Semantics",
+    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards (begin-commit, savepoint, rollback), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards (begin-commit, savepoint, rollback), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["transaction-lifecycle-savepoints"] = [
     "id": "transaction-lifecycle-savepoints-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards — Physical Plan & SARGability Analysis",
+    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["transaction-lifecycle-savepoints"] = [
     "id": "transaction-lifecycle-savepoints-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards — Staff Database Architecture Trade-Off",
+    "title": "Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Transaction Lifecycle: BEGIN, COMMIT, ROLLBACK, SAVEPOINT & Autocommit Hazards across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["read-phenomena-dirty-nonrepeatable-phantom"] = [
     "id": "read-phenomena-dirty-nonrepeatable-phantom-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized — Core Relational Invariant",
+    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["read-phenomena-dirty-nonrepeatable-phantom"] = [
     "id": "read-phenomena-dirty-nonrepeatable-phantom-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized — Execution Order & NULL Semantics",
+    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized (dirty-read, non-repeatable-read, phantom-read), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized (dirty-read, non-repeatable-read, phantom-read), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["read-phenomena-dirty-nonrepeatable-phantom"] = [
     "id": "read-phenomena-dirty-nonrepeatable-phantom-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized — Physical Plan & SARGability Analysis",
+    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["read-phenomena-dirty-nonrepeatable-phantom"] = [
     "id": "read-phenomena-dirty-nonrepeatable-phantom-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized — Staff Database Architecture Trade-Off",
+    "title": "Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Read Anomalies: Dirty Reads, Non-Repeatable Reads & Phantom Reads Visualized across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["write-anomalies-lost-update-write-skew"] = [
     "id": "write-anomalies-lost-update-write-skew-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew — Core Relational Invariant",
+    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["write-anomalies-lost-update-write-skew"] = [
     "id": "write-anomalies-lost-update-write-skew-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew — Execution Order & NULL Semantics",
+    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew (lost-update, write-skew, concurrency-anomalies), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew (lost-update, write-skew, concurrency-anomalies), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["write-anomalies-lost-update-write-skew"] = [
     "id": "write-anomalies-lost-update-write-skew-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew — Physical Plan & SARGability Analysis",
+    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["write-anomalies-lost-update-write-skew"] = [
     "id": "write-anomalies-lost-update-write-skew-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew — Staff Database Architecture Trade-Off",
+    "title": "Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Write Anomalies: Dirty Writes, Lost Updates, Read Skew & Write Skew across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["read-uncommitted-read-committed"] = [
     "id": "read-uncommitted-read-committed-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice — Core Relational Invariant",
+    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["read-uncommitted-read-committed"] = [
     "id": "read-uncommitted-read-committed-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice — Execution Order & NULL Semantics",
+    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice (read-committed, isolation-levels, snapshots), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice (read-committed, isolation-levels, snapshots), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["read-uncommitted-read-committed"] = [
     "id": "read-uncommitted-read-committed-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice — Physical Plan & SARGability Analysis",
+    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["read-uncommitted-read-committed"] = [
     "id": "read-uncommitted-read-committed-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice — Staff Database Architecture Trade-Off",
+    "title": "READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting READ UNCOMMITTED & READ COMMITTED: Statement-Level Snapshots in Practice across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["repeatable-read-snapshot-isolation"] = [
     "id": "repeatable-read-snapshot-isolation-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew — Core Relational Invariant",
+    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["repeatable-read-snapshot-isolation"] = [
     "id": "repeatable-read-snapshot-isolation-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew — Execution Order & NULL Semantics",
+    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew (repeatable-read, snapshot-isolation, first-committer-wins), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew (repeatable-read, snapshot-isolation, first-committer-wins), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["repeatable-read-snapshot-isolation"] = [
     "id": "repeatable-read-snapshot-isolation-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew — Physical Plan & SARGability Analysis",
+    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["repeatable-read-snapshot-isolation"] = [
     "id": "repeatable-read-snapshot-isolation-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew — Staff Database Architecture Trade-Off",
+    "title": "REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting REPEATABLE READ & Snapshot Isolation (SI): First-Committer-Wins & Write Skew across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["serializable-2pl-vs-ssi"] = [
     "id": "serializable-2pl-vs-ssi-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) — Core Relational Invariant",
+    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI)?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["serializable-2pl-vs-ssi"] = [
     "id": "serializable-2pl-vs-ssi-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) — Execution Order & NULL Semantics",
+    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) (serializable, 2pl, ssi), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) (serializable, 2pl, ssi), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["serializable-2pl-vs-ssi"] = [
     "id": "serializable-2pl-vs-ssi-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) — Physical Plan & SARGability Analysis",
+    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["serializable-2pl-vs-ssi"] = [
     "id": "serializable-2pl-vs-ssi-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) — Staff Database Architecture Trade-Off",
+    "title": "True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting True Serializability: Strict Two-Phase Locking (2PL) vs Serializable Snapshot Isolation (SSI) across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["optimistic-vs-pessimistic-concurrency"] = [
     "id": "optimistic-vs-pessimistic-concurrency-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE — Core Relational Invariant",
+    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["optimistic-vs-pessimistic-concurrency"] = [
     "id": "optimistic-vs-pessimistic-concurrency-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE — Execution Order & NULL Semantics",
+    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE (optimistic-locking, pessimistic-locking, for-update), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE (optimistic-locking, pessimistic-locking, for-update), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["optimistic-vs-pessimistic-concurrency"] = [
     "id": "optimistic-vs-pessimistic-concurrency-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE — Physical Plan & SARGability Analysis",
+    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["optimistic-vs-pessimistic-concurrency"] = [
     "id": "optimistic-vs-pessimistic-concurrency-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE — Staff Database Architecture Trade-Off",
+    "title": "Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Optimistic Concurrency (Compare-and-Swap Version) vs Pessimistic SELECT FOR UPDATE across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-fintech-double-spend-race-condition"] = [
     "id": "case-fintech-double-spend-race-condition-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend — Core Relational Invariant",
+    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-fintech-double-spend-race-condition"] = [
     "id": "case-fintech-double-spend-race-condition-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend (double-spend, race-condition, fintech), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend (double-spend, race-condition, fintech), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-fintech-double-spend-race-condition"] = [
     "id": "case-fintech-double-spend-race-condition-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-fintech-double-spend-race-condition"] = [
     "id": "case-fintech-double-spend-race-condition-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Exploiting & Fixing a Concurrent Balance Double-Spend across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-transaction-anomaly-simulator"] = [
     "id": "build-transaction-anomaly-simulator-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier — Core Relational Invariant",
+    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-transaction-anomaly-simulator"] = [
     "id": "build-transaction-anomaly-simulator-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier (build, isolation-levels, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier (build, isolation-levels, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-transaction-anomaly-simulator"] = [
     "id": "build-transaction-anomaly-simulator-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-transaction-anomaly-simulator"] = [
     "id": "build-transaction-anomaly-simulator-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Dual-Session Concurrency Anomaly & Isolation Verifier across OLTP and OLAP workloads?",
     "options": [

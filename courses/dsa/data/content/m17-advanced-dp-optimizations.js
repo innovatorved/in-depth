@@ -5,14 +5,14 @@ window.MODULE_CONTENT["m17"] = {
     title: "Bitmask DP: Held-Karp O(N^2 2^N) Traveling Salesperson & Submask Enumeration (O(3^N) Proof)",
     video: {
       youtubeId: "cY4HiiFHO1o",
-      title: "Traveling Salesman Problem (TSP) Dynamic Programming — Held-Karp Algorithm",
+      title: "Traveling Salesman Problem (TSP) Dynamic Programming - Held-Karp Algorithm",
       channel: "WilliamFiset",
       duration: "19:34",
       length: "19:34",
       start: 0,
       why: "Walks through encoding visited subset states as 32-bit integers and why Held-Karp compresses N! tours into N * 2^N states."
     },
-    intuition: "Checking all N! permutations of cities for $N = 20$ requires $2.4 \\times 10^{18}$ operations (centuries of CPU time), because it distinguishes the internal ordering of already-visited cities. Held and Karp (1962) observed that to extend a partial tour from city u, we only need to know *which subset* of cities S has been visited so far and *which city* u we are currently standing on—collapsing $20!$ down to $20 \\times 2^{20} \\approx 2 \\times 10^7$ states.",
+    intuition: "Checking all N! permutations of cities for $N = 20$ requires $2.4 \\times 10^{18}$ operations (centuries of CPU time), because it distinguishes the internal ordering of already-visited cities. Held and Karp (1962) observed that to extend a partial tour from city u, we only need to know *which subset* of cities S has been visited so far and *which city* u we are currently standing on, collapsing $20!$ down to $20 \\times 2^{20} \\approx 2 \\times 10^7$ states.",
     content: `
       <div class="lesson-content">
         <h2>1. The Held-Karp $O(N^2 2^N)$ TSP Formulation</h2>
@@ -22,7 +22,7 @@ window.MODULE_CONTENT["m17"] = {
         <p>Why is the outer loop <code>for (uint32_t mask = 1; mask < (1U << n); ++mask)</code> already a valid topological order? Because removing a bit $u$ (<code>mask ^ (1U << u)</code>) strictly decreases the integer value of <code>mask</code> ($\text{mask} \\setminus \\{u\\} < \\text{mask}$), so every predecessor mask has already been finalized!</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Submask Enumeration in Exact $O(3^N)$ Time</h4>
+          <h4>Core Invariant - Submask Enumeration in Exact $O(3^N)$ Time</h4>
           <p>Many partition DPs (such as Minimum Number of Work Sessions, Chromatic Number, or Steiner Tree) require iterating over all submasks $s \\subseteq m$ for every mask $m \\in [0, 2^N - 1]$. A naive check of all pairs $(m, s)$ takes $O(4^N)$. Instead, using the two's complement decrement trick:</p>
           <pre><code class="language-cpp">for (int s = m; s &gt; 0; s = (s - 1) &amp; m) { ... }</code></pre>
           <p>visits <strong>only</strong> the $2^{\\text{popcount}(m)}$ valid submasks of $m$ in descending order!<br/>
@@ -41,7 +41,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Memory Layout <code>dp[1 &lt;&lt; N][N]</code> vs. <code>dp[N][1 &lt;&lt; N]</code> & <code>TZCNT</code> Loops</h4>
+          <h4>Hardware Reality - Memory Layout <code>dp[1 &lt;&lt; N][N]</code> vs. <code>dp[N][1 &lt;&lt; N]</code> & <code>TZCNT</code> Loops</h4>
           <p>In Held-Karp TSP, the outer loop iterates over <code>mask</code> and the inner loops iterate over set bits $u$ and $v$. If you declare <code>dp[N][1 &lt;&lt; N]</code>, reading <code>dp[v][mask]</code> for different vertices $v$ jumps by $2^N \\times 4$ bytes (4 MB for $N = 20$), causing an L3 cache/TLB miss on every inner transition! Declaring <strong><code>dp[1 &lt;&lt; N][N]</code></strong> (flat <code>dp[mask * N + u]</code>) places all $N$ endpoints of the same <code>mask</code> inside a single 80-byte contiguous cache line. Furthermore, iterating only over set bits via <code>for (uint32_t bits = mask; bits; bits &amp;= bits - 1) { int u = __builtin_ctz(bits); ... }</code> halves the number of loop iterations.</p>
         </div>
 
@@ -147,7 +147,7 @@ int min_bins_bitmask_dp(const std::vector&lt;long long&gt;&amp; weights, long lo
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Infinite Loop in Submask Enumeration When <code>s = 0</code></h4>
+          <h4>Production Pitfall - Infinite Loop in Submask Enumeration When <code>s = 0</code></h4>
           <p>In the submask loop <code>for (int s = m; s &gt; 0; s = (s - 1) &amp; m)</code>, notice that the loop condition is strictly <code>s &gt; 0</code>! If you write <code>s &gt;= 0</code>, then after visiting <code>s = 0</code>, evaluating <code>(0 - 1) &amp; m = (-1) &amp; m = m</code> wraps right back to <code>m</code> and causes an <strong>infinite loop</strong>! Always handle the empty submask <code>s = 0</code> outside the loop if needed.</p>
         </div>
       </div>
@@ -160,11 +160,11 @@ int min_bins_bitmask_dp(const std::vector&lt;long long&gt;&amp; weights, long lo
     ],
     furtherReading: [
       {
-        title: "Michael Held & Richard M. Karp — A Dynamic Programming Approach to Sequencing Problems (J. SIAM, 1962)",
+        title: "Michael Held & Richard M. Karp - A Dynamic Programming Approach to Sequencing Problems (J. SIAM, 1962)",
         url: "https://epubs.siam.org/doi/10.1137/0110015"
       },
       {
-        title: "CP-Algorithms — Submask Enumeration and O(3^N) Complexity Proof",
+        title: "CP-Algorithms - Submask Enumeration and O(3^N) Complexity Proof",
         url: "https://cp-algorithms.com/algebra/all-submasks.html"
       }
     ]
@@ -183,16 +183,16 @@ int min_bins_bitmask_dp(const std::vector&lt;long long&gt;&amp; weights, long lo
       length: "38m",
       why: "Explains how processing the boolean hypercube dimension-by-dimension reduces O(3^N) submask aggregation to O(N * 2^N) in 6 lines of code."
     },
-    intuition: "Enumerating submasks for every mask takes $O(3^N)$ time because each mask sums its submasks from scratch. Sum Over Subsets (SOS) DP views an $N$-bit mask as a point in an $N$-dimensional $\{0, 1\}^N$ hypercube and computes $N$-dimensional prefix sums one bit-dimension at a time—collapsing $O(3^N)$ down to $O(N \\cdot 2^N)$ in just 5 lines of in-place code!",
+    intuition: "Enumerating submasks for every mask takes $O(3^N)$ time because each mask sums its submasks from scratch. Sum Over Subsets (SOS) DP views an $N$-bit mask as a point in an $N$-dimensional $\{0, 1\}^N$ hypercube and computes $N$-dimensional prefix sums one bit-dimension at a time, collapsing $O(3^N)$ down to $O(N \\cdot 2^N)$ in just 5 lines of in-place code!",
     content: `
       <div class="lesson-content">
         <h2>1. From $O(3^N)$ Submasks to $O(N \\cdot 2^N)$ Hypercube Prefix Sums (SOS DP)</h2>
         <p>Given an array $A[0..2^N - 1]$, we want to compute the <strong>Submask Zeta Transform (Sum Over Subsets)</strong> for every mask $m$:</p>
         $$F[m] = \\sum_{s \\subseteq m} A[s]$$
-        <p>Think of an $N$-bit integer $m$ not as a scalar, but as an $N$-tuple of coordinates $(b_{N-1}, \\dots, b_1, b_0) \\in \\{0, 1\\}^N$. Then $s \\subseteq m$ simply means $s_i \\le m_i$ in every coordinate $i \\in \\{0..N-1\\}$—so $F[m]$ is literally an <strong>$N$-dimensional prefix sum</strong> over a $\\underbrace{2 \\times 2 \\times \\dots \\times 2}_{N}$ grid!</p>
+        <p>Think of an $N$-bit integer $m$ not as a scalar, but as an $N$-tuple of coordinates $(b_{N-1}, \\dots, b_1, b_0) \\in \\{0, 1\\}^N$. Then $s \\subseteq m$ simply means $s_i \\le m_i$ in every coordinate $i \\in \\{0..N-1\\}$ - so $F[m]$ is literally an <strong>$N$-dimensional prefix sum</strong> over a $\\underbrace{2 \\times 2 \\times \\dots \\times 2}_{N}$ grid!</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — SOS DP Dimension-by-Dimension Invariant</h4>
+          <h4>Core Invariant - SOS DP Dimension-by-Dimension Invariant</h4>
           <p>Define $dp[m][i]$ as the sum of $A[s]$ over all submasks $s \\subseteq m$ that are allowed to differ from $m$ <strong>only in the lowest $i + 1$ bits</strong> (bits $0..i$), while matching $m$ on bits $i+1..N-1$:<br/>
           1. If bit $i$ of $m$ is $0$, then bit $i$ of $s$ must also be $0$: $dp[m][i] = dp[m][i-1]$.<br/>
           2. If bit $i$ of $m$ is $1$, then bit $i$ of $s$ can be either $1$ (matching $m$) or $0$ (matching $m \\oplus 2^i$):<br/>
@@ -205,7 +205,7 @@ int min_bins_bitmask_dp(const std::vector&lt;long long&gt;&amp; weights, long lo
         <ul>
           <li><strong>Bitwise OR Convolution ($i \\mathbin{|} j = k$):</strong> Notice $(i \\mathbin{|} j) \\subseteq k \\iff i \\subseteq k \\text{ and } j \\subseteq k$. Therefore, the Submask Zeta Transform turns OR-convolution into <strong>pointwise multiplication</strong>: $\\hat{C}[m] = \\hat{A}[m] \\cdot \\hat{B}[m]$, followed by Fast Möbius Inversion (subtracting <code>dp[m ^ (1 << i)]</code>)!</li>
           <li><strong>Bitwise AND Convolution ($i \\mathbin{\\&} j = k$):</strong> $(i \\mathbin{\\&} j) \\supseteq k \\iff i \\supseteq k \\text{ and } j \\supseteq k$. Use the <strong>Supermask Zeta Transform</strong> (when bit $i$ of $m$ is $0$, add <code>dp[m | (1 << i)]</code>), multiply pointwise, and invert by subtracting!</li>
-          <li><strong>Bitwise XOR Convolution ($i \\oplus j = k$):</strong> Apply the <strong>Fast Walsh-Hadamard Transform (FWHT)</strong>—an $N$-dimensional size-2 DFT with butterfly $(u, v) \\leftarrow (u + v,\\; u - v)$—multiply pointwise, and apply the inverse butterfly $(u, v) \\leftarrow ((u + v)/2,\\; (u - v)/2)$!</li>
+          <li><strong>Bitwise XOR Convolution ($i \\oplus j = k$):</strong> Apply the <strong>Fast Walsh-Hadamard Transform (FWHT)</strong>, an $N$-dimensional size-2 DFT with butterfly $(u, v) \\leftarrow (u + v,\\; u - v)$, multiply pointwise, and apply the inverse butterfly $(u, v) \\leftarrow ((u + v)/2,\\; (u - v)/2)$!</li>
         </ul>
 
         <div class="mermaid">
@@ -216,7 +216,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why Outer Loop <code>bit</code> + Butterfly Stride Beats Outer Loop <code>mask</code></h4>
+          <h4>Hardware Reality - Why Outer Loop <code>bit</code> + Butterfly Stride Beats Outer Loop <code>mask</code></h4>
           <p>In SOS DP, you <em>must</em> put <code>for (int i = 0; i < N; ++i)</code> as the <strong>outer loop</strong> and <code>for (int mask = 0; mask < (1 << N); ++mask)</code> as the inner loop! First, putting <code>mask</code> on the outside is mathematically incorrect for in-place updates when <code>dp[m]</code> aggregates over $\\max$ or $+$. Second, with <code>i</code> on the outside, the butterfly step processes contiguous power-of-2 blocks of size $2^i$, enabling unconditional branchless inner loops (<code>for (int b = 0; b < (1 << N); b += 1 << (i + 1)) for (int j = 0; j < (1 << i); ++j)</code>) that the compiler auto-vectorizes with AVX2!</p>
         </div>
 
@@ -320,7 +320,7 @@ void fwht_xor(std::vector&lt;long long&gt;&amp; a, int n, bool invert = false) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Swapping the <code>bit</code> and <code>mask</code> Loop Order in SOS DP</h4>
+          <h4>Production Pitfall - Swapping the <code>bit</code> and <code>mask</code> Loop Order in SOS DP</h4>
           <p>Never write <code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); ++mask) for (int i = 0; i &lt; n; ++i)</code>! When <code>mask</code> is the outer loop, <code>f[mask ^ (1 &lt;&lt; i)]</code> has already been completely summed across <strong>all $n$ dimensions</strong> instead of just dimensions $0..i-1$, causing submasks that differ in multiple bits to be double-, triple-, or $k!$-counted! Dimension <code>i</code> <strong>must</strong> be the outer loop.</p>
         </div>
       </div>
@@ -333,11 +333,11 @@ void fwht_xor(std::vector&lt;long long&gt;&amp; a, int n, bool invert = false) {
     ],
     furtherReading: [
       {
-        title: "Codeforces Tutorial — SOS Dynamic Programming (Sum Over Subsets)",
+        title: "Codeforces Tutorial - SOS Dynamic Programming (Sum Over Subsets)",
         url: "https://codeforces.com/blog/entry/45223"
       },
       {
-        title: "CP-Algorithms — Fast Walsh-Hadamard Transform and Bitwise Convolutions",
+        title: "CP-Algorithms - Fast Walsh-Hadamard Transform and Bitwise Convolutions",
         url: "https://usaco.guide/plat/dp-sos"
       }
     ]
@@ -347,7 +347,7 @@ void fwht_xor(std::vector&lt;long long&gt;&amp; a, int n, bool invert = false) {
     title: "Digit DP: Counting Constrained Integers in [L, R] via Tight/Leading-Zero State Automata",
     video: {
       youtubeId: "heUFId6Qd1A",
-      title: "Introduction to Digit Dynamic Programming — Counting Constrained Numbers",
+      title: "Introduction to Digit Dynamic Programming - Counting Constrained Numbers",
       channel: "Kartik Arora",
       duration: "31:15",
       length: "31:15",
@@ -361,7 +361,7 @@ void fwht_xor(std::vector&lt;long long&gt;&amp; a, int n, bool invert = false) {
         <p>To count integers $x \\in [L, R]$ satisfying a digit predicate $P(x)$, we reduce the two-sided range query to two one-sided queries: $\\text{solve}(R) - \\text{solve}(L - 1)$ (or $\\text{solve}(R) - \\text{solve}(L) + P(L)$ when $L$ is a 1000-digit string). Let $S[0..n-1]$ be the base-10 digit string of the upper bound $R$ (most significant digit at index $0$).</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The <code>tight</code> (Prefix-Match) & <code>started</code> (Leading-Zero) Flags</h4>
+          <h4>Core Invariant - The <code>tight</code> (Prefix-Match) & <code>started</code> (Leading-Zero) Flags</h4>
           <p>When choosing digit $d$ at position $\\text{pos} \\in [0..n-1]$:<br/>
           1. <strong><code>tight</code> Flag (<code>bool</code>):</strong> <code>tight == true</code> iff every previous digit $0..\\text{pos}-1$ was chosen equal to $S[0..\\text{pos}-1]$.<br/>
              - If <code>tight == true</code>, $d$ is restricted to $0 \\le d \\le S[\\text{pos}]$, and <code>next_tight = (d == S[pos])</code>.<br/>
@@ -382,7 +382,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Flat Static Array <code>memo[20][STATE]</code> vs. Clearing on <code>tight == true</code></h4>
+          <h4>Hardware Reality - Flat Static Array <code>memo[20][STATE]</code> vs. Clearing on <code>tight == true</code></h4>
           <p>For a 64-bit integer $R \\le 10^{18}$ ($n \\le 19$ digits), at each position <code>pos</code> there is <strong>at most one</strong> reachable prefix with <code>tight == true</code> (namely, the unique prefix equal to $S[0..\\text{pos}-1]$). Thus <code>tight == true</code> states never overlap within a single call! Only <code>tight == false</code> states are reached via multiple paths and benefit from memoization.</p>
         </div>
 
@@ -480,7 +480,7 @@ long long count_range_no_adjacent_equal(long long L, long long R) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Reusing <code>tight == false</code> Memo Across Different-Length Strings Indexed by <code>pos</code></h4>
+          <h4>Production Pitfall - Reusing <code>tight == false</code> Memo Across Different-Length Strings Indexed by <code>pos</code></h4>
           <p>If you reuse a global <code>memo</code> table across multiple calls $\\text{solve}(R)$ and $\\text{solve}(L-1)$ where $R$ has $18$ digits and $L-1$ has $12$ digits, indexing <code>memo</code> by left-to-right <code>pos</code> is a <strong>fatal bug</strong>! <code>pos = 3</code> in an 18-digit number has $15$ digits remaining, whereas <code>pos = 3</code> in a 12-digit number has $9$ digits remaining! To share <code>memo</code> across numbers of different lengths, always index by <strong><code>rem_len = n - pos</code></strong> (number of digits remaining to be placed).</p>
         </div>
       </div>
@@ -493,11 +493,11 @@ long long count_range_no_adjacent_equal(long long L, long long R) {
     ],
     furtherReading: [
       {
-        title: "Codeforces Tutorial — Digit DP (Tight & Leading-Zero Automata)",
+        title: "Codeforces Tutorial - Digit DP (Tight & Leading-Zero Automata)",
         url: "https://codeforces.com/blog/entry/53960"
       },
       {
-        title: "USACO Guide — Digit Dynamic Programming",
+        title: "USACO Guide - Digit Dynamic Programming",
         url: "https://usaco.guide/gold/digit-dp"
       }
     ]
@@ -516,7 +516,7 @@ long long count_range_no_adjacent_equal(long long L, long long R) {
       length: "52m",
       why: "Matt Fontaine explains why advancing the DP frontier one cell at a time instead of a full row at a time drops complexity from O(N 4^M) to O(N M 2^M)."
     },
-    intuition: "If you try to tile an $N \\times M$ grid ($M \\le 16$) with dominoes by transitioning from one full row mask to the next, checking all compatible pairs of row masks takes $O(N \\cdot 4^M)$ time. Broken Profile DP advances the boundary *one single cell $(r, c)$ at a time*: the 'broken' staircase frontier between processed and unprocessed cells still has length $M$, so the state is still an $M$-bit mask, but each cell has at most 2 local choices—dropping runtime from $O(N \\cdot 4^M)$ to $O(N \\cdot M \\cdot 2^M)$!",
+    intuition: "If you try to tile an $N \\times M$ grid ($M \\le 16$) with dominoes by transitioning from one full row mask to the next, checking all compatible pairs of row masks takes $O(N \\cdot 4^M)$ time. Broken Profile DP advances the boundary *one single cell $(r, c)$ at a time*: the 'broken' staircase frontier between processed and unprocessed cells still has length $M$, so the state is still an $M$-bit mask, but each cell has at most 2 local choices, dropping runtime from $O(N \\cdot 4^M)$ to $O(N \\cdot M \\cdot 2^M)$!",
     content: `
       <div class="lesson-content">
         <h2>1. Full-Row Transitions vs. The Cell-by-Cell Broken Profile Frontier</h2>
@@ -529,7 +529,7 @@ long long count_range_no_adjacent_equal(long long L, long long R) {
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Broken Profile Bit Meaning at Cell $(r, c)$</h4>
+          <h4>Core Invariant - Broken Profile Bit Meaning at Cell $(r, c)$</h4>
           <p>In the $M$-bit profile <code>mask</code> before processing cell $(r, c)$:<br/>
           - Bit $k$ ($k < c$) is $1$ iff cell $(r, k)$ is already covered (or protrudes downward).<br/>
           - Bit $c$ is $1$ iff cell $(r-1, c)$ protrudes a vertical domino downward into $(r, c)$ (meaning $(r, c)$ is already covered from above!).<br/>
@@ -553,7 +553,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Always Transpose the Grid So $M = \\min(R, C)$</h4>
+          <h4>Hardware Reality - Always Transpose the Grid So $M = \\min(R, C)$</h4>
           <p>Suppose a grid has $R = 12$ rows and $C = 100$ columns ($R \\times C = 1200$). If you orient the profile along $C = 100$, $2^{100}$ is astronomically impossible. Because $R \\times C \\le 1200$ implies $\\min(R, C) \\le \\lfloor \\sqrt{1200} \\rfloor = 34$ (and in typical tiling problems $R \\le 12, C \\le 1000$), <strong>transposing the grid so that $M = \\min(R, C)$ is the width</strong> reduces $2^M$ to $2^{12} = 4096$, solving a $12 \\times 1000$ grid in $12{,}000 \\times 4096 \\approx 4.9 \\times 10^7$ simple integer additions (~25 milliseconds)!</p>
         </div>
 
@@ -650,7 +650,7 @@ long long count_domino_tilings_broken_profile(int n, int m) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Allowing Horizontal Dominoes to Wrap Around Row Boundaries ($c = M - 1 \\to c = 0$)</h4>
+          <h4>Production Pitfall - Allowing Horizontal Dominoes to Wrap Around Row Boundaries ($c = M - 1 \\to c = 0$)</h4>
           <p>When placing a horizontal domino at cell $(r, c)$ by setting bit $c + 1$ (<code>mask | (1 << (c + 1))</code>), you <strong>must</strong> guard with <code>if (c + 1 &lt; m)</code>! Without that check, at the rightmost column $c = m - 1$, a horizontal domino would illegally wrap around the edge of the board or shift out of the $M$-bit mask. Similarly, if the grid contains blocked obstacle cells <code>grid[r][c] == '#'</code>, an obstacle cell requires that bit $c$ is currently $0$ (no domino protruding into the obstacle) and transitions only to <code>mask</code> (leaving bit $c$ as $0$).</p>
         </div>
       </div>
@@ -663,11 +663,11 @@ long long count_domino_tilings_broken_profile(int n, int m) {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Dynamic Programming on Broken Profile (Parquet Problem)",
+        title: "CP-Algorithms - Dynamic Programming on Broken Profile (Parquet Problem)",
         url: "https://cp-algorithms.com/dynamic_programming/profile-dynamics.html"
       },
       {
-        title: "USACO Guide — Broken Profile DP and Plug DP",
+        title: "USACO Guide - Broken Profile DP and Plug DP",
         url: "https://usaco.guide/adv/dp-more"
       }
     ]
@@ -695,10 +695,10 @@ long long count_domino_tilings_broken_profile(int n, int m) {
         <p>Evaluating all pairs $(j, i)$ for each layer $k$ takes $O(K \\cdot N^2)$ time. Let $\\text{opt}[k][i]$ be the smallest index $j$ that minimizes $dp[k-1][j] + C(j, i)$.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The Quadrangle Inequality (Monge Property) & Monotonicity of <code>opt</code></h4>
+          <h4>Core Invariant - The Quadrangle Inequality (Monge Property) & Monotonicity of <code>opt</code></h4>
           <p>A 2D cost function $C(j, i)$ satisfies the <strong>Quadrangle Inequality (Inverse Monge Property for Minimization)</strong> if for all $a \\le b \\le c \\le d$:</p>
           $$C(a, c) + C(b, d) \\le C(a, d) + C(b, c)$$
-          <p>Intuitively: "Two nested intervals $(a, d)$ and $(b, c)$ cost MORE than two crossing/disjoint intervals $(a, c)$ and $(b, d)$" (the marginal penalty of extending an interval grows as the interval gets longer—convexity!).<br/>
+          <p>Intuitively: "Two nested intervals $(a, d)$ and $(b, c)$ cost MORE than two crossing/disjoint intervals $(a, c)$ and $(b, d)$" (the marginal penalty of extending an interval grows as the interval gets longer, convexity!).<br/>
           <strong>Theorem:</strong> If $C(j, i)$ satisfies the Quadrangle Inequality, then for every fixed layer $k$, the optimal transition decision is monotonically non-decreasing:</p>
           $$\\text{opt}[k][0] \\le \\text{opt}[k][1] \\le \\dots \\le \\text{opt}[k][N]$$
         </div>
@@ -720,7 +720,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Mo's-Style Sliding Pointers When $C(j, i)$ Cannot Be Computed in $O(1)$</h4>
+          <h4>Hardware Reality - Mo's-Style Sliding Pointers When $C(j, i)$ Cannot Be Computed in $O(1)$</h4>
           <p>What if $C(j, i)$ is the number of inversions or number of pairs of equal elements inside subarray $A[j..i-1]$, which has no $O(1)$ prefix-sum formula? Because the D&amp;C recursion moves the endpoints $(j, \\text{mid})$ across ranges of total length $O(N \\log N)$ per layer, you can maintain a single global sliding window $[L_{ptr}, R_{ptr}]$ that increments/decrements one element at a time in $O(1)$, computing $C(j, \\text{mid})$ in $O(K N \\log N)$ total pointer steps without any Segment Tree!</p>
         </div>
 
@@ -815,8 +815,8 @@ long long partition_min_sum_of_squares_dnc(const std::vector&lt;long long&gt;&am
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Applying D&amp;C DP to 1D Self-Dependent Recurrences (<code>dp[i]</code> Depends on <code>dp[j]</code>)</h4>
-          <p>Notice that in D&amp;C DP, evaluating <code>dp_cur[mid]</code> happens <strong>before</strong> <code>dp_cur[l..mid-1]</code> has been computed! Therefore, standard D&amp;C DP requires a 2-layer recurrence where <code>dp_cur[i]</code> depends only on the already-completed previous layer <code>dp_prev[j]</code>. If your recurrence is 1D self-dependent ($dp[i] = \\min_{j < i} (dp[j] + C(j, i))$), you cannot evaluate <code>mid</code> before <code>[l, mid-1]</code>—instead, use CDQ Divide-and-Conquer or a Monotonic Decision Hull / Queue!</p>
+          <h4>Production Pitfall - Applying D&amp;C DP to 1D Self-Dependent Recurrences (<code>dp[i]</code> Depends on <code>dp[j]</code>)</h4>
+          <p>Notice that in D&amp;C DP, evaluating <code>dp_cur[mid]</code> happens <strong>before</strong> <code>dp_cur[l..mid-1]</code> has been computed! Therefore, standard D&amp;C DP requires a 2-layer recurrence where <code>dp_cur[i]</code> depends only on the already-completed previous layer <code>dp_prev[j]</code>. If your recurrence is 1D self-dependent ($dp[i] = \\min_{j < i} (dp[j] + C(j, i))$), you cannot evaluate <code>mid</code> before <code>[l, mid-1]</code>, instead, use CDQ Divide-and-Conquer or a Monotonic Decision Hull / Queue!</p>
         </div>
       </div>
     `,
@@ -828,11 +828,11 @@ long long partition_min_sum_of_squares_dnc(const std::vector&lt;long long&gt;&am
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Divide and Conquer DP Optimization",
+        title: "CP-Algorithms - Divide and Conquer DP Optimization",
         url: "https://cp-algorithms.com/dynamic_programming/divide-and-conquer-dp.html"
       },
       {
-        title: "F. Frances Yao — Efficient Dynamic Programming Using Quadrangle Inequalities (STOC 1980)",
+        title: "F. Frances Yao - Efficient Dynamic Programming Using Quadrangle Inequalities (STOC 1980)",
         url: "https://dl.acm.org/doi/10.1145/800141.804691"
       }
     ]
@@ -854,7 +854,7 @@ long long partition_min_sum_of_squares_dnc(const std::vector&lt;long long&gt;&am
     intuition: "In standard interval DP ($dp[i][j] = \\min_{i \\le k < j} (dp[i][k] + dp[k+1][j]) + C(i, j)$), trying all $O(N)$ split points $k$ takes $O(N^3)$ time. Knuth (1971) observed that for Optimal Binary Search Trees and Order-Preserving Huffman Codes (Garsia-Wachs), extending an interval $[i, j-1]$ on the right to $[i, j]$ pulls the optimal split point $opt[i][j]$ to the right, while shrinking it on the left to $[i+1, j]$ also pulls the split point to the right: $opt[i][j-1] \\le opt[i][j] \\le opt[i+1][j]$. Across any fixed interval length $L = j - i$, the search ranges $[opt[i][j-1], opt[i+1][j]]$ telescope to at most $2N$ total iterations, collapsing $O(N^3)$ to $O(N^2)$!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Quadrangle Inequality + Interval Monotonicity</h2>
+        <h2>1. Formal Invariant - Quadrangle Inequality + Interval Monotonicity</h2>
         <div class="invariant-box">
           <h4>Invariant: Knuth-Yao Interval Split Monotonicity</h4>
           <p>Consider the interval recurrence for $1 \\le i \\le j \\le N$:</p>
@@ -984,7 +984,7 @@ KnuthResult solve_knuth_interval_dp(const std::vector&lt;int64_t&gt;&amp; weight
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Why Matrix Chain Multiplication Does NOT Satisfy Knuth's Optimization</h4>
+          <h4>Production Pitfall - Why Matrix Chain Multiplication Does NOT Satisfy Knuth's Optimization</h4>
           <p>In Matrix Chain Multiplication, merging $A_{i..k}$ (dimensions $p_i \\times p_{k+1}$) with $A_{k+1..j}$ (dimensions $p_{k+1} \\times p_{j+1}$) costs $p_i \\cdot p_{k+1} \\cdot p_{j+1}$. Notice that this merge cost depends on the <strong>split point $k$ itself</strong>, not just the outer endpoints $(i, j)$, and does not obey interval monotonicity! Applying Knuth's Optimization to Matrix Chain Multiplication produces wrong answers (use the Hu-Shing $O(N \\log N)$ polygon triangulation algorithm instead).</p>
         </div>
       </div>
@@ -997,11 +997,11 @@ KnuthResult solve_knuth_interval_dp(const std::vector&lt;int64_t&gt;&amp; weight
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth — Optimum Binary Search Trees (Acta Informatica, 1971)",
+        title: "Donald E. Knuth - Optimum Binary Search Trees (Acta Informatica, 1971)",
         url: "https://doi.org/10.1007/BF00264289"
       },
       {
-        title: "CP-Algorithms — Knuth's Optimization",
+        title: "CP-Algorithms - Knuth's Optimization",
         url: "https://cp-algorithms.com/dynamic_programming/knuth-optimization.html"
       }
     ]
@@ -1023,7 +1023,7 @@ KnuthResult solve_knuth_interval_dp(const std::vector&lt;int64_t&gt;&amp; weight
     intuition: "Suppose a DP transition looks like $dp[i] = \\min_{j < i} (dp[j] + (x_i - x_j)^2)$. Expanding the square gives $dp[i] = x_i^2 + \\min_{j < i} (\\underbrace{-2x_j}_{m_j} \\cdot x_i + \\underbrace{dp[j] + x_j^2}_{b_j})$. Each previous state $j$ defines a straight line $L_j(x) = m_j x + b_j$, and finding the best $j$ at query point $x_i$ is simply evaluating the lower envelope of a set of lines! When slopes $m_j$ are inserted monotonically, a stack/deque maintains the lower envelope in $O(1)$ amortized time. When slopes and queries arrive in arbitrary order, a Li Chao Segment Tree maintains the dominant line at each interval midpoint in $O(\\log X)$ per insertion and query without tricky intersection rounding.",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Lower Envelope &amp; Li Chao Midpoint Dominance</h2>
+        <h2>1. Formal Invariant - Lower Envelope &amp; Li Chao Midpoint Dominance</h2>
         <div class="invariant-box">
           <h4>Invariant 1: Monotonic Deque CHT Redundancy Condition</h4>
           <p>Given three lines $L_1, L_2, L_3$ with strictly decreasing slopes $m_1 > m_2 > m_3$ (for minimum queries), the middle line $L_2$ is <strong>completely redundant</strong> (never strictly minimal at any $x$) if and only if the intersection $x(L_1, L_3)$ lies to the left of or at $x(L_1, L_2)$:</p>
@@ -1053,7 +1053,7 @@ flowchart TD
         <ol>
           <li><strong>Slopes $m_j$ monotonic + Queries $x_i$ monotonic:</strong> Use a <code>std::deque</code> with a moving front pointer and back-hull pruning in $O(1)$ amortized per step ($O(N)$ total).</li>
           <li><strong>Slopes $m_j$ monotonic + Queries $x_i$ arbitrary:</strong> Maintain the hull in a <code>std::vector</code> and binary search the optimal line at $x_i$ in $O(\\log N)$ per query.</li>
-          <li><strong>Slopes $m_j$ arbitrary + Queries $x_i$ arbitrary (Integer/Bounded Domain):</strong> Use a <strong>Li Chao Segment Tree</strong> (or dynamic implicit Li Chao Tree) in $O(N \\log(\\text{range}))$ time—completely free of division or floating-point intersection bugs!</li>
+          <li><strong>Slopes $m_j$ arbitrary + Queries $x_i$ arbitrary (Integer/Bounded Domain):</strong> Use a <strong>Li Chao Segment Tree</strong> (or dynamic implicit Li Chao Tree) in $O(N \\log(\\text{range}))$ time, completely free of division or floating-point intersection bugs!</li>
           <li><strong>Slopes $m_j$ arbitrary + Floating-Point Domain:</strong> Use KACTL's <code>LineContainer</code> (<code>std::multiset</code> ordered by slope maintaining right-intersection endpoints) in $O(N \\log N)$ time.</li>
         </ol>
 
@@ -1186,7 +1186,7 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Reference Invalidations When Allocating Nodes</h4>
+          <h4>Production Pitfall - Reference Invalidations When Allocating Nodes</h4>
           <p>In a <code>std::vector&lt;Node&gt;</code> pool, never write <code>pool_[u].left = new_node()</code> as a single expression! In C++, the left-hand side <code>pool_[u].left</code> reference may be evaluated <em>before</em> <code>new_node()</code> triggers a <code>std::vector</code> reallocation, leaving a dangling reference and corrupting memory. Always store <code>int c = new_node();</code> first and then assign <code>pool_[u].left = c;</code>.</p>
         </div>
       </div>
@@ -1199,11 +1199,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Convex Hull Trick and Li Chao Tree",
+        title: "CP-Algorithms - Convex Hull Trick and Li Chao Tree",
         url: "https://cp-algorithms.com/geometry/convex_hull_trick.html"
       },
       {
-        title: "KACTL — LineContainer (Dynamic Convex Hull Trick)",
+        title: "KACTL - LineContainer (Dynamic Convex Hull Trick)",
         url: "https://github.com/kth-competitive-programming/kactl/blob/main/content/data-structures/LineContainer.h"
       }
     ]
@@ -1222,10 +1222,10 @@ public:
       length: "22m",
       why: "Shows geometrically how binary searching a per-item penalty lambda traces a tangent line along the convex cost curve f(k), turning a 2D O(NK) DP into O(N log C)."
     },
-    intuition: "Suppose we want to select at most (or exactly) $K$ disjoint segments/groups to minimize total cost $f(k)$, and the marginal benefit of each extra group exhibits diminishing returns—meaning $f(k)$ is convex ($f(k+1) - f(k) \\ge f(k) - f(k-1)$). Tracking the exact count $k \\in [0, K]$ in the DP state adds an $O(K)$ dimension. Instead, Lagrangian Relaxation (WQS Binary Search, popularized by IOI 2016 'Aliens') deletes the $k$ dimension entirely and charges a flat toll $\\lambda$ every time we open a new group! Minimizing $g_\\lambda = \\min_k (f(k) + \\lambda k)$ finds the point where the line of slope $-\\lambda$ is tangent to the convex curve $f(k)$. By binary searching $\\lambda$ until the unconstrained optimal solution uses $k^*(\\lambda) = K$ groups, we recover $f(K) = g_\\lambda - \\lambda K$ in $O(N \\log C)$ time!",
+    intuition: "Suppose we want to select at most (or exactly) $K$ disjoint segments/groups to minimize total cost $f(k)$, and the marginal benefit of each extra group exhibits diminishing returns, meaning $f(k)$ is convex ($f(k+1) - f(k) \\ge f(k) - f(k-1)$). Tracking the exact count $k \\in [0, K]$ in the DP state adds an $O(K)$ dimension. Instead, Lagrangian Relaxation (WQS Binary Search, popularized by IOI 2016 'Aliens') deletes the $k$ dimension entirely and charges a flat toll $\\lambda$ every time we open a new group! Minimizing $g_\\lambda = \\min_k (f(k) + \\lambda k)$ finds the point where the line of slope $-\\lambda$ is tangent to the convex curve $f(k)$. By binary searching $\\lambda$ until the unconstrained optimal solution uses $k^*(\\lambda) = K$ groups, we recover $f(K) = g_\\lambda - \\lambda K$ in $O(N \\log C)$ time!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Convexity &amp; Supporting Hyperplanes</h2>
+        <h2>1. Formal Invariant - Convexity &amp; Supporting Hyperplanes</h2>
         <div class="invariant-box">
           <h4>Invariant: Lagrangian Duality on Discrete Convex Functions</h4>
           <p>Let $f(k)$ be the minimum cost to solve a problem using <strong>exactly $k$</strong> items/segments. We say $f(k)$ is <strong>convex</strong> on $k \\in [0, N]$ if its discrete first differences (marginal costs) $\\Delta(k) = f(k) - f(k-1)$ are non-decreasing:</p>
@@ -1353,7 +1353,7 @@ int64_t wqs_min_square_partition(const std::vector&lt;int64_t&gt;&amp; a, int K)
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Subtracting <code>lambda * res.count</code> Instead of <code>lambda * K</code></h4>
+          <h4>Production Pitfall - Subtracting <code>lambda * res.count</code> Instead of <code>lambda * K</code></h4>
           <p>One of the most famous bugs in WQS Binary Search is returning <code>final_state.cost - best_lambda * final_state.count</code> at the end! When $(K-1, f(K-1)), (K, f(K)), (K+1, f(K+1))$ are collinear with slope $-\\lambda^*$, tie-breaking by minimum count will return <code>final_state.count = K - 1</code> even though $g(\\lambda^*) = f(K-1) + \\lambda^*(K-1) = f(K) + \\lambda^* K$. To extract $f(K)$, you <strong>must</strong> subtract <code>best_lambda * K</code>, never <code>best_lambda * final_state.count</code>!</p>
         </div>
       </div>
@@ -1366,11 +1366,11 @@ int64_t wqs_min_square_partition(const std::vector&lt;int64_t&gt;&amp; a, int K)
     ],
     furtherReading: [
       {
-        title: "USACO Guide — Lagrangian Relaxation (Aliens Trick)",
+        title: "USACO Guide - Lagrangian Relaxation (Aliens Trick)",
         url: "https://usaco.guide/adv/lagrangian"
       },
       {
-        title: "Codeforces Blog — WQS Binary Search and Collinearity Tutorial",
+        title: "Codeforces Blog - WQS Binary Search and Collinearity Tutorial",
         url: "https://codeforces.com/blog/entry/49691"
       }
     ]
@@ -1387,10 +1387,10 @@ int64_t wqs_min_square_partition(const std::vector&lt;int64_t&gt;&amp; a, int K)
       start: 0,
       why: "Demonstrates how any time-invariant 1D linear recurrence or fixed-step graph DP can be compiled into a transition matrix and fast-forwarded to step 10^18 in O(K^3 log N) time."
     },
-    intuition: "When a DP transition from layer $t$ to layer $t+1$ uses the exact same small number of states $K$ and time-invariant rules—whether summing ways ($c_{ij} = \\sum_k a_{ik} \\cdot b_{kj}$) or minimizing costs ($c_{ij} = \\min_k (a_{ik} + b_{kj})$)—that step is just matrix multiplication over a semiring! Because matrix multiplication is associative across both the standard $(+, \\times)$ ring and the tropical $(\\min, +)$ semiring, we can compute the $N$-th step transition matrix $T^N$ using binary exponentiation in $\\lceil \\log_2 N \\rceil$ matrix squarings, jumping to $N = 10^{18}$ in $O(K^3 \\log N)$ time.",
+    intuition: "When a DP transition from layer $t$ to layer $t+1$ uses the exact same small number of states $K$ and time-invariant rules, whether summing ways ($c_{ij} = \\sum_k a_{ik} \\cdot b_{kj}$) or minimizing costs ($c_{ij} = \\min_k (a_{ik} + b_{kj})$), that step is just matrix multiplication over a semiring! Because matrix multiplication is associative across both the standard $(+, \\times)$ ring and the tropical $(\\min, +)$ semiring, we can compute the $N$-th step transition matrix $T^N$ using binary exponentiation in $\\lceil \\log_2 N \\rceil$ matrix squarings, jumping to $N = 10^{18}$ in $O(K^3 \\log N)$ time.",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Semiring Associativity &amp; Transition Operators</h2>
+        <h2>1. Formal Invariant - Semiring Associativity &amp; Transition Operators</h2>
         <div class="invariant-box">
           <h4>Invariant: Semiring Matrix Exponentiation</h4>
           <p>Let $(S, \\oplus, \\otimes)$ be a semiring where $\\oplus$ is commutative and associative with identity $\\mathbb{0}$, $\\otimes$ is associative with identity $\\mathbb{1}$, and $\\otimes$ distributes over $\\oplus$: $a \\otimes (b \\oplus c) = (a \\otimes b) \\oplus (a \\otimes c)$. Define matrix multiplication $C = A \\star B$ for $K \\times K$ matrices by:</p>
@@ -1515,7 +1515,7 @@ MinPlusMatrix power(MinPlusMatrix base, int64_t exp) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Mixing Up Identity Matrices Between Standard and Min-Plus Semirings</h4>
+          <h4>Production Pitfall - Mixing Up Identity Matrices Between Standard and Min-Plus Semirings</h4>
           <p>In standard $(+, \\times)$ matrix exponentiation, the identity matrix has $1$ on the diagonal and $0$ off-diagonal. In the tropical $(\\min, +)$ semiring, the 'addition' operation is $\\min$ (whose identity is $+\\infty$) and the 'multiplication' operation is $+$ (whose identity is $0$). Therefore, the tropical identity matrix has <strong>$0$ on the diagonal and $+\\infty$ off-diagonal</strong>! Initializing a tropical matrix with $0$ off-diagonal silently creates free $0$-cost teleportation edges between every pair of vertices.</p>
         </div>
       </div>
@@ -1528,11 +1528,11 @@ MinPlusMatrix power(MinPlusMatrix base, int64_t exp) {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Linear Recurrence and Matrix Exponentiation",
+        title: "CP-Algorithms - Linear Recurrence and Matrix Exponentiation",
         url: "https://cp-algorithms.com/algebra/linear-recurrence-matrix.html"
       },
       {
-        title: "CLRS Introduction to Algorithms — Chapter 25: All-Pairs Shortest Paths & Matrix Multiplication",
+        title: "CLRS Introduction to Algorithms - Chapter 25: All-Pairs Shortest Paths & Matrix Multiplication",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -1796,7 +1796,7 @@ int64_t solve_frog3_verified(const std::vector&lt;int64_t&gt;&amp; h, int64_t C)
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Equal Slopes in Monotonic CHT</h4>
+          <h4>Production Pitfall - Equal Slopes in Monotonic CHT</h4>
           <p>If two states $j_1 < j_2$ produce the <strong>exact same slope</strong> $m_{j_1} = m_{j_2}$, the denominator $(m_1 - m_2)$ in the intersection formula vanishes! In <code>__int128</code> cross-multiplication, $(b_2 - b_1) \\cdot 0$ becomes $0$, which can leave a strictly dominated parallel line on the hull. Always check <code>hull_.back().m == m</code> before cross-multiplication: if the new intercept $b$ is worse, discard the new line; if it is strictly better, pop the old parallel line before running the hull redundancy loop.</p>
         </div>
       </div>
@@ -1809,11 +1809,11 @@ int64_t solve_frog3_verified(const std::vector&lt;int64_t&gt;&amp; h, int64_t C)
     ],
     furtherReading: [
       {
-        title: "AtCoder Educational DP Contest — Problem Z: Frog 3",
+        title: "AtCoder Educational DP Contest - Problem Z: Frog 3",
         url: "https://atcoder.jp/contests/dp/tasks/dp_z"
       },
       {
-        title: "CP-Algorithms — Li Chao Tree Segment Insertion",
+        title: "CP-Algorithms - Li Chao Tree Segment Insertion",
         url: "https://cp-algorithms.com/geometry/convex_hull_trick.html"
       }
     ]

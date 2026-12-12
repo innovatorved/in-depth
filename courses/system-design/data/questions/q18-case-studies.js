@@ -586,7 +586,7 @@ window.QUESTION_BANK["case-gitlab-database-incident"] = [
       "reason": 1
     },
     "hint": "'Schrödinger's Backup': the condition of any backup is unknown until you attempt to restore it.",
-    "explanation": "The GitLab postmortem proved two timeless SRE laws: (1) unverified backups with silenced alerts rot silently—you must continuously test restores and alert when a restore check fails to report success (dead-man's switch); and (2) destructive prod operations require automated technical guardrails, not human vigilance under sleep deprivation.",
+    "explanation": "The GitLab postmortem proved two timeless SRE laws: (1) unverified backups with silenced alerts rot silently, you must continuously test restores and alert when a restore check fails to report success (dead-man's switch); and (2) destructive prod operations require automated technical guardrails, not human vigilance under sleep deprivation.",
     "tags": [
       "case-gitlab-database-incident",
       "tradeoff",

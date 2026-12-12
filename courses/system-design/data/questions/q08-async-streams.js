@@ -1029,7 +1029,7 @@ window.QUESTION_BANK["fanout-patterns"] = [
     "answer": 100,
     "tolerance": 0.25,
     "hint": "Divide 30,000,000 follower writes by 300,000 writes/sec.",
-    "explanation": "30,000,000 timeline writes ÷ 300,000 writes/sec = 100 seconds of saturated cluster write capacity for a single post—demonstrating why pure fan-out-on-write breaks down for high-follower accounts.",
+    "explanation": "30,000,000 timeline writes ÷ 300,000 writes/sec = 100 seconds of saturated cluster write capacity for a single post, demonstrating why pure fan-out-on-write breaks down for high-follower accounts.",
     "tags": [
       "fanout-patterns",
       "numeric",

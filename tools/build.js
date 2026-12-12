@@ -136,7 +136,7 @@ function main() {
   const elapsedSec = ((Date.now() - t0) / 1000).toFixed(2);
 
   console.log('\n═══════════════════════════════════════════════════════════');
-  console.log('  In-Depth Engineering Series — Build Summary');
+  console.log('  In-Depth Engineering Series - Build Summary');
   console.log('═══════════════════════════════════════════════════════════');
   console.log(`  Total files  : ${stats.fileCount.toLocaleString()} (limit: ${MAX_FILES.toLocaleString()})`);
   console.log(`  Total size   : ${totalMiB} MiB`);

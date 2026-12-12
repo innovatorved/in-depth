@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track VI Simulators (Backtracking, DP & Advanced)
+   DSA In Depth - Track VI Simulators (Backtracking, DP & Advanced)
    29. sim-backtracking-dlx
    30. sim-dp-dag-table
    31. sim-cht-knuth-dp

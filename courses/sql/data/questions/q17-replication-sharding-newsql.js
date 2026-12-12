@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M17: Replication, Partitioning, Sharding & Distributed NewSQL
+// SQL In Depth - Question Bank M17: Replication, Partitioning, Sharding & Distributed NewSQL
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["single-leader-replication-sync-async"] = [
   {
     "id": "single-leader-replication-sync-async-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async — Core Relational Invariant",
+    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["single-leader-replication-sync-async"] = [
     "id": "single-leader-replication-sync-async-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async — Execution Order & NULL Semantics",
+    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async (replication, wal-streaming, logical-replication), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async (replication, wal-streaming, logical-replication), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["single-leader-replication-sync-async"] = [
     "id": "single-leader-replication-sync-async-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async — Physical Plan & SARGability Analysis",
+    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["single-leader-replication-sync-async"] = [
     "id": "single-leader-replication-sync-async-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async — Staff Database Architecture Trade-Off",
+    "title": "Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Single-Leader Replication: Physical WAL Streaming vs Logical Replication & Sync/Async across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["read-replicas-consistency-models"] = [
     "id": "read-replicas-consistency-models-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies — Core Relational Invariant",
+    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["read-replicas-consistency-models"] = [
     "id": "read-replicas-consistency-models-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies — Execution Order & NULL Semantics",
+    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies (read-replicas, replication-lag, consistency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies (read-replicas, replication-lag, consistency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["read-replicas-consistency-models"] = [
     "id": "read-replicas-consistency-models-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies — Physical Plan & SARGability Analysis",
+    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["read-replicas-consistency-models"] = [
     "id": "read-replicas-consistency-models-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies — Staff Database Architecture Trade-Off",
+    "title": "Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Scaling Reads with Replicas: Read-Your-Writes, Monotonic Reads & Lag Anomalies across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["failover-split-brain-fencing-tokens"] = [
     "id": "failover-split-brain-fencing-tokens-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens — Core Relational Invariant",
+    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["failover-split-brain-fencing-tokens"] = [
     "id": "failover-split-brain-fencing-tokens-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens — Execution Order & NULL Semantics",
+    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens (failover, split-brain, fencing-tokens), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens (failover, split-brain, fencing-tokens), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["failover-split-brain-fencing-tokens"] = [
     "id": "failover-split-brain-fencing-tokens-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens — Physical Plan & SARGability Analysis",
+    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["failover-split-brain-fencing-tokens"] = [
     "id": "failover-split-brain-fencing-tokens-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens — Staff Database Architecture Trade-Off",
+    "title": "Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Automated High-Availability Failover, Split-Brain Hazards & Fencing Tokens across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["declarative-table-partitioning"] = [
     "id": "declarative-table-partitioning-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops — Core Relational Invariant",
+    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["declarative-table-partitioning"] = [
     "id": "declarative-table-partitioning-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops — Execution Order & NULL Semantics",
+    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops (table-partitioning, partition-pruning, time-series), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops (table-partitioning, partition-pruning, time-series), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["declarative-table-partitioning"] = [
     "id": "declarative-table-partitioning-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops — Physical Plan & SARGability Analysis",
+    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["declarative-table-partitioning"] = [
     "id": "declarative-table-partitioning-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops — Staff Database Architecture Trade-Off",
+    "title": "Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Declarative Table Partitioning (Range, List, Hash) & Instant Retention Drops across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["horizontal-sharding-routing-keys"] = [
     "id": "horizontal-sharding-routing-keys-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather — Core Relational Invariant",
+    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["horizontal-sharding-routing-keys"] = [
     "id": "horizontal-sharding-routing-keys-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather — Execution Order & NULL Semantics",
+    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather (sharding, shard-key, scatter-gather), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather (sharding, shard-key, scatter-gather), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["horizontal-sharding-routing-keys"] = [
     "id": "horizontal-sharding-routing-keys-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather — Physical Plan & SARGability Analysis",
+    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["horizontal-sharding-routing-keys"] = [
     "id": "horizontal-sharding-routing-keys-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather — Staff Database Architecture Trade-Off",
+    "title": "Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Horizontal Sharding (Vitess / Citus): Shard Keys, Consistent Hashing & Scatter-Gather across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["distributed-transactions-2pc-saga"] = [
     "id": "distributed-transactions-2pc-saga-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern — Core Relational Invariant",
+    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["distributed-transactions-2pc-saga"] = [
     "id": "distributed-transactions-2pc-saga-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern — Execution Order & NULL Semantics",
+    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern (2pc, saga-pattern, distributed-transactions), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern (2pc, saga-pattern, distributed-transactions), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["distributed-transactions-2pc-saga"] = [
     "id": "distributed-transactions-2pc-saga-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern — Physical Plan & SARGability Analysis",
+    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["distributed-transactions-2pc-saga"] = [
     "id": "distributed-transactions-2pc-saga-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern — Staff Database Architecture Trade-Off",
+    "title": "Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Distributed Transactions: Two-Phase Commit (2PC) Blocking vs Saga Pattern across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["distributed-sql-spanner-cockroachdb"] = [
     "id": "distributed-sql-spanner-cockroachdb-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC — Core Relational Invariant",
+    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["distributed-sql-spanner-cockroachdb"] = [
     "id": "distributed-sql-spanner-cockroachdb-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC — Execution Order & NULL Semantics",
+    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC (spanner, cockroachdb, hybrid-logical-clock), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC (spanner, cockroachdb, hybrid-logical-clock), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["distributed-sql-spanner-cockroachdb"] = [
     "id": "distributed-sql-spanner-cockroachdb-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC — Physical Plan & SARGability Analysis",
+    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["distributed-sql-spanner-cockroachdb"] = [
     "id": "distributed-sql-spanner-cockroachdb-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC — Staff Database Architecture Trade-Off",
+    "title": "Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Distributed NewSQL Internals (Spanner & CockroachDB): Raft Ranges, TrueTime & HLC across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["connection-pooling-pgbouncer-proxies"] = [
     "id": "connection-pooling-pgbouncer-proxies-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes — Core Relational Invariant",
+    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["connection-pooling-pgbouncer-proxies"] = [
     "id": "connection-pooling-pgbouncer-proxies-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes — Execution Order & NULL Semantics",
+    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes (connection-pooling, pgbouncer, transaction-pooling), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes (connection-pooling, pgbouncer, transaction-pooling), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["connection-pooling-pgbouncer-proxies"] = [
     "id": "connection-pooling-pgbouncer-proxies-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes — Physical Plan & SARGability Analysis",
+    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["connection-pooling-pgbouncer-proxies"] = [
     "id": "connection-pooling-pgbouncer-proxies-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes — Staff Database Architecture Trade-Off",
+    "title": "Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Connection Pooling Architecture: Process-Per-Connection Overhead & PgBouncer Modes across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-figma-postgres-horizontal-sharding"] = [
     "id": "case-figma-postgres-horizontal-sharding-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters — Core Relational Invariant",
+    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-figma-postgres-horizontal-sharding"] = [
     "id": "case-figma-postgres-horizontal-sharding-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters (sharding, postgres-scaling, vertical-to-horizontal), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters (sharding, postgres-scaling, vertical-to-horizontal), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-figma-postgres-horizontal-sharding"] = [
     "id": "case-figma-postgres-horizontal-sharding-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-figma-postgres-horizontal-sharding"] = [
     "id": "case-figma-postgres-horizontal-sharding-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Evolving from a Single Postgres Primary to Sharded Clusters across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-sharded-query-router"] = [
     "id": "build-sharded-query-router-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather — Core Relational Invariant",
+    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-sharded-query-router"] = [
     "id": "build-sharded-query-router-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather (build, sharding, query-router), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather (build, sharding, query-router), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-sharded-query-router"] = [
     "id": "build-sharded-query-router-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-sharded-query-router"] = [
     "id": "build-sharded-query-router-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Consistent-Hash Shard Router with Partition Pruning & Scatter-Gather across OLTP and OLAP workloads?",
     "options": [

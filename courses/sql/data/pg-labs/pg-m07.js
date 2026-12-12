@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 07 (`pg-m07`): Programmability (PL/pgSQL), Triggers, Partitioning & RLS
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m07'] = [
     /* ========================================================================
-       LAB 01: pg-m07-t01 — SQL Functions, Volatility Categories & Inlining
+       LAB 01: pg-m07-t01 - SQL Functions, Volatility Categories & Inlining
        ======================================================================== */
     {
       id: 'pg-m07-t01',
@@ -23,7 +23,7 @@
       clauses: ['CREATE FUNCTION', 'LANGUAGE sql', 'IMMUTABLE', 'STABLE', 'RETURNS TABLE'],
       tags: ['functions', 'volatility', 'inlining', 'immutable', 'planner'],
       guide: {
-        mentalModel: 'Every PostgreSQL function carries a volatility contract stored in `pg_proc.provolatile` (`i` = `IMMUTABLE`, `s` = `STABLE`, `v` = `VOLATILE`, the default when omitted). Unlike opaque stored routines in legacy RDBMSs, simple `LANGUAGE sql` functions can be **inlined directly into the outer query tree** by the planner—turning function calls into native relational expressions eligible for constant folding and index scans.\n\nGetting volatility wrong hurts both correctness and speed: leaving a pure helper as default `VOLATILE` blocks constant folding, disables Index Scan pushdowns (`WHERE col = my_fn(x)` re-evaluates per row), and forbids `CREATE INDEX` expression indexes. Conversely, mislabeling a table-reading query as `IMMUTABLE` breaks MVCC snapshot semantics and corrupts B-Tree indexes when underlying rows change.',
+        mentalModel: 'Every PostgreSQL function carries a volatility contract stored in `pg_proc.provolatile` (`i` = `IMMUTABLE`, `s` = `STABLE`, `v` = `VOLATILE`, the default when omitted). Unlike opaque stored routines in legacy RDBMSs, simple `LANGUAGE sql` functions can be **inlined directly into the outer query tree** by the planner, turning function calls into native relational expressions eligible for constant folding and index scans.\n\nGetting volatility wrong hurts both correctness and speed: leaving a pure helper as default `VOLATILE` blocks constant folding, disables Index Scan pushdowns (`WHERE col = my_fn(x)` re-evaluates per row), and forbids `CREATE INDEX` expression indexes. Conversely, mislabeling a table-reading query as `IMMUTABLE` breaks MVCC snapshot semantics and corrupts B-Tree indexes when underlying rows change.',
         syntaxAnatomy: [
           'CREATE OR REPLACE FUNCTION cents_to_usd(cents BIGINT)',
           'RETURNS NUMERIC',
@@ -48,7 +48,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Author an IMMUTABLE Scalar SQL Currency Function',
+          title: 'Step 1 - Author an IMMUTABLE Scalar SQL Currency Function',
           mission: 'Create or replace a `LANGUAGE sql` function `cents_to_usd(cents BIGINT) RETURNS NUMERIC` marked `IMMUTABLE` that converts integer `cents` to exact USD rounded to 2 decimal places (`ROUND(cents::numeric / 100, 2)`). Our verification probe will test `cents_to_usd()` across `products` and verify `pg_proc.provolatile = \'i\'`.',
           setupSql: 'DROP FUNCTION IF EXISTS cents_to_usd(bigint); DROP FUNCTION IF EXISTS cents_to_usd(integer);',
           probeSql: 'SELECT p.product_id, p.sku, cents_to_usd(p.price_cents) AS price_usd, (SELECT provolatile::text FROM pg_proc WHERE proname = \'cents_to_usd\' ORDER BY oid DESC LIMIT 1) AS volatility_flag FROM products p ORDER BY p.product_id ASC;',
@@ -89,7 +89,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Parameterized Set-Returning SQL Function (STABLE + RETURNS TABLE)',
+          title: 'Step 2 - Parameterized Set-Returning SQL Function (STABLE + RETURNS TABLE)',
           mission: 'Create or replace a `LANGUAGE sql` function `customer_completed_orders(p_customer_id INTEGER)` declared `STABLE` with `RETURNS TABLE (order_id INTEGER, total_usd NUMERIC, created_at TEXT)` that returns all `completed` orders (`status = \'completed\'`) for `p_customer_id`, projecting `order_id`, `ROUND(total_cents::numeric / 100, 2)`, and `created_at` ordered by `order_id ASC`.',
           setupSql: 'DROP FUNCTION IF EXISTS customer_completed_orders(integer);',
           probeSql: 'SELECT o.order_id, o.total_usd, o.created_at, (SELECT provolatile::text FROM pg_proc WHERE proname = \'customer_completed_orders\' ORDER BY oid DESC LIMIT 1) AS volatility_flag FROM customer_completed_orders(1) o ORDER BY o.order_id ASC;',
@@ -136,7 +136,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Unlocking Expression Indexes with IMMUTABLE Functions',
+          title: 'Step 3 - Unlocking Expression Indexes with IMMUTABLE Functions',
           mission: 'Create or replace an `IMMUTABLE` `LANGUAGE sql` function `normalize_coupon(code TEXT) RETURNS TEXT` that returns `UPPER(BTRIM(code))`, and create a B-Tree expression index named `idx_orders_norm_coupon` on `orders (normalize_coupon(discount_code))`.',
           setupSql: 'DROP INDEX IF EXISTS idx_orders_norm_coupon; DROP FUNCTION IF EXISTS normalize_coupon(text);',
           probeSql: 'SELECT p.proname AS fn_name, p.provolatile::text AS volatility, i.indexname, normalize_coupon(\'  spring  \') AS sample_norm FROM pg_proc p JOIN pg_indexes i ON i.indexname = \'idx_orders_norm_coupon\' WHERE p.proname = \'normalize_coupon\';',
@@ -179,7 +179,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m07-t02 — PL/pgSQL Control Flow, Diagnostics & Exceptions
+       LAB 02: pg-m07-t02 - PL/pgSQL Control Flow, Diagnostics & Exceptions
        ======================================================================== */
     {
       id: 'pg-m07-t02',
@@ -192,7 +192,7 @@
       clauses: ['LANGUAGE plpgsql', 'DECLARE', 'RETURN QUERY', 'GET DIAGNOSTICS', 'EXCEPTION WHEN'],
       tags: ['plpgsql', 'functions', 'exceptions', 'stored-logic'],
       guide: {
-        mentalModel: 'PL/pgSQL (`LANGUAGE plpgsql`) compiles procedural control flow around PostgreSQL\'s Server Programming Interface (`SPI`), caching prepared execution plans across calls in the session backend. Unlike `LANGUAGE sql`, PL/pgSQL functions are **never inlined** by the outer planner, making them ideal for imperative multi-step invariants, `SELECT ... INTO` branching, `GET DIAGNOSTICS` row-count inspection, and structured error recovery—not trivial one-line scalar wrappers.\n\nCrucially, entering a `BEGIN ... EXCEPTION WHEN ... END` block allocates an **internal subtransaction** (`SubTransactionId`). Under high concurrency, nested `EXCEPTION` blocks inside tight per-row loops consume XIDs and can contend on the `SubtransSLRU` shared-memory cache; reserve `EXCEPTION` blocks for genuine conflict/constraint recovery rather than routine flow control.',
+        mentalModel: 'PL/pgSQL (`LANGUAGE plpgsql`) compiles procedural control flow around PostgreSQL\'s Server Programming Interface (`SPI`), caching prepared execution plans across calls in the session backend. Unlike `LANGUAGE sql`, PL/pgSQL functions are **never inlined** by the outer planner, making them ideal for imperative multi-step invariants, `SELECT ... INTO` branching, `GET DIAGNOSTICS` row-count inspection, and structured error recovery, not trivial one-line scalar wrappers.\n\nCrucially, entering a `BEGIN ... EXCEPTION WHEN ... END` block allocates an **internal subtransaction** (`SubTransactionId`). Under high concurrency, nested `EXCEPTION` blocks inside tight per-row loops consume XIDs and can contend on the `SubtransSLRU` shared-memory cache; reserve `EXCEPTION` blocks for genuine conflict/constraint recovery rather than routine flow control.',
         syntaxAnatomy: [
           'CREATE OR REPLACE FUNCTION safe_credit(p_acct INT, p_cents INT)',
           'RETURNS TEXT LANGUAGE plpgsql AS $$',
@@ -224,7 +224,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — DECLARE, SELECT INTO & NOT FOUND Branching',
+          title: 'Step 1 - DECLARE, SELECT INTO & NOT FOUND Branching',
           mission: 'Create or replace `classify_account_liquidity(p_account_id INTEGER) RETURNS TEXT LANGUAGE plpgsql STABLE`. Fetch `account_type` and `posted_balance_cents` from `accounts` for `p_account_id`: return `\'MISSING\'` if no row exists (`NOT FOUND`), `\'SYSTEM_VAULT\'` if `account_type = \'system\'`, `\'HIGH_LIQUIDITY\'` if `posted_balance_cents >= 300000`, and `\'STANDARD_LIQUIDITY\'` otherwise.',
           setupSql: 'DROP FUNCTION IF EXISTS classify_account_liquidity(integer);',
           probeSql: 'SELECT v.account_id, classify_account_liquidity(v.account_id) AS liquidity_tier FROM (VALUES (100), (101), (102), (999)) AS v(account_id) ORDER BY v.account_id ASC;',
@@ -289,7 +289,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — GET DIAGNOSTICS ROW_COUNT & RETURN QUERY Summary',
+          title: 'Step 2 - GET DIAGNOSTICS ROW_COUNT & RETURN QUERY Summary',
           mission: 'Create or replace `apply_account_fee(p_min_balance BIGINT, p_fee_cents INTEGER) RETURNS TABLE (updated_count INTEGER, remaining_total_cents BIGINT) LANGUAGE plpgsql`. Deduct `p_fee_cents` from `posted_balance_cents` and increment `version = version + 1` on `accounts` where `account_type <> \'system\'` AND `posted_balance_cents >= p_min_balance`. Capture the affected row count via `GET DIAGNOSTICS ... = ROW_COUNT`, then `RETURN QUERY` one summary row with that count and `SUM(posted_balance_cents)::bigint` across all non-system accounts.',
           setupSql: 'DROP FUNCTION IF EXISTS apply_account_fee(bigint, integer);',
           probeSql: 'SELECT updated_count, remaining_total_cents FROM apply_account_fee(250000, 1500);',
@@ -347,7 +347,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Subtransaction Recovery with EXCEPTION WHEN',
+          title: 'Step 3 - Subtransaction Recovery with EXCEPTION WHEN',
           mission: 'Create or replace `safe_register_transfer(p_transfer_id INTEGER, p_idem_key TEXT, p_from INTEGER, p_to INTEGER, p_amount INTEGER) RETURNS TEXT LANGUAGE plpgsql`. Insert `(p_transfer_id, p_idem_key, p_from, p_to, p_amount, \'posted\', \'2025-03-15 10:00:00\')` into `transfers` and return `\'CREATED\'`. Catch `unique_violation` to return `\'DUPLICATE_KEY\'` and catch `check_violation` to return `\'INVALID_AMOUNT\'`.',
           setupSql: 'DROP FUNCTION IF EXISTS safe_register_transfer(integer, text, integer, integer, integer);',
           probeSql: 'SELECT safe_register_transfer(9010, \'idem-new-9010\', 101, 102, 15000) AS fresh_call, safe_register_transfer(9011, \'idem-pay-001\', 101, 102, 15000) AS dup_call, safe_register_transfer(9012, \'idem-neg-9012\', 101, 102, -500) AS bad_amt_call, (SELECT COUNT(*)::int FROM transfers) AS transfers_after;',
@@ -398,7 +398,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m07-t03 — Procedures, CALL & Injection-Proof Dynamic SQL
+       LAB 03: pg-m07-t03 - Procedures, CALL & Injection-Proof Dynamic SQL
        ======================================================================== */
     {
       id: 'pg-m07-t03',
@@ -411,7 +411,7 @@
       clauses: ['CREATE PROCEDURE', 'CALL', 'EXECUTE format(...)', 'USING'],
       tags: ['procedures', 'dynamic-sql', 'format', 'sql-injection-defense'],
       guide: {
-        mentalModel: 'Introduced in PostgreSQL 11, `CREATE PROCEDURE` differs from `CREATE FUNCTION` in two architectural ways: procedures are invoked standalone via `CALL proc(...)` rather than inside `SELECT`, and top-level procedures can execute transaction control (`COMMIT` / `ROLLBACK`) between maintenance batches (so long as the caller is not already inside an explicit savepoint or `SELECT` query).\n\nWhen administrative routines must parameterize **identifiers** (table or column names), regular `$1` bind parameters cannot be used because planner binding requires fixed catalog OIDs. Never concatenate raw strings (`\'SELECT * FROM \' || tbl`); instead combine `format(\'... %I ...\', ident)`—which double-quotes identifiers only when needed and escapes embedded quotes—with `EXECUTE ... USING val` so runtime data values travel strictly out-of-band as typed `$1` parameters.',
+        mentalModel: 'Introduced in PostgreSQL 11, `CREATE PROCEDURE` differs from `CREATE FUNCTION` in two architectural ways: procedures are invoked standalone via `CALL proc(...)` rather than inside `SELECT`, and top-level procedures can execute transaction control (`COMMIT` / `ROLLBACK`) between maintenance batches (so long as the caller is not already inside an explicit savepoint or `SELECT` query).\n\nWhen administrative routines must parameterize **identifiers** (table or column names), regular `$1` bind parameters cannot be used because planner binding requires fixed catalog OIDs. Never concatenate raw strings (`\'SELECT * FROM \' || tbl`); instead combine `format(\'... %I ...\', ident)`, which double-quotes identifiers only when needed and escapes embedded quotes, with `EXECUTE ... USING val` so runtime data values travel strictly out-of-band as typed `$1` parameters.',
         syntaxAnatomy: [
           'CREATE OR REPLACE PROCEDURE purge_zero_balance(p_table TEXT, p_status TEXT)',
           'LANGUAGE plpgsql AS $$',
@@ -423,7 +423,7 @@
           'CALL purge_zero_balance(\'ledger_accounts\', \'closed\');'
         ].join('\n'),
         internalsAndGotchas: [
-          'In `format()`, `%I` safely formats SQL identifiers (tables/columns), `%L` formats SQL literal constants (`NULL`-aware), and `%s` performs raw unescaped substitution—never pass untrusted input into `%s`.',
+          'In `format()`, `%I` safely formats SQL identifiers (tables/columns), `%L` formats SQL literal constants (`NULL`-aware), and `%s` performs raw unescaped substitution, never pass untrusted input into `%s`.',
           'Prefer `$1, $2` placeholders paired with `EXECUTE ... USING val1, val2` over `%L` for runtime data values: `USING` preserves exact PostgreSQL data types without text serialization/parsing overhead.',
           'Procedures with `INOUT` parameters return a single-row result tuple to the `CALL` invoker; calling `COMMIT` inside a procedure fails with `invalid transaction termination` if invoked inside a function, trigger, or active `SAVEPOINT`.'
         ],
@@ -437,7 +437,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — CREATE PROCEDURE with INOUT Reporting & CALL',
+          title: 'Step 1 - CREATE PROCEDURE with INOUT Reporting & CALL',
           mission: 'Create or replace procedure `requeue_failed_jobs(p_queue TEXT, INOUT p_requeued INTEGER DEFAULT 0) LANGUAGE plpgsql` that updates `job_queue` setting `status = \'pending\'`, `attempts = 0`, and `locked_by = NULL` where `queue_name = p_queue AND status = \'failed\'`, assigning the affected row count to `p_requeued` via `GET DIAGNOSTICS`. Then invoke `CALL requeue_failed_jobs(\'webhooks\');`.',
           setupSql: 'DROP PROCEDURE IF EXISTS requeue_failed_jobs(text, integer);',
           probeSql: 'SELECT job_id, queue_name, status, attempts FROM job_queue WHERE queue_name = \'webhooks\' ORDER BY job_id ASC;',
@@ -486,7 +486,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — SQL-Injection-Proof Dynamic Lookups with format(%I) & USING',
+          title: 'Step 2 - SQL-Injection-Proof Dynamic Lookups with format(%I) & USING',
           mission: 'Create or replace `count_matching_rows(p_table TEXT, p_column TEXT, p_value TEXT) RETURNS BIGINT LANGUAGE plpgsql STABLE` that dynamically counts rows in identifier `p_table` where column identifier `p_column` (cast to `::text`) equals `p_value`. You MUST format table and column identifiers with `format(\'... %I ... %I ...\', ...)` and pass `p_value` via `EXECUTE ... INTO ... USING p_value`.',
           setupSql: 'DROP FUNCTION IF EXISTS count_matching_rows(text, text, text);',
           probeSql: 'SELECT count_matching_rows(\'api_audit_events\', \'tenant_id\', \'acme\') AS acme_events, count_matching_rows(\'tenant_invoices\', \'status\', \'overdue\') AS overdue_invoices;',
@@ -539,7 +539,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Dynamic Table Purge Procedure with format(%I) & USING',
+          title: 'Step 3 - Dynamic Table Purge Procedure with format(%I) & USING',
           mission: 'Create or replace procedure `purge_zero_balance_dynamic(p_table TEXT, p_status TEXT) LANGUAGE plpgsql` that dynamically deletes rows from identifier `p_table` where `status = $1 AND balance_cents = 0` using `EXECUTE format(...) USING p_status`. Then invoke `CALL purge_zero_balance_dynamic(\'ledger_accounts\', \'closed\');` to retire closed zero-balance accounts while preserving dormant ones.',
           setupSql: 'DROP PROCEDURE IF EXISTS purge_zero_balance_dynamic(text, text);',
           probeSql: 'SELECT account_id, account_code, status, balance_cents FROM ledger_accounts ORDER BY account_id ASC;',
@@ -585,7 +585,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m07-t04 — Row-Level Validation & JSONB Audit Trail Triggers
+       LAB 04: pg-m07-t04 - Row-Level Validation & JSONB Audit Trail Triggers
        ======================================================================== */
     {
       id: 'pg-m07-t04',
@@ -598,7 +598,7 @@
       clauses: ['CREATE TRIGGER', 'BEFORE UPDATE', 'AFTER INSERT OR UPDATE', 'to_jsonb(OLD)'],
       tags: ['triggers', 'audit-log', 'plpgsql', 'data-governance'],
       guide: {
-        mentalModel: 'PostgreSQL row-level triggers fire at two distinct lifecycle points around heap tuple writes: `BEFORE FOR EACH ROW` executes *prior* to writing the tuple to the 8 KB heap page, letting you normalize fields (`NEW.currency := UPPER(...)`), bump optimistic lock versions, reject invalid writes via `RAISE EXCEPTION`, or silently skip a row write by returning `NULL`. `AFTER FOR EACH ROW` queues trigger events until the statement\'s heap modifications complete, guaranteeing `NEW` reflects the final persisted tuple image—ideal for immutable `JSONB` audit logging.\n\nBecause invoking PL/pgSQL per row incurs SPI context-switch overhead on every touched tuple, attach a declarative `WHEN (OLD.col IS DISTINCT FROM NEW.col)` guard on `CREATE TRIGGER` so unchanged updates bypass trigger function execution inside the C executor before PL/pgSQL ever starts.',
+        mentalModel: 'PostgreSQL row-level triggers fire at two distinct lifecycle points around heap tuple writes: `BEFORE FOR EACH ROW` executes *prior* to writing the tuple to the 8 KB heap page, letting you normalize fields (`NEW.currency := UPPER(...)`), bump optimistic lock versions, reject invalid writes via `RAISE EXCEPTION`, or silently skip a row write by returning `NULL`. `AFTER FOR EACH ROW` queues trigger events until the statement\'s heap modifications complete, guaranteeing `NEW` reflects the final persisted tuple image, ideal for immutable `JSONB` audit logging.\n\nBecause invoking PL/pgSQL per row incurs SPI context-switch overhead on every touched tuple, attach a declarative `WHEN (OLD.col IS DISTINCT FROM NEW.col)` guard on `CREATE TRIGGER` so unchanged updates bypass trigger function execution inside the C executor before PL/pgSQL ever starts.',
         syntaxAnatomy: [
           'CREATE OR REPLACE FUNCTION trg_audit_row() RETURNS TRIGGER LANGUAGE plpgsql AS $$',
           'BEGIN',
@@ -626,7 +626,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — BEFORE Row Trigger: Normalization, Guard & Version Bump',
+          title: 'Step 1 - BEFORE Row Trigger: Normalization, Guard & Version Bump',
           mission: 'Create or replace `trg_guard_accounts() RETURNS TRIGGER LANGUAGE plpgsql` and attach it as `CREATE TRIGGER before_accounts_guard BEFORE INSERT OR UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION trg_guard_accounts();`. Normalize `NEW.currency := UPPER(BTRIM(NEW.currency))`, raise an exception if `NEW.posted_balance_cents < 0`, and whenever `TG_OP = \'UPDATE\'`, set `NEW.version := OLD.version + 1` before returning `NEW`.',
           setupSql: 'DROP TRIGGER IF EXISTS before_accounts_guard ON accounts; DROP FUNCTION IF EXISTS trg_guard_accounts();',
           probeSql: 'DO $$ BEGIN UPDATE accounts SET posted_balance_cents = -10 WHERE account_id = 103; RAISE EXCEPTION \'expected_negative_guard\'; EXCEPTION WHEN OTHERS THEN IF SQLERRM = \'expected_negative_guard\' THEN RAISE; END IF; END $$; UPDATE accounts SET currency = \' eur \', posted_balance_cents = 420000 WHERE account_id = 101; SELECT account_id, currency, posted_balance_cents, version FROM accounts WHERE account_id IN (101, 103) ORDER BY account_id ASC;',
@@ -678,7 +678,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — AFTER Row Trigger: Schema-Resilient JSONB Audit Log',
+          title: 'Step 2 - AFTER Row Trigger: Schema-Resilient JSONB Audit Log',
           mission: 'Table `account_audit_log(audit_id SERIAL, op TEXT, account_id INTEGER, old_row JSONB, new_row JSONB)` is pre-created in setup. Create `trg_audit_accounts() RETURNS TRIGGER LANGUAGE plpgsql` and attach `CREATE TRIGGER after_accounts_audit AFTER INSERT OR UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION trg_audit_accounts();` to insert `(TG_OP, NEW.account_id, to_jsonb(OLD), to_jsonb(NEW))` into `account_audit_log`.',
           setupSql: 'DROP TRIGGER IF EXISTS after_accounts_audit ON accounts; DROP FUNCTION IF EXISTS trg_audit_accounts(); DROP TABLE IF EXISTS account_audit_log; CREATE TABLE account_audit_log (audit_id SERIAL PRIMARY KEY, op TEXT NOT NULL, account_id INTEGER NOT NULL, old_row JSONB, new_row JSONB);',
           probeSql: 'INSERT INTO accounts VALUES (109, \'Nova Treasury\', \'checking\', \'USD\', 90000, 1); UPDATE accounts SET posted_balance_cents = 95000 WHERE account_id = 109; SELECT audit_id, op, account_id, (old_row->>\'posted_balance_cents\')::bigint AS old_bal, (new_row->>\'posted_balance_cents\')::bigint AS new_bal FROM account_audit_log ORDER BY audit_id ASC;',
@@ -707,7 +707,7 @@
             'FOR EACH ROW EXECUTE FUNCTION trg_audit_accounts();'
           ].join('\n'),
           hints: [
-            'Serialize whole composite records with `to_jsonb(OLD)` and `to_jsonb(NEW)`—on `INSERT`, `OLD` is `NULL` so `to_jsonb(OLD)` cleanly yields `NULL`.',
+            'Serialize whole composite records with `to_jsonb(OLD)` and `to_jsonb(NEW)`, on `INSERT`, `OLD` is `NULL` so `to_jsonb(OLD)` cleanly yields `NULL`.',
             'Insert `(TG_OP, NEW.account_id, to_jsonb(OLD), to_jsonb(NEW))` into `account_audit_log (op, account_id, old_row, new_row)`.',
             'Attach the trigger `AFTER INSERT OR UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION trg_audit_accounts();`.'
           ],
@@ -723,7 +723,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Skipping No-Op Trigger Calls with Declarative WHEN (IS DISTINCT FROM)',
+          title: 'Step 3 - Skipping No-Op Trigger Calls with Declarative WHEN (IS DISTINCT FROM)',
           mission: 'Table `balance_delta_log(log_id SERIAL, account_id INTEGER, delta_cents BIGINT)` is pre-created in setup. Create `trg_log_balance_delta() RETURNS TRIGGER LANGUAGE plpgsql` that inserts `(NEW.account_id, NEW.posted_balance_cents - OLD.posted_balance_cents)` into `balance_delta_log`, and attach `after_balance_change_audit` as `AFTER UPDATE ON accounts FOR EACH ROW` gated by `WHEN (OLD.posted_balance_cents IS DISTINCT FROM NEW.posted_balance_cents)` so name-only edits never invoke PL/pgSQL.',
           setupSql: 'DROP TRIGGER IF EXISTS after_balance_change_audit ON accounts; DROP FUNCTION IF EXISTS trg_log_balance_delta(); DROP TABLE IF EXISTS balance_delta_log; CREATE TABLE balance_delta_log (log_id SERIAL PRIMARY KEY, account_id INTEGER NOT NULL, delta_cents BIGINT NOT NULL);',
           probeSql: 'UPDATE accounts SET owner_name = \'Apex Global Corp\' WHERE account_id = 101; UPDATE accounts SET posted_balance_cents = posted_balance_cents + 35000 WHERE account_id = 102; SELECT account_id, delta_cents FROM balance_delta_log ORDER BY log_id ASC;',
@@ -772,7 +772,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m07-t05 — Statement Triggers & Transition Tables
+       LAB 05: pg-m07-t05 - Statement Triggers & Transition Tables
        ======================================================================== */
     {
       id: 'pg-m07-t05',
@@ -794,7 +794,7 @@
           'EXECUTE FUNCTION trg_bulk_audit();'
         ].join('\n'),
         internalsAndGotchas: [
-          'Transition tables (`REFERENCING ... TABLE AS ...`) are supported ONLY on `AFTER` triggers with `FOR EACH STATEMENT`, and you must specify a single event (`AFTER INSERT`, `AFTER UPDATE`, or `AFTER DELETE`—not `AFTER INSERT OR UPDATE` combined in one `CREATE TRIGGER`).',
+          'Transition tables (`REFERENCING ... TABLE AS ...`) are supported ONLY on `AFTER` triggers with `FOR EACH STATEMENT`, and you must specify a single event (`AFTER INSERT`, `AFTER UPDATE`, or `AFTER DELETE`, not `AFTER INSERT OR UPDATE` combined in one `CREATE TRIGGER`).',
           'A `FOR EACH STATEMENT` trigger still fires once even when a DML statement affects `0` rows! Guard summary inserts with `HAVING COUNT(*) > 0` or `IF EXISTS (SELECT 1 FROM new_rows)` if empty batches shouldn\'t emit rows.',
           'Statement-level trigger functions always `RETURN NULL;` (their return value is ignored by the executor).'
         ],
@@ -808,7 +808,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Batch Ingest Rollup via REFERENCING NEW TABLE',
+          title: 'Step 1 - Batch Ingest Rollup via REFERENCING NEW TABLE',
           mission: 'Table `batch_ingest_metrics(batch_id SERIAL, rows_inserted INTEGER, total_cents BIGINT)` is pre-created in setup. Create `trg_rollup_mtxn_batch() RETURNS TRIGGER LANGUAGE plpgsql` and attach `stmt_mtxn_batch_rollup` as `AFTER INSERT ON merchant_txns REFERENCING NEW TABLE AS new_rows FOR EACH STATEMENT` to insert `(COUNT(*)::int, SUM(amount_cents)::bigint)` from `new_rows` (`HAVING COUNT(*) > 0`) in one query.',
           setupSql: 'DROP TRIGGER IF EXISTS stmt_mtxn_batch_rollup ON merchant_txns; DROP FUNCTION IF EXISTS trg_rollup_mtxn_batch(); DROP TABLE IF EXISTS batch_ingest_metrics; CREATE TABLE batch_ingest_metrics (batch_id SERIAL PRIMARY KEY, rows_inserted INTEGER NOT NULL, total_cents BIGINT NOT NULL);',
           probeSql: 'INSERT INTO merchant_txns VALUES (10, 401, \'Stripe\', \'7372\', 12000, \'US\', \'2025-03-12 10:00:00\'), (11, 402, \'Fly.io\', \'7372\', 18000, \'US\', \'2025-03-12 10:01:00\'), (12, 401, \'Linear\', \'7372\', 9000, \'US\', \'2025-03-12 10:02:00\'); INSERT INTO merchant_txns SELECT * FROM merchant_txns WHERE false; SELECT batch_id, rows_inserted, total_cents FROM batch_ingest_metrics ORDER BY batch_id ASC;',
@@ -858,7 +858,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Set-Based Bulk Diffing Joining OLD TABLE and NEW TABLE',
+          title: 'Step 2 - Set-Based Bulk Diffing Joining OLD TABLE and NEW TABLE',
           mission: 'Table `bulk_balance_audit(account_id INTEGER, old_balance BIGINT, new_balance BIGINT, delta_cents BIGINT)` is pre-created in setup. Create `trg_bulk_audit_accounts() RETURNS TRIGGER LANGUAGE plpgsql` and attach `stmt_accounts_bulk_audit` as `AFTER UPDATE ON accounts REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows FOR EACH STATEMENT`. Join `old_rows o` and `new_rows n` on `account_id` where `o.posted_balance_cents <> n.posted_balance_cents` and insert `(n.account_id, o.posted_balance_cents, n.posted_balance_cents, n.posted_balance_cents - o.posted_balance_cents)` in one `INSERT ... SELECT`.',
           setupSql: 'DROP TRIGGER IF EXISTS stmt_accounts_bulk_audit ON accounts; DROP FUNCTION IF EXISTS trg_bulk_audit_accounts(); DROP TABLE IF EXISTS bulk_balance_audit; CREATE TABLE bulk_balance_audit (account_id INTEGER NOT NULL, old_balance BIGINT NOT NULL, new_balance BIGINT NOT NULL, delta_cents BIGINT NOT NULL);',
           probeSql: 'UPDATE accounts SET posted_balance_cents = posted_balance_cents + 10000 WHERE account_type = \'checking\'; SELECT account_id, old_balance, new_balance, delta_cents FROM bulk_balance_audit ORDER BY account_id ASC;',
@@ -913,7 +913,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Enforcing Cross-Row Zero-Sum Conservation Across Bulk Updates',
+          title: 'Step 3 - Enforcing Cross-Row Zero-Sum Conservation Across Bulk Updates',
           mission: 'Create `trg_conserve_pool() RETURNS TRIGGER LANGUAGE plpgsql` and attach `stmt_conserve_pool` as `AFTER UPDATE ON accounts REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows FOR EACH STATEMENT`. Compute the net balance delta `COALESCE(SUM(new_rows.posted_balance_cents), 0) - COALESCE(SUM(old_rows.posted_balance_cents), 0)`; if it does not equal `0`, `RAISE EXCEPTION` to abort any non-zero-sum multi-account rebalance.',
           setupSql: 'DROP TRIGGER IF EXISTS stmt_conserve_pool ON accounts; DROP FUNCTION IF EXISTS trg_conserve_pool();',
           probeSql: 'DO $$ BEGIN UPDATE accounts SET posted_balance_cents = posted_balance_cents + 5000 WHERE account_id = 101; RAISE EXCEPTION \'expected_conservation_error\'; EXCEPTION WHEN OTHERS THEN IF SQLERRM = \'expected_conservation_error\' THEN RAISE; END IF; END $$; UPDATE accounts SET posted_balance_cents = CASE account_id WHEN 101 THEN posted_balance_cents - 50000 WHEN 102 THEN posted_balance_cents + 50000 END WHERE account_id IN (101, 102); SELECT account_id, posted_balance_cents FROM accounts WHERE account_id IN (101, 102) ORDER BY account_id ASC;',
@@ -971,7 +971,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m07-t06 — Declarative Partitioning & Partition Pruning
+       LAB 06: pg-m07-t06 - Declarative Partitioning & Partition Pruning
        ======================================================================== */
     {
       id: 'pg-m07-t06',
@@ -984,7 +984,7 @@
       clauses: ['PARTITION BY RANGE', 'PARTITION BY LIST', 'PARTITION OF', 'tableoid::regclass'],
       tags: ['partitioning', 'partition-pruning', 'time-series', 'explain'],
       guide: {
-        mentalModel: 'In PostgreSQL\'s declarative partitioning architecture, the parent table (`relkind = \'p\'` in `pg_class`) holds **zero physical 8 KB heap pages**—every tuple lives inside a leaf child partition (`relkind = \'r\'`), discoverable at query time via the hidden system column `tableoid::regclass`. PostgreSQL supports three routing strategies: `RANGE` (half-open `[FROM, TO)` time/ID windows), `LIST` (discrete tenant/region sets), and `HASH` (modular even bucketing).\n\nPartitioning improves performance only when queries trigger **compile-time or run-time partition pruning** (`enable_partition_pruning = on`), eliminating irrelevant child scans from the `Append` plan. Wrapping the partition key in a non-sargable expression (`EXTRACT(MONTH FROM recorded_at) = 2`) defeats pruning and forces PostgreSQL to scan every historical child partition.',
+        mentalModel: 'In PostgreSQL\'s declarative partitioning architecture, the parent table (`relkind = \'p\'` in `pg_class`) holds **zero physical 8 KB heap pages** - every tuple lives inside a leaf child partition (`relkind = \'r\'`), discoverable at query time via the hidden system column `tableoid::regclass`. PostgreSQL supports three routing strategies: `RANGE` (half-open `[FROM, TO)` time/ID windows), `LIST` (discrete tenant/region sets), and `HASH` (modular even bucketing).\n\nPartitioning improves performance only when queries trigger **compile-time or run-time partition pruning** (`enable_partition_pruning = on`), eliminating irrelevant child scans from the `Append` plan. Wrapping the partition key in a non-sargable expression (`EXTRACT(MONTH FROM recorded_at) = 2`) defeats pruning and forces PostgreSQL to scan every historical child partition.',
         syntaxAnatomy: [
           'CREATE TABLE telemetry_partitioned (',
           '  sample_id BIGINT NOT NULL,',
@@ -1010,7 +1010,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Inspect Physical Leaf Partition Routing via tableoid::regclass',
+          title: 'Step 1 - Inspect Physical Leaf Partition Routing via tableoid::regclass',
           mission: 'Query the partitioned parent `telemetry_partitioned` and group by `tableoid::regclass::text AS child_partition`. Project 4 columns in exact order: `child_partition`, `sample_count` (`COUNT(*)::int`), `avg_cpu_pct` (`ROUND(AVG(cpu_pct), 2)`), and `max_mem_mb` (`MAX(mem_used_mb)`). Sort by `child_partition ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1050,7 +1050,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Sargable Half-Open Range Filter for EXPLAIN Partition Pruning',
+          title: 'Step 2 - Sargable Half-Open Range Filter for EXPLAIN Partition Pruning',
           mission: 'The starter query uses `EXTRACT(...)` on `recorded_at`, forcing PostgreSQL to scan all 3 partitions. Rewrite it against `telemetry_partitioned` using a half-open `[2025-02-01 00:00:00+00, 2025-03-01 00:00:00+00)` `TIMESTAMPTZ` range predicate and `cpu_pct >= 60` so the planner prunes `telemetry_2025_01` and `telemetry_2025_03`. Project `sample_id, host_name, region, cpu_pct, recorded_at` ordered by `sample_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1094,7 +1094,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Declarative PARTITION BY LIST with Composite PK & DEFAULT Catch-All',
+          title: 'Step 3 - Declarative PARTITION BY LIST with Composite PK & DEFAULT Catch-All',
           mission: 'Create a list-partitioned table `regional_alerts (alert_id BIGINT NOT NULL, host_name TEXT NOT NULL, region TEXT NOT NULL, cpu_pct NUMERIC(5,2) NOT NULL, PRIMARY KEY (alert_id, region)) PARTITION BY LIST (region)`. Create 3 partitions: `regional_alerts_amer FOR VALUES IN (\'us-east-1\', \'us-west-2\')`, `regional_alerts_emea FOR VALUES IN (\'eu-west-1\')`, and `regional_alerts_default DEFAULT`. Then insert all rows from `telemetry_partitioned WHERE cpu_pct >= 75` (`sample_id, host_name, region, cpu_pct`) plus one synthetic APAC row `(99, \'pg-edge-sg\', \'ap-southeast-1\', 91.20)`.',
           setupSql: 'DROP TABLE IF EXISTS regional_alerts CASCADE;',
           probeSql: 'SELECT alert_id, host_name, region, cpu_pct, tableoid::regclass::text AS leaf_partition FROM regional_alerts ORDER BY alert_id ASC;',
@@ -1153,7 +1153,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m07-t07 — Zero-Bloat Partition Lifecycle: ATTACH & DETACH
+       LAB 07: pg-m07-t07 - Zero-Bloat Partition Lifecycle: ATTACH & DETACH
        ======================================================================== */
     {
       id: 'pg-m07-t07',
@@ -1166,7 +1166,7 @@
       clauses: ['ATTACH PARTITION', 'DETACH PARTITION', 'LIKE ... INCLUDING ALL', 'pg_inherits'],
       tags: ['partitioning', 'retention', 'attach-partition', 'detach-partition', 'bloat-prevention'],
       guide: {
-        mentalModel: 'Running `DELETE FROM telemetry WHERE recorded_at < now() - interval \'90 days\'` on a 500M-row heap is an anti-pattern in PostgreSQL: it writes gigabytes of WAL, dirties millions of 8 KB buffers, leaves dead tuple pointers bloating heap and B-Tree pages, and triggers hours of aggressive autovacuum I/O. Declarative partition lifecycle management replaces row-by-row deletion with metadata catalog surgery: `ALTER TABLE parent DETACH PARTITION old_child` (optionally `CONCURRENTLY` in production outside a transaction block) unlinks the child from `pg_inherits` in milliseconds, allowing cold export or instant `DROP TABLE` file unlinking with **zero dead tuples**.\n\nIn the reverse direction, `ALTER TABLE parent ATTACH PARTITION staging_tbl FOR VALUES ...` onboards pre-populated, pre-indexed tables under a lightweight `ShareUpdateExclusiveLock` on the parent—avoiding `AccessExclusiveLock` outages entirely when you pre-create a matching `CHECK` constraint on the staging table first.',
+        mentalModel: 'Running `DELETE FROM telemetry WHERE recorded_at < now() - interval \'90 days\'` on a 500M-row heap is an anti-pattern in PostgreSQL: it writes gigabytes of WAL, dirties millions of 8 KB buffers, leaves dead tuple pointers bloating heap and B-Tree pages, and triggers hours of aggressive autovacuum I/O. Declarative partition lifecycle management replaces row-by-row deletion with metadata catalog surgery: `ALTER TABLE parent DETACH PARTITION old_child` (optionally `CONCURRENTLY` in production outside a transaction block) unlinks the child from `pg_inherits` in milliseconds, allowing cold export or instant `DROP TABLE` file unlinking with **zero dead tuples**.\n\nIn the reverse direction, `ALTER TABLE parent ATTACH PARTITION staging_tbl FOR VALUES ...` onboards pre-populated, pre-indexed tables under a lightweight `ShareUpdateExclusiveLock` on the parent, avoiding `AccessExclusiveLock` outages entirely when you pre-create a matching `CHECK` constraint on the staging table first.',
         syntaxAnatomy: [
           '-- Pre-add matching CHECK so ATTACH skips full-heap validation scan',
           'ALTER TABLE telemetry_archive_2024_12',
@@ -1195,7 +1195,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Pre-Validating CHECK Bounds & Onboarding via ATTACH PARTITION',
+          title: 'Step 1 - Pre-Validating CHECK Bounds & Onboarding via ATTACH PARTITION',
           mission: 'Standalone table `telemetry_archive_2024_12` already holds 2 December 2024 rows in `pg_ops`. Add a `CHECK` constraint (`recorded_at >= TIMESTAMPTZ \'2024-12-01 00:00:00+00\' AND recorded_at < TIMESTAMPTZ \'2025-01-01 00:00:00+00\'`) to `telemetry_archive_2024_12`, then attach it to `telemetry_partitioned` for `[2024-12-01 00:00:00+00, 2025-01-01 00:00:00+00)` using `ALTER TABLE ... ATTACH PARTITION`.',
           setupSql: '',
           probeSql: 'SELECT tableoid::regclass::text AS child_partition, COUNT(*)::int AS sample_count, MIN(recorded_at) AS min_ts FROM telemetry_partitioned GROUP BY tableoid::regclass::text ORDER BY min_ts ASC;',
@@ -1236,7 +1236,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Offline Staging with LIKE ... INCLUDING ALL & ATTACH PARTITION',
+          title: 'Step 2 - Offline Staging with LIKE ... INCLUDING ALL & ATTACH PARTITION',
           mission: 'Create a standalone table `telemetry_2025_04 (LIKE telemetry_partitioned INCLUDING ALL)`, bulk-insert two rows `(13, \'pg-prim-01\', \'us-east-1\', 52.40, 27100, \'2025-04-05 12:00:00+00\')` and `(14, \'pg-anl-01\', \'us-west-2\', 74.10, 58900, \'2025-04-19 06:30:00+00\')` directly into `telemetry_2025_04`, and then attach `telemetry_2025_04` to `telemetry_partitioned` for `[\'2025-04-01 00:00:00+00\', \'2025-05-01 00:00:00+00\')`.',
           setupSql: 'DROP TABLE IF EXISTS telemetry_2025_04 CASCADE;',
           probeSql: 'SELECT sample_id, host_name, region, cpu_pct, tableoid::regclass::text AS leaf_partition FROM telemetry_partitioned WHERE recorded_at >= \'2025-04-01 00:00:00+00\' ORDER BY sample_id ASC;',
@@ -1274,7 +1274,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Zero-Bloat Window Retirement via DETACH PARTITION',
+          title: 'Step 3 - Zero-Bloat Window Retirement via DETACH PARTITION',
           mission: 'Retire the oldest active monthly window `telemetry_2025_01` from `telemetry_partitioned` without deleting its rows by executing `ALTER TABLE telemetry_partitioned DETACH PARTITION telemetry_2025_01;`, then query `pg_inherits` joined to `pg_class` (`i.inhrelid = c.oid` where `i.inhparent = \'telemetry_partitioned\'::regclass`) to project `c.relname AS remaining_partition` and `(SELECT COUNT(*)::int FROM telemetry_2025_01) AS archived_jan_rows`, ordered by `remaining_partition ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1300,7 +1300,7 @@
           ].join('\n'),
           hints: [
             'Prepend `ALTER TABLE telemetry_partitioned DETACH PARTITION telemetry_2025_01;` before the catalog inspection `SELECT`.',
-            'Do NOT `DROP` or `DELETE FROM telemetry_2025_01`—detaching unlinks it from `pg_inherits` while keeping its 3 rows intact as a standalone archive table.',
+            'Do NOT `DROP` or `DELETE FROM telemetry_2025_01`, detaching unlinks it from `pg_inherits` while keeping its 3 rows intact as a standalone archive table.',
             'Keep the `pg_inherits` + `pg_class` query sorted by `remaining_partition ASC`.'
           ],
           assertions: {
@@ -1317,7 +1317,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m07-t08 — Least-Privilege Roles & Row-Level Security (RLS)
+       LAB 08: pg-m07-t08 - Least-Privilege Roles & Row-Level Security (RLS)
        ======================================================================== */
     {
       id: 'pg-m07-t08',
@@ -1343,7 +1343,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'Two-argument `current_setting(\'app.tenant_id\', true)` returns `NULL` instead of throwing `unrecognized configuration parameter` when unset; because `tenant_id = NULL` evaluates to `UNKNOWN`, unset connections fail closed (`0` rows returned).',
-          'Multiple `PERMISSIVE` policies (the default) combine via `OR`, whereas `AS RESTRICTIVE` policies combine via `AND` across every permissive policy—use `AS RESTRICTIVE` for non-negotiable compliance guards (e.g. immutable paid invoices).',
+          'Multiple `PERMISSIVE` policies (the default) combine via `OR`, whereas `AS RESTRICTIVE` policies combine via `AND` across every permissive policy, use `AS RESTRICTIVE` for non-negotiable compliance guards (e.g. immutable paid invoices).',
           '`SECURITY DEFINER` views and functions execute with the privileges/RLS posture of their *owner*, unless the view uses PostgreSQL 15+ `WITH (security_invoker = true)`.'
         ],
         whenToUse: 'Use `ENABLE` + `FORCE ROW LEVEL SECURITY` with `SET LOCAL` custom GUC policies (`app.tenant_id`) on shared-schema multi-tenant SaaS tables to guarantee defense-in-depth tenant isolation at the storage engine layer.'
@@ -1356,7 +1356,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Fail-Closed Multi-Tenant Read Isolation (ENABLE + FORCE RLS)',
+          title: 'Step 1 - Fail-Closed Multi-Tenant Read Isolation (ENABLE + FORCE RLS)',
           mission: 'Role `app_tenant_user` is pre-created with `SELECT` access on `tenant_invoices`. Enable Row-Level Security on `tenant_invoices`, apply `FORCE ROW LEVEL SECURITY`, and create policy `tenant_select_policy ON tenant_invoices FOR SELECT` with `USING (tenant_id = current_setting(\'app.tenant_id\', true))` so unset sessions see `0` rows and `SET LOCAL app.tenant_id = \'acme\'` sees only `acme`\'s 3 invoices.',
           setupSql: 'DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \'app_tenant_user\') THEN CREATE ROLE app_tenant_user NOLOGIN; END IF; END $$; GRANT USAGE ON SCHEMA pg_ops TO app_tenant_user; GRANT SELECT, INSERT, UPDATE, DELETE ON tenant_invoices TO app_tenant_user;',
           probeSql: 'RESET app.tenant_id; SET LOCAL ROLE app_tenant_user; DO $$ BEGIN IF (SELECT COUNT(*) FROM tenant_invoices) <> 0 THEN RAISE EXCEPTION \'RLS leaked rows when app.tenant_id was unset\'; END IF; END $$; SET LOCAL app.tenant_id = \'acme\'; SELECT invoice_id, tenant_id, customer_ref, amount_cents, status FROM tenant_invoices ORDER BY invoice_id ASC; RESET ROLE;',
@@ -1392,7 +1392,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Blocking Cross-Tenant Write Spoofing with USING + WITH CHECK',
+          title: 'Step 2 - Blocking Cross-Tenant Write Spoofing with USING + WITH CHECK',
           mission: 'Enable and force RLS on `tenant_invoices`, then create a unified policy `tenant_all_isolation ON tenant_invoices FOR ALL` that enforces `tenant_id = current_setting(\'app.tenant_id\', true)` in **both** `USING (...)` and `WITH CHECK (...)` so tenants can neither read/modify foreign rows nor `INSERT` spoofed invoices stamped with another tenant\'s `tenant_id`.',
           setupSql: 'DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \'app_tenant_user\') THEN CREATE ROLE app_tenant_user NOLOGIN; END IF; END $$; GRANT USAGE ON SCHEMA pg_ops TO app_tenant_user; GRANT SELECT, INSERT, UPDATE, DELETE ON tenant_invoices TO app_tenant_user;',
           probeSql: 'SET LOCAL ROLE app_tenant_user; SET LOCAL app.tenant_id = \'globex\'; DO $$ BEGIN INSERT INTO tenant_invoices VALUES (799, \'acme\', \'INV-SPOOF\', 1000, \'open\', \'2025-03-16\'); RAISE EXCEPTION \'expected_rls_with_check_rejection\'; EXCEPTION WHEN insufficient_privilege THEN NULL; END $$; INSERT INTO tenant_invoices VALUES (710, \'globex\', \'INV-GL-04\', 330000, \'open\', \'2025-03-16\'); UPDATE tenant_invoices SET status = \'paid\' WHERE status = \'overdue\'; SELECT invoice_id, tenant_id, customer_ref, amount_cents, status FROM tenant_invoices ORDER BY invoice_id ASC; RESET ROLE;',
@@ -1429,7 +1429,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Multi-Role Permissive Policies + AS RESTRICTIVE Immutability Guard',
+          title: 'Step 3 - Multi-Role Permissive Policies + AS RESTRICTIVE Immutability Guard',
           mission: 'Roles `app_tenant_user` and `app_billing_auditor` are pre-created in setup. Enable and force RLS on `tenant_invoices`, then create three policies: (1) permissive `tenant_rw_policy` `FOR ALL TO app_tenant_user` with `USING` and `WITH CHECK` matching `tenant_id = current_setting(\'app.tenant_id\', true)`; (2) permissive `auditor_ro_policy` `FOR SELECT TO app_billing_auditor USING (true)`; and (3) `AS RESTRICTIVE` policy `immutable_paid_guard ON tenant_invoices AS RESTRICTIVE FOR UPDATE USING (status <> \'paid\')` so even owning tenants cannot alter already-`paid` invoices.',
           setupSql: 'DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \'app_tenant_user\') THEN CREATE ROLE app_tenant_user NOLOGIN; END IF; IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = \'app_billing_auditor\') THEN CREATE ROLE app_billing_auditor NOLOGIN; END IF; END $$; GRANT USAGE ON SCHEMA pg_ops TO app_tenant_user, app_billing_auditor; GRANT SELECT, INSERT, UPDATE, DELETE ON tenant_invoices TO app_tenant_user; GRANT SELECT ON tenant_invoices TO app_billing_auditor;',
           probeSql: 'SET LOCAL ROLE app_tenant_user; SET LOCAL app.tenant_id = \'acme\'; UPDATE tenant_invoices SET amount_cents = amount_cents + 5000; RESET ROLE; SET LOCAL ROLE app_billing_auditor; SELECT invoice_id, tenant_id, amount_cents, status FROM tenant_invoices WHERE tenant_id IN (\'acme\', \'umbraco\') ORDER BY invoice_id ASC; RESET ROLE;',

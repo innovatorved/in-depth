@@ -1,5 +1,5 @@
 /**
- * In-Depth Engineering Series — Course Context & Base-Path URL Helpers
+ * In-Depth Engineering Series - Course Context & Base-Path URL Helpers
  * Loaded synchronously in <head> right after inline `window.COURSE = { ... }`.
  * Works identically in browsers, Web Workers, and Node VM SSR.
  */

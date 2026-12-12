@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M15: Storage Engine Internals: Pages, Buffer Pool, WAL & LSM-Trees
+// SQL In Depth - Question Bank M15: Storage Engine Internals: Pages, Buffer Pool, WAL & LSM-Trees
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["slotted-page-layout-8kb-anatomy"] = [
   {
     "id": "slotted-page-layout-8kb-anatomy-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST — Core Relational Invariant",
+    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["slotted-page-layout-8kb-anatomy"] = [
     "id": "slotted-page-layout-8kb-anatomy-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST — Execution Order & NULL Semantics",
+    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST (slotted-page, 8kb-page, toast), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST (slotted-page, 8kb-page, toast), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["slotted-page-layout-8kb-anatomy"] = [
     "id": "slotted-page-layout-8kb-anatomy-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST — Physical Plan & SARGability Analysis",
+    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["slotted-page-layout-8kb-anatomy"] = [
     "id": "slotted-page-layout-8kb-anatomy-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST — Staff Database Architecture Trade-Off",
+    "title": "Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Inside an 8KB Slotted Database Page: Header, Line Pointers, Tuples & TOAST across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["heap-files-hot-updates-fillfactor"] = [
     "id": "heap-files-hot-updates-fillfactor-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor — Core Relational Invariant",
+    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["heap-files-hot-updates-fillfactor"] = [
     "id": "heap-files-hot-updates-fillfactor-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor — Execution Order & NULL Semantics",
+    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor (hot-updates, fillfactor, heap-files), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor (hot-updates, fillfactor, heap-files), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["heap-files-hot-updates-fillfactor"] = [
     "id": "heap-files-hot-updates-fillfactor-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor — Physical Plan & SARGability Analysis",
+    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["heap-files-hot-updates-fillfactor"] = [
     "id": "heap-files-hot-updates-fillfactor-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor — Staff Database Architecture Trade-Off",
+    "title": "Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Heap Files, Index Write Amplification, PostgreSQL HOT Updates & fillfactor across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["buffer-pool-clock-sweep-lru-k"] = [
     "id": "buffer-pool-clock-sweep-lru-k-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction — Core Relational Invariant",
+    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["buffer-pool-clock-sweep-lru-k"] = [
     "id": "buffer-pool-clock-sweep-lru-k-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction — Execution Order & NULL Semantics",
+    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction (buffer-pool, clock-sweep, lru-k), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction (buffer-pool, clock-sweep, lru-k), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["buffer-pool-clock-sweep-lru-k"] = [
     "id": "buffer-pool-clock-sweep-lru-k-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction — Physical Plan & SARGability Analysis",
+    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["buffer-pool-clock-sweep-lru-k"] = [
     "id": "buffer-pool-clock-sweep-lru-k-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction — Staff Database Architecture Trade-Off",
+    "title": "Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Buffer Pool Manager: Pin Counts, Dirty Pages, Clock-Sweep & LRU-K Eviction across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["write-ahead-logging-wal-lsn"] = [
     "id": "write-ahead-logging-wal-lsn-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit — Core Relational Invariant",
+    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["write-ahead-logging-wal-lsn"] = [
     "id": "write-ahead-logging-wal-lsn-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit — Execution Order & NULL Semantics",
+    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit (wal, lsn, group-commit), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit (wal, lsn, group-commit), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["write-ahead-logging-wal-lsn"] = [
     "id": "write-ahead-logging-wal-lsn-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit — Physical Plan & SARGability Analysis",
+    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["write-ahead-logging-wal-lsn"] = [
     "id": "write-ahead-logging-wal-lsn-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit — Staff Database Architecture Trade-Off",
+    "title": "Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Write-Ahead Logging (WAL), Log Sequence Numbers (LSN) & Group Commit across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["checkpoints-dirty-page-flushing"] = [
     "id": "checkpoints-dirty-page-flushing-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) — Core Relational Invariant",
+    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes)?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["checkpoints-dirty-page-flushing"] = [
     "id": "checkpoints-dirty-page-flushing-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) — Execution Order & NULL Semantics",
+    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) (checkpoints, full-page-writes, dirty-pages), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) (checkpoints, full-page-writes, dirty-pages), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["checkpoints-dirty-page-flushing"] = [
     "id": "checkpoints-dirty-page-flushing-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) — Physical Plan & SARGability Analysis",
+    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["checkpoints-dirty-page-flushing"] = [
     "id": "checkpoints-dirty-page-flushing-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) — Staff Database Architecture Trade-Off",
+    "title": "Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Checkpoints, Dirty Page Flushing & Torn-Page Protection (Full Page Writes) across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["aries-crash-recovery-analysis-redo-undo"] = [
     "id": "aries-crash-recovery-analysis-redo-undo-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes — Core Relational Invariant",
+    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["aries-crash-recovery-analysis-redo-undo"] = [
     "id": "aries-crash-recovery-analysis-redo-undo-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes — Execution Order & NULL Semantics",
+    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes (aries, crash-recovery, redo-undo), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes (aries, crash-recovery, redo-undo), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["aries-crash-recovery-analysis-redo-undo"] = [
     "id": "aries-crash-recovery-analysis-redo-undo-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes — Physical Plan & SARGability Analysis",
+    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["aries-crash-recovery-analysis-redo-undo"] = [
     "id": "aries-crash-recovery-analysis-redo-undo-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes — Staff Database Architecture Trade-Off",
+    "title": "ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting ARIES Crash Recovery: Steal/No-Force Policy, Analysis, Redo & Undo Passes across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["lsm-trees-memtable-sstable-compaction"] = [
     "id": "lsm-trees-memtable-sstable-compaction-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction — Core Relational Invariant",
+    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["lsm-trees-memtable-sstable-compaction"] = [
     "id": "lsm-trees-memtable-sstable-compaction-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction — Execution Order & NULL Semantics",
+    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction (lsm-tree, sstable, compaction), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction (lsm-tree, sstable, compaction), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["lsm-trees-memtable-sstable-compaction"] = [
     "id": "lsm-trees-memtable-sstable-compaction-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction — Physical Plan & SARGability Analysis",
+    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["lsm-trees-memtable-sstable-compaction"] = [
     "id": "lsm-trees-memtable-sstable-compaction-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction — Staff Database Architecture Trade-Off",
+    "title": "LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting LSM-Trees (RocksDB / Cassandra): MemTable, Immutable SSTables, Bloom Filters & Compaction across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["btree-vs-lsm-read-write-space-amplification"] = [
     "id": "btree-vs-lsm-read-write-space-amplification-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification — Core Relational Invariant",
+    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["btree-vs-lsm-read-write-space-amplification"] = [
     "id": "btree-vs-lsm-read-write-space-amplification-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification — Execution Order & NULL Semantics",
+    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification (rum-conjecture, btree-vs-lsm, storage-engines), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification (rum-conjecture, btree-vs-lsm, storage-engines), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["btree-vs-lsm-read-write-space-amplification"] = [
     "id": "btree-vs-lsm-read-write-space-amplification-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification — Physical Plan & SARGability Analysis",
+    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["btree-vs-lsm-read-write-space-amplification"] = [
     "id": "btree-vs-lsm-read-write-space-amplification-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification — Staff Database Architecture Trade-Off",
+    "title": "The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The RUM Conjecture: B+Tree vs LSM-Tree Read, Write & Space Amplification across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-uber-postgres-to-mysql-storage"] = [
     "id": "case-uber-postgres-to-mysql-storage-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage — Core Relational Invariant",
+    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-uber-postgres-to-mysql-storage"] = [
     "id": "case-uber-postgres-to-mysql-storage-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage — Execution Order & NULL Semantics",
+    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage (postgres-vs-mysql, storage-architecture, write-amplification), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage (postgres-vs-mysql, storage-architecture, write-amplification), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-uber-postgres-to-mysql-storage"] = [
     "id": "case-uber-postgres-to-mysql-storage-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-uber-postgres-to-mysql-storage"] = [
     "id": "case-uber-postgres-to-mysql-storage-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: PostgreSQL Heap+ctid vs MySQL InnoDB Clustered Storage across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-slotted-page-wal-engine"] = [
     "id": "build-slotted-page-wal-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator — Core Relational Invariant",
+    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-slotted-page-wal-engine"] = [
     "id": "build-slotted-page-wal-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator (build, slotted-page, aries-recovery), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator (build, slotted-page, aries-recovery), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-slotted-page-wal-engine"] = [
     "id": "build-slotted-page-wal-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-slotted-page-wal-engine"] = [
     "id": "build-slotted-page-wal-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: 8KB Slotted Page + Write-Ahead Log Crash Recovery Simulator across OLTP and OLAP workloads?",
     "options": [

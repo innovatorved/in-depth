@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Content — Editorial Lesson Reading Experience
+   Content - Editorial Lesson Reading Experience
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ── Lesson Header ─────────────────────────────────────────────────────── */
@@ -104,7 +104,7 @@
   border-top: 1px solid var(--divider);
 }
 
-/* ── Article Body (Prose — Strict 68ch Measure + Zero Overflow) ────────── */
+/* ── Article Body (Prose - Strict 68ch Measure + Zero Overflow) ────────── */
 .prose {
   font-size: var(--text-base);
   line-height: 1.7;

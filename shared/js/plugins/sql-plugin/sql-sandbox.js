@@ -1,5 +1,5 @@
 /**
- * SQL & Database Architecture in Depth — Interactive Excalidraw-Style Architecture Whiteboard & SQL Capacity Studio
+ * SQL & Database Architecture in Depth - Interactive Excalidraw-Style Architecture Whiteboard & SQL Capacity Studio
  * Handles /sandbox view:
  * - Multi-Board Tabs (+ New Board, Switch, Rename, Duplicate, Close, localStorage persistence)
  * - Excalidraw-Style Floating Tool Dock: Select (V), Pan (H), Connect (C), Zone Frame (F), Sticky Note (T), Freehand Sketch (P), Undo/Redo, Delete
@@ -2533,11 +2533,11 @@
               ? '<button type="button" class="studio-btn studio-btn--sm studio-btn--primary" data-pg-lab-action="next-step">Next Step (' + (stepIdx + 2) + '/' + steps.length + ') →</button>'
               : (hasNextTopic
                 ? '<button type="button" class="studio-btn studio-btn--sm studio-btn--primary" data-pg-lab-action="next-lab">Next Topic →</button>'
-                : '<a href="' + cu('/postgres/') + '" class="studio-btn studio-btn--sm studio-btn--primary">Curriculum Complete — View Hub</a>');
+                : '<a href="' + cu('/postgres/') + '" class="studio-btn studio-btn--sm studio-btn--primary">Curriculum Complete - View Hub</a>');
             pgVerdict.className = 'studio-verdict pg-lab-verdict is-pass';
             pgVerdict.innerHTML =
               '<div class="pg-lab-verdict__head">' +
-                '<strong>Step ' + (stepIdx + 1) + ' Verified — All ' + verdict.gates.length + ' PostgreSQL 18 Gates Passed</strong>' +
+                '<strong>Step ' + (stepIdx + 1) + ' Verified - All ' + verdict.gates.length + ' PostgreSQL 18 Gates Passed</strong>' +
                 nextCtaHtml +
               '</div>' +
               gatesListHtml;
@@ -2917,14 +2917,14 @@
               }
               chalVerdict.className = 'studio-verdict is-pass';
               chalVerdict.innerHTML =
-                '<strong>✓ Solved — ' + vRes.passedCount + ' of ' + vRes.totalCount + ' checks passed</strong>' +
+                '<strong>✓ Solved - ' + vRes.passedCount + ' of ' + vRes.totalCount + ' checks passed</strong>' +
                 '<button type="button" class="studio-btn studio-btn--ghost studio-btn--sm" data-chal-action="share-solved">Share solution</button>';
             } else {
               var failed = (vRes && vRes.checks || []).find(function(c) { return !c.passed; });
               chalVerdict.className = 'studio-verdict is-fail';
               chalVerdict.innerHTML =
-                '<strong>Not yet — ' + ((vRes && vRes.passedCount) || 0) + ' of ' + ((vRes && vRes.totalCount) || 4) + ' checks passed.</strong> ' +
-                '<span>' + escapeHtml(failed ? (failed.name + ' — ' + failed.detail) : 'Your output rows differ from the expected result.') + '</span>';
+                '<strong>Not yet - ' + ((vRes && vRes.passedCount) || 0) + ' of ' + ((vRes && vRes.totalCount) || 4) + ' checks passed.</strong> ' +
+                '<span>' + escapeHtml(failed ? (failed.name + ' - ' + failed.detail) : 'Your output rows differ from the expected result.') + '</span>';
             }
           });
         };
@@ -3889,7 +3889,7 @@
             var labShareUrl = ((root.location && root.location.origin && root.location.origin !== 'null') ? root.location.origin : 'https://in-depth.vedgupta.in') +
               cu('/sandbox/?mode=postgres-labs&lab=' + encodeURIComponent(curLab.slug) + '&step=' + (curStepIdx + 1));
             if (root.App && typeof root.App.sharePageUrl === 'function') {
-              root.App.sharePageUrl({ title: curLab.title + ' — Learn Postgres', url: labShareUrl });
+              root.App.sharePageUrl({ title: curLab.title + ' - Learn Postgres', url: labShareUrl });
             }
           }
           var parentPgMenu = pgActBtn.closest('details.studio-menu');
@@ -4135,7 +4135,7 @@
               sql: curSql,
               datasetId: self._sqlStudioDatasetId || '__unified__',
               engine: self._sqlStudioEngine,
-              title: 'Runnable SQL Query — SQL in Depth'
+              title: 'Runnable SQL Query - SQL in Depth'
             }, wbIdeBtn);
             try {
               if (root.history && typeof root.history.replaceState === 'function' && sharedLink) {

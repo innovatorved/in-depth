@@ -408,7 +408,7 @@ window.QUESTION_BANK["myers-diff-hirschberg-lcs"] = [
     "difficulty": "recall",
     "title": "Myers Edit Graph Diagonal Invariant",
     "prompt": "In Myers' diff algorithm on sequences $A[0..N-1]$ and $B[0..M-1]$, diagonal $k$ is defined as the set of grid vertices $(x, y)$ with $k = x - y$.",
-    "question": "How do the three edit operations—Deletion from $A$ ($(x, y) \\to (x+1, y)$), Insertion from $B$ ($(x, y) \\to (x, y+1)$), and Match/Snake ($(x, y) \\to (x+1, y+1)$)—affect the diagonal index $k = x - y$?",
+    "question": "How do the three edit operations, Deletion from $A$ ($(x, y) \\to (x+1, y)$), Insertion from $B$ ($(x, y) \\to (x, y+1)$), and Match/Snake ($(x, y) \\to (x+1, y+1)$), affect the diagonal index $k = x - y$?",
     "options": [
       "Deletion increases $k$ by $+1$ ($k - 1 \\to k$), Insertion decreases $k$ by $-1$ ($k + 1 \\to k$), and a Match/Snake keeps $k$ unchanged while advancing both $x$ and $y$ at $0$ edit cost",
       "Deletion keeps $k$ unchanged, Insertion increases $k$ by $+1$, and Match increases $k$ by $+2$",
@@ -625,7 +625,7 @@ window.QUESTION_BANK["build-thompson-nfa-regex-engine"] = [
     "difficulty": "apply",
     "title": "Operator Precedence in Regex Shunting-Yard",
     "prompt": "In regular expression syntax, the expression `ab|cd*` means `(a · b) | (c · (d*))` rather than `((a · (b | c)) · d)*`.",
-    "question": "What strict precedence ordering must the Shunting-Yard parser assign to the three operator classes—Alternation (`|`), Concatenation (`·`), and Unary Quantifiers (`*`, `+`, `?`)?",
+    "question": "What strict precedence ordering must the Shunting-Yard parser assign to the three operator classes - Alternation (`|`), Concatenation (`·`), and Unary Quantifiers (`*`, `+`, `?`)?",
     "options": [
       "Unary Quantifiers (`*`, `+`, `?`) [Highest: 3] $>$ Concatenation (`·`) [Middle: 2] $>$ Alternation (`|`) [Lowest: 1]",
       "Alternation (`|`) $>$ Concatenation (`·`) $>$ Unary Quantifiers (`*`, `+`, `?`)",
@@ -649,7 +649,7 @@ window.QUESTION_BANK["build-thompson-nfa-regex-engine"] = [
       "There is no difference; `e+` and `e*` produce identical NFAs"
     ],
     "answer": 0,
-    "explanation": "Both `e*` and `e+` loop `e`'s exit arrows into `s = SPLIT(e.start, exit)`. Starting at `s` allows skipping `e` immediately (`e*`), whereas starting at `e.start` requires matching `e` once before reaching `s` (`e+`)—requiring only 1 `SPLIT` node and zero cloning!"
+    "explanation": "Both `e*` and `e+` loop `e`'s exit arrows into `s = SPLIT(e.start, exit)`. Starting at `s` allows skipping `e` immediately (`e*`), whereas starting at `e.start` requires matching `e` once before reaching `s` (`e+`), requiring only 1 `SPLIT` node and zero cloning!"
   },
   {
     "id": "q11-build-rx-4",

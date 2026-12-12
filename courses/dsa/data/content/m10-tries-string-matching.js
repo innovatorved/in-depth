@@ -23,7 +23,7 @@ window.MODULE_CONTENT["m10"] = {
       </ul>
 
       <div class="invariant-box">
-        <strong>Radix / PATRICIA Node-Count Invariant:</strong> In a compressed Radix or PATRICIA tree storing $N \\ge 2$ prefix-free keys (or keys terminated with a unique <code>$</code> sentinel), every internal node has at least $2$ children. By induction on full trees, the total number of internal nodes is <strong>at most $N - 1$</strong> and total edges at most $2N - 2$—completely independent of string length $L$!
+        <strong>Radix / PATRICIA Node-Count Invariant:</strong> In a compressed Radix or PATRICIA tree storing $N \\ge 2$ prefix-free keys (or keys terminated with a unique <code>$</code> sentinel), every internal node has at least $2$ children. By induction on full trees, the total number of internal nodes is <strong>at most $N - 1$</strong> and total edges at most $2N - 2$ - completely independent of string length $L$!
       </div>
 
       <svg viewBox="0 0 760 235" class="lesson-svg" role="img" aria-label="Comparison of Uncompressed Trie, Compressed Radix Tree, and Adaptive Radix Tree Node Classes">
@@ -84,7 +84,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Adaptive Radix Tree (ART) in Modern In-Memory Databases (DuckDB, HyPer, Umbra):</strong> Why does ART beat both Hash Tables (on range scans) and B+ Trees (on point lookups)? Instead of allocating a 256-pointer array at every byte level, ART dynamically selects:
+        <strong>Hardware &amp; Cache Reality - Adaptive Radix Tree (ART) in Modern In-Memory Databases (DuckDB, HyPer, Umbra):</strong> Why does ART beat both Hash Tables (on range scans) and B+ Trees (on point lookups)? Instead of allocating a 256-pointer array at every byte level, ART dynamically selects:
         <ul>
           <li><code>Node4</code> (1–4 children): 4 byte keys + 4 child pointers (fits in a single 64-byte L1 cache line).</li>
           <li><code>Node16</code> (5–16 children): 16 byte keys packed into a single 128-bit SSE register; <code>findChild(byte)</code> broadcasts <code>byte</code> via <code>_mm_set1_epi8</code> and finds the matching lane in 1 clock cycle via <code>_mm_cmpeq_epi8</code> + <code>_mm_movemask_epi8</code> + <code>ctz</code>!</li>
@@ -321,7 +321,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Skipping One-Way Edge Verification in PATRICIA Lookups:</strong> In a PATRICIA tree (or an ART using optimistic path compression where only the edge length <code>prefixLen</code> is stored instead of the full substring), internal nodes skip non-branching bytes and only branch on critical differing bytes. If you return <code>true</code> upon reaching a leaf without comparing the full search key <code>q</code> against the leaf's stored key, any query string that matches at the critical branch bytes but differs at the skipped positions will produce a <strong>false positive match</strong>! Always perform one full key comparison at the reached leaf.
+        <strong>Common Pitfall - Skipping One-Way Edge Verification in PATRICIA Lookups:</strong> In a PATRICIA tree (or an ART using optimistic path compression where only the edge length <code>prefixLen</code> is stored instead of the full substring), internal nodes skip non-branching bytes and only branch on critical differing bytes. If you return <code>true</code> upon reaching a leaf without comparing the full search key <code>q</code> against the leaf's stored key, any query string that matches at the critical branch bytes but differs at the skipped positions will produce a <strong>false positive match</strong>! Always perform one full key comparison at the reached leaf.
       </div>
     </div>`,
     keyTakeaways: [
@@ -332,11 +332,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Leis, Kemper, & Neumann (2013) — The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases (ICDE)",
+        title: "Leis, Kemper, & Neumann (2013) - The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases (ICDE)",
         url: "https://db.in.tum.de/~leis/papers/ART.pdf"
       },
       {
-        title: "Morrison (1968) — PATRICIA: Practical Algorithm To Retrieve Information Coded in Alphanumeric (JACM)",
+        title: "Morrison (1968) - PATRICIA: Practical Algorithm To Retrieve Information Coded in Alphanumeric (JACM)",
         url: "https://doi.org/10.1145/321479.321481"
       }
     ]
@@ -421,7 +421,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Flat TypedArray Pool for 0-1 Tries:</strong> In a 30-bit Binary Trie with $N = 10^5$ integers, at most $30 N + 2 \\approx 3 \\times 10^6$ nodes are created. Instead of allocating JS objects with <code>{ left, right, cnt }</code>, allocate a single <code>Int32Array(2 * maxNodes)</code> for transitions (<code>ch[(u &lt;&lt; 1) | bit]</code>) and <code>Int32Array(maxNodes)</code> for <code>cnt[u]</code>. Because <code>(u &lt;&lt; 1) | 0</code> and <code>(u &lt;&lt; 1) | 1</code> sit in adjacent 4-byte words in the same 64-byte cache line, testing <code>ch[(u &lt;&lt; 1) | (b ^ 1)]</code> and falling back to <code>ch[(u &lt;&lt; 1) | b]</code> never incurs a second cache miss!
+        <strong>Hardware &amp; Cache Reality - Flat TypedArray Pool for 0-1 Tries:</strong> In a 30-bit Binary Trie with $N = 10^5$ integers, at most $30 N + 2 \\approx 3 \\times 10^6$ nodes are created. Instead of allocating JS objects with <code>{ left, right, cnt }</code>, allocate a single <code>Int32Array(2 * maxNodes)</code> for transitions (<code>ch[(u &lt;&lt; 1) | bit]</code>) and <code>Int32Array(maxNodes)</code> for <code>cnt[u]</code>. Because <code>(u &lt;&lt; 1) | 0</code> and <code>(u &lt;&lt; 1) | 1</code> sit in adjacent 4-byte words in the same 64-byte cache line, testing <code>ch[(u &lt;&lt; 1) | (b ^ 1)]</code> and falling back to <code>ch[(u &lt;&lt; 1) | b]</code> never incurs a second cache miss!
       </div>
 
       <div class="simulator-mount" data-sim="sim-trie-radix-bitwise"></div>
@@ -621,7 +621,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Forgetting to Insert Prefix <code>P[0] = 0</code> Before the Loop in Subarray XOR Problems:</strong> Every subarray XOR $\\bigoplus_{k=L}^{R} A[k]$ equals $P[R] \\oplus P[L-1]$. When $L = 1$ (a subarray that starts at the very first element of the array), the required partner is $P[0] = 0$. If you forget <code>trie.insert(0)</code> before iterating over $R = 1 \\dots N$, your algorithm will never consider subarrays starting at index $0$ (unless some later prefix happens to XOR to $0$)!
+        <strong>Common Pitfall - Forgetting to Insert Prefix <code>P[0] = 0</code> Before the Loop in Subarray XOR Problems:</strong> Every subarray XOR $\\bigoplus_{k=L}^{R} A[k]$ equals $P[R] \\oplus P[L-1]$. When $L = 1$ (a subarray that starts at the very first element of the array), the required partner is $P[0] = 0$. If you forget <code>trie.insert(0)</code> before iterating over $R = 1 \\dots N$, your algorithm will never consider subarrays starting at index $0$ (unless some later prefix happens to XOR to $0$)!
       </div>
     </div>`,
     keyTakeaways: [
@@ -632,11 +632,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Trie & Bitwise XOR Applications",
+        title: "CP-Algorithms - Trie & Bitwise XOR Applications",
         url: "https://cp-algorithms.com/string/aho_corasick.html"
       },
       {
-        title: "Codeforces Educational Tutorial — Binary Trie for XOR & Mex Queries (Global Set XOR Toggle)",
+        title: "Codeforces Educational Tutorial - Binary Trie for XOR & Mex Queries (Global Set XOR Toggle)",
         url: "https://codeforces.com/blog/entry/68953"
       }
     ]
@@ -711,7 +711,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Why $M = 2^{61} - 1$ Avoids Hardware <code>DIV</code> Bottlenecks and Anti-Hash Tests:</strong> Integer division (<code>idiv</code> on x86-64) has a latency of 25–45 CPU clock cycles and cannot be pipelined well. For the Mersenne prime $M = 2^{61} - 1$, $2^{61} \\equiv 1 \\pmod M$, so any product $x = \\text{hi} \\cdot 2^{61} + \\text{lo}$ satisfies $x \\equiv \\text{hi} + \\text{lo} \\pmod M$—computable using only bit shifts, bitwise AND, and addition! Furthermore, never use <code>unsigned int64</code> overflow ($M = 2^{64}$) with a fixed base: the <strong>Thue-Morse sequence</strong> ($T_0 = \\text{'a'}, T_1 = \\text{'ab'}, T_2 = \\text{'abba'}, \\dots$) has degree-$12$ root collisions at $2^{64}$ for <em>every</em> odd base $B$! Choosing $M = 2^{61} - 1$ with a runtime-randomized base $B$ is immune to Thue-Morse anti-hash tests.
+        <strong>Hardware &amp; Cache Reality - Why $M = 2^{61} - 1$ Avoids Hardware <code>DIV</code> Bottlenecks and Anti-Hash Tests:</strong> Integer division (<code>idiv</code> on x86-64) has a latency of 25–45 CPU clock cycles and cannot be pipelined well. For the Mersenne prime $M = 2^{61} - 1$, $2^{61} \\equiv 1 \\pmod M$, so any product $x = \\text{hi} \\cdot 2^{61} + \\text{lo}$ satisfies $x \\equiv \\text{hi} + \\text{lo} \\pmod M$ - computable using only bit shifts, bitwise AND, and addition! Furthermore, never use <code>unsigned int64</code> overflow ($M = 2^{64}$) with a fixed base: the <strong>Thue-Morse sequence</strong> ($T_0 = \\text{'a'}, T_1 = \\text{'ab'}, T_2 = \\text{'abba'}, \\dots$) has degree-$12$ root collisions at $2^{64}$ for <em>every</em> odd base $B$! Choosing $M = 2^{61} - 1$ with a runtime-randomized base $B$ is immune to Thue-Morse anti-hash tests.
       </div>
 
       <div class="simulator-mount" data-sim="sim-rabin-karp-rolling-hash"></div>
@@ -863,7 +863,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Mapping the First Character to <code>0</code> (<code>'a' -&gt; 0</code>):</strong> Never map <code>'a'</code> to <code>0</code> (<code>str.charCodeAt(i) - 97</code>) in a polynomial rolling hash! If <code>'a'</code> maps to <code>0</code>, then <code>"a"</code>, <code>"aa"</code>, <code>"aaa"</code>, and <code>""</code> all evaluate to the exact same polynomial hash <code>0</code>! Always map characters to strictly positive integers $\\ge 1$ (<code>str.charCodeAt(i) - 96</code> or raw UTF-16 <code>str.charCodeAt(i)</code>), and choose base $B > \\max_c(\\text{charCode}(c))$.
+        <strong>Common Pitfall - Mapping the First Character to <code>0</code> (<code>'a' -&gt; 0</code>):</strong> Never map <code>'a'</code> to <code>0</code> (<code>str.charCodeAt(i) - 97</code>) in a polynomial rolling hash! If <code>'a'</code> maps to <code>0</code>, then <code>"a"</code>, <code>"aa"</code>, <code>"aaa"</code>, and <code>""</code> all evaluate to the exact same polynomial hash <code>0</code>! Always map characters to strictly positive integers $\\ge 1$ (<code>str.charCodeAt(i) - 96</code> or raw UTF-16 <code>str.charCodeAt(i)</code>), and choose base $B > \\max_c(\\text{charCode}(c))$.
       </div>
     </div>`,
     keyTakeaways: [
@@ -874,11 +874,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Karp & Rabin (1987) — Efficient Randomized Pattern-Matching Algorithms (IBM Journal of Research and Development)",
+        title: "Karp & Rabin (1987) - Efficient Randomized Pattern-Matching Algorithms (IBM Journal of Research and Development)",
         url: "https://doi.org/10.1147/rd.312.0249"
       },
       {
-        title: "CP-Algorithms — String Hashing & Anti-Hash Collision Probability Analysis",
+        title: "CP-Algorithms - String Hashing & Anti-Hash Collision Probability Analysis",
         url: "https://cp-algorithms.com/string/string-hashing.html"
       }
     ]
@@ -955,7 +955,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Zero Extra Allocation via $P + \\text{'\\#'} + T$ vs Streaming Pointer:</strong> A popular textbook trick computes $\\pi$ on the concatenated string $S = P + \\text{'\\#'} + T$, which allocates an $O(N + M)$ string and an $O(N + M)$ integer array. In production, allocate $\\pi$ <strong>only on the pattern $P$ ($O(M)$ integers, typically fitting in L1 cache)</strong> and stream a single integer state $j \\in [0, M]$ across $T$ using $O(1)$ extra workspace!
+        <strong>Hardware &amp; Cache Reality - Zero Extra Allocation via $P + \\text{'\\#'} + T$ vs Streaming Pointer:</strong> A popular textbook trick computes $\\pi$ on the concatenated string $S = P + \\text{'\\#'} + T$, which allocates an $O(N + M)$ string and an $O(N + M)$ integer array. In production, allocate $\\pi$ <strong>only on the pattern $P$ ($O(M)$ integers, typically fitting in L1 cache)</strong> and stream a single integer state $j \\in [0, M]$ across $T$ using $O(1)$ extra workspace!
       </div>
 
       <div class="simulator-mount" data-sim="sim-kmp-z-automaton"></div>
@@ -1121,7 +1121,7 @@ std::vector&lt;std::array&lt;int, 26&gt;&gt; build_kmp_automaton(std::string_vie
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Jumping to <code>j = pi[j]</code> Instead of <code>j = pi[j - 1]</code> on Mismatch:</strong> When comparing <code>text[i]</code> against <code>pattern[j]</code> fails, the prefix that has <em>already matched</em> is <code>pattern[0 .. j - 1]</code> (of length $j$, ending at index $j - 1$). Therefore its longest proper border has length <code>pi[j - 1]</code>. Writing <code>j = pi[j]</code> reads the border of <code>pattern[0 .. j]</code> (which includes the mismatched character <code>pattern[j]</code> and can even equal $j + 1$!), causing infinite loops or out-of-bounds reads when <code>j === m</code>.
+        <strong>Common Pitfall - Jumping to <code>j = pi[j]</code> Instead of <code>j = pi[j - 1]</code> on Mismatch:</strong> When comparing <code>text[i]</code> against <code>pattern[j]</code> fails, the prefix that has <em>already matched</em> is <code>pattern[0 .. j - 1]</code> (of length $j$, ending at index $j - 1$). Therefore its longest proper border has length <code>pi[j - 1]</code>. Writing <code>j = pi[j]</code> reads the border of <code>pattern[0 .. j]</code> (which includes the mismatched character <code>pattern[j]</code> and can even equal $j + 1$!), causing infinite loops or out-of-bounds reads when <code>j === m</code>.
       </div>
     </div>`,
     keyTakeaways: [
@@ -1132,11 +1132,11 @@ std::vector&lt;std::array&lt;int, 26&gt;&gt; build_kmp_automaton(std::string_vie
     ],
     furtherReading: [
       {
-        title: "Knuth, Morris, & Pratt (1977) — Fast Pattern Matching in Strings (SIAM Journal on Computing)",
+        title: "Knuth, Morris, & Pratt (1977) - Fast Pattern Matching in Strings (SIAM Journal on Computing)",
         url: "https://doi.org/10.1137/0206024"
       },
       {
-        title: "CP-Algorithms — Prefix Function, KMP, String Periodicity & Automaton Construction",
+        title: "CP-Algorithms - Prefix Function, KMP, String Periodicity & Automaton Construction",
         url: "https://cp-algorithms.com/string/prefix-function.html"
       }
     ]
@@ -1146,14 +1146,14 @@ std::vector&lt;std::array&lt;int, 26&gt;&gt; build_kmp_automaton(std::string_vie
     title: "The Z-Algorithm: Linear-Time [L, R] Z-Box Maintenance & Pattern Matching",
     video: {
       youtubeId: "CpZh4eF8QBw",
-      title: "Z Algorithm — Linear Time Pattern Searching & Z-Box Intuition",
+      title: "Z Algorithm - Linear Time Pattern Searching & Z-Box Intuition",
       channel: "Tushar Roy - Coding Made Simple",
       duration: "17:38",
       start: 0,
       length: 1058,
       why: "Clear visual walkthrough of how the rightmost matched Z-box [L, R] lets us copy previous Z-values in O(1) before extending R monotonically."
     },
-    intuition: `<p>Whereas KMP's prefix function $\\pi[i]$ asks <em>"what is the longest prefix of $S$ that ends at $i$?"</em>, Gusfield's <strong>Z-Array $Z[i]$</strong> asks the dual question: <em>"what is the length of the longest substring starting at $i$ that matches a prefix of $S$?"</em>—that is, $Z[i] = \\text{LCP}(S[0..], S[i..])$. For many string problems (finding all occurrences of $P$ in $T$ via $P + \\text{'\\$'} + T$, finding all tandem repeats, or matching with wildcards), $Z[i]$ is far more direct to reason about than $\\pi[i]$.</p>
+    intuition: `<p>Whereas KMP's prefix function $\\pi[i]$ asks <em>"what is the longest prefix of $S$ that ends at $i$?"</em>, Gusfield's <strong>Z-Array $Z[i]$</strong> asks the dual question: <em>"what is the length of the longest substring starting at $i$ that matches a prefix of $S$?"</em>, that is, $Z[i] = \\text{LCP}(S[0..], S[i..])$. For many string problems (finding all occurrences of $P$ in $T$ via $P + \\text{'\\$'} + T$, finding all tandem repeats, or matching with wildcards), $Z[i]$ is far more direct to reason about than $\\pi[i]$.</p>
     <p>How do we compute $Z[1..N-1]$ in $\\Theta(N)$ time without $O(N^2)$ character comparisons? Maintain the interval <strong>$[L, R]$ (the Z-Box)</strong> with the maximum right endpoint $R$ among all prefix-matching intervals $[k, k + Z[k] - 1]$ discovered so far. Because $S[L..R] = S[0..R-L]$, whenever the current index $i$ lies inside $[L, R]$, the substring starting at $i$ is an exact copy of the substring starting at the <strong>mirror index $k = i - L$</strong>! If $Z[i - L]$ is strictly shorter than the remaining box length $R - i + 1$, then $Z[i] = Z[i - L]$ immediately with <strong>zero character comparisons</strong>; otherwise we start comparing from $R + 1$ onward, advancing $R$ monotonically at most $N$ times across the entire algorithm!</p>`,
     content: `<div class="lesson-content">
       <h2>1. The $[L, R]$ Z-Box Invariant &amp; Mirror Index $k = i - L$</h2>
@@ -1222,7 +1222,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Duality Between $Z[]$ and $\\pi[]$:</strong> The Z-array and KMP prefix function carry equivalent structural information and can be converted into one another in $\\Theta(N)$ time! Specifically, given $Z[1..N-1]$, every index $i$ sets $\\pi[i + Z[i] - 1] = \\max(\\pi[i + Z[i] - 1], Z[i])$, followed by a backward pass $\\pi[i] = \\max(\\pi[i], \\pi[i+1] - 1)$. In practice, the Z-algorithm is often faster than KMP when you need the LCP of every suffix $S[i..]$ against $S[0..]$ directly.
+        <strong>Hardware &amp; Cache Reality - Duality Between $Z[]$ and $\\pi[]$:</strong> The Z-array and KMP prefix function carry equivalent structural information and can be converted into one another in $\\Theta(N)$ time! Specifically, given $Z[1..N-1]$, every index $i$ sets $\\pi[i + Z[i] - 1] = \\max(\\pi[i + Z[i] - 1], Z[i])$, followed by a backward pass $\\pi[i] = \\max(\\pi[i], \\pi[i+1] - 1)$. In practice, the Z-algorithm is often faster than KMP when you need the LCP of every suffix $S[i..]$ against $S[0..]$ directly.
       </div>
 
       <div class="simulator-mount" data-sim="sim-kmp-z-automaton"></div>
@@ -1345,7 +1345,7 @@ std::vector&lt;int&gt; z_pattern_search(std::string_view text, std::string_view 
           <tr>
             <td>Compute $\\text{LCP}(S[0..], S[i..])$ for all $i$</td>
             <td>$\\Theta(N)$ time, $\\Theta(N)$ space</td>
-            <td>—</td>
+            <td>-</td>
             <td>$\\Theta(N \\log N)$ time, $\\Theta(N)$ space</td>
           </tr>
           <tr>
@@ -1358,9 +1358,9 @@ std::vector&lt;int&gt; z_pattern_search(std::string_view text, std::string_view 
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Forgetting to Clamp <code>Z[i - L]</code> by <code>R - i + 1</code> or Omitting a Unique Separator:</strong>
+        <strong>Common Pitfall - Forgetting to Clamp <code>Z[i - L]</code> by <code>R - i + 1</code> or Omitting a Unique Separator:</strong>
         <ol>
-          <li>When $i \\le R$, we only know that $S[i..R]$ matches $S[i-L .. R-L]$—we know <em>nothing</em> about characters beyond index $R$! If $Z[i - L] > R - i + 1$, copying <code>z[i] = z[i - L]</code> without clamping by <code>Math.min(R - i + 1, z[i - L])</code> assumes characters past $R$ matched without ever inspecting them!</li>
+          <li>When $i \\le R$, we only know that $S[i..R]$ matches $S[i-L .. R-L]$ - we know <em>nothing</em> about characters beyond index $R$! If $Z[i - L] > R - i + 1$, copying <code>z[i] = z[i - L]</code> without clamping by <code>Math.min(R - i + 1, z[i - L])</code> assumes characters past $R$ matched without ever inspecting them!</li>
           <li>When using the $P + \\text{sep} + T$ trick, if <code>sep</code> can appear inside $P$ or $T$ (and you don't cap matches at $M$), $Z[i]$ can exceed $M$. Using the streaming <code>zPatternSearch(text, pattern)</code> above avoids choosing a separator character altogether and uses only $O(M)$ memory.</li>
         </ol>
       </div>
@@ -1373,11 +1373,11 @@ std::vector&lt;int&gt; z_pattern_search(std::string_view text, std::string_view 
     ],
     furtherReading: [
       {
-        title: "Gusfield (1997) — Algorithms on Strings, Trees, and Sequences (Cambridge University Press — Chapter 1: Exact Matching & Z-Boxes)",
+        title: "Gusfield (1997) - Algorithms on Strings, Trees, and Sequences (Cambridge University Press - Chapter 1: Exact Matching & Z-Boxes)",
         url: "https://doi.org/10.1017/CBO9780511574931"
       },
       {
-        title: "CP-Algorithms — Z-Function and Its Calculation in Linear Time",
+        title: "CP-Algorithms - Z-Function and Its Calculation in Linear Time",
         url: "https://cp-algorithms.com/string/z-function.html"
       }
     ]
@@ -1571,15 +1571,15 @@ std::vector&lt;size_t&gt; bmh_search(std::string_view text, std::string_view pat
     ],
     "furtherReading": [
       {
-        "title": "Boyer & Moore (1977) — A Fast String Searching Algorithm (CACM)",
+        "title": "Boyer & Moore (1977) - A Fast String Searching Algorithm (CACM)",
         "url": "https://doi.org/10.1145/359842.359859"
       },
       {
-        "title": "Horspool (1980) — Practical Fast Searching in Strings (Software: Practice and Experience)",
+        "title": "Horspool (1980) - Practical Fast Searching in Strings (Software: Practice and Experience)",
         "url": "https://doi.org/10.1002/spe.4380100608"
       },
       {
-        "title": "Rust memchr::memmem — Packed Pair SIMD & Two-Way Implementation",
+        "title": "Rust memchr::memmem - Packed Pair SIMD & Two-Way Implementation",
         "url": "https://github.com/BurntSushi/memchr"
       }
     ]
@@ -1595,7 +1595,7 @@ std::vector&lt;size_t&gt; bmh_search(std::string_view text, std::string_view pat
       "length": 1450,
       "why": "Pavel Mavrin constructs the Aho-Corasick trie, BFS failure links, and completed DFA transition table step-by-step."
     },
-    "intuition": "<p>Running KMP separately for $K$ patterns of total length $M = \\sum |P_i|$ over a text of length $N$ costs $O(K \\cdot N + M)$ time—unacceptable when a virus scanner, intrusion detection system (Snort/Suricata), or log filter holds $K = 50{,}000$ signatures. Alfred Aho and Margaret Corasick (1975) generalized KMP's prefix function from a single string to an entire Trie of patterns, processing the text in a single pass in $O(N + M + Z)$ time (where $Z$ is the number of matches) completely independent of $K$.</p><p>Just as KMP's $\\pi[i]$ points to the longest proper prefix of the pattern that is a suffix of the current match, each state $u$ in an Aho-Corasick Trie represents a prefix string $S(u)$ and maintains a <strong>failure link</strong> $\\text{fail}[u]$ pointing to the deepest node in the Trie whose string is a proper suffix of $S(u)$. By wiring missing Trie edges directly to $\\text{go}[\\text{fail}[u]][c]$ during a breadth-first traversal, the entire Trie becomes a deterministic finite automaton (DFA) that processes one text byte per array lookup with zero backtracking loops.</p>",
+    "intuition": "<p>Running KMP separately for $K$ patterns of total length $M = \\sum |P_i|$ over a text of length $N$ costs $O(K \\cdot N + M)$ time, unacceptable when a virus scanner, intrusion detection system (Snort/Suricata), or log filter holds $K = 50{,}000$ signatures. Alfred Aho and Margaret Corasick (1975) generalized KMP's prefix function from a single string to an entire Trie of patterns, processing the text in a single pass in $O(N + M + Z)$ time (where $Z$ is the number of matches) completely independent of $K$.</p><p>Just as KMP's $\\pi[i]$ points to the longest proper prefix of the pattern that is a suffix of the current match, each state $u$ in an Aho-Corasick Trie represents a prefix string $S(u)$ and maintains a <strong>failure link</strong> $\\text{fail}[u]$ pointing to the deepest node in the Trie whose string is a proper suffix of $S(u)$. By wiring missing Trie edges directly to $\\text{go}[\\text{fail}[u]][c]$ during a breadth-first traversal, the entire Trie becomes a deterministic finite automaton (DFA) that processes one text byte per array lookup with zero backtracking loops.</p>",
     "content": `<div class="lesson-content">
 <h2>1. The Three Structural Pillars of Aho-Corasick</h2>
 <p>Given a dictionary $\\mathcal{P} = \\{P_1, P_2, \\dots, P_K\\}$ of total length $M = \\sum_{i=1}^K |P_i|$, we first insert all $P_i$ into a standard rooted Trie where the root is state $0$. Each node $u$ corresponds to a unique prefix string $S(u)$ of one or more patterns. We augment the Trie with three structures computed in a single Breadth-First Search (BFS) over the nodes by depth:</p>
@@ -1847,15 +1847,15 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Aho & Corasick (1975) — Efficient String Matching: An Aid to Bibliographic Search (CACM)",
+        "title": "Aho & Corasick (1975) - Efficient String Matching: An Aid to Bibliographic Search (CACM)",
         "url": "https://doi.org/10.1145/360825.360855"
       },
       {
-        "title": "CP-Algorithms — Aho-Corasick Algorithm and DFA Automaton Construction",
+        "title": "CP-Algorithms - Aho-Corasick Algorithm and DFA Automaton Construction",
         "url": "https://cp-algorithms.com/string/aho_corasick.html"
       },
       {
-        "title": "BurntSushi/aho-corasick — Production Rust Aho-Corasick Library with NFA/DFA Representations",
+        "title": "BurntSushi/aho-corasick - Production Rust Aho-Corasick Library with NFA/DFA Representations",
         "url": "https://github.com/BurntSushi/aho-corasick"
       }
     ]
@@ -1884,7 +1884,7 @@ private:
 </ol>
 
 <h2>2. Eertree (Palindromic Automaton): At Most $N$ Distinct Palindromes</h2>
-<p>How many distinct palindromic substrings can $S[0..N-1]$ contain? Consider appending $c = S[i]$ to prefix $S[0..i-1]$. Suppose two new palindromes $P_{\\text{long}}$ and $P_{\\text{short}}$ both end at index $i$ ($|P_{\\text{short}}| < |P_{\\text{long}}|$). Because $P_{\\text{short}}$ is a suffix of $P_{\\text{long}}$ and $P_{\\text{long}}$ is a palindrome, $P_{\\text{short}}$ must also appear as a <em>prefix</em> of $P_{\\text{long}}$—meaning $P_{\\text{short}}$ already occurred earlier inside $S[0..i-1]$! Thus appending $S[i]$ can create <strong>at most one</strong> new distinct palindrome (the longest palindromic suffix of $S[0..i]$), so a string of length $N$ has $\\le N$ distinct non-empty palindromes.</p>
+<p>How many distinct palindromic substrings can $S[0..N-1]$ contain? Consider appending $c = S[i]$ to prefix $S[0..i-1]$. Suppose two new palindromes $P_{\\text{long}}$ and $P_{\\text{short}}$ both end at index $i$ ($|P_{\\text{short}}| < |P_{\\text{long}}|$). Because $P_{\\text{short}}$ is a suffix of $P_{\\text{long}}$ and $P_{\\text{long}}$ is a palindrome, $P_{\\text{short}}$ must also appear as a <em>prefix</em> of $P_{\\text{long}}$ - meaning $P_{\\text{short}}$ already occurred earlier inside $S[0..i-1]$! Thus appending $S[i]$ can create <strong>at most one</strong> new distinct palindrome (the longest palindromic suffix of $S[0..i]$), so a string of length $N$ has $\\le N$ distinct non-empty palindromes.</p>
 <p>An <strong>Eertree</strong> stores each distinct palindrome as a node $u$ with length $\\text{len}[u]$, transition $\\text{next}[u][c]$ representing the palindrome $c + S(u) + c$ of length $\\text{len}[u] + 2$, and suffix link $\\text{link}[u]$ pointing to the longest proper palindromic suffix of $S(u)$:</p>
 <ul>
   <li><strong>Two Roots:</strong> Node $1$ is the <em>imaginary odd root</em> with $\\text{len}[1] = -1$ (so wrapping $c$ around node $1$ gives $\\text{len} = -1 + 2 = 1$, a single character $c$), and Node $2$ is the <em>even empty root</em> with $\\text{len}[2] = 0$ and $\\text{link}[2] = 1$ (so wrapping $c$ around node $2$ gives $cc$ of length $2$).</li>
@@ -1923,7 +1923,7 @@ private:
 
 <div class="hardware-box">
   <div class="hardware-title">Sentinel Boundary Padding in Manacher</div>
-  <p>Adding distinct sentinel characters at both ends of the transformed string—e.g., $T = \\texttt{\"^\\#a\\#b\\#a\\#\\$\"}$ where $\\texttt{'^'}$, $\\texttt{'\\$'}$, and $\\texttt{'\\#'}$ do not appear in $S$—eliminates the bounds checks <code>i - p[i] - 1 &gt;= 0 &amp;&amp; i + p[i] + 1 &lt; m</code> from the inner expansion loop. The loop condition simplifies to a single character comparison <code>T[i - p[i] - 1] == T[i + p[i] + 1]</code>, cutting inner-loop branch instructions in half.</p>
+  <p>Adding distinct sentinel characters at both ends of the transformed string, e.g., $T = \\texttt{\"^\\#a\\#b\\#a\\#\\$\"}$ where $\\texttt{'^'}$, $\\texttt{'\\$'}$, and $\\texttt{'\\#'}$ do not appear in $S$, eliminates the bounds checks <code>i - p[i] - 1 &gt;= 0 &amp;&amp; i + p[i] + 1 &lt; m</code> from the inner expansion loop. The loop condition simplifies to a single character comparison <code>T[i - p[i] - 1] == T[i + p[i] + 1]</code>, cutting inner-loop branch instructions in half.</p>
 </div>
 
 <h2>3. Visual Trace: Manacher Mirror Reflection Across $[L, R]$</h2>
@@ -2082,15 +2082,15 @@ struct Eertree {
     ],
     "furtherReading": [
       {
-        "title": "Manacher (1975) — A New Linear-Time 'On-Line' Algorithm for Finding the Smallest Initial Palindrome (JACM)",
+        "title": "Manacher (1975) - A New Linear-Time 'On-Line' Algorithm for Finding the Smallest Initial Palindrome (JACM)",
         "url": "https://doi.org/10.1145/321892.321896"
       },
       {
-        "title": "Rubinchik & Shur (2015) — EERTREE: An Efficient Data Structure for Processing Palindromes in Strings",
+        "title": "Rubinchik & Shur (2015) - EERTREE: An Efficient Data Structure for Processing Palindromes in Strings",
         "url": "https://arxiv.org/abs/1506.04862"
       },
       {
-        "title": "CP-Algorithms — Manacher's Algorithm & Palindromic Tree (Eertree)",
+        "title": "CP-Algorithms - Manacher's Algorithm & Palindromic Tree (Eertree)",
         "url": "https://cp-algorithms.com/string/manacher.html"
       }
     ]
@@ -2108,7 +2108,7 @@ struct Eertree {
       length: "26m",
       why: "Examines how Andrew Gallant's ripgrep extracts literal prefixes from ASTs and dispatches them to AVX2 packed-pair and Teddy shuffle masks before running the regex automaton."
     },
-    "intuition": "<p>When you run <code>rg \"(ERR|WARN|FATAL)_SOCKET_[0-9]{4}\"</code> over a 10 GB log directory, why does Andrew Gallant's <code>ripgrep</code> finish in 80 milliseconds while naive regular expression engines take several seconds? Because <code>ripgrep</code> refuses to feed 10 GB of raw bytes through a finite automaton one byte at a time. Instead, its regex compiler parses the abstract syntax tree (AST), extracts required literal prefixes ($\\{\\texttt{\"ERR\\_SOCKET\\_\"}, \\texttt{\"WARN\\_SOCKET\\_\"}, \\texttt{\"FATAL\\_SOCKET\\_\"}\\}$), and hands those literals to a vectorized SIMD prefilter that rejects 99.99% of the file at memory-bandwidth speeds ($> 15\\text{ GB/s}$ per core).</p><p>Depending on whether the literal set contains one string, a small set of 2–64 strings, or thousands of strings, <code>ripgrep</code> dynamically selects between Packed-Pair SIMD (<code>memchr::memmem</code>), the <strong>SIMD Teddy</strong> nibble-lookup multi-pattern algorithm (originally invented for Intel's Hyperscan), or a contiguous DFA Aho-Corasick automaton— invoking the full Thompson/DFA regex verifier only on the rare lines where a literal candidate hits.</p>",
+    "intuition": "<p>When you run <code>rg \"(ERR|WARN|FATAL)_SOCKET_[0-9]{4}\"</code> over a 10 GB log directory, why does Andrew Gallant's <code>ripgrep</code> finish in 80 milliseconds while naive regular expression engines take several seconds? Because <code>ripgrep</code> refuses to feed 10 GB of raw bytes through a finite automaton one byte at a time. Instead, its regex compiler parses the abstract syntax tree (AST), extracts required literal prefixes ($\\{\\texttt{\"ERR\\_SOCKET\\_\"}, \\texttt{\"WARN\\_SOCKET\\_\"}, \\texttt{\"FATAL\\_SOCKET\\_\"}\\}$), and hands those literals to a vectorized SIMD prefilter that rejects 99.99% of the file at memory-bandwidth speeds ($> 15\\text{ GB/s}$ per core).</p><p>Depending on whether the literal set contains one string, a small set of 2–64 strings, or thousands of strings, <code>ripgrep</code> dynamically selects between Packed-Pair SIMD (<code>memchr::memmem</code>), the <strong>SIMD Teddy</strong> nibble-lookup multi-pattern algorithm (originally invented for Intel's Hyperscan), or a contiguous DFA Aho-Corasick automaton- invoking the full Thompson/DFA regex verifier only on the rare lines where a literal candidate hits.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Architecture of a High-Throughput Search Pipeline</h2>
 <p>A production code/log search tool (<code>ripgrep</code>, <code>GNU grep</code>, Intel <code>Hyperscan</code>) is structured as a multi-stage funnel designed to keep the inner loop purely vectorized and branch-free:</p>
@@ -2170,7 +2170,7 @@ struct Eertree {
 
 <div class="hardware-box">
   <div class="hardware-title">Why Boyer-Moore Loop Skips Lose to SIMD on Short Patterns</div>
-  <p>Wait—doesn't Boyer-Moore skip $M$ bytes at a time? On a 6-character pattern ($M = 6$), scalar Boyer-Moore skips ~5 bytes per iteration, but each iteration executes a data-dependent memory load and branch (<code>s += shift[T[s + M - 1]]</code>), limiting throughput to ~1 iteration per 2–3 clock cycles (~2 bytes/cycle). AVX2 Packed-Pair or Teddy inspects <strong>32 bytes every 1–2 cycles</strong> (~16–32 bytes/cycle) with predictable linear hardware prefetching and zero data-dependent branches until a match occurs. Scalar Boyer-Moore only beats SIMD when $M$ is very large ($M > 64$) and the rare guard bytes occur frequently.</p>
+  <p>Wait, doesn't Boyer-Moore skip $M$ bytes at a time? On a 6-character pattern ($M = 6$), scalar Boyer-Moore skips ~5 bytes per iteration, but each iteration executes a data-dependent memory load and branch (<code>s += shift[T[s + M - 1]]</code>), limiting throughput to ~1 iteration per 2–3 clock cycles (~2 bytes/cycle). AVX2 Packed-Pair or Teddy inspects <strong>32 bytes every 1–2 cycles</strong> (~16–32 bytes/cycle) with predictable linear hardware prefetching and zero data-dependent branches until a match occurs. Scalar Boyer-Moore only beats SIMD when $M$ is very large ($M > 64$) and the rare guard bytes occur frequently.</p>
 </div>
 
 <h2>3. Visual Trace: SIMD Teddy Nibble-Mask Lookup (<code>vpshufb</code>)</h2>
@@ -2308,15 +2308,15 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Andrew Gallant (BurntSushi) — ripgrep is faster than {grep, ag, git grep, ucg, pt, sift}",
+        "title": "Andrew Gallant (BurntSushi), ripgrep is faster than {grep, ag, git grep, ucg, pt, sift}",
         "url": "https://blog.burntsushi.net/ripgrep/"
       },
       {
-        "title": "Wang et al. (2019) — Hyperscan: A Fast Multi-Pattern Regex Matcher for Modern CPUs (NSDI)",
+        "title": "Wang et al. (2019) - Hyperscan: A Fast Multi-Pattern Regex Matcher for Modern CPUs (NSDI)",
         "url": "https://github.com/intel/hyperscan"
       },
       {
-        "title": "BurntSushi/aho-corasick — Teddy SIMD Multi-Substring Implementation Notes",
+        "title": "BurntSushi/aho-corasick - Teddy SIMD Multi-Substring Implementation Notes",
         "url": "https://github.com/BurntSushi/aho-corasick/tree/master/src/packed/teddy"
       }
     ]
@@ -2548,11 +2548,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Aho & Corasick (1975) — Efficient String Matching: An Aid to Bibliographic Search (CACM)",
+        "title": "Aho & Corasick (1975) - Efficient String Matching: An Aid to Bibliographic Search (CACM)",
         "url": "https://doi.org/10.1145/360825.360855"
       },
       {
-        "title": "BurntSushi/aho-corasick — Streaming Search and Contiguous DFA Design in Rust",
+        "title": "BurntSushi/aho-corasick - Streaming Search and Contiguous DFA Design in Rust",
         "url": "https://github.com/BurntSushi/aho-corasick"
       }
     ]

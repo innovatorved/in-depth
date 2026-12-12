@@ -497,9 +497,9 @@ Object.assign(window.QUESTION_BANK, {
       "prompt": "In a SAT solver using Chaff's Two-Watched Literals (2WL) scheme, how many watch-list pointer updates are required when backtracking (unassigning $k$ variables on the assignment trail)?",
       "question": "In a SAT solver using Chaff's Two-Watched Literals (2WL) scheme, how many watch-list pointer updates are required when backtracking (unassigning $k$ variables on the assignment trail)?",
       "options": [
-        "Zero ($O(1)$ watch-list work)—unassigning variables never falsifies a currently non-falsified watched literal, so all existing watches remain valid",
-        "$O(k \\cdot |\\text{clauses}|)$—every clause must be rescanned to restore its original two watched literals",
-        "$O(k)$—each unassigned variable must swap its positive and negative watch lists",
+        "Zero ($O(1)$ watch-list work), unassigning variables never falsifies a currently non-falsified watched literal, so all existing watches remain valid",
+        "$O(k \\cdot |\\text{clauses}|)$ - every clause must be rescanned to restore its original two watched literals",
+        "$O(k)$ - each unassigned variable must swap its positive and negative watch lists",
         "$O(\\log |\\text{clauses}|)$ per unassigned variable using a balanced BST"
       ],
       "answer": 0,
@@ -545,7 +545,7 @@ Object.assign(window.QUESTION_BANK, {
       "prompt": "Why do industrial CDCL solvers (such as MiniSat and CaDiCaL) store a `blocker` literal directly inside each 8-byte entry `{ clause_id, blocker }` of the `watches[lit]` vector?",
       "question": "Why do industrial CDCL solvers (such as MiniSat and CaDiCaL) store a `blocker` literal directly inside each 8-byte entry `{ clause_id, blocker }` of the `watches[lit]` vector?",
       "options": [
-        "If `val[blocker] == TRUE`, the clause is already satisfied, so `propagate()` can skip dereferencing `clauses[clause_id]` in main memory—eliminating a random L3 cache miss",
+        "If `val[blocker] == TRUE`, the clause is already satisfied, so `propagate()` can skip dereferencing `clauses[clause_id]` in main memory, eliminating a random L3 cache miss",
         "To record which variable caused the conflict when the solver terminates",
         "To compress clauses of length $> 100$ into 8 bytes without storing the remaining literals",
         "To prevent two threads from watching the same clause simultaneously"

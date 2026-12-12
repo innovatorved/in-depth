@@ -816,7 +816,7 @@ window.QUESTION_BANK["log-structured-storage"] = [
     "reasons": [
       "Never reclaiming dead tombstones works on bounded disks",
       "Compacting 99%-live segments frees the most space per byte copied",
-      "Hot segments quickly drop to <20% live bytes (cheap to clean), while cold segments stay near 100% live and are rarely rewritten—dramatically reducing write amplification"
+      "Hot segments quickly drop to <20% live bytes (cheap to clean), while cold segments stay near 100% live and are rarely rewritten, dramatically reducing write amplification"
     ],
     "correctReason": 2,
     "answer": {
@@ -929,7 +929,7 @@ window.QUESTION_BANK["bitcask-storage-engine"] = [
     "options": [
       "Bitcask requires 4 disk seeks per point lookup",
       "Bitcask cannot write sequentially to disk",
-      "Bitcask's `KeyDir` is an unordered hash table that must hold every key in RAM—making ordered range scans impossible without scanning all keys and bounding total key count by RAM capacity"
+      "Bitcask's `KeyDir` is an unordered hash table that must hold every key in RAM, making ordered range scans impossible without scanning all keys and bounding total key count by RAM capacity"
     ],
     "correctOption": 2,
     "reasons": [
@@ -1981,7 +1981,7 @@ window.QUESTION_BANK["metadata-db-for-object-storage"] = [
     "answer": 9,
     "tolerance": 0.2,
     "hint": "Multiply `10^10` objects by 300 bytes (= 3 TB logical) and multiply by 3 replicas.",
-    "explanation": "10^10 × 300 bytes = 3 × 10^12 bytes (3 TB logical); with 3× replication, the metadata database alone spans 9 TB—far too large for a single SQL node, requiring a horizontally sharded metadata KV/range store.",
+    "explanation": "10^10 × 300 bytes = 3 × 10^12 bytes (3 TB logical); with 3× replication, the metadata database alone spans 9 TB, far too large for a single SQL node, requiring a horizontally sharded metadata KV/range store.",
     "tags": [
       "metadata-db-for-object-storage",
       "numeric",
@@ -2219,7 +2219,7 @@ window.QUESTION_BANK["object-storage-durability-and-replication"] = [
     "answer": 160,
     "tolerance": 0.2,
     "hint": "Subtract 140 PB (`100 × 1.4`) from 300 PB (`100 × 3.0`).",
-    "explanation": "`RS(10, 4)` requires 140 PB of raw disk compared to 300 PB for 3× replication—saving 160 PB of raw storage while actually tolerating 4 simultaneous disk/rack failures instead of 2.",
+    "explanation": "`RS(10, 4)` requires 140 PB of raw disk compared to 300 PB for 3× replication, saving 160 PB of raw storage while actually tolerating 4 simultaneous disk/rack failures instead of 2.",
     "tags": [
       "object-storage-durability-and-replication",
       "numeric",
@@ -2338,7 +2338,7 @@ window.QUESTION_BANK["end-to-end-checksums"] = [
     "answer": 20,
     "tolerance": 0.2,
     "hint": "Divide 25 PB read per day by 1.25 PB per error.",
-    "explanation": "At 1 error per 1.25 PB (`10^16` bits), reading 25 PB/day encounters an average of `25 / 1.25 = 20` silent bit-rot events every single day—proving why hardware ECC alone is never enough at scale.",
+    "explanation": "At 1 error per 1.25 PB (`10^16` bits), reading 25 PB/day encounters an average of `25 / 1.25 = 20` silent bit-rot events every single day, proving why hardware ECC alone is never enough at scale.",
     "tags": [
       "end-to-end-checksums",
       "numeric",

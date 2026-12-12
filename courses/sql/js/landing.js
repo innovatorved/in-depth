@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL & Database Internals In Depth — Landing page (home route):
+   SQL & Database Internals In Depth - Landing page (home route):
    Split hero with live WASM SQL + EXPLAIN playground above the
    fold, flagship video explainers, interactive table/storage
    simulators, 6-track curriculum map, and 18 engine builds.
@@ -233,7 +233,7 @@ window.Landing = (() => {
         <div class="landing-hero__grid">
           <div class="landing-hero__copy">
             <h1 class="landing-hero__title">SQL &amp; database internals, from 8KB pages to query plans.</h1>
-            <p class="landing-hero__subtitle">An open-source interactive guide to relational databases. Step through slotted pages, B+Tree splits, MVCC snapshots, and relational joins — and run SQLite 3 and PostgreSQL 18 directly in your browser.</p>
+            <p class="landing-hero__subtitle">An open-source interactive guide to relational databases. Step through slotted pages, B+Tree splits, MVCC snapshots, and relational joins, and run SQLite 3 and PostgreSQL 18 directly in your browser.</p>
 
             <div class="landing-resume" id="landing-resume" hidden>
               <a class="landing-resume__link" id="landing-resume-link" href="${esc(cu('/topic/' + (first?.slug || 'why-databases-exist') + '/'))}">
@@ -478,7 +478,7 @@ window.Landing = (() => {
         const elapsed = (performance.now() - t0).toFixed(1);
         if (res.error) {
           const hint = engine.getErrorHint ? engine.getErrorHint(res.error) : '';
-          sqlOutput.innerHTML = renderResultPreviewHtml([], [], [], hint ? `${res.error} — ${hint}` : res.error);
+          sqlOutput.innerHTML = renderResultPreviewHtml([], [], [], hint ? `${res.error} - ${hint}` : res.error);
           sqlMeta.textContent = 'Query error';
           return;
         }

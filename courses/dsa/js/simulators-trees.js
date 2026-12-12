@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track II & III Simulators (Sorting, Search, Trees & Range Queries)
+   DSA In Depth - Track II & III Simulators (Sorting, Search, Trees & Range Queries)
    11. sim-sorting-race
    12. sim-binary-search-decision
    13. sim-binary-dary-heap (alias: sim-binary-heap-sift)
@@ -760,7 +760,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     title: 'Randomized Treap (split / merge) & Splay Tree Zig-Zig Animator',
     badge: 'Expected / Amortized O(log N)',
     badgeClass: 'badge-ologn',
-    blurb: 'Inspect how a Treap simultaneously satisfies BST order on keys and Max-Heap order on random priorities via two primitives — split(T, k) and merge(L, R) — and how Splay Tree zig-zig rotations halve path depth.',
+    blurb: 'Inspect how a Treap simultaneously satisfies BST order on keys and Max-Heap order on random priorities via two primitives, split(T, k) and merge(L, R), and how Splay Tree zig-zig rotations halve path depth.',
     slugs: [
       'treaps-split-merge-paradigm',
       'splay-trees-dynamic-optimality',
@@ -1355,8 +1355,8 @@ window.SIMULATORS = window.SIMULATORS || {};
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
                 <div style="border:2px solid #10b981;border-radius:8px;padding:6px 10px;">Min Root <b>[3]</b> (deg 0)</div>
                 <div style="border:1px solid #6366f1;border-radius:8px;padding:6px 10px;">Root <b>[7]</b> (deg 0)</div>
-                <div style="border:1px solid #6366f1;border-radius:8px;padding:6px 10px;">Root <b>[10]</b>—child <b>[18]</b> (deg 1)</div>
-                <div style="border:1px solid #f59e0b;border-radius:8px;padding:6px 10px;">Root <b>[12]</b>—marked <b>[24*]</b> (deg 1)</div>
+                <div style="border:1px solid #6366f1;border-radius:8px;padding:6px 10px;">Root <b>[10]</b>, child <b>[18]</b> (deg 1)</div>
+                <div style="border:1px solid #f59e0b;border-radius:8px;padding:6px 10px;">Root <b>[12]</b>, marked <b>[24*]</b> (deg 1)</div>
               </div>
             </div>
           `,
@@ -1551,7 +1551,7 @@ window.SIMULATORS = window.SIMULATORS || {};
       'persistent-trees-path-copying'
     ],
     presets: [
-      { id: 'insert25', label: 'Root V1 = insert(Root V0, key = 25) — Allocate 3 Spine Nodes, Share 4 Nodes', mode: 'insert' }
+      { id: 'insert25', label: 'Root V1 = insert(Root V0, key = 25) - Allocate 3 Spine Nodes, Share 4 Nodes', mode: 'insert' }
     ],
     buildFrames() {
       const steps = [

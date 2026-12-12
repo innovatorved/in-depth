@@ -5,21 +5,21 @@ window.MODULE_CONTENT["m15"] = {
     title: "Combinatorial Generation: Subsets, Lexicographic Permutations (Narayana) & Gray Codes",
     video: {
       youtubeId: "GCm7m5671Ps",
-      title: "Generate All Permutations — Backtracking State Space Tree",
+      title: "Generate All Permutations - Backtracking State Space Tree",
       channel: "Back To Back SWE",
       duration: "50:12",
       length: "50:12",
       start: 0,
       why: "Covers iterative and recursive generation of combinatorial structures, amortized transition costs, and successor algorithms."
     },
-    intuition: "Allocating $2^n$ or $n!$ vectors in heap memory will crash your process long before your CPU runs out of cycles. Combinatorial generation turns exponential state spaces into $O(1)$-amortized in-place state machines—stepping from one configuration to the next via a single swap or bit flip (`g = i ^ (i >> 1)`).",
+    intuition: "Allocating $2^n$ or $n!$ vectors in heap memory will crash your process long before your CPU runs out of cycles. Combinatorial generation turns exponential state spaces into $O(1)$-amortized in-place state machines, stepping from one configuration to the next via a single swap or bit flip (`g = i ^ (i >> 1)`).",
     content: `
       <div class="lesson-content">
         <h2>1. In-Place State Machines vs. Recursive Materialization</h2>
         <p>When enumerating $2^n$ subsets or $n!$ permutations, materializing all states into a list requires $\\Omega(n \\cdot 2^n)$ or $\\Omega(n \\cdot n!)$ memory. For $n = 13$, $13! = 6{,}227{,}020{,}800$, which exceeds 75 GB of RAM. Instead, production combinatorial generators maintain a single mutable state vector $A[0..n-1]$ and implement an in-place <code>next()</code> transition that mutates $A$ in $O(1)$ amortized time.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Narayana Pandita's Lexicographic Successor (14th Century / C++ <code>std::next_permutation</code>)</h4>
+          <h4>Core Invariant - Narayana Pandita's Lexicographic Successor (14th Century / C++ <code>std::next_permutation</code>)</h4>
           <p>To find the smallest permutation strictly greater than $A[0..n-1]$ in lexicographic order, we must keep the longest possible prefix unchanged. Scanning from right to left, the longest non-increasing suffix $A[i+1..n-1]$ is already maximal for its elements and cannot be incremented on its own. Thus, the pivot $A[i]$ (the rightmost index where $A[i] < A[i+1]$) is the <em>exact</em> rightmost position that can increase. Swapping $A[i]$ with the smallest element $A[j]$ in the suffix satisfying $A[j] > A[i]$ preserves the non-increasing order of the suffix; reversing $A[i+1..n-1]$ turns that suffix into its minimal (sorted ascending) configuration.</p>
         </div>
 
@@ -44,8 +44,8 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — BMI1/BMI2 Bit Manipulation vs. Branch Mispredictions</h4>
-          <p>On modern x86-64 (Haswell+) and ARM64 CPUs, Gosper's hack compiles to <code>BLSI</code> ($c = x \\mathbin{\\&} -x$, 1 cycle), <code>ADD</code> ($r = x + c$, 1 cycle), <code>XOR</code>, and <code>TZCNT</code> (trailing zero count, 3 cycles latency, 1 cycle throughput)—zero conditional branches inside the inner loop! In contrast, a recursive $\\binom{n}{k}$ generator pushes stack frames, spills registers, and incurs branch predictor misses when backtracking from base cases, running $8\\times$–$15\\times$ slower than a flat Gosper register loop.</p>
+          <h4>Hardware Reality - BMI1/BMI2 Bit Manipulation vs. Branch Mispredictions</h4>
+          <p>On modern x86-64 (Haswell+) and ARM64 CPUs, Gosper's hack compiles to <code>BLSI</code> ($c = x \\mathbin{\\&} -x$, 1 cycle), <code>ADD</code> ($r = x + c$, 1 cycle), <code>XOR</code>, and <code>TZCNT</code> (trailing zero count, 3 cycles latency, 1 cycle throughput), zero conditional branches inside the inner loop! In contrast, a recursive $\\binom{n}{k}$ generator pushes stack frames, spills registers, and incurs branch predictor misses when backtracking from base cases, running $8\\times$–$15\\times$ slower than a flat Gosper register loop.</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -155,7 +155,7 @@ long long count_subsets_with_target_gray(const std::vector&lt;long long&gt;&amp;
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Forgetting to Sort Before <code>std::next_permutation</code> or Using <code>&lt;=</code> on Duplicates</h4>
+          <h4>Production Pitfall - Forgetting to Sort Before <code>std::next_permutation</code> or Using <code>&lt;=</code> on Duplicates</h4>
           <p>Two classic bugs plague permutation loops: First, <code>std::next_permutation</code> stops as soon as the array reaches descending order; if your initial array is <code>{3, 1, 2}</code> instead of <code>std::sort</code>ed <code>{1, 2, 3}</code>, you will silently skip $2/3$ of the permutations! Second, when implementing Narayana's algorithm manually on multisets (e.g., <code>{1, 2, 2, 3}</code>), you <strong>must</strong> use strict inequality <code>a[i] &lt; a[i+1]</code> and <code>a[i] &lt; a[j]</code>; if you use <code>&lt;=</code>, equal elements will swap in an infinite loop instead of generating the exact $\\frac{n!}{c_1! c_2! \\cdots c_m!}$ distinct multiset permutations.</p>
         </div>
       </div>
@@ -168,15 +168,15 @@ long long count_subsets_with_target_gray(const std::vector&lt;long long&gt;&amp;
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth — The Art of Computer Programming, Vol. 4A: Combinatorial Algorithms, Part 1 (Section 7.2.1)",
+        title: "Donald E. Knuth - The Art of Computer Programming, Vol. 4A: Combinatorial Algorithms, Part 1 (Section 7.2.1)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "CP-Algorithms — Submask Enumeration and Combinatorial Bitwise Tricks",
+        title: "CP-Algorithms - Submask Enumeration and Combinatorial Bitwise Tricks",
         url: "https://cp-algorithms.com/algebra/all-submasks.html"
       },
       {
-        title: "MIT 6.006 Introduction to Algorithms — Lecture Notes on Combinatorial Search",
+        title: "MIT 6.006 Introduction to Algorithms - Lecture Notes on Combinatorial Search",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       }
     ]
@@ -186,21 +186,21 @@ long long count_subsets_with_target_gray(const std::vector&lt;long long&gt;&amp;
     title: "Backtracking Architecture: Choice, Constraint, Undo & Symmetry-Breaking Pruning",
     video: {
       youtubeId: "xFv_Hl4B83A",
-      title: "Backtracking & State-Space Pruning — N-Queens and Constraint Propagation",
+      title: "Backtracking & State-Space Pruning - N-Queens and Constraint Propagation",
       channel: "Abdul Bari",
       duration: "26:45",
       length: "26:45",
       start: 0,
       why: "Illustrates implicit state-space trees, bounding functions, and how early constraint checks prune exponential subtrees."
     },
-    intuition: "Backtracking is just depth-first search on an implicit tree where we refuse to allocate child nodes—instead mutating one global state in-place, checking feasibility before recursing, and undoing the mutation on return. The art lies in failing fast (Minimum Remaining Values) and never exploring two branches that are secretly mirror images (symmetry breaking).",
+    intuition: "Backtracking is just depth-first search on an implicit tree where we refuse to allocate child nodes, instead mutating one global state in-place, checking feasibility before recursing, and undoing the mutation on return. The art lies in failing fast (Minimum Remaining Values) and never exploring two branches that are secretly mirror images (symmetry breaking).",
     content: `
       <div class="lesson-content">
         <h2>1. The Choice–Constraint–Undo Architecture & Knuth's Monte Carlo Tree Size Estimator</h2>
         <p>Every backtracking solver traverses an implicit state-space tree of depth $d$. If the branching factor at depth $k$ is $b_k$, a naive exhaustive search visits $\\prod_{k=0}^{d-1} b_k$ leaves. Pruning predicates $P(s)$ cut off invalid partial states at depth $k$, eliminating the entire subtree of size $\\prod_{j=k}^{d-1} b_j$ beneath them.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Exact State Restoration (The Undo Contract)</h4>
+          <h4>Core Invariant - Exact State Restoration (The Undo Contract)</h4>
           <p>Let $\\Sigma$ be the mutable solver state before branching on choice $c$ at depth $k$. After executing <code>apply(c)</code>, invoking <code>dfs(k + 1)</code>, and executing <code>undo(c)</code>, the bitwise representation of $\\Sigma$ must be <strong>identical</strong> to its pre-branch value. Any side effect that escapes <code>undo(c)</code> (such as a modified helper array or un-cleared bitmask) corrupts sibling subtrees.</p>
         </div>
 
@@ -213,7 +213,7 @@ long long count_subsets_with_target_gray(const std::vector&lt;long long&gt;&amp;
           <li><strong>Symmetry Breaking (Canonical Ordering):</strong>
             <ul>
               <li><em>Duplicate Elements (Subsets II / Permutations II):</em> Sort the array first, and at the same recursion depth skip index $i$ if <code>A[i] == A[i-1]</code> and $i-1$ was not taken in the current step.</li>
-              <li><em>Identical Bins (Partition into $K$ Equal-Sum Subsets):</em> Never try placing an item into a second empty bin if placing it into the first empty bin failed—all empty bins are symmetric! Furthermore, sort items in descending order so large items fail early.</li>
+              <li><em>Identical Bins (Partition into $K$ Equal-Sum Subsets):</em> Never try placing an item into a second empty bin if placing it into the first empty bin failed, all empty bins are symmetric! Furthermore, sort items in descending order so large items fail early.</li>
               <li><em>Rotational/Reflective Symmetry (N-Queens):</em> Restrict the first row's queen to columns $0 \\dots \\lfloor N/2 \\rfloor - 1$ and double the count (handling the center column when $N$ is odd).</li>
             </ul>
           </li>
@@ -229,7 +229,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Bitmask State Representation for Zero-Undo Overhead</h4>
+          <h4>Hardware Reality - Bitmask State Representation for Zero-Undo Overhead</h4>
           <p>In the classic $N$-Queens problem ($N \\le 32$), storing board attacks in a 2D boolean array requires $O(N)$ memory reads per conflict check. Instead, pass three 32-bit integers by value down the recursion stack: <code>cols</code>, <code>diag1</code> (shifted left each row), and <code>diag2</code> (shifted right each row). Available safe columns in the current row are computed in 1 cycle via <code>avail = ((1U &lt;&lt; n) - 1) &amp; ~(cols | diag1 | diag2)</code>, iterated via <code>bit = avail &amp; -avail</code>, and because the masks are passed in CPU registers by value, <strong>undo costs 0 instructions</strong> upon function return!</p>
         </div>
 
@@ -334,8 +334,8 @@ bool can_partition_k_subsets(std::vector&lt;int&gt; nums, int k) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Pruning Inside the Base Case Instead of Before Recursing</h4>
-          <p>Checking validity at the entry of <code>dfs(depth + 1)</code> instead of inside the loop before calling <code>dfs</code> multiplies the number of function call frames by the branching factor $b$—often up to $9\\times$ or $N\\times$ more leaf invocations. Always test feasibility <em>before</em> pushing a stack frame, and when using MRV (dynamic variable ordering), remember to restore the chosen cell's state before returning if no choice succeeded.</p>
+          <h4>Production Pitfall - Pruning Inside the Base Case Instead of Before Recursing</h4>
+          <p>Checking validity at the entry of <code>dfs(depth + 1)</code> instead of inside the loop before calling <code>dfs</code> multiplies the number of function call frames by the branching factor $b$ - often up to $9\\times$ or $N\\times$ more leaf invocations. Always test feasibility <em>before</em> pushing a stack frame, and when using MRV (dynamic variable ordering), remember to restore the chosen cell's state before returning if no choice succeeded.</p>
         </div>
       </div>
     `,
@@ -347,15 +347,15 @@ bool can_partition_k_subsets(std::vector&lt;int&gt; nums, int k) {
     ],
     furtherReading: [
       {
-        title: "Jeff Erickson — Algorithms, Chapter 2: Backtracking",
+        title: "Jeff Erickson - Algorithms, Chapter 2: Backtracking",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/02-backtracking.pdf"
       },
       {
-        title: "Steven S. Skiena — The Algorithm Design Manual (Chapter 9: Combinatorial Search and Heuristic Methods)",
+        title: "Steven S. Skiena - The Algorithm Design Manual (Chapter 9: Combinatorial Search and Heuristic Methods)",
         url: "https://www.algorist.com/"
       },
       {
-        title: "Donald E. Knuth — Estimating the Efficiency of Backtrack Programs (Mathematics of Computation, 1975)",
+        title: "Donald E. Knuth - Estimating the Efficiency of Backtrack Programs (Mathematics of Computation, 1975)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/papers/backtrack.pdf"
       }
     ]
@@ -376,7 +376,7 @@ bool can_partition_k_subsets(std::vector&lt;int&gt; nums, int k) {
     content: `
       <div class="lesson-content">
         <h2>1. The Exact Cover Problem & Knuth's Algorithm X</h2>
-        <p>Given a universe of constraints $C$ (columns) and a collection of candidate options $R$ (rows), where each row $r \\in R$ is a subset of $C$ represented as a $0/1$ matrix $A$, the <strong>Exact Cover Problem</strong> asks for a subset of rows $R^* \\subseteq R$ such that every column $c \\in C$ is covered by <em>exactly one</em> row in $R^*$. Exact Cover is NP-complete (Karp, 1972), yet countless constraint satisfaction problems—Sudoku, $N$-Queens, Pentomino tiling, Latin squares—reduce directly to Exact Cover:</p>
+        <p>Given a universe of constraints $C$ (columns) and a collection of candidate options $R$ (rows), where each row $r \\in R$ is a subset of $C$ represented as a $0/1$ matrix $A$, the <strong>Exact Cover Problem</strong> asks for a subset of rows $R^* \\subseteq R$ such that every column $c \\in C$ is covered by <em>exactly one</em> row in $R^*$. Exact Cover is NP-complete (Karp, 1972), yet countless constraint satisfaction problems, Sudoku, $N$-Queens, Pentomino tiling, Latin squares, reduce directly to Exact Cover:</p>
         <ul>
           <li><strong>Sudoku as Exact Cover ($729 \\text{ rows} \\times 324 \\text{ columns}$):</strong> Each candidate placement $(r, c, d) \\in \\{0..8\\}^3$ is a row (total $9^3 = 729$ rows). Each row has exactly 4 ones across 324 columns:
             <ol>
@@ -391,7 +391,7 @@ bool can_partition_k_subsets(std::vector&lt;int&gt; nums, int k) {
         <p><strong>Knuth's Algorithm X</strong> solves Exact Cover recursively: If matrix $A$ has no columns left, report the current solution. Otherwise, deterministically choose a column $c$ with the <strong>minimum number of 1s</strong> (the S-heuristic / MRV). Nondeterministically choose a row $r$ such that $A[r, c] = 1$, add $r$ to the partial solution, and for every column $j$ where $A[r, j] = 1$, delete column $j$ and delete every row $i$ that also has $A[i, j] = 1$ (since $i$ conflicts with $r$ on column $j$). Recurse, then restore everything.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The Dancing Links (DLX) Pointer Restoration Identity</h4>
+          <h4>Core Invariant - The Dancing Links (DLX) Pointer Restoration Identity</h4>
           <p>In a circular doubly linked list, removing node $x$ executes:<br/>
           <code>L[R[x]] = L[x]; R[L[x]] = R[x];</code><br/>
           Because $L[x]$ and $R[x]$ on $x$ itself are never overwritten, provided we undo removals in exact <strong>LIFO (reverse) order</strong>, restoring $x$ is simply:<br/>
@@ -413,8 +413,8 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Flat Struct-of-Arrays Arena vs. Heap-Allocated Node Pointers</h4>
-          <p>If each DLX node is allocated separately with <code>new Node()</code>, traversing <code>U[i]</code> and <code>R[j]</code> chases 64-bit pointers scattered across the heap, causing L1/L2 cache misses. Production DLX solvers allocate a single flat contiguous array of 32-bit integer indices (<code>int L[MAXN], R[MAXN], U[MAXN], D[MAXN], Col[MAXN]</code>). For Sudoku, all $\\le 324 + 4 \\times 729 = 3{,}240$ nodes fit inside <strong>64 KB</strong>—residing 100% inside the CPU's L1/L2 data cache!</p>
+          <h4>Hardware Reality - Flat Struct-of-Arrays Arena vs. Heap-Allocated Node Pointers</h4>
+          <p>If each DLX node is allocated separately with <code>new Node()</code>, traversing <code>U[i]</code> and <code>R[j]</code> chases 64-bit pointers scattered across the heap, causing L1/L2 cache misses. Production DLX solvers allocate a single flat contiguous array of 32-bit integer indices (<code>int L[MAXN], R[MAXN], U[MAXN], D[MAXN], Col[MAXN]</code>). For Sudoku, all $\\le 324 + 4 \\times 729 = 3{,}240$ nodes fit inside <strong>64 KB</strong>, residing 100% inside the CPU's L1/L2 data cache!</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -553,8 +553,8 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Violating LIFO Order in <code>uncover()</code> or Secondary Columns</h4>
-          <p>In <code>cover(c)</code>, rows are traversed downward (<code>D</code>) and row elements rightward (<code>R</code>), and inside <code>search()</code>, row columns are covered rightward (<code>R</code>). If your <code>uncover(c)</code> or loop restoration does not reverse this order—traversing <code>L</code> before <code>U</code>—when two deleted rows share a column, the intermediate pointers will be restored to stale neighbours, silently corrupting the torus! Also, for problems like $N$-Queens where diagonals are <em>at-most-one</em> constraints rather than <em>exactly-one</em>, those diagonal columns must be <strong>secondary columns</strong> (not linked into the master header <code>0</code> so they don't require coverage, but still covered when used).</p>
+          <h4>Production Pitfall - Violating LIFO Order in <code>uncover()</code> or Secondary Columns</h4>
+          <p>In <code>cover(c)</code>, rows are traversed downward (<code>D</code>) and row elements rightward (<code>R</code>), and inside <code>search()</code>, row columns are covered rightward (<code>R</code>). If your <code>uncover(c)</code> or loop restoration does not reverse this order, traversing <code>L</code> before <code>U</code>, when two deleted rows share a column, the intermediate pointers will be restored to stale neighbours, silently corrupting the torus! Also, for problems like $N$-Queens where diagonals are <em>at-most-one</em> constraints rather than <em>exactly-one</em>, those diagonal columns must be <strong>secondary columns</strong> (not linked into the master header <code>0</code> so they don't require coverage, but still covered when used).</p>
         </div>
       </div>
     `,
@@ -566,11 +566,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth — Dancing Links (arXiv:cs/0011047 / Millennial Perspectives in Computer Science, 2000)",
+        title: "Donald E. Knuth - Dancing Links (arXiv:cs/0011047 / Millennial Perspectives in Computer Science, 2000)",
         url: "https://arxiv.org/abs/cs/0011047"
       },
       {
-        title: "Donald E. Knuth — The Art of Computer Programming, Vol. 4B: Combinatorial Algorithms, Part 2 (Section 7.2.2.1)",
+        title: "Donald E. Knuth - The Art of Computer Programming, Vol. 4B: Combinatorial Algorithms, Part 2 (Section 7.2.2.1)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       }
     ]
@@ -600,7 +600,7 @@ public:
         </ol>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Admissibility & Pruning Condition</h4>
+          <h4>Core Invariant - Admissibility & Pruning Condition</h4>
           <p>For a <strong>minimization</strong> problem, a lower bound function $LB(u)$ is <em>admissible</em> if $LB(u) \\le \\min_{x \\in \\mathcal{F}(u)} f(x)$ for every subtree $u$. Whenever $LB(u) \\ge z^*$, no completion of $u$ can strictly improve upon the incumbent $z^*$, so $u$'s entire subtree can be pruned without loss of optimality. (For maximization, we use an admissible upper bound $UB(u) \\ge \\max_{x \\in \\mathcal{F}(u)} f(x)$ and prune when $UB(u) \\le z^*$.)</p>
         </div>
 
@@ -630,7 +630,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why Priority-Queue Best-First B&amp;B Runs Out of RAM Before CPU</h4>
+          <h4>Hardware Reality - Why Priority-Queue Best-First B&amp;B Runs Out of RAM Before CPU</h4>
           <p>In textbook Best-First B&amp;B (like $A^*$ on combinatorial trees), every unpruned frontier node must be stored simultaneously on the binary heap along with its state vector. At 10 million nodes/sec, a priority queue fills 16 GB of RAM in under 15 seconds and suffers severe TLB and L3 cache misses on every <code>push</code>/<code>pop</code>. Production MIP solvers (Gurobi, CPLEX) and tournament solvers therefore use <strong>Plunging DFS (or IDA*)</strong> seeded with a greedy initial incumbent: stack space stays $O(N)$ inside L1 cache, and with prefix-sum + <code>std::upper_bound</code> fractional relaxation, each node's LP bound is computed in $O(\\log N)$ time.</p>
         </div>
 
@@ -744,7 +744,7 @@ long long knapsack_branch_and_bound(std::vector&lt;KnapsackItem&gt; items, long 
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Non-Admissible Bounds & Floating-Point Truncation</h4>
+          <h4>Production Pitfall - Non-Admissible Bounds & Floating-Point Truncation</h4>
           <p>If your bound is even slightly <em>inadmissible</em> (e.g., underestimating the true upper bound in maximization due to <code>float</code> rounding or integer division <code>v / w</code> before multiplying), Branch and Bound will silently prune the subtree containing the true global optimum! When objectives are integers, compute the fractional slack in IEEE-754 <code>double</code> (53-bit mantissa) plus a small $\\epsilon = 10^{-9}$ before taking <code>floor()</code>, or cross-multiply in 64/128-bit integers: $\\text{leftover\\_w} \\cdot v_{\\text{split}} \\le (z^* - V_{\\text{base}}) \\cdot w_{\\text{split}}$.</p>
         </div>
       </div>
@@ -757,11 +757,11 @@ long long knapsack_branch_and_bound(std::vector&lt;KnapsackItem&gt; items, long 
     ],
     furtherReading: [
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Chapter 34 & Combinatorial Optimization Notes",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Chapter 34 & Combinatorial Optimization Notes",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Steven S. Skiena — The Algorithm Design Manual (Section 9.3: Branch and Bound)",
+        title: "Steven S. Skiena - The Algorithm Design Manual (Section 9.3: Branch and Bound)",
         url: "https://www.algorist.com/"
       }
     ]
@@ -771,21 +771,21 @@ long long knapsack_branch_and_bound(std::vector&lt;KnapsackItem&gt; items, long 
     title: "Game Trees: Minimax, Alpha-Beta Pruning, Move Ordering & Zobrist Transposition Tables",
     video: {
       youtubeId: "l-hh51ncgDI",
-      title: "Algorithms Explained — Minimax and Alpha-Beta Pruning",
+      title: "Algorithms Explained - Minimax and Alpha-Beta Pruning",
       channel: "Sebastian Lague",
       duration: "49:50",
       length: "49:50",
       start: 0,
       why: "Patrick Winston's classic lecture deriving Minimax, the exact alpha-beta pruning invariant, and the b^(d/2) best-case theorem."
     },
-    intuition: "In a zero-sum game, you don't need to find out whether an opponent's reply is merely bad for you or catastrophically bad for you—as soon as the opponent finds one reply worse than a safe option you already have in another branch, you can immediately abandon the entire move. With good move ordering, Alpha-Beta pruning cuts the effective branching factor from b to sqrt(b), letting your engine see twice as many moves ahead in the same time.",
+    intuition: "In a zero-sum game, you don't need to find out whether an opponent's reply is merely bad for you or catastrophically bad for you, as soon as the opponent finds one reply worse than a safe option you already have in another branch, you can immediately abandon the entire move. With good move ordering, Alpha-Beta pruning cuts the effective branching factor from b to sqrt(b), letting your engine see twice as many moves ahead in the same time.",
     content: `
       <div class="lesson-content">
         <h2>1. Minimax, Negamax & The Alpha-Beta Pruning Window</h2>
         <p>In a two-player deterministic zero-sum game of perfect information (Chess, Go, Checkers, Connect Four), the <strong>Minimax value</strong> of state $s$ is the best score the active player can guarantee against a perfect opponent. Rather than writing separate <code>max_value()</code> and <code>min_value()</code> functions, production engines use <strong>Negamax</strong>, relying on the zero-sum symmetry $\\max(a, b) = -\\min(-a, -b)$ and evaluating every board strictly from the <em>side-to-move's perspective</em>.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The $[\\alpha, \\beta]$ Search Window in Negamax</h4>
+          <h4>Core Invariant - The $[\\alpha, \\beta]$ Search Window in Negamax</h4>
           <p>At any node in Negamax:</p>
           <ul>
             <li><strong>$\\alpha$ (Lower Bound):</strong> The minimum score the current side-to-move is <em>already guaranteed</em> by a previously explored path.</li>
@@ -807,7 +807,7 @@ long long knapsack_branch_and_bound(std::vector&lt;KnapsackItem&gt; items, long 
               <li><code>UPPER_BOUND</code> (All-Node / Fail-Low, $v \\le \\alpha$): True value is $\\le v$.</li>
             </ol>
           </li>
-          <li><strong>Iterative Deepening ($d = 1, 2, \\dots, D$):</strong> Searching depths $1 \\dots D-1$ adds only $\\frac{1}{\\sqrt{b} - 1}$ overhead, while populating the Transposition Table with the best move (TT-move) at every node—guaranteeing near-optimal move ordering for depth $D$!</li>
+          <li><strong>Iterative Deepening ($d = 1, 2, \\dots, D$):</strong> Searching depths $1 \\dots D-1$ adds only $\\frac{1}{\\sqrt{b} - 1}$ overhead, while populating the Transposition Table with the best move (TT-move) at every node, guaranteeing near-optimal move ordering for depth $D$!</li>
         </ul>
 
         <div class="mermaid">
@@ -821,7 +821,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Lockless Power-of-2 Transposition Tables & Cache-Line Alignment</h4>
+          <h4>Hardware Reality - Lockless Power-of-2 Transposition Tables & Cache-Line Alignment</h4>
           <p>Using <code>std::unordered_map&lt;uint64_t, TTEntry&gt;</code> in a game engine destroys performance due to heap node allocations and pointer chasing. Production engines (like Stockfish) allocate a single flat power-of-2 array of 16-byte or 64-byte cache-line-aligned <code>TTEntry</code> structs indexed by <code>zobrist_hash &amp; (table_size - 1)</code>, issuing <code>__builtin_prefetch(&amp;tt[hash &amp; mask])</code> as soon as a move is made so the cache line arrives from DRAM before evaluation begins.</p>
         </div>
 
@@ -962,8 +962,8 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Caching Cut-Nodes as Exact Values & <code>-INT_MIN</code> Overflow</h4>
-          <p>Two bugs silently break Negamax engines: First, when a node fails high ($\text{best\_val} \ge \beta$) or fails low ($\text{best\_val} \le \alpha_{\text{orig}}$), the search did <em>not</em> compute the true minimax value—it only proved an inequality! Storing it as <code>EXACT</code> in the Transposition Table will poison future searches that probe the same position with a wider $[\alpha, \beta]$ window. Second, never set <code>INF = INT_MAX</code> and pass <code>-INT_MIN</code>; in two's complement signed 32-bit arithmetic, <code>-INT_MIN</code> overflows (UB) back to <code>INT_MIN</code>. Always use a safe sentinel like <code>1'000'000'000</code>.</p>
+          <h4>Production Pitfall - Caching Cut-Nodes as Exact Values & <code>-INT_MIN</code> Overflow</h4>
+          <p>Two bugs silently break Negamax engines: First, when a node fails high ($\text{best\_val} \ge \beta$) or fails low ($\text{best\_val} \le \alpha_{\text{orig}}$), the search did <em>not</em> compute the true minimax value, it only proved an inequality! Storing it as <code>EXACT</code> in the Transposition Table will poison future searches that probe the same position with a wider $[\alpha, \beta]$ window. Second, never set <code>INF = INT_MAX</code> and pass <code>-INT_MIN</code>; in two's complement signed 32-bit arithmetic, <code>-INT_MIN</code> overflows (UB) back to <code>INT_MIN</code>. Always use a safe sentinel like <code>1'000'000'000</code>.</p>
         </div>
       </div>
     `,
@@ -975,11 +975,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth & Ronald W. Moore — An Analysis of Alpha-Beta Pruning (Artificial Intelligence, 1975)",
+        title: "Donald E. Knuth & Ronald W. Moore - An Analysis of Alpha-Beta Pruning (Artificial Intelligence, 1975)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/papers/alpha-beta.pdf"
       },
       {
-        title: "MIT 6.034 Artificial Intelligence — Search: Games, Minimax, and Alpha-Beta",
+        title: "MIT 6.034 Artificial Intelligence - Search: Games, Minimax, and Alpha-Beta",
         url: "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/"
       }
     ]
@@ -989,7 +989,7 @@ public:
     title: "Proving Greedy Correctness: Greedy Stays Ahead & Exchange Arguments (Interval Scheduling, Minimizing Lateness)",
     video: {
       youtubeId: "ARvQcqJ_-NY",
-      title: "Greedy Method — Introduction, Choice Property & Exchange Arguments",
+      title: "Greedy Method - Introduction, Choice Property & Exchange Arguments",
       channel: "Abdul Bari",
       duration: "52:10",
       length: "52:10",
@@ -1003,10 +1003,10 @@ public:
         <p>Given $n$ intervals $[s_i, f_i)$, select a maximum-size subset of mutually compatible intervals ($f_i \\le s_j$ or $f_j \\le s_i$). Plausible heuristics like <em>Earliest Start Time</em>, <em>Shortest Duration</em> ($f_i - s_i$), or <em>Fewest Conflicts</em> all fail on simple counterexamples. The unique simple rule that works is <strong>Earliest Finish Time (EFT)</strong>: sort intervals by $f_1 \\le f_2 \\le \\dots \\le f_n$ and greedily pick the next compatible interval.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Greedy Stays Ahead Lemma</h4>
+          <h4>Core Invariant - Greedy Stays Ahead Lemma</h4>
           <p>Let $G = (i_1, i_2, \\dots, i_k)$ be the intervals chosen by EFT, and let $O = (j_1, j_2, \\dots, j_m)$ be <em>any</em> mutually compatible set of intervals ordered chronologically. Then for every index $r \\le \\min(k, m)$:</p>
           $$f(i_r) \\le f(j_r)$$
-          <p><strong>Proof by Induction:</strong> For $r = 1$, $i_1$ has the minimum finish time among all intervals, so $f(i_1) \\le f(j_1)$. Assuming $f(i_{r-1}) \\le f(j_{r-1})$, since $O$ is compatible we know $f(j_{r-1}) \\le s(j_r)$, which implies $f(i_{r-1}) \\le s(j_r)$. Thus $j_r$ is in the candidate pool of compatible intervals available when EFT chooses $i_r$. Since EFT picks the candidate with minimum finish time, $f(i_r) \\le f(j_r)$. If $m > k$, then $f(i_k) \\le f(j_k) \\le s(j_{k+1})$, meaning EFT would have also picked $j_{k+1}$—contradiction! Hence $k = m$.</p>
+          <p><strong>Proof by Induction:</strong> For $r = 1$, $i_1$ has the minimum finish time among all intervals, so $f(i_1) \\le f(j_1)$. Assuming $f(i_{r-1}) \\le f(j_{r-1})$, since $O$ is compatible we know $f(j_{r-1}) \\le s(j_r)$, which implies $f(i_{r-1}) \\le s(j_r)$. Thus $j_r$ is in the candidate pool of compatible intervals available when EFT chooses $i_r$. Since EFT picks the candidate with minimum finish time, $f(i_r) \\le f(j_r)$. If $m > k$, then $f(i_k) \\le f(j_k) \\le s(j_{k+1})$, meaning EFT would have also picked $j_{k+1}$ - contradiction! Hence $k = m$.</p>
         </div>
 
         <h2>2. Proof Paradigm II: Adjacent Exchange Argument (Minimizing Maximum Lateness & Smith's Rule)</h2>
@@ -1028,7 +1028,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Cross-Multiplication vs. Floating-Point Division in Comparators</h4>
+          <h4>Hardware Reality - Cross-Multiplication vs. Floating-Point Division in Comparators</h4>
           <p>When sorting by ratio $w_i / t_i$ (Smith's Rule) or $a_i / b_i$ in C++, writing <code>(double)a.w / a.t &gt; (double)b.w / b.t</code> suffers from two bugs: hardware floating-point division takes 10–14 cycles (vs. 3 cycles for 64-bit integer <code>IMUL</code>), and for 64-bit integers $> 2^{53}$, IEEE-754 <code>double</code> loses precision, which can violate <strong>strict weak ordering</strong> ($a < b$ and $b < c$ but $a \\not< c$) and cause <code>std::sort</code> to segfault out-of-bounds! Always compare via 64-bit or 128-bit integer cross-multiplication: <code>1LL * a.w * b.t &gt; 1LL * b.w * a.t</code>.</p>
         </div>
 
@@ -1141,8 +1141,8 @@ long long minimize_weighted_completion_time(std::vector&lt;Job&gt; jobs) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Non-Transitive Custom Comparators & Weighted Intervals</h4>
-          <p>When devising an exchange comparator between two items $i$ and $j$ (such as monsters with damage/healing or tower bricks with weight/strength), always verify that your pairwise preference relation $i \\prec j$ is <strong>transitive</strong>! If $i \\prec j$ and $j \\prec k$ does not imply $i \\prec k$, <code>std::sort</code> exhibits undefined behavior. Also remember: the moment intervals carry <em>weights</em> (Weighted Interval Scheduling) or jobs have <em>release times</em> $r_i$ in $\\min L_{\\max}$, greedy fails completely—Weighted Interval Scheduling requires $O(N \\log N)$ Dynamic Programming, and $1 | r_j | L_{\\max}$ is strongly NP-hard!</p>
+          <h4>Production Pitfall - Non-Transitive Custom Comparators & Weighted Intervals</h4>
+          <p>When devising an exchange comparator between two items $i$ and $j$ (such as monsters with damage/healing or tower bricks with weight/strength), always verify that your pairwise preference relation $i \\prec j$ is <strong>transitive</strong>! If $i \\prec j$ and $j \\prec k$ does not imply $i \\prec k$, <code>std::sort</code> exhibits undefined behavior. Also remember: the moment intervals carry <em>weights</em> (Weighted Interval Scheduling) or jobs have <em>release times</em> $r_i$ in $\\min L_{\\max}$, greedy fails completely - Weighted Interval Scheduling requires $O(N \\log N)$ Dynamic Programming, and $1 | r_j | L_{\\max}$ is strongly NP-hard!</p>
         </div>
       </div>
     `,
@@ -1154,11 +1154,11 @@ long long minimize_weighted_completion_time(std::vector&lt;Job&gt; jobs) {
     ],
     furtherReading: [
       {
-        title: "Jon Kleinberg & Éva Tardos — Algorithm Design (Chapter 4: Greedy Algorithms)",
+        title: "Jon Kleinberg & Éva Tardos - Algorithm Design (Chapter 4: Greedy Algorithms)",
         url: "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/"
       },
       {
-        title: "Jeff Erickson — Algorithms, Chapter 4: Greedy Algorithms",
+        title: "Jeff Erickson - Algorithms, Chapter 4: Greedy Algorithms",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf"
       }
     ]
@@ -1185,11 +1185,11 @@ long long minimize_weighted_completion_time(std::vector&lt;Job&gt; jobs) {
         <ol>
           <li><strong>Non-Emptiness:</strong> $\\emptyset \\in \\mathcal{I}$.</li>
           <li><strong>Hereditary Property (Downward Closure):</strong> If $B \\in \\mathcal{I}$ and $A \\subseteq B$, then $A \\in \\mathcal{I}$.</li>
-          <li><strong>Exchange Property (Augmentation):</strong> If $A, B \\in \\mathcal{I}$ and $|A| < |B|$, then there exists some element $x \\in B \\setminus A$ such that $A \\cup \\{x\\} \\in \\mathcal{I}$. (Consequently, all maximal independent sets—called <strong>bases</strong>—have the exact same cardinality $\\text{rank}(E)$!)</li>
+          <li><strong>Exchange Property (Augmentation):</strong> If $A, B \\in \\mathcal{I}$ and $|A| < |B|$, then there exists some element $x \\in B \\setminus A$ such that $A \\cup \\{x\\} \\in \\mathcal{I}$. (Consequently, all maximal independent sets, called <strong>bases</strong>, have the exact same cardinality $\\text{rank}(E)$!)</li>
         </ol>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The Rado–Edmonds Theorem (1957 / 1971)</h4>
+          <h4>Core Invariant - The Rado–Edmonds Theorem (1957 / 1971)</h4>
           <p>Let $(E, \\mathcal{I})$ be any hereditary system ($\\emptyset \\in \\mathcal{I}$ and downward closed). The <strong>Best-In Greedy Algorithm</strong> (sort $E$ by weight $w(e_1) \\ge w(e_2) \\ge \\dots \\ge w(e_n)$, initialize $S = \\emptyset$, and for each $e_i$ with $w(e_i) > 0$, set $S \\leftarrow S \\cup \\{e_i\\}$ if $S \\cup \\{e_i\\} \\in \\mathcal{I}$) returns a maximum-weight independent set for <strong>every</strong> weight function $w: E \\to \\mathbb{R}_{\\ge 0}$ <em>if and only if</em> $(E, \\mathcal{I})$ is a matroid.</p>
         </div>
 
@@ -1212,8 +1212,8 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — 64-Bit $\\mathbb{F}_2$ XOR Basis Fits in 8 Cache Lines</h4>
-          <p>A linear matroid basis over 64-bit integers (<code>uint64_t basis[64]</code>) occupies exactly $64 \\times 8 = 512$ bytes (8 L1 cache lines). Testing whether a number $x$ is linearly independent of the current basis iterates through the set bits of $x$ using <code>__builtin_ctzll(x)</code> (or from bit $63$ down to $0$) and XORs with <code>basis[b]</code> in under 20 CPU clock cycles—making maximum-weight XOR basis queries practically instantaneous.</p>
+          <h4>Hardware Reality - 64-Bit $\\mathbb{F}_2$ XOR Basis Fits in 8 Cache Lines</h4>
+          <p>A linear matroid basis over 64-bit integers (<code>uint64_t basis[64]</code>) occupies exactly $64 \\times 8 = 512$ bytes (8 L1 cache lines). Testing whether a number $x$ is linearly independent of the current basis iterates through the set bits of $x$ using <code>__builtin_ctzll(x)</code> (or from bit $63$ down to $0$) and XORs with <code>basis[b]</code> in under 20 CPU clock cycles, making maximum-weight XOR basis queries practically instantaneous.</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -1338,7 +1338,7 @@ long long max_profit_deadline_scheduling(std::vector&lt;DeadlineJob&gt; jobs, in
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Confusing Maximum Weight Independent Set with Maximum Weight Base</h4>
+          <h4>Production Pitfall - Confusing Maximum Weight Independent Set with Maximum Weight Base</h4>
           <p>When weights can be <strong>negative</strong>, the problem of finding a maximum-weight <em>independent set</em> stops adding elements as soon as $w(e_i) \\le 0$. However, if the problem requires a maximum-weight <strong>basis</strong> (maximal independent set of size $\\text{rank}(E)$, such as a Spanning Tree where negative edges are mandatory to connect the graph), you must continue scanning all elements until $|S| = \\text{rank}(E)$ even when $w(e_i) < 0$.</p>
         </div>
       </div>
@@ -1351,11 +1351,11 @@ long long max_profit_deadline_scheduling(std::vector&lt;DeadlineJob&gt; jobs, in
     ],
     furtherReading: [
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Section 16.4: Matroids and Greedy Methods",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Section 16.4: Matroids and Greedy Methods",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "MIT 6.046J Design and Analysis of Algorithms — Lecture Notes on Matroids",
+        title: "MIT 6.046J Design and Analysis of Algorithms - Lecture Notes on Matroids",
         url: "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/"
       }
     ]
@@ -1367,7 +1367,7 @@ long long max_profit_deadline_scheduling(std::vector&lt;DeadlineJob&gt; jobs, in
       youtubeId: "ey8FxYsFAMU",
       id: "ey8FxYsFAMU",
       url: "https://www.youtube.com/embed/ey8FxYsFAMU",
-      title: "Regret Greedy with Priority Queue Rollback (Course Schedule III — Moore-Hodgson Algorithm)",
+      title: "Regret Greedy with Priority Queue Rollback (Course Schedule III - Moore-Hodgson Algorithm)",
       channel: "Algorithms Made Easy",
       duration: "14:25",
       start: 0,
@@ -1381,7 +1381,7 @@ long long max_profit_deadline_scheduling(std::vector&lt;DeadlineJob&gt; jobs, in
         <p>Consider the <strong>Variable-Length Course Scheduling Problem (Moore–Hodgson Algorithm, 1968 / Course Schedule III)</strong>: Given $N$ courses, each with duration $t_i$ and deadline $d_i$, maximize the number of courses completed. Unlike Unit-Time Scheduling ($t_i = 1$), variable durations $t_i$ do <em>not</em> form a matroid! If we sort by deadline $d_1 \\le d_2 \\le \\dots \\le d_n$ and greedily take course $1$ ($t_1 = 100, d_1 = 100$), we might block courses $2$ and $3$ ($t_2 = 30, d_2 = 110$ and $t_3 = 30, d_3 = 120$).</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Moore–Hodgson Regret Greedy Invariant</h4>
+          <h4>Core Invariant - Moore–Hodgson Regret Greedy Invariant</h4>
           <p>Process jobs in increasing order of deadline $d_1 \\le d_2 \\le \\dots \\le d_n$, maintaining a max-heap $H$ of durations of currently selected jobs and their total time $T = \\sum_{j \\in H} t_j$. For each job $i$, optimistically insert $t_i$ into $H$ and set $T \\leftarrow T + t_i$. If $T > d_i$ (the schedule overflows $i$'s deadline), immediately evict the <strong>longest-duration job</strong> $t_{\\max} = H.\\text{pop()}$ and set $T \\leftarrow T - t_{\\max}$.<br/>
           <strong>Why this is optimal:</strong> After processing prefix $1..i$, $H$ achieves the maximum possible job count $k$ AND simultaneously achieves the <em>minimum possible total completion time $T$</em> among all valid $k$-job subsets of $1..i$.</p>
         </div>
@@ -1403,7 +1403,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — $O(N \\log N)$ Flat Binary Heap vs. $O(N \\cdot D)$ Pseudo-Polynomial DP</h4>
+          <h4>Hardware Reality - $O(N \\log N)$ Flat Binary Heap vs. $O(N \\cdot D)$ Pseudo-Polynomial DP</h4>
           <p>Solving Variable-Length Deadline Scheduling via Dynamic Programming requires an $O(N \\cdot \\max d_i)$ table. When deadlines reach $d_i = 10^9$, the DP table requires $8 \\text{ GB}$ per row and is completely intractable. Moore-Hodgson's Regret Greedy uses a single <code>std::priority_queue&lt;int&gt;</code> backed by a contiguous <code>std::vector&lt;int&gt;</code> of size $\\le N$, solving $N = 10^6, d_i = 10^{18}$ in 45 milliseconds and 4 MB of L3 cache.</p>
         </div>
 
@@ -1507,7 +1507,7 @@ long long max_profit_multi_share_trading(const std::vector&lt;long long&gt;&amp;
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Assuming Regret Greedy Works When Both Weights AND Profits Vary</h4>
+          <h4>Production Pitfall - Assuming Regret Greedy Works When Both Weights AND Profits Vary</h4>
           <p>In Moore-Hodgson's algorithm, every job has <strong>unit profit</strong> ($1$ course = $+1$ count) and variable duration $t_i$, so evicting the maximum $t_j$ strictly dominates any other single-job eviction. If jobs have <em>both</em> arbitrary durations $t_i$ and arbitrary profits $v_i$, a single eviction in a priority queue is no longer sufficient because trading one large high-profit job for two small medium-profit jobs is the 0/1 Knapsack problem (NP-hard)!</p>
         </div>
       </div>
@@ -1520,11 +1520,11 @@ long long max_profit_multi_share_trading(const std::vector&lt;long long&gt;&amp;
     ],
     furtherReading: [
       {
-        title: "USACO Guide — Greedy Algorithms with Sorting and Priority Queues (Regret Greedy)",
+        title: "USACO Guide - Greedy Algorithms with Sorting and Priority Queues (Regret Greedy)",
         url: "https://usaco.guide/gold/greedy-pq"
       },
       {
-        title: "CP-Algorithms — Scheduling Jobs on One Machine (Moore-Hodgson & Deadline Algorithms)",
+        title: "CP-Algorithms - Scheduling Jobs on One Machine (Moore-Hodgson & Deadline Algorithms)",
         url: "https://cp-algorithms.com/schedules/schedule_one_machine.html"
       }
     ]
@@ -1534,7 +1534,7 @@ long long max_profit_multi_share_trading(const std::vector&lt;long long&gt;&amp;
     title: "Production Case Study: Modern SAT Solvers & Package Dependency Resolution (DPLL, Unit Propagation & Two-Watched Literals)",
     video: {
       youtubeId: "d76e4hV1iJY",
-      title: "A Peek Inside SAT Solvers — DPLL, Unit Propagation & CDCL",
+      title: "A Peek Inside SAT Solvers - DPLL, Unit Propagation & CDCL",
       channel: "ClojureTV (Jon Smock)",
       duration: "54:20",
       length: "54:20",
@@ -1553,21 +1553,21 @@ long long max_profit_multi_share_trading(const std::vector&lt;long long&gt;&amp;
         <p>The <strong>DPLL Algorithm (Davis–Putnam–Logemann–Loveland, 1962)</strong> enhances backtracking with <strong>Unit Propagation (Boolean Constraint Propagation / BCP)</strong>: Whenever all literals in a clause except one are assigned <code>FALSE</code>, the remaining unassigned literal $l$ is a <em>unit clause</em> and <strong>must</strong> be assigned <code>TRUE</code> immediately. Assigning $l = \\text{TRUE}$ may create new unit clauses in a cascade (fixed-point queue) before any branching decision is made.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Chaff's Two-Watched Literals (2WL) Invariant</h4>
+          <h4>Core Invariant - Chaff's Two-Watched Literals (2WL) Invariant</h4>
           <p>In a naive DPLL solver, checking whether an assignment makes a clause unit requires maintaining a counter of unassigned literals in every clause containing $\\neg l$, and <em>decrementing/incrementing</em> all those counters on every step and every backtrack.<br/>
           Instead, <strong>Two-Watched Literals (Moskewicz et al., Chaff 2001)</strong> watches <em>only two literals</em> $w_1, w_2$ in each clause $C$ (with $|C| \\ge 2$), maintaining the invariant: <strong>As long as the clause is not already satisfied, neither $w_1$ nor $w_2$ is assigned <code>FALSE</code></strong>.<br/>
-          Consequently, a clause can <em>never</em> become a unit clause or falsified unless one of its two watched literals becomes <code>FALSE</code>! Better yet: when backtracking (unassigning variables), $w_1$ and $w_2$ remain valid watches—<strong>backtracking requires ZERO watch-list updates ($O(1)$ time)!</strong></p>
+          Consequently, a clause can <em>never</em> become a unit clause or falsified unless one of its two watched literals becomes <code>FALSE</code>! Better yet: when backtracking (unassigning variables), $w_1$ and $w_2$ remain valid watches - <strong>backtracking requires ZERO watch-list updates ($O(1)$ time)!</strong></p>
         </div>
 
         <h2>2. How Two-Watched Literals & CDCL Work Together</h2>
         <p>When literal $l$ is assigned <code>TRUE</code>, its negation $\\neg l$ becomes <code>FALSE</code>. We inspect <em>only</em> the watch list <code>watches[~l]</code>. For each clause $C$ watching $\\neg l$ (with other watch $w_{other}$):</p>
         <ol>
-          <li>If $w_{other}$ is already <code>TRUE</code>, $C$ is satisfied—do nothing.</li>
+          <li>If $w_{other}$ is already <code>TRUE</code>, $C$ is satisfied, do nothing.</li>
           <li>Scan the non-watched literals of $C$ for any literal $l_{new}$ that is not <code>FALSE</code>. If found, replace watch $\\neg l$ with $l_{new}$ and move $C$ to <code>watches[l_new]</code> (no propagation needed).</li>
           <li>If all non-watched literals are <code>FALSE</code>:
             <ul>
-              <li>If $w_{other}$ is <code>FALSE</code>, $C$ is a <strong>Conflict Clause</strong> (all literals <code>FALSE</code>)—trigger conflict analysis / backtrack!</li>
-              <li>If $w_{other}$ is <code>UNASSIGNED</code>, $C$ is now a <strong>Unit Clause</strong>—enqueue $w_{other} = \\text{TRUE}$ into the BCP trail!</li>
+              <li>If $w_{other}$ is <code>FALSE</code>, $C$ is a <strong>Conflict Clause</strong> (all literals <code>FALSE</code>), trigger conflict analysis / backtrack!</li>
+              <li>If $w_{other}$ is <code>UNASSIGNED</code>, $C$ is now a <strong>Unit Clause</strong>, enqueue $w_{other} = \\text{TRUE}$ into the BCP trail!</li>
             </ul>
           </li>
         </ol>
@@ -1584,8 +1584,8 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why 80% of SAT Solver CPU Time Is Spent in <code>propagate()</code></h4>
-          <p>Empirical profiling of MiniSat and CaDiCaL shows that 80%–90% of total runtime is spent scanning <code>watches[~l]</code> inside Boolean Constraint Propagation. Because Two-Watched Literals never touches watch lists during backtracking, unassigning 1,000 variables on backtrack is a simple array index reset <code>trail_head = level_pos[lvl]</code>! Furthermore, industrial solvers inline the <strong>blocker literal</strong> ($w_{other}$) directly inside the 8-byte watch-list entry <code>struct Watch { int clause_id; int blocker; }</code> so if <code>blocker</code> is already <code>TRUE</code>, the CPU skips dereferencing the clause pointer entirely—saving an L3 cache miss.</p>
+          <h4>Hardware Reality - Why 80% of SAT Solver CPU Time Is Spent in <code>propagate()</code></h4>
+          <p>Empirical profiling of MiniSat and CaDiCaL shows that 80%–90% of total runtime is spent scanning <code>watches[~l]</code> inside Boolean Constraint Propagation. Because Two-Watched Literals never touches watch lists during backtracking, unassigning 1,000 variables on backtrack is a simple array index reset <code>trail_head = level_pos[lvl]</code>! Furthermore, industrial solvers inline the <strong>blocker literal</strong> ($w_{other}$) directly inside the 8-byte watch-list entry <code>struct Watch { int clause_id; int blocker; }</code> so if <code>blocker</code> is already <code>TRUE</code>, the CPU skips dereferencing the clause pointer entirely, saving an L3 cache miss.</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -1739,7 +1739,7 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Corrupting the Watch Vector While Iterating Over <code>watches[~l]</code></h4>
+          <h4>Production Pitfall - Corrupting the Watch Vector While Iterating Over <code>watches[~l]</code></h4>
           <p>Inside <code>propagate()</code>, when a conflict occurs mid-loop while compacting <code>watches[falsified_lit]</code> in-place from index <code>i</code> to index <code>j</code>, if you return <code>false</code> immediately without copying the remaining untouched elements <code>wl[i+1..end]</code> down to <code>wl[j..]</code> and resizing, you will permanently lose watch entries for the rest of the clauses! Always finish compacting the tail of <code>wl</code> before returning on conflict.</p>
         </div>
       </div>
@@ -1752,11 +1752,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Niklas Eén & Niklas Sörensson — An Extensible SAT-solver (MiniSat Paper, SAT 2003)",
+        title: "Niklas Eén & Niklas Sörensson - An Extensible SAT-solver (MiniSat Paper, SAT 2003)",
         url: "http://minisat.se/downloads/MiniSat.pdf"
       },
       {
-        title: "Donald E. Knuth — The Art of Computer Programming, Vol. 4B, Section 7.2.2.2: Satisfiability",
+        title: "Donald E. Knuth - The Art of Computer Programming, Vol. 4B, Section 7.2.2.2: Satisfiability",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       }
     ]
@@ -1781,12 +1781,12 @@ public:
         <h2>1. Primary vs. Secondary Columns in Generalized Exact Cover</h2>
         <p>Many real-world Constraint Satisfaction Problems (CSPs) combine two types of constraints:</p>
         <ul>
-          <li><strong>Primary Constraints (Exact Cover — $\\sum_{r \\in R^*} A[r, c] = 1$):</strong> Every column $c \\in [1..N_{\\text{primary}}]$ <em>must</em> be covered by the final solution. Example: In $N$-Queens, each of the $N$ rows and $N$ columns must contain <em>exactly one</em> queen. In Sudoku, all $324$ cell/row/col/box constraints are primary.</li>
-          <li><strong>Secondary Constraints (At-Most-One — $\\sum_{r \\in R^*} A[r, c] \\le 1$):</strong> Each column $c \\in [N_{\\text{primary}} + 1 .. N_{\\text{total}}]$ may be covered <em>at most once</em>. Example: In $N$-Queens, the $2N - 1$ main diagonals and $2N - 1$ anti-diagonals can hold at most one queen (some diagonals remain empty!).</li>
+          <li><strong>Primary Constraints (Exact Cover - $\\sum_{r \\in R^*} A[r, c] = 1$):</strong> Every column $c \\in [1..N_{\\text{primary}}]$ <em>must</em> be covered by the final solution. Example: In $N$-Queens, each of the $N$ rows and $N$ columns must contain <em>exactly one</em> queen. In Sudoku, all $324$ cell/row/col/box constraints are primary.</li>
+          <li><strong>Secondary Constraints (At-Most-One - $\\sum_{r \\in R^*} A[r, c] \\le 1$):</strong> Each column $c \\in [N_{\\text{primary}} + 1 .. N_{\\text{total}}]$ may be covered <em>at most once</em>. Example: In $N$-Queens, the $2N - 1$ main diagonals and $2N - 1$ anti-diagonals can hold at most one queen (some diagonals remain empty!).</li>
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Secondary Column Header Initialization Trick</h4>
+          <h4>Core Invariant - Secondary Column Header Initialization Trick</h4>
           <p>How does Knuth's DLX support secondary columns with <strong>zero changes</strong> to <code>cover()</code>, <code>uncover()</code>, or <code>search()</code>?<br/>
           During initialization, link only the <strong>primary</strong> column headers $1..N_{\\text{primary}}$ into the circular horizontal list of the master root node <code>0</code>. Initialize each <strong>secondary</strong> column header $c > N_{\\text{primary}}$ as a self-loop horizontally (<code>L[c] = R[c] = c</code>)!<br/>
           Because secondary columns are not reachable from <code>nodes[0].R</code>, <code>search()</code> never requires them to be covered. Yet when a chosen row contains a $1$ in a secondary column $c$, <code>cover(c)</code> still traverses <code>c.D</code> and removes all conflicting rows that also touch column $c$!</p>
@@ -1811,7 +1811,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Fixed-Capacity Stack Allocation for Sub-Millisecond Solves</h4>
+          <h4>Hardware Reality - Fixed-Capacity Stack Allocation for Sub-Millisecond Solves</h4>
           <p>A $9 \\times 9$ Sudoku DLX instance has at most $325$ header nodes plus $729 \\times 4 = 2{,}916$ matrix nodes, for a strict upper bound of $3{,}241$ nodes. By storing the entire torus in a fixed-capacity <code>std::vector</code> reserved upfront (or <code>std::array&lt;Node, 3250&gt;</code>), the entire solver state occupies $3{,}250 \\times 24 \\text{ bytes} = 78 \\text{ KB}$, executing zero dynamic heap allocations during search.</p>
         </div>
 
@@ -1992,8 +1992,8 @@ bool solve_sudoku_dlx(std::array&lt;std::string, 9&gt;&amp; board) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Branching on Secondary Columns or Duplicate Column Indices in a Row</h4>
-          <p>Never choose a secondary column in the S-heuristic selection loop (it is prevented automatically when secondary columns are initialized with <code>L[c] = R[c] = c</code> outside the <code>0</code> header list). Also ensure that no single row passed to <code>add_row()</code> contains the <strong>same column index twice</strong>—duplicate columns in a single row corrupt the vertical doubly-linked list during <code>cover()</code>.</p>
+          <h4>Production Pitfall - Branching on Secondary Columns or Duplicate Column Indices in a Row</h4>
+          <p>Never choose a secondary column in the S-heuristic selection loop (it is prevented automatically when secondary columns are initialized with <code>L[c] = R[c] = c</code> outside the <code>0</code> header list). Also ensure that no single row passed to <code>add_row()</code> contains the <strong>same column index twice</strong>, duplicate columns in a single row corrupt the vertical doubly-linked list during <code>cover()</code>.</p>
         </div>
       </div>
     `,
@@ -2005,11 +2005,11 @@ bool solve_sudoku_dlx(std::array&lt;std::string, 9&gt;&amp; board) {
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth — The Art of Computer Programming, Vol. 4B, Section 7.2.2.1: Dancing Links",
+        title: "Donald E. Knuth - The Art of Computer Programming, Vol. 4B, Section 7.2.2.1: Dancing Links",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "Donald E. Knuth — Dancing Links Original Paper (arXiv:cs/0011047)",
+        title: "Donald E. Knuth - Dancing Links Original Paper (arXiv:cs/0011047)",
         url: "https://arxiv.org/abs/cs/0011047"
       }
     ]

@@ -469,7 +469,7 @@ Object.assign(window.QUESTION_BANK, {
         "$K = m - n$"
       ],
       "answer": 0,
-      "explanation": "Because each clause forms a triangle $K_3$, any independent set can pick at most 1 vertex per clause, so $|I| \\le m$. Achieving $|I| = m$ requires picking 1 literal per clause with no two chosen literals being negations of each other—which corresponds to a satisfying truth assignment!"
+      "explanation": "Because each clause forms a triangle $K_3$, any independent set can pick at most 1 vertex per clause, so $|I| \\le m$. Achieving $|I| = m$ requires picking 1 literal per clause with no two chosen literals being negations of each other, which corresponds to a satisfying truth assignment!"
     },
     {
       "id": "m18-q32",

@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 01 (`pg-m01`): SQL Query Foundations, Filtering, Sorting & PG 18 Expressions
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m01'] = [
     /* ========================================================================
-       LAB 01: pg-m01-t01 — SELECT Projection, Aliases & Exact Numeric Arithmetic
+       LAB 01: pg-m01-t01 - SELECT Projection, Aliases & Exact Numeric Arithmetic
        ======================================================================== */
     {
       id: 'pg-m01-t01',
@@ -23,7 +23,7 @@
       clauses: ['SELECT', 'AS', 'NUMERIC', 'ROUND'],
       tags: ['select', 'aliases', 'arithmetic', 'integer-division', 'fundamentals'],
       guide: {
-        mentalModel: 'In PostgreSQL 18, the `SELECT` target list is a **tuple projection operator** evaluated after `FROM` and `WHERE` have produced qualifying heap tuples. Every output expression is bound to a strict static type OID in `pg_type` before execution begins: `INTEGER` (`int4`), `BIGINT` (`int8`), `NUMERIC` (arbitrary-precision base-10000 digits), or IEEE-754 `DOUBLE PRECISION` (`float8`).\n\nWhen both operands of `/` are integer types (`int2`, `int4`, `int8`), PostgreSQL resolves the integer-division operator, **truncating toward zero** (`42000 / 95000` yields `0`, not `0.4421`). Casting at least one operand to `NUMERIC` (via `::numeric` or a decimal literal like `100.0`) promotes the expression to exact base-10 fixed-point arithmetic—essential for financial ledger conversions and `ROUND(numeric, int)` calls, because PostgreSQL purposefully omits a two-argument `ROUND(double precision, integer)` overload to prevent binary floating-point rounding drift.',
+        mentalModel: 'In PostgreSQL 18, the `SELECT` target list is a **tuple projection operator** evaluated after `FROM` and `WHERE` have produced qualifying heap tuples. Every output expression is bound to a strict static type OID in `pg_type` before execution begins: `INTEGER` (`int4`), `BIGINT` (`int8`), `NUMERIC` (arbitrary-precision base-10000 digits), or IEEE-754 `DOUBLE PRECISION` (`float8`).\n\nWhen both operands of `/` are integer types (`int2`, `int4`, `int8`), PostgreSQL resolves the integer-division operator, **truncating toward zero** (`42000 / 95000` yields `0`, not `0.4421`). Casting at least one operand to `NUMERIC` (via `::numeric` or a decimal literal like `100.0`) promotes the expression to exact base-10 fixed-point arithmetic, essential for financial ledger conversions and `ROUND(numeric, int)` calls, because PostgreSQL purposefully omits a two-argument `ROUND(double precision, integer)` overload to prevent binary floating-point rounding drift.',
         syntaxAnatomy: [
           'SELECT product_id,',
           '       sku AS catalog_sku,                                   -- Clean output column alias',
@@ -36,7 +36,7 @@
           'Dividing two `INTEGER` or `BIGINT` values (`a / b`) silently truncates toward zero in PostgreSQL; cast the numerator (`a::numeric / b`) BEFORE dividing, not after (`(a / b)::numeric` still casts an already-truncated `0`).',
           'Calling `ROUND(val, 2)` on a `REAL` or `DOUBLE PRECISION` value raises `function round(double precision, integer) does not exist`; cast to `::numeric` first.',
           'Unquoted aliases in `AS MyAlias` fold to lowercase (`myalias`) in PostgreSQL\'s lexer; prefer `snake_case` unquoted identifiers over `"MixedCase"` double-quoted identifiers.',
-          'Unlike `FLOAT8`, `NUMERIC` stores exact base-10000 `NumericDigit` arrays on disk—never use `DOUBLE PRECISION` for currency cents, tax rates, or fee calculations.'
+          'Unlike `FLOAT8`, `NUMERIC` stores exact base-10000 `NumericDigit` arrays on disk, never use `DOUBLE PRECISION` for currency cents, tax rates, or fee calculations.'
         ],
         whenToUse: 'Use `SELECT` projections with `::numeric` casts and `ROUND(..., 2)` whenever converting integer minor units (cents, basis points) or computing exact financial ratios and margins directly inside PostgreSQL.'
       },
@@ -48,7 +48,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Exact Cents-to-USD & Taxed Unit Price Projection',
+          title: 'Step 1 - Exact Cents-to-USD & Taxed Unit Price Projection',
           mission: 'Query `products` and project 5 columns in exact order: `product_id`, `sku`, `price_cents`, `price_usd` (`price_cents` converted to exact USD rounded to 2 decimal places), and `taxed_price_usd` (`price_cents` multiplied by `1.075` for a 7.5% tax rate, converted to USD and rounded to 2 decimal places). Sort by `product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -89,8 +89,8 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Defeating Integer-Division Truncation on Catalog Ratios',
-          mission: 'Query `products` and project 4 columns in exact order: `product_id`, `sku`, `price_cents`, and `pct_of_flagship` — each product\'s `price_cents` expressed as a percentage (`0`–`100`) of the `95000`-cent flagship license (`price_cents` divided by `95000` times `100`), rounded to 2 decimal places using `NUMERIC` casting so integer division does not truncate values below `95000` to `0`. Sort by `pct_of_flagship DESC, product_id ASC`.',
+          title: 'Step 2 - Defeating Integer-Division Truncation on Catalog Ratios',
+          mission: 'Query `products` and project 4 columns in exact order: `product_id`, `sku`, `price_cents`, and `pct_of_flagship`, each product\'s `price_cents` expressed as a percentage (`0`–`100`) of the `95000`-cent flagship license (`price_cents` divided by `95000` times `100`), rounded to 2 decimal places using `NUMERIC` casting so integer division does not truncate values below `95000` to `0`. Sort by `pct_of_flagship DESC, product_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -128,7 +128,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Line-Item Gross Revenue & Payment Gateway Fee Economics',
+          title: 'Step 3 - Line-Item Gross Revenue & Payment Gateway Fee Economics',
           mission: 'Query `order_items` and project 5 columns in exact order: `order_item_id`, `order_id`, `line_total_usd` (`(quantity * unit_price_cents)` converted to USD, rounded to 2 decimals), `gateway_fee_usd` (a 2.9% + 30-cent processor fee: `(quantity * unit_price_cents * 0.029 + 30)` converted from cents to USD, rounded to 2 decimals), and `net_revenue_usd` (`(quantity * unit_price_cents) - (quantity * unit_price_cents * 0.029 + 30)` converted from cents to USD, rounded to 2 decimals). Sort by `line_total_usd DESC, order_item_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -150,7 +150,7 @@
             'ORDER BY line_total_usd DESC, order_item_id ASC;'
           ].join('\n'),
           hints: [
-            'Note that `SELECT` aliases cannot reference sibling `SELECT` aliases in the same query block—repeat `(quantity * unit_price_cents)` or wrap the base calculation in a CTE.',
+            'Note that `SELECT` aliases cannot reference sibling `SELECT` aliases in the same query block, repeat `(quantity * unit_price_cents)` or wrap the base calculation in a CTE.',
             'In cents, gross is `quantity * unit_price_cents` and fee is `(quantity * unit_price_cents * 0.029) + 30`; divide each by `100` in `NUMERIC` and `ROUND(..., 2)`.',
             'Sort deterministically using `ORDER BY line_total_usd DESC, order_item_id ASC` (PostgreSQL permits output column aliases in `ORDER BY`).'
           ],
@@ -169,7 +169,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m01-t02 — WHERE Row Filtering, Comparison Operators & Execution Order
+       LAB 02: pg-m01-t02 - WHERE Row Filtering, Comparison Operators & Execution Order
        ======================================================================== */
     {
       id: 'pg-m01-t02',
@@ -193,7 +193,7 @@
           'ORDER BY line_cents DESC, order_item_id ASC;       -- 4. Sort CAN see output alias line_cents'
         ].join('\n'),
         internalsAndGotchas: [
-          '`WHERE` executes before `SELECT`: referencing a `SELECT` alias in `WHERE` fails with `column does not exist`—either repeat the expression in `WHERE` or wrap the projection in a CTE (`WITH cte AS (...)`).',
+          '`WHERE` executes before `SELECT`: referencing a `SELECT` alias in `WHERE` fails with `column does not exist`, either repeat the expression in `WHERE` or wrap the projection in a CTE (`WITH cte AS (...)`).',
           'Standard SQL `<>` and PostgreSQL\'s alias `!=` are parser-identical (both map to the `<>` operator in `pg_operator`), but neither ever matches `NULL` (`NULL <> \'x\'` yields `UNKNOWN`).',
           'Applying arithmetic or functions to an indexed column on the left side (`WHERE total_cents / 100 >= 500`) prevents standard B-Tree index usage; rewrite constants to the right side (`WHERE total_cents >= 50000`).',
           'Text comparisons (`status = \'completed\'`) are **case-sensitive** under standard UTF-8 deterministic collations (`\'Completed\'` will not match `\'completed\'`).'
@@ -208,7 +208,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Filtering Completed High-Value Orders',
+          title: 'Step 1 - Filtering Completed High-Value Orders',
           mission: 'Query `orders` and return `order_id`, `customer_id`, `status`, `total_cents`, and `created_at` (in that exact order) for rows where `status` equals `\'completed\'` and `total_cents` is at least `50000` (`>= 50000`). Sort by `total_cents DESC, order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -244,7 +244,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Restock Alert Filter with Non-Equality (<>) & Upper Bounds (<=)',
+          title: 'Step 2 - Restock Alert Filter with Non-Equality (<>) & Upper Bounds (<=)',
           mission: 'Query `products` to find active physical hardware needing restock: return `product_id`, `sku`, `name`, `category_id`, and `stock_qty` where `is_active = 1`, `category_id <> 40` (excluding Cloud Licenses), and `stock_qty <= 35`. Sort by `stock_qty ASC, product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -264,7 +264,7 @@
             'ORDER BY stock_qty ASC, product_id ASC;'
           ].join('\n'),
           hints: [
-            'Notice product `108` (`TAPE-LTO9-18T`) has `stock_qty = 0` and `is_active = 0`—filtering `is_active = 1` excludes discontinued items.',
+            'Notice product `108` (`TAPE-LTO9-18T`) has `stock_qty = 0` and `is_active = 0`, filtering `is_active = 1` excludes discontinued items.',
             'Use `category_id <> 40` (standard SQL non-equality) to exclude Cloud Licenses.',
             'Add `AND stock_qty <= 35` and sort by `stock_qty ASC, product_id ASC`.'
           ],
@@ -281,7 +281,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Navigating Clause Execution Order (WHERE vs SELECT Aliases)',
+          title: 'Step 3 - Navigating Clause Execution Order (WHERE vs SELECT Aliases)',
           mission: 'Query `order_items` and project `order_item_id`, `order_id`, `product_id`, `quantity`, and `quantity * unit_price_cents AS line_cents`. Filter for multi-unit line items where `quantity <> 1` AND the computed line amount (`quantity * unit_price_cents`) is `>= 60000` without triggering PostgreSQL\'s alias-in-`WHERE` error. Sort by `line_cents DESC, order_item_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -311,7 +311,7 @@
           hints: [
             'PostgreSQL resolves `WHERE` identifiers strictly against `FROM` table columns, because `SELECT` aliases have not been bound yet.',
             'Replace `line_cents >= 60000` in `WHERE` with `quantity * unit_price_cents >= 60000` (or wrap the `SELECT` in a `WITH` CTE and filter in the outer query).',
-            'Keep `ORDER BY line_cents DESC, order_item_id ASC`—`ORDER BY` runs after `SELECT` and can reference `line_cents` directly.'
+            'Keep `ORDER BY line_cents DESC, order_item_id ASC` - `ORDER BY` runs after `SELECT` and can reference `line_cents` directly.'
           ],
           assertions: {
             orderMatters: true,
@@ -328,7 +328,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m01-t03 — AND, OR, NOT Precedence & Three-Valued Logic (3VL)
+       LAB 03: pg-m01-t03 - AND, OR, NOT Precedence & Three-Valued Logic (3VL)
        ======================================================================== */
     {
       id: 'pg-m01-t03',
@@ -352,7 +352,7 @@
         internalsAndGotchas: [
           '`AND` always binds tighter than `OR`: never mix `AND` and `OR` in the same `WHERE` clause without explicit parentheses around the `OR` disjunction.',
           'In 3VL, `NULL <> \'LAUNCH10\'` and `NOT (discount_code = \'LAUNCH10\')` both evaluate to `UNKNOWN` when `discount_code` is `NULL`, silently dropping every row without a discount code.',
-          '`FALSE AND NULL` short-circuits to `FALSE` (because neither branch can rescue it), whereas `TRUE OR NULL` evaluates to `TRUE`—truth tables are symmetric around certainty.',
+          '`FALSE AND NULL` short-circuits to `FALSE` (because neither branch can rescue it), whereas `TRUE OR NULL` evaluates to `TRUE`, truth tables are symmetric around certainty.',
           '`expr IS NOT TRUE` returns `TRUE` for both `FALSE` and `UNKNOWN` (`NULL`), making it the cleanest SQL-standard predicate for "exclude rows matching `expr`, while keeping `NULL`s".'
         ],
         whenToUse: 'Always parenthesize `OR` groups when combined with `AND`, and reach for `IS NOT TRUE` (or `IS DISTINCT FROM`) whenever negating a condition on a nullable column.'
@@ -365,7 +365,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Fixing AND / OR Precedence Leaks',
+          title: 'Step 1 - Fixing AND / OR Precedence Leaks',
           mission: 'Query `customers` to return `customer_id`, `name`, `tier`, and `country` (in exact order) for international paid customers: `tier` must be either `\'enterprise\'` or `\'pro\'`, AND `country` must NOT be `\'US\'`. Sort by `customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -401,8 +401,8 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Surviving 3VL NULLs with IS NOT TRUE',
-          mission: 'Query `orders` to return `order_id`, `customer_id`, `total_cents`, and `discount_code` for all `\'completed\'` orders that did NOT use `discount_code = \'LAUNCH10\'` — **including** orders where `discount_code` is `NULL`. Use PostgreSQL\'s `(discount_code = \'LAUNCH10\') IS NOT TRUE` 3VL predicate. Sort by `order_id ASC`.',
+          title: 'Step 2 - Surviving 3VL NULLs with IS NOT TRUE',
+          mission: 'Query `orders` to return `order_id`, `customer_id`, `total_cents`, and `discount_code` for all `\'completed\'` orders that did NOT use `discount_code = \'LAUNCH10\'` - **including** orders where `discount_code` is `NULL`. Use PostgreSQL\'s `(discount_code = \'LAUNCH10\') IS NOT TRUE` 3VL predicate. Sort by `order_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -437,7 +437,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Combining NOT, IS TRUE & IS NOT TRUE for Settlement Hold Audits',
+          title: 'Step 3 - Combining NOT, IS TRUE & IS NOT TRUE for Settlement Hold Audits',
           mission: 'Query `orders` and project `order_id`, `customer_id`, `status`, `total_cents`, and `(discount_code IS NOT NULL) AS has_promo`. Return rows where `NOT (status = \'cancelled\')` AND either `((status = \'completed\' AND total_cents >= 80000) IS TRUE)` OR `((status = \'completed\') IS NOT TRUE)`. Sort by `order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -487,7 +487,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m01-t04 — IN, BETWEEN, LIKE, ILIKE & POSIX Regex (~, ~*)
+       LAB 04: pg-m01-t04 - IN, BETWEEN, LIKE, ILIKE & POSIX Regex (~, ~*)
        ======================================================================== */
     {
       id: 'pg-m01-t04',
@@ -525,7 +525,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Discrete Set Membership (IN) & Inclusive Bounds (BETWEEN)',
+          title: 'Step 1 - Discrete Set Membership (IN) & Inclusive Bounds (BETWEEN)',
           mission: 'Query `products` and return `product_id`, `sku`, `name`, `category_id`, and `price_cents` for rows where `category_id` is in `(20, 30)` AND `price_cents` is inclusively `BETWEEN 20000 AND 70000`. Sort by `price_cents DESC, product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -561,7 +561,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Prefix Wildcards (LIKE) & Case-Insensitive Search (ILIKE)',
+          title: 'Step 2 - Prefix Wildcards (LIKE) & Case-Insensitive Search (ILIKE)',
           mission: 'Query `products` and return `product_id`, `sku`, `name`, and `stock_qty` for products whose `sku` starts with `\'NVME-\'` (using `LIKE \'NVME-%\'`) OR whose `name` contains `\'smartnic\'` or `\'switch\'` case-insensitively (using `ILIKE`). Sort by `product_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -598,7 +598,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Anchored POSIX Regular Expressions (~*) Without False Positives',
+          title: 'Step 3 - Anchored POSIX Regular Expressions (~*) Without False Positives',
           mission: 'Query `customers` and return `customer_id`, `name`, `email`, `tier`, and `country` for customers in `tier IN (\'pro\', \'standard\')` whose `email` ends in `.de`, `.jp`, `.uk`, or `.fr` using PostgreSQL\'s case-insensitive POSIX regex operator `~*` with an end-of-string `$` anchor (`email ~* \'\\.(de|jp|uk|fr)$\'`) so `.dev` (`elena@vela.dev`) is NOT falsely matched. Sort by `customer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -636,7 +636,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m01-t05 — ORDER BY, NULLS FIRST/LAST, LIMIT/OFFSET & DISTINCT ON
+       LAB 05: pg-m01-t05 - ORDER BY, NULLS FIRST/LAST, LIMIT/OFFSET & DISTINCT ON
        ======================================================================== */
     {
       id: 'pg-m01-t05',
@@ -649,7 +649,7 @@
       clauses: ['ORDER BY', 'NULLS LAST', 'LIMIT', 'OFFSET', 'DISTINCT ON'],
       tags: ['order-by', 'nulls-last', 'limit', 'distinct-on', 'deduplication'],
       guide: {
-        mentalModel: 'Relational tables are **unordered heaps** of 8KB pages: without an explicit `ORDER BY`, PostgreSQL makes zero ordering guarantees, and concurrent `VACUUM` or synchronized sequential scans can return rows in different physical orders across back-to-back executions.\n\nIn PostgreSQL\'s sort comparator, `NULL` is treated as **greater than every non-null value** by default: `ORDER BY col ASC` implies `NULLS LAST`, while `ORDER BY col DESC` implies **`NULLS FIRST`**—causing unshipped or undelivered `NULL` timestamps to float above actual recent timestamps unless overridden with `DESC NULLS LAST`! Furthermore, PostgreSQL provides a uniquely expressive extension to standard `DISTINCT`: `SELECT DISTINCT ON (expr1, ...)`, which emits **only the first row of each equivalence group** as determined by the leading `ORDER BY` sort keys, executing via an efficient `Unique` + `Sort` (or `Incremental Sort` on a B-Tree index) without requiring a window-function subquery.',
+        mentalModel: 'Relational tables are **unordered heaps** of 8KB pages: without an explicit `ORDER BY`, PostgreSQL makes zero ordering guarantees, and concurrent `VACUUM` or synchronized sequential scans can return rows in different physical orders across back-to-back executions.\n\nIn PostgreSQL\'s sort comparator, `NULL` is treated as **greater than every non-null value** by default: `ORDER BY col ASC` implies `NULLS LAST`, while `ORDER BY col DESC` implies **`NULLS FIRST`** - causing unshipped or undelivered `NULL` timestamps to float above actual recent timestamps unless overridden with `DESC NULLS LAST`! Furthermore, PostgreSQL provides a uniquely expressive extension to standard `DISTINCT`: `SELECT DISTINCT ON (expr1, ...)`, which emits **only the first row of each equivalence group** as determined by the leading `ORDER BY` sort keys, executing via an efficient `Unique` + `Sort` (or `Incremental Sort` on a B-Tree index) without requiring a window-function subquery.',
         syntaxAnatomy: [
           '-- Pick the single latest order per customer using PostgreSQL DISTINCT ON',
           'SELECT DISTINCT ON (customer_id)',
@@ -664,7 +664,7 @@
           '         order_id DESC;          -- Unique tie-breaker guarantees determinism'
         ].join('\n'),
         internalsAndGotchas: [
-          'In PostgreSQL (unlike SQLite or MySQL), `ORDER BY col DESC` puts `NULL`s **FIRST** (`NULLS FIRST`)! Always write `DESC NULLS LAST` on nullable timestamp or numeric metrics when you want real values at the top—and align any B-Tree index definition (`CREATE INDEX ... (col DESC NULLS LAST)`) to match.',
+          'In PostgreSQL (unlike SQLite or MySQL), `ORDER BY col DESC` puts `NULL`s **FIRST** (`NULLS FIRST`)! Always write `DESC NULLS LAST` on nullable timestamp or numeric metrics when you want real values at the top, and align any B-Tree index definition (`CREATE INDEX ... (col DESC NULLS LAST)`) to match.',
           'Pagination with `LIMIT k OFFSET n` WITHOUT a unique tie-breaker column in `ORDER BY` (e.g., `ORDER BY total_cents DESC, order_id ASC`) causes duplicate or skipped rows across pages whenever two rows tie on `total_cents`.',
           'Large `OFFSET` values (`OFFSET 100000`) force PostgreSQL to scan, sort, and discard `100,000` tuples before emitting row `1`; in high-scale OLTP APIs, prefer keyset/cursor pagination (`WHERE (created_at, order_id) < ($1, $2)`).',
           '`SELECT DISTINCT ON (a)` **requires** `a` to appear as the leftmost expression(s) in `ORDER BY`; if you need a final display sort by another column (like `total_cents DESC`), wrap `DISTINCT ON` inside a CTE and sort in the outer query.'
@@ -679,7 +679,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Taming Descending NULL Placement with DESC NULLS LAST',
+          title: 'Step 1 - Taming Descending NULL Placement with DESC NULLS LAST',
           mission: 'Query `shipments` and return `shipment_id`, `order_id`, `carrier`, `shipped_at`, and `delivered_at` sorted with the most recently delivered shipments first (`delivered_at DESC NULLS LAST`), breaking ties by `shipment_id ASC` so undelivered (`NULL`) shipments appear at the bottom.',
           setupSql: '',
           probeSql: '',
@@ -711,7 +711,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Tie-Broken Deterministic Pagination with LIMIT & OFFSET',
+          title: 'Step 2 - Tie-Broken Deterministic Pagination with LIMIT & OFFSET',
           mission: 'Query `orders` and return Page 2 (`3` rows per page, skipping the first `3` rows via `LIMIT 3 OFFSET 3`) of `order_id`, `customer_id`, `status`, `total_cents`, and `created_at` sorted by `total_cents DESC, order_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -746,7 +746,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Latest Entity Snapshot with PostgreSQL DISTINCT ON',
+          title: 'Step 3 - Latest Entity Snapshot with PostgreSQL DISTINCT ON',
           mission: 'Use PostgreSQL\'s `SELECT DISTINCT ON (customer_id)` on `orders` to return each customer\'s single most recent order. Project `customer_id`, `order_id`, `status`, `total_cents`, and `created_at` (in exact order), sorted by `customer_id ASC, created_at DESC, order_id DESC`.',
           setupSql: '',
           probeSql: '',
@@ -780,13 +780,13 @@
               { pattern: '\\bORDER\\s+BY\\s+customer_id\\b', flags: 'i', message: 'Start `ORDER BY` with `customer_id` to match `DISTINCT ON (customer_id)`.' }
             ]
           },
-          solutionExplanation: '`DISTINCT ON (customer_id)` groups adjacent sorted tuples by `customer_id` inside a lightweight `Unique` plan node and retains only the first tuple encountered per group—giving customers `1`, `2`, and `3` their latest orders (`1003`, `1007`, and `1009`) without a `ROW_NUMBER()` subquery.'
+          solutionExplanation: '`DISTINCT ON (customer_id)` groups adjacent sorted tuples by `customer_id` inside a lightweight `Unique` plan node and retains only the first tuple encountered per group, giving customers `1`, `2`, and `3` their latest orders (`1003`, `1007`, and `1009`) without a `ROW_NUMBER()` subquery.'
         }
       ]
     },
 
     /* ========================================================================
-       LAB 06: pg-m01-t06 — IS NULL, COALESCE, NULLIF & Null-Safe IS DISTINCT FROM
+       LAB 06: pg-m01-t06 - IS NULL, COALESCE, NULLIF & Null-Safe IS DISTINCT FROM
        ======================================================================== */
     {
       id: 'pg-m01-t06',
@@ -799,7 +799,7 @@
       clauses: ['IS NULL', 'COALESCE', 'NULLIF', 'IS DISTINCT FROM'],
       tags: ['null', 'coalesce', 'nullif', 'is-distinct-from', 'safe-division'],
       guide: {
-        mentalModel: 'In PostgreSQL\'s physical tuple header (`HeapTupleHeaderData`), `NULL` is not a magic sentinel value stored inside data bytes—it is a zero bit in the per-tuple **null bitmap (`t_bits`)** indicating the absence of a value. Because `NULL` represents an unknown or inapplicable attribute, `NULL = NULL` and `NULL <> 2` both evaluate to `UNKNOWN` (`NULL`), and arithmetic with `NULL` (`100 / NULL`) propagates `NULL` cleanly instead of crashing.\n\nPostgreSQL gives you four surgical tools to control `NULL` propagation: `IS [NOT] NULL` inspects the null bitmap directly; `COALESCE(a, b, ...)` short-circuits left-to-right to return the first non-null argument; `NULLIF(x, 0)` turns a hazardous denominator `0` into `NULL` so `num / NULLIF(denom, 0)` yields `NULL` instead of aborting the entire transaction with SQLSTATE `22012` (`division by zero`); and `a IS [NOT] DISTINCT FROM b` treats `NULL` as a comparable value (`NULL IS NOT DISTINCT FROM NULL` is `TRUE`, `NULL IS DISTINCT FROM 2` is `TRUE`).',
+        mentalModel: 'In PostgreSQL\'s physical tuple header (`HeapTupleHeaderData`), `NULL` is not a magic sentinel value stored inside data bytes, it is a zero bit in the per-tuple **null bitmap (`t_bits`)** indicating the absence of a value. Because `NULL` represents an unknown or inapplicable attribute, `NULL = NULL` and `NULL <> 2` both evaluate to `UNKNOWN` (`NULL`), and arithmetic with `NULL` (`100 / NULL`) propagates `NULL` cleanly instead of crashing.\n\nPostgreSQL gives you four surgical tools to control `NULL` propagation: `IS [NOT] NULL` inspects the null bitmap directly; `COALESCE(a, b, ...)` short-circuits left-to-right to return the first non-null argument; `NULLIF(x, 0)` turns a hazardous denominator `0` into `NULL` so `num / NULLIF(denom, 0)` yields `NULL` instead of aborting the entire transaction with SQLSTATE `22012` (`division by zero`); and `a IS [NOT] DISTINCT FROM b` treats `NULL` as a comparable value (`NULL IS NOT DISTINCT FROM NULL` is `TRUE`, `NULL IS DISTINCT FROM 2` is `TRUE`).',
         syntaxAnatomy: [
           'SELECT project_id,',
           '       code,',
@@ -814,7 +814,7 @@
         internalsAndGotchas: [
           'Never write `col = NULL` or `col != NULL` in PostgreSQL: both evaluate to `UNKNOWN` for every row in the table (`transform_null_equals` defaults to `off` for strict SQL standard compliance).',
           'All arguments to `COALESCE(a, b)` must resolve to a common PostgreSQL type (`COALESCE(manager_id, \'none\')` fails with `invalid input syntax for type integer` unless `manager_id::text` is cast first).',
-          'Unlike regular functions that evaluate all arguments eagerly before invocation, `COALESCE` is a special parser `CoalesceExpr` node that **short-circuits**—expressions to the right of the first non-null value are not evaluated.',
+          'Unlike regular functions that evaluate all arguments eagerly before invocation, `COALESCE` is a special parser `CoalesceExpr` node that **short-circuits** - expressions to the right of the first non-null value are not evaluated.',
           'Prior to PostgreSQL 14+, `IS NOT DISTINCT FROM` sometimes bypassed B-Tree indexes; modern PostgreSQL 18 supports `Index Cond` directly on `IS NOT DISTINCT FROM`!'
         ],
         whenToUse: 'Use `IS NULL` for existence checks, `COALESCE` for presentation defaults, `COALESCE(x / NULLIF(y, 0), 0)` to make every production division immune to `22012` transaction aborts, and `IS DISTINCT FROM` whenever comparing two potentially nullable values.'
@@ -827,7 +827,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Root Executive Detection & COALESCE Fallbacks',
+          title: 'Step 1 - Root Executive Detection & COALESCE Fallbacks',
           mission: 'Query `employees` and project 5 columns in exact order: `emp_id`, `name`, `title`, `reporting_to_id` (`COALESCE(manager_id, 0)` so top-level executives display `0` instead of `NULL`), and `is_root_exec` (`manager_id IS NULL` boolean). Sort by `emp_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -868,8 +868,8 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Crash-Proof Division with NULLIF & COALESCE',
-          mission: 'An unbudgeted exploratory project (`project_id = 40`, `budget_usd = 0`) has been inserted into `projects`. Query `projects` and project `project_id`, `code`, `budget_usd`, and `grant_coverage_pct` — what percentage (`0`–`100`) of `budget_usd` a `$120,000` (`120000`) infrastructure grant covers (`(120000::numeric / NULLIF(budget_usd, 0)) * 100`), rounded to 2 decimal places and wrapped in `COALESCE(..., 0.00)` so zero-budget projects return `0.00` instead of crashing with `division by zero`. Sort by `project_id ASC`.',
+          title: 'Step 2 - Crash-Proof Division with NULLIF & COALESCE',
+          mission: 'An unbudgeted exploratory project (`project_id = 40`, `budget_usd = 0`) has been inserted into `projects`. Query `projects` and project `project_id`, `code`, `budget_usd`, and `grant_coverage_pct`, what percentage (`0`–`100`) of `budget_usd` a `$120,000` (`120000`) infrastructure grant covers (`(120000::numeric / NULLIF(budget_usd, 0)) * 100`), rounded to 2 decimal places and wrapped in `COALESCE(..., 0.00)` so zero-budget projects return `0.00` instead of crashing with `division by zero`. Sort by `project_id ASC`.',
           setupSql: 'INSERT INTO projects (project_id, code, title, lead_emp_id, budget_usd) VALUES (40, \'PRJ-LAB\', \'Zero-Budget SIMD Spike\', 7, 0);',
           probeSql: '',
           starterCode: [
@@ -892,7 +892,7 @@
             'ORDER BY project_id ASC;'
           ].join('\n'),
           hints: [
-            'Replace `budget_usd` in the denominator with `NULLIF(budget_usd, 0)`—when `budget_usd` is `0`, `NULLIF` returns `NULL`, and `120000 / NULL` safely evaluates to `NULL`.',
+            'Replace `budget_usd` in the denominator with `NULLIF(budget_usd, 0)`, when `budget_usd` is `0`, `NULLIF` returns `NULL`, and `120000 / NULL` safely evaluates to `NULL`.',
             'Wrap `ROUND((120000::numeric / NULLIF(budget_usd, 0)) * 100, 2)` inside `COALESCE(..., 0.00)` so `NULL` becomes `0.00`.',
             'Alias the 4th column `AS grant_coverage_pct` and order by `project_id ASC`.'
           ],
@@ -909,8 +909,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Null-Safe Inequality with IS DISTINCT FROM',
-          mission: 'Query `employees` to return `emp_id`, `name`, `dept_id`, and `manager_id` for every employee who does NOT report directly to `Vikramaditya Joshi` (`emp_id = 2`) — **including** `Dr. Kavita Sen` whose `manager_id` is `NULL`. Use `manager_id IS DISTINCT FROM 2` and sort by `emp_id ASC`.',
+          title: 'Step 3 - Null-Safe Inequality with IS DISTINCT FROM',
+          mission: 'Query `employees` to return `emp_id`, `name`, `dept_id`, and `manager_id` for every employee who does NOT report directly to `Vikramaditya Joshi` (`emp_id = 2`) - **including** `Dr. Kavita Sen` whose `manager_id` is `NULL`. Use `manager_id IS DISTINCT FROM 2` and sort by `emp_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -945,7 +945,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m01-t07 — CASE Expressions, ::type Casts & Core String/Math Functions
+       LAB 07: pg-m01-t07 - CASE Expressions, ::type Casts & Core String/Math Functions
        ======================================================================== */
     {
       id: 'pg-m01-t07',
@@ -958,7 +958,7 @@
       clauses: ['CASE WHEN', '::', 'CAST', 'SPLIT_PART', 'ABS'],
       tags: ['case', 'cast', 'strings', 'numeric', 'expressions'],
       guide: {
-        mentalModel: 'Searched `CASE WHEN cond1 THEN res1 WHEN cond2 THEN res2 ELSE def END` is PostgreSQL\'s foundational conditional expression node (`CaseExpr`). Branches are evaluated **strictly top-to-bottom with short-circuit termination**: the first `WHEN` condition that evaluates to `TRUE` wins, subsequent `WHEN` branches are skipped, and omitting `ELSE` implicitly defaults to `ELSE NULL`—while PostgreSQL\'s type resolver unifies all `THEN`/`ELSE` branches into a single static output type.\n\nAlongside `CASE`, PostgreSQL provides concise `expr::type` casting (equivalent to SQL-standard `CAST(expr AS type)`), zero-allocation string tokenizers like `SPLIT_PART(string, delimiter, n)` (**1-indexed**, supporting negative indices in PG 14+ to count from the right!), `UPPER`/`LOWER`/`TRIM`, and exact `NUMERIC`-preserving math functions (`ABS`, `ROUND`, `CEIL`, `FLOOR`).',
+        mentalModel: 'Searched `CASE WHEN cond1 THEN res1 WHEN cond2 THEN res2 ELSE def END` is PostgreSQL\'s foundational conditional expression node (`CaseExpr`). Branches are evaluated **strictly top-to-bottom with short-circuit termination**: the first `WHEN` condition that evaluates to `TRUE` wins, subsequent `WHEN` branches are skipped, and omitting `ELSE` implicitly defaults to `ELSE NULL`, while PostgreSQL\'s type resolver unifies all `THEN`/`ELSE` branches into a single static output type.\n\nAlongside `CASE`, PostgreSQL provides concise `expr::type` casting (equivalent to SQL-standard `CAST(expr AS type)`), zero-allocation string tokenizers like `SPLIT_PART(string, delimiter, n)` (**1-indexed**, supporting negative indices in PG 14+ to count from the right!), `UPPER`/`LOWER`/`TRIM`, and exact `NUMERIC`-preserving math functions (`ABS`, `ROUND`, `CEIL`, `FLOOR`).',
         syntaxAnatomy: [
           'SELECT transfer_id,',
           '       UPPER(SPLIT_PART(idempotency_key, \'-\', 2)) AS channel,   -- 1-based token extraction',
@@ -986,7 +986,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Top-Down Risk Banding with Searched CASE WHEN',
+          title: 'Step 1 - Top-Down Risk Banding with Searched CASE WHEN',
           mission: 'Query `merchant_txns` and project 5 columns in exact order: `txn_id`, `card_id`, `merchant`, `amount_usd` (`ROUND(amount_cents::numeric / 100, 2)`), and `risk_tier` using a `CASE WHEN` expression: `\'high_risk\'` when `amount_cents >= 80000`, `\'elevated\'` when `amount_cents >= 30000`, and `\'routine\'` otherwise (`ELSE`). Sort by `txn_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1031,7 +1031,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Parsing Structured Keys with SPLIT_PART, UPPER & ::integer Casts',
+          title: 'Step 2 - Parsing Structured Keys with SPLIT_PART, UPPER & ::integer Casts',
           mission: 'Each `transfers.idempotency_key` follows the format `\'idem-<channel>-<seq>\'` (e.g., `\'idem-seed-101\'`, `\'idem-pay-001\'`). Query `transfers` and project 5 columns in exact order: `transfer_id`, `idempotency_key`, `channel` (the 2nd `-`-delimited token converted to uppercase with `UPPER` and `SPLIT_PART`), `seq_num` (the 3rd `-`-delimited token cast to `INTEGER` via `::integer` or `CAST(... AS integer)`), and `amount_cents`. Sort by `seq_num ASC, transfer_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1072,8 +1072,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Signed Ledger Postings & ABS Variance Calculation',
-          mission: 'Query `journal_entries` and project 5 columns in exact order: `entry_id`, `account_id`, `direction`, `signed_cents` (`+amount_cents` when `direction = \'credit\'`, `-amount_cents` when `direction = \'debit\'`), and `abs_diff_from_5k_usd` — the unsigned absolute difference (`ABS(...)`) between `amount_cents` and a `500000`-cent (`$5,000`) benchmark posting, converted to USD (`::numeric / 100`) and rounded to 2 decimal places. Sort by `entry_id ASC`.',
+          title: 'Step 3 - Signed Ledger Postings & ABS Variance Calculation',
+          mission: 'Query `journal_entries` and project 5 columns in exact order: `entry_id`, `account_id`, `direction`, `signed_cents` (`+amount_cents` when `direction = \'credit\'`, `-amount_cents` when `direction = \'debit\'`), and `abs_diff_from_5k_usd`, the unsigned absolute difference (`ABS(...)`) between `amount_cents` and a `500000`-cent (`$5,000`) benchmark posting, converted to USD (`::numeric / 100`) and rounded to 2 decimal places. Sort by `entry_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -1115,7 +1115,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m01-t08 — TIMESTAMPTZ, DATE_TRUNC, GENERATE_SERIES, uuidv7() & Virtual Columns
+       LAB 08: pg-m01-t08 - TIMESTAMPTZ, DATE_TRUNC, GENERATE_SERIES, uuidv7() & Virtual Columns
        ======================================================================== */
     {
       id: 'pg-m01-t08',
@@ -1128,7 +1128,7 @@
       clauses: ['TIMESTAMPTZ', 'DATE_TRUNC', 'GENERATE_SERIES', 'uuidv7()', 'GENERATED ALWAYS'],
       tags: ['timestamptz', 'generate-series', 'uuidv7', 'pg18', 'virtual-columns', 'time-series'],
       guide: {
-        mentalModel: 'PostgreSQL\'s `TIMESTAMPTZ` (`timestamp with time zone`) does **not** store a time-zone string on disk—it stores a compact **8-byte `int64` count of microseconds since `2000-01-01 00:00:00 UTC`**, converting to/from the session\'s `TimeZone` GUC on input and output. Paired with `DATE_TRUNC(\'month\', ts, \'UTC\')` and the set-returning function `GENERATE_SERIES(start_ts, stop_ts, step_interval)`, PostgreSQL can synthesize zero-gap time-series spines directly inside the executor without external calendar tables.\n\n**New in PostgreSQL 18**, two flagship features transform OLTP schema and expression design: first, native **`uuidv7()`** (RFC 9562 Version 7 UUIDs) embeds a 48-bit millisecond Unix timestamp in the most significant bits followed by cryptographic randomness—eliminating the catastrophic random B-Tree page-split churn and `shared_buffers` thrashing of `gen_random_uuid()` (`UUIDv4`)! Second, **`GENERATED ALWAYS AS (expr) VIRTUAL`** is now the **default** generated-column mode in PostgreSQL 18 (`attgenerated = \'v\'` in `pg_attribute`), computing values on-the-fly during tuple projection with **zero heap/TOAST disk bloat** (unlike `STORED` generated columns).',
+        mentalModel: 'PostgreSQL\'s `TIMESTAMPTZ` (`timestamp with time zone`) does **not** store a time-zone string on disk, it stores a compact **8-byte `int64` count of microseconds since `2000-01-01 00:00:00 UTC`**, converting to/from the session\'s `TimeZone` GUC on input and output. Paired with `DATE_TRUNC(\'month\', ts, \'UTC\')` and the set-returning function `GENERATE_SERIES(start_ts, stop_ts, step_interval)`, PostgreSQL can synthesize zero-gap time-series spines directly inside the executor without external calendar tables.\n\n**New in PostgreSQL 18**, two flagship features transform OLTP schema and expression design: first, native **`uuidv7()`** (RFC 9562 Version 7 UUIDs) embeds a 48-bit millisecond Unix timestamp in the most significant bits followed by cryptographic randomness, eliminating the catastrophic random B-Tree page-split churn and `shared_buffers` thrashing of `gen_random_uuid()` (`UUIDv4`)! Second, **`GENERATED ALWAYS AS (expr) VIRTUAL`** is now the **default** generated-column mode in PostgreSQL 18 (`attgenerated = \'v\'` in `pg_attribute`), computing values on-the-fly during tuple projection with **zero heap/TOAST disk bloat** (unlike `STORED` generated columns).',
         syntaxAnatomy: [
           '-- 1. Synthesize UTC hourly buckets + k-sortable PostgreSQL 18 RFC 9562 uuidv7() keys',
           'SELECT gs AS slot_utc,',
@@ -1162,7 +1162,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — UTC TIMESTAMPTZ Casting, DATE_TRUNC Bucketing & Interval Offsets',
+          title: 'Step 1 - UTC TIMESTAMPTZ Casting, DATE_TRUNC Bucketing & Interval Offsets',
           mission: 'Session `TimeZone` is pinned to `\'UTC\'`. Query `user_events` for `event_type = \'query_run\'` and project 5 columns in exact order: `event_id`, `user_id`, `occurred_utc` (`event_ts::timestamptz`), `month_bucket_utc` (`DATE_TRUNC(\'month\', event_ts::timestamptz)`), and `sla_deadline_utc` (`event_ts::timestamptz + INTERVAL \'15 minutes\'`). Sort by `occurred_utc ASC, event_id ASC`.',
           setupSql: 'SET TIME ZONE \'UTC\';',
           probeSql: '',
@@ -1206,7 +1206,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Zero-Gap Timelines with GENERATE_SERIES & PG 18 uuidv7()',
+          title: 'Step 2 - Zero-Gap Timelines with GENERATE_SERIES & PG 18 uuidv7()',
           mission: 'Use `GENERATE_SERIES` to synthesize 6 hourly UTC timestamps from `TIMESTAMPTZ \'2025-03-01 00:00:00+00\'` through `TIMESTAMPTZ \'2025-03-01 05:00:00+00\'` stepping by `INTERVAL \'1 hour\'`. Project 3 columns in exact order: `slot_utc` (the generated `TIMESTAMPTZ`), `event_uuid` (a fresh k-sortable RFC 9562 Version 7 UUID minted via PostgreSQL 18\'s `uuidv7()`), and `uuid_ver` (`substring(uuidv7()::text, 15, 1)` confirming version `\'7\'`). Sort by `slot_utc ASC`.',
           setupSql: 'SET TIME ZONE \'UTC\';',
           probeSql: '',
@@ -1260,7 +1260,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Zero-Bloat Derived Attributes with PG 18 VIRTUAL Generated Columns',
+          title: 'Step 3 - Zero-Bloat Derived Attributes with PG 18 VIRTUAL Generated Columns',
           mission: 'Create table `telemetry_virtual_rollup` using `CREATE TABLE` with 5 columns: `sample_id INTEGER PRIMARY KEY`, `org_name TEXT NOT NULL`, `mrr_usd NUMERIC(10,2) NOT NULL`, `arr_usd NUMERIC(12,2) GENERATED ALWAYS AS (mrr_usd * 12) VIRTUAL`, and `tier_band TEXT GENERATED ALWAYS AS (CASE WHEN mrr_usd >= 1000 THEN \'enterprise\' ELSE \'growth\' END) VIRTUAL`. Both derived columns MUST be PostgreSQL 18 `VIRTUAL` generated columns (`attgenerated = \'v\'`).',
           setupSql: '',
           probeSql: [

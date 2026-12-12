@@ -672,7 +672,7 @@ window.QUESTION_BANK["newly-unread-indicator"] = [
     "answer": 50,
     "tolerance": 0.2,
     "hint": "1 watermark entry per subscribed channel (`50 × 1`).",
-    "explanation": "Storing 1 high-water mark (`last_seen_id`) per channel requires just 50 entries (~800 bytes) per user instead of 10,000 per-message rows/day—and checking whether a channel has unread items is a single comparison `channel.latest_id > user_channel.last_seen_id`!",
+    "explanation": "Storing 1 high-water mark (`last_seen_id`) per channel requires just 50 entries (~800 bytes) per user instead of 10,000 per-message rows/day, and checking whether a channel has unread items is a single comparison `channel.latest_id > user_channel.last_seen_id`!",
     "tags": [
       "newly-unread-indicator",
       "numeric",
@@ -791,7 +791,7 @@ window.QUESTION_BANK["hashtag-extraction-and-tag-store"] = [
     "answer": 6000,
     "tolerance": 0.2,
     "hint": "Multiply 20,000 total tag writes/sec by 0.30.",
-    "explanation": "30% of 20,000 tag writes/sec = 6,000 writes/sec concentrated on the single `#worldcup` partition key—plus millions of concurrent readers opening the `#worldcup` feed.",
+    "explanation": "30% of 20,000 tag writes/sec = 6,000 writes/sec concentrated on the single `#worldcup` partition key, plus millions of concurrent readers opening the `#worldcup` feed.",
     "tags": [
       "hashtag-extraction-and-tag-store",
       "numeric",

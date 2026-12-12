@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
-   System Design Glossary — ~200 Core Terms & Definitions
+   System Design Glossary - ~200 Core Terms & Definitions
    ═══════════════════════════════════════════════════════════════ */
 
 window.GLOSSARY = [
   {
     "term": "ACID",
-    "def": "Atomicity, Consistency, Isolation, Durability — properties guaranteed by relational database transactions.",
+    "def": "Atomicity, Consistency, Isolation, Durability, properties guaranteed by relational database transactions.",
     "cat": "Database"
   },
   {
@@ -85,12 +85,12 @@ window.GLOSSARY = [
   },
   {
     "term": "CQRS",
-    "def": "Command Query Responsibility Segregation — separating the read and write models to optimize performance and schema.",
+    "def": "Command Query Responsibility Segregation, separating the read and write models to optimize performance and schema.",
     "cat": "Architecture"
   },
   {
     "term": "CRDT",
-    "def": "Conflict-Free Replicated Data Type — data structures that can be replicated concurrently and merged deterministically without coordination.",
+    "def": "Conflict-Free Replicated Data Type, data structures that can be replicated concurrently and merged deterministically without coordination.",
     "cat": "Distributed Systems"
   },
   {
@@ -165,7 +165,7 @@ window.GLOSSARY = [
   },
   {
     "term": "Kafka ISR",
-    "def": "In-Sync Replicas — the set of partition replicas that are fully caught up with the partition leader in Apache Kafka.",
+    "def": "In-Sync Replicas, the set of partition replicas that are fully caught up with the partition leader in Apache Kafka.",
     "cat": "Async & Streams"
   },
   {
@@ -190,7 +190,7 @@ window.GLOSSARY = [
   },
   {
     "term": "LSM-Tree",
-    "def": "Log-Structured Merge-Tree — storage engine structure that writes sequentially to an in-memory buffer then flushes to immutable disk tables.",
+    "def": "Log-Structured Merge-Tree, storage engine structure that writes sequentially to an in-memory buffer then flushes to immutable disk tables.",
     "cat": "Storage"
   },
   {
@@ -210,7 +210,7 @@ window.GLOSSARY = [
   },
   {
     "term": "MVCC",
-    "def": "Multi-Version Concurrency Control — keeping multiple physical versions of a record so readers do not block writers and vice versa.",
+    "def": "Multi-Version Concurrency Control, keeping multiple physical versions of a record so readers do not block writers and vice versa.",
     "cat": "Database"
   },
   {
@@ -280,7 +280,7 @@ window.GLOSSARY = [
   },
   {
     "term": "Serde",
-    "def": "Serialization and Deserialization — encoding in-memory objects to wire format (JSON, Protobuf) and decoding back.",
+    "def": "Serialization and Deserialization, encoding in-memory objects to wire format (JSON, Protobuf) and decoding back.",
     "cat": "API"
   },
   {
@@ -305,7 +305,7 @@ window.GLOSSARY = [
   },
   {
     "term": "SSTable",
-    "def": "Sorted String Table — immutable on-disk file format holding ordered key-value pairs with an index block.",
+    "def": "Sorted String Table, immutable on-disk file format holding ordered key-value pairs with an index block.",
     "cat": "Storage"
   },
   {

@@ -4,20 +4,20 @@ window.MODULE_CONTENT["m13"] = {
     title: "Disjoint Set Union (Union-Find): Union by Rank + Path Compression & O(α(N)) Proof Intuition",
     video: {
       youtubeId: "ibjEGG7ylHk",
-      title: "Union Find (Disjoint Set) Data Structure — Path Compression & Union by Rank",
+      title: "Union Find (Disjoint Set) Data Structure - Path Compression & Union by Rank",
       channel: "William Fiset",
       duration: "14:52",
       length: "14:52",
       start: 0,
       why: "Visualizes parent pointer trees, union by rank/size balancing, and how path compression flattens trees to near-constant depth."
     },
-    intuition: "<p>Maintaining dynamic connected components under edge insertions is one of the most fundamental operations in computer science. A naive array of component IDs supports $O(1)$ connectivity queries but requires $O(N)$ scans to merge two components; conversely, naive parent-pointer trees merge in $O(1)$ but degenerate into $O(N)$ linked lists on queries.</p><p>By combining two deceptively simple heuristics—<strong>Union by Rank (or Size)</strong> and <strong>Path Compression</strong>—Robert Tarjan proved in 1975 that a sequence of $M$ operations on $N$ elements executes in $O(M \\cdot \\alpha(N))$ time, where $\\alpha(N) \\le 4$ is the inverse Ackermann function for all physically conceivable inputs ($N &lt; 2^{65536}$).</p>",
+    intuition: "<p>Maintaining dynamic connected components under edge insertions is one of the most fundamental operations in computer science. A naive array of component IDs supports $O(1)$ connectivity queries but requires $O(N)$ scans to merge two components; conversely, naive parent-pointer trees merge in $O(1)$ but degenerate into $O(N)$ linked lists on queries.</p><p>By combining two deceptively simple heuristics, <strong>Union by Rank (or Size)</strong> and <strong>Path Compression</strong>, Robert Tarjan proved in 1975 that a sequence of $M$ operations on $N$ elements executes in $O(M \\cdot \\alpha(N))$ time, where $\\alpha(N) \\le 4$ is the inverse Ackermann function for all physically conceivable inputs ($N &lt; 2^{65536}$).</p>",
     content: `<div class="lesson-content">
       <h2>Tree Height Invariants &amp; The Inverse Ackermann Bound</h2>
       <p>A Disjoint Set Union (DSU) forest represents each set as a rooted tree where every node $x$ stores a parent pointer $\\text{parent}[x]$, and the root $r$ of a set satisfies $\\text{parent}[r] = r$ (or $\\text{parent}[r] &lt; 0$ in the negative-size encoding).</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Rank Subtree Bound &amp; Tarjan-Seidel Amortized Bound</div>
+        <div class="box-title">Formal Theorem - Rank Subtree Bound &amp; Tarjan-Seidel Amortized Bound</div>
         <p><strong>Lemma (Rank Exponential Size Invariant):</strong> Under Union by Rank (without or with path compression), a node $x$ of rank $k$ is the root of a subtree containing at least $2^k$ nodes. Consequently, the maximum rank (and tree height) in an $N$-element DSU forest is bounded by:</p>
         $$\\text{rank}(x) \\le \\lfloor \\log_2 N \\rfloor$$
         <p><strong>Theorem (Tarjan 1975, Fredman &amp; Saks 1989):</strong> With both Union by Rank/Size and Path Compression ($\text{parent}[x] \leftarrow \text{find}(\text{parent}[x])$), any intermixed sequence of $N$ $\\text{MAKE-SET}$ and $M$ $\\text{UNION}/\\text{FIND}$ operations takes $\\Theta(N + M \\alpha(M, N))$ time, and this bound is tight in the cell-probe model.</p>
@@ -79,7 +79,7 @@ window.MODULE_CONTENT["m13"] = {
       <div class="simulator-mount" data-sim="sim-dsu-rollback-timeline"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Single-Array Negative-Size Encoding &amp; Path Halving</div>
+        <div class="box-title">Hardware Reality - Single-Array Negative-Size Encoding &amp; Path Halving</div>
         <p>Instead of allocating two vectors <code>parent[N]</code> and <code>size[N]</code> ($8N$ bytes across two cache streams), production C++ DSU implementations use a <strong>single signed array</strong> <code>p[N]</code> ($4N$ bytes) initialized to <code>-1</code>: if <code>p[x] &lt; 0</code>, $x$ is a root of size <code>-p[x]</code>; if <code>p[x] &gt;= 0</code>, <code>p[x]</code> is $x$'s parent index. Furthermore, iterative <strong>Path Halving</strong> (<code>while (p[x] &gt;= 0 &amp;&amp; p[p[x]] &gt;= 0) { p[x] = p[p[x]]; x = p[x]; }</code>) achieves the exact same $O(\\alpha(N))$ amortized bound in a single top-free upward pass without function-call recursion!</p>
       </div>
 
@@ -166,7 +166,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Updating Rank by Subtree Height During Path Compression</div>
+        <div class="callout-title">Failure Mode - Updating Rank by Subtree Height During Path Compression</div>
         <p>In Union by Rank, <code>rank[r]</code> is an <em>upper bound</em> on height, not the exact height after path compression (since recomputing exact subtree height after compressing paths would cost $O(N)$). Moreover, only increments <code>rank[ra]++</code> when merging two trees of <strong>equal</strong> rank; if using Union by Size, always add <code>size[ra] += size[rb]</code> on every merge.</p>
       </div>
     </div>`,
@@ -177,9 +177,9 @@ private:
       "Using Path Compression alone without Union by Rank/Size still allows O(log N) amortized sequences; both heuristics are required for O(alpha(N))."
     ],
     furtherReading: [
-      { title: "Tarjan, R. E. (1975) — Efficiency of a Good But Not Linear Set Union Algorithm", url: "https://doi.org/10.1145/321879.321884" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 19: Data Structures for Disjoint Sets", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Disjoint Set Union", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html" }
+      { title: "Tarjan, R. E. (1975) - Efficiency of a Good But Not Linear Set Union Algorithm", url: "https://doi.org/10.1145/321879.321884" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 19: Data Structures for Disjoint Sets", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Disjoint Set Union", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html" }
     ]
   },
 
@@ -203,7 +203,7 @@ private:
       $$\\text{diff}[x] = \\phi(x) - \\phi(\\text{parent}[x])$$
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Telescope Potential Compression &amp; Union Splicing</div>
+        <div class="box-title">Formal Invariant - Telescope Potential Compression &amp; Union Splicing</div>
         <p>For any node $x$ with root $r$, the potential of $x$ relative to $r$ is the telescoping sum along the upward path $x = v_0 \\to v_1 \\to \\dots \\to v_k = r$:</p>
         $$\\phi(x) - \\phi(r) = \\sum_{i=0}^{k-1} \\text{diff}[v_i]$$
         <p>When path compression rewires $x$ directly to $r$, we first recursively compress $\\text{parent}[x]$ (so $\\text{diff}[\\text{parent}[x]] = \\phi(\\text{parent}[x]) - \\phi(r)$) and then update $\\text{diff}[x] \\leftarrow \\text{diff}[x] + \\text{diff}[\\text{parent}[x]]$ before setting $\\text{parent}[x] = r$.</p>
@@ -267,7 +267,7 @@ private:
       <div class="simulator-mount" data-sim="sim-dsu-rollback-timeline"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Flat Undo Log vs. Persistent Functional Trees</div>
+        <div class="box-title">Hardware Reality - Flat Undo Log vs. Persistent Functional Trees</div>
         <p>A persistent DSU built on a path-copied functional treap or rope allocates $O(\\log N)$ heap nodes per union. A Rollback DSU stores a flat <code>std::vector< pair<int, int> > history</code> where each successful merge pushes <code>(childRoot, oldParentOrNegSizeOfChild)</code> and restores both the parent and size in 4 instructions on pop.</p>
       </div>
 
@@ -389,7 +389,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Non-LIFO Undo Attempts &amp; Unclosed Edge Intervals</div>
+        <div class="callout-title">Failure Mode - Non-LIFO Undo Attempts &amp; Unclosed Edge Intervals</div>
         <p>A Rollback DSU stack only supports <strong>LIFO (stack-ordered)</strong> rollbacks; if edge $e_1$ is added before $e_2$, you cannot delete $e_1$ while keeping $e_2$ without the Segment Tree over Time wrapper! Also, when building the Segment Tree over Time, remember to close all edges still present at the end of the query stream with right endpoint $R = Q - 1$.</p>
       </div>
     </div>`,
@@ -400,9 +400,9 @@ private:
       "Splitting each edge's active lifespan [L, R] across a Segment Tree over Time turns arbitrary edge additions and deletions into nested LIFO scopes solvable in O((M + Q) log Q log N)."
     ],
     furtherReading: [
-      { title: "CP-Algorithms — Deleting from a data structure in O(T(n) log n) (Dynamic Connectivity)", url: "https://cp-algorithms.com/data_structures/deleting_in_log_n.html" },
-      { title: "CP-Algorithms — Disjoint Set Union (Weighted / Bipartite Parity)", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html" },
-      { title: "Tarjan, R. E. (1983) — Data Structures and Network Algorithms (SIAM)", url: "https://doi.org/10.1137/1.9781611970265" }
+      { title: "CP-Algorithms - Deleting from a data structure in O(T(n) log n) (Dynamic Connectivity)", url: "https://cp-algorithms.com/data_structures/deleting_in_log_n.html" },
+      { title: "CP-Algorithms - Disjoint Set Union (Weighted / Bipartite Parity)", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html" },
+      { title: "Tarjan, R. E. (1983) - Data Structures and Network Algorithms (SIAM)", url: "https://doi.org/10.1137/1.9781611970265" }
     ]
   },
 
@@ -417,13 +417,13 @@ private:
       start: 0,
       why: "Explains the Cut and Cycle optimality properties and contrasts edge-centric Kruskal's with vertex-centric Prim's."
     },
-    intuition: "<p>Given a connected, undirected, weighted graph $G = (V, E, w)$, a <strong>Minimum Spanning Tree (MST)</strong> is an acyclic subset of $|V| - 1$ edges connecting all vertices with minimum total weight $\\sum_{e \\in T} w(e)$. Remarkably, all classic MST algorithms—<strong>Kruskal's (1956)</strong>, <strong>Prim's (1957 / Jarník 1930)</strong>, and <strong>Borůvka's (1926)</strong>—are manifestations of two dual greedy rules: the <strong>Cut Property</strong> (inclusion) and the <strong>Cycle Property</strong> (exclusion).</p><p>Understanding both properties not only proves why greedy MST algorithms work, but also solves bottleneck path queries (minimax path along MST edges) and implicit/XOR MST problems where Borůvka's $O(\\log V)$ parallel rounds shine.</p>",
+    intuition: "<p>Given a connected, undirected, weighted graph $G = (V, E, w)$, a <strong>Minimum Spanning Tree (MST)</strong> is an acyclic subset of $|V| - 1$ edges connecting all vertices with minimum total weight $\\sum_{e \\in T} w(e)$. Remarkably, all classic MST algorithms, <strong>Kruskal's (1956)</strong>, <strong>Prim's (1957 / Jarník 1930)</strong>, and <strong>Borůvka's (1926)</strong>, are manifestations of two dual greedy rules: the <strong>Cut Property</strong> (inclusion) and the <strong>Cycle Property</strong> (exclusion).</p><p>Understanding both properties not only proves why greedy MST algorithms work, but also solves bottleneck path queries (minimax path along MST edges) and implicit/XOR MST problems where Borůvka's $O(\\log V)$ parallel rounds shine.</p>",
     content: `<div class="lesson-content">
       <h2>The Two Fundamental MST Optimality Laws</h2>
       <p>Robert Tarjan termed these the <strong>Blue Rule</strong> (Cut Property) and <strong>Red Rule</strong> (Cycle Property): applying them in any order colors exactly $|V| - 1$ edges Blue (in the MST).</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorems — Cut Property &amp; Cycle Property</div>
+        <div class="box-title">Formal Theorems - Cut Property &amp; Cycle Property</div>
         <ol>
           <li><strong>Cut Property (Inclusion):</strong> Let $S \\subset V$ ($\\emptyset \\neq S \\neq V$) be any cut of $G$, and let $e = (u, v)$ with $u \\in S, v \\in V \\setminus S$ be a strictly minimum-weight edge crossing the cut $(S, V \\setminus S)$. Then $e$ belongs to <strong>every</strong> MST of $G$ (if ties exist, $e$ belongs to <em>some</em> MST).<br/>
           <em>Exchange Proof:</em> Suppose an MST $T$ omits $e$. Adding $e$ to $T$ creates a unique fundamental cycle $C$ that must cross the cut $(S, V \\setminus S)$ at least one other time via some edge $e' \\in T$ with $w(e') \\ge w(e)$. Replacing $e'$ with $e$ yields a spanning tree $T' = T \\setminus \\{e'\\} \\cup \\{e\\}$ with $w(T') = w(T) + w(e) - w(e') \\le w(T)$.</li>
@@ -481,8 +481,8 @@ private:
       <div class="simulator-mount" data-sim="sim-kruskal-dsu-mst"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Why Kruskal Beats Heap-Prim on Sparse Graphs</div>
-        <p>Although Prim's $O(E \\log V)$ looks asymptotically equivalent to Kruskal's $O(E \\log E)$, Kruskal spends $90\\%$ of its runtime inside <code>std::sort</code> (Introsort / PDQSort) over a contiguous array of 12-byte <code>{w, u, v}</code> structs—maximizing L1 cache hits and SIMD-friendly comparisons—followed by a sequential scan with $O(1)$-cached DSU lookups, terminating early as soon as $V - 1$ edges are added.</p>
+        <div class="box-title">Hardware Reality - Why Kruskal Beats Heap-Prim on Sparse Graphs</div>
+        <p>Although Prim's $O(E \\log V)$ looks asymptotically equivalent to Kruskal's $O(E \\log E)$, Kruskal spends $90\\%$ of its runtime inside <code>std::sort</code> (Introsort / PDQSort) over a contiguous array of 12-byte <code>{w, u, v}</code> structs, maximizing L1 cache hits and SIMD-friendly comparisons, followed by a sequential scan with $O(1)$-cached DSU lookups, terminating early as soon as $V - 1$ edges are added.</p>
       </div>
 
       <h2>Complexity Matrix</h2>
@@ -566,7 +566,7 @@ std::pair&lt;long long, std::vector&lt;WeightedEdge&gt;&gt; kruskalMST(int n, st
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Tie-Breaking CycleCreation in Parallel Borůvka Rounds</div>
+        <div class="callout-title">Failure Mode - Tie-Breaking CycleCreation in Parallel Borůvka Rounds</div>
         <p>If a graph has duplicate edge weights (e.g., a triangle $A-B-C$ where all three edges have weight $5$), and in a Borůvka round component $A$ picks $(A, B)$, $B$ picks $(B, C)$, and $C$ picks $(C, A)$, adding all three simultaneously creates a cycle! Always break weight ties deterministically using the lexicographical tuple <code>(weight, min(u, v), max(u, v))</code> so all edge weights become strictly distinct.</p>
       </div>
     </div>`,
@@ -577,9 +577,9 @@ std::pair&lt;long long, std::vector&lt;WeightedEdge&gt;&gt; kruskalMST(int n, st
       "Borůvka's algorithm halves the number of connected components in each of at most ceil(log_2 V) rounds, making it ideal for parallel execution and implicit XOR/geometric edge weights."
     ],
     furtherReading: [
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 21: Minimum Spanning Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Tarjan, R. E. (1983) — Data Structures and Network Algorithms, Ch. 6: Minimum Spanning Trees", url: "https://doi.org/10.1137/1.9781611970265" },
-      { title: "Sedgewick & Wayne — Algorithms (4th Ed.), Section 4.3: Minimum Spanning Trees", url: "https://algs4.cs.princeton.edu/43mst/" }
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 21: Minimum Spanning Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Tarjan, R. E. (1983) - Data Structures and Network Algorithms, Ch. 6: Minimum Spanning Trees", url: "https://doi.org/10.1137/1.9781611970265" },
+      { title: "Sedgewick & Wayne - Algorithms (4th Ed.), Section 4.3: Minimum Spanning Trees", url: "https://algs4.cs.princeton.edu/43mst/" }
     ]
   },
 
@@ -587,20 +587,20 @@ std::pair&lt;long long, std::vector&lt;WeightedEdge&gt;&gt; kruskalMST(int n, st
     title: "Dijkstra's Algorithm: Non-Negative Edge Invariant, Priority Queue Tradeoffs & Dial's Bucket Queue",
     video: {
       youtubeId: "pSqmAO-m7Lk",
-      title: "Dijkstra's Shortest Path Algorithm — Graph Theory",
+      title: "Dijkstra's Shortest Path Algorithm - Graph Theory",
       channel: "William Fiset",
       duration: "24:42",
       length: "24:42",
       start: 0,
       why: "Covers greedy frontier expansion, lazy duplicate deletion in priority queues, and why negative weights violate the settled invariant."
     },
-    intuition: "<p>Edsger Dijkstra conceived his shortest-path algorithm in twenty minutes at a café table in Amsterdam in 1956. By maintaining a growing set $S$ of <strong>settled vertices</strong> whose true shortest-path distances $\\delta(s, u)$ are known, and greedily extracting the unsettled vertex $u \\notin S$ with the minimum tentative distance $d[u]$, Dijkstra's algorithm solves single-source shortest paths in $O((V + E) \\log V)$ time—provided every edge weight is non-negative ($w(e) \\ge 0$).</p><p>In high-performance engineering, textbook Fibonacci heaps ($O(E + V \\log V)$) are almost universally slower than cache-resident <strong>4-ary heaps with lazy insertion</strong>, or <strong>Dial's Bucket Queue / Radix Heap</strong> when edge weights are bounded integers.</p>",
+    intuition: "<p>Edsger Dijkstra conceived his shortest-path algorithm in twenty minutes at a café table in Amsterdam in 1956. By maintaining a growing set $S$ of <strong>settled vertices</strong> whose true shortest-path distances $\\delta(s, u)$ are known, and greedily extracting the unsettled vertex $u \\notin S$ with the minimum tentative distance $d[u]$, Dijkstra's algorithm solves single-source shortest paths in $O((V + E) \\log V)$ time, provided every edge weight is non-negative ($w(e) \\ge 0$).</p><p>In high-performance engineering, textbook Fibonacci heaps ($O(E + V \\log V)$) are almost universally slower than cache-resident <strong>4-ary heaps with lazy insertion</strong>, or <strong>Dial's Bucket Queue / Radix Heap</strong> when edge weights are bounded integers.</p>",
     content: `<div class="lesson-content">
       <h2>The Non-Negative Edge Greedy Settlement Proof</h2>
       <p>Why does the vertex $u \\in V \\setminus S$ with the minimum tentative distance $d[u]$ have $d[u] == \\delta(s, u)$ (the true global shortest path distance) at the exact moment it is popped from the priority queue?</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Proof — Dijkstra's Settled Set Inductive Invariant</div>
+        <div class="box-title">Formal Proof - Dijkstra's Settled Set Inductive Invariant</div>
         <p><strong>Theorem (CLRS Theorem 22.6):</strong> If $w(e) \\ge 0$ for all $e \\in E$, then whenever Dijkstra's algorithm extracts $u = \\arg\\min_{x \\in V \\setminus S} d[x]$ and adds $u$ to $S$, we have $d[u] = \\delta(s, u)$.</p>
         <p><em>Proof by Contradiction:</em> Suppose $u$ is the first vertex added to $S$ for which $d[u] &gt; \\delta(s, u)$. Consider an actual shortest path $P: s \\leadsto u$. Since $s \\in S$ and $u \\notin S$, let $(x, y)$ be the first edge along $P$ that crosses the cut $(S, V \\setminus S)$, so $x \\in S$ and $y \\in V \\setminus S$.<br/>
         By the inductive hypothesis, when $x$ was settled, $d[x] = \\delta(s, x)$, and relaxing $(x, y)$ set $d[y] \\le d[x] + w(x, y) = \\delta(s, y)$. Because the subpath $y \\leadsto u$ along $P$ consists entirely of edges with <strong>non-negative weights</strong> ($w \\ge 0$), we have:</p>
@@ -609,7 +609,7 @@ std::pair&lt;long long, std::vector&lt;WeightedEdge&gt;&gt; kruskalMST(int n, st
       </div>
 
       <h3>1. Lazy Duplicate Insertion vs. <code>decrease-key</code></h3>
-      <p>Standard C++ <code>std::priority_queue</code> and Python <code>heapq</code> do not expose a <code>decrease_key</code> handle. Instead, whenever an edge relaxation improves $d[v]$, we push a new pair <code>(d[v], v)</code> into the heap. When a pair <code>(d_popped, u)</code> is later extracted, we check <code>if (d_popped &gt; d[u]) continue;</code> in $O(1)$ time—skipping stale entries in a single branch without maintaining an external index-to-heap-position map!</p>
+      <p>Standard C++ <code>std::priority_queue</code> and Python <code>heapq</code> do not expose a <code>decrease_key</code> handle. Instead, whenever an edge relaxation improves $d[v]$, we push a new pair <code>(d[v], v)</code> into the heap. When a pair <code>(d_popped, u)</code> is later extracted, we check <code>if (d_popped &gt; d[u]) continue;</code> in $O(1)$ time, skipping stale entries in a single branch without maintaining an external index-to-heap-position map!</p>
 
       <h3>2. Dial's Algorithm (1969): $O(V \\cdot C + E)$ Bucket Queue</h3>
       <p>When all edge weights are small integers $w(e) \\in \\{0, 1, \\dots, C\\}$ (generalizing 0-1 BFS where $C = 1$), any tentative distance pushed when popping $d[u]$ lies in $[d[u], d[u] + C]$. Maintaining a circular array of $C + 1$ buckets (indexed by $\\text{dist} \\bmod (C + 1)$) eliminates the $\\log V$ heap factor completely, running in $O(V + E + \\text{maxDist}) \\le O(V \\cdot C + E)$ linear time.</p>
@@ -670,7 +670,7 @@ std::pair&lt;long long, std::vector&lt;WeightedEdge&gt;&gt; kruskalMST(int n, st
       <div class="simulator-mount" data-sim="sim-dijkstra-astar-grid"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Why 4-ary Heaps Beat Fibonacci Heaps in Practice</div>
+        <div class="box-title">Hardware Reality - Why 4-ary Heaps Beat Fibonacci Heaps in Practice</div>
         <p>Although Fibonacci heaps achieve $O(1)$ amortized <code>decrease-key</code> and $O(E + V \\log V)$ total time, every node in a Fibonacci heap stores 4 pointers (<code>parent</code>, <code>child</code>, <code>left</code>, <code>right</code>), triggering pointer-chasing cache misses and high constant factors on <code>extract-min</code>. A contiguous array-backed <strong>4-ary (d-ary) heap</strong> places all 4 children of a node inside a single 64-byte cache line (for 16-byte <code>(dist, vertex)</code> pairs), halving heap height to $\\log_4 E$ and outperforming Fibonacci heaps by $3\\times$ to $8\\times$ on real road networks.</p>
       </div>
 
@@ -747,7 +747,7 @@ std::vector&lt;long long&gt; dijkstra(int n, int source, const std::vector&lt;st
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Missing the <code>if (d &gt; dist[u]) continue;</code> Guard or Allowing Negative Edges to Re-Push</div>
+        <div class="callout-title">Failure Mode - Missing the <code>if (d &gt; dist[u]) continue;</code> Guard or Allowing Negative Edges to Re-Push</div>
         <p>Without the <code>if (d &gt; dist[u]) continue;</code> check at the top of the loop, a vertex pushed $k$ times will re-scan all of its outgoing edges $k$ times, degrading Dijkstra's runtime from $O(E \\log V)$ to $O(V \\cdot E)$ on dense graphs! Equally critical: if you allow a modified Dijkstra to re-push already-settled vertices on negative-weight edges (even without negative cycles), a chain of 3-vertex diamonds with exponentially decreasing negative weights forces $\\Omega(2^{V/3})$ exponential vertex pops.</p>
       </div>
     </div>`,
@@ -758,9 +758,9 @@ std::vector&lt;long long&gt; dijkstra(int n, int source, const std::vector&lt;st
       "When edge weights are integers in [0, C], Dial's circular bucket queue replaces the heap with C + 1 buckets to achieve O(V*C + E) time."
     ],
     furtherReading: [
-      { title: "Dijkstra, E. W. (1959) — A note on two problems in connexion with graphs", url: "https://doi.org/10.1007/BF01386390" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 22.3: Dijkstra's Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Dial, R. B. (1969) — Algorithm 360: Shortest-Path Forest with Topological Ordering", url: "https://doi.org/10.1145/363269.363610" }
+      { title: "Dijkstra, E. W. (1959) - A note on two problems in connexion with graphs", url: "https://doi.org/10.1007/BF01386390" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 22.3: Dijkstra's Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Dial, R. B. (1969) - Algorithm 360: Shortest-Path Forest with Topological Ordering", url: "https://doi.org/10.1145/363269.363610" }
     ]
   }
 };
@@ -770,7 +770,7 @@ Object.assign(window.MODULE_CONTENT["m13"], {
     title: "A* Search & Bidirectional A*: Admissibility, Consistency (Triangle Inequality) & Optimality Proof",
     video: {
       youtubeId: "ySN5Wnu88nE",
-      title: "A* (A Star) Search Algorithm — Admissible Heuristics",
+      title: "A* (A Star) Search Algorithm - Admissible Heuristics",
       channel: "Computerphile",
       duration: "14:43",
       length: "14:43",
@@ -837,7 +837,7 @@ Object.assign(window.MODULE_CONTENT["m13"], {
       <div class="simulator-mount" data-sim="sim-dijkstra-astar-grid"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Avoiding <code>std::hypot</code> / <code>sqrt</code> Latency in Inner Loops</div>
+        <div class="box-title">Hardware Reality - Avoiding <code>std::hypot</code> / <code>sqrt</code> Latency in Inner Loops</div>
         <p>On x86-64/ARM64, 64-bit floating-point <code>sqrt</code> has 12–20 cycles throughput latency and converts integer distances into floats. On 4-connected or 8-connected grids, always use exact integer heuristics (Manhattan $|dx| + |dy|$ or scaled Octile $1000(\\Delta_{\\max}) + 414(\\Delta_{\\min})$) so priority queue keys remain 64-bit integers compared in a single ALU cycle.</p>
       </div>
 
@@ -923,7 +923,7 @@ long long astarShortestPath(int n, int start, int target,
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Using Manhattan Distance on an 8-Directional Grid</div>
+        <div class="callout-title">Failure Mode - Using Manhattan Distance on an 8-Directional Grid</div>
         <p>On a grid where diagonal movement is allowed with cost $1$ (or $\\sqrt{2} \\approx 1.414$), moving from $(0, 0)$ to $(1, 1)$ has true distance $1$ (or $1.414$), but Manhattan distance gives $h = |1 - 0| + |1 - 0| = 2 &gt; \\delta$. Because Manhattan distance <strong>overestimates</strong> diagonal shortcuts, it is inadmissible on 8-way grids and can return suboptimal paths! Always match the norm to the allowed move set ($L_1$ for 4-way, $L_\\infty$ / Octile for 8-way, $L_2$ for any-angle).</p>
       </div>
     </div>`,
@@ -934,9 +934,9 @@ long long astarShortestPath(int n, int start, int target,
       "Never use L1 Manhattan distance on an 8-directional grid where diagonal moves cost less than 2, as it violates admissibility."
     ],
     furtherReading: [
-      { title: "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968) — A Formal Basis for the Heuristic Determination of Minimum Cost Paths", url: "https://doi.org/10.1109/TSSC.1968.300136" },
-      { title: "Russell & Norvig — Artificial Intelligence: A Modern Approach (4th Ed.), Ch. 3.5: Informed (Heuristic) Search Strategies", url: "https://aima.cs.berkeley.edu/" },
-      { title: "amitp (Red Blob Games) / Stanford Theory — Introduction to A* Pathfinding", url: "https://theory.stanford.edu/~amitp/GameProgramming/" }
+      { title: "Hart, P. E., Nilsson, N. J., & Raphael, B. (1968) - A Formal Basis for the Heuristic Determination of Minimum Cost Paths", url: "https://doi.org/10.1109/TSSC.1968.300136" },
+      { title: "Russell & Norvig - Artificial Intelligence: A Modern Approach (4th Ed.), Ch. 3.5: Informed (Heuristic) Search Strategies", url: "https://aima.cs.berkeley.edu/" },
+      { title: "amitp (Red Blob Games) / Stanford Theory - Introduction to A* Pathfinding", url: "https://theory.stanford.edu/~amitp/GameProgramming/" }
     ]
   },
 
@@ -944,26 +944,26 @@ long long astarShortestPath(int n, int start, int target,
     title: "Negative Weights: Bellman-Ford, Negative Cycle Reconstruction & Systems of Difference Constraints",
     video: {
       youtubeId: "lyw4FaxrwHg",
-      title: "Bellman-Ford Algorithm — Single Source Shortest Path & Negative Cycles",
+      title: "Bellman-Ford Algorithm - Single Source Shortest Path & Negative Cycles",
       channel: "William Fiset",
       duration: "16:12",
       length: "16:12",
       start: 0,
       why: "Explains the V-1 edge relaxation bound, negative cycle detection on the V-th pass, and why negative cycles make shortest paths undefined."
     },
-    intuition: "<p>When a graph contains negative edge weights—representing financial currency arbitrage, heat-releasing chemical reactions, or timing constraints—Dijkstra's greedy settlement invariant collapses. Worse yet, if the graph contains a <strong>negative-weight cycle</strong> reachable from the source, traversing the cycle repeatedly drives path weight to $-\\infty$.</p><p>The <strong>Bellman-Ford-Moore Algorithm (1956–1958)</strong> replaces greedy selection with dynamic programming over path edge counts: since any simple shortest path in a $V$-vertex graph contains at most $V - 1$ edges, relaxing all $E$ edges $V - 1$ times guarantees optimality, and any improvement on round $V$ is an airtight proof of a negative cycle.</p>",
+    intuition: "<p>When a graph contains negative edge weights, representing financial currency arbitrage, heat-releasing chemical reactions, or timing constraints, Dijkstra's greedy settlement invariant collapses. Worse yet, if the graph contains a <strong>negative-weight cycle</strong> reachable from the source, traversing the cycle repeatedly drives path weight to $-\\infty$.</p><p>The <strong>Bellman-Ford-Moore Algorithm (1956–1958)</strong> replaces greedy selection with dynamic programming over path edge counts: since any simple shortest path in a $V$-vertex graph contains at most $V - 1$ edges, relaxing all $E$ edges $V - 1$ times guarantees optimality, and any improvement on round $V$ is an airtight proof of a negative cycle.</p>",
     content: `<div class="lesson-content">
       <h2>The Path-Relaxation Property &amp; Negative Cycle Witness</h2>
       <p>Let a shortest simple path from $s$ to $v$ be $P = \\langle v_0, v_1, \\dots, v_k \\rangle$ where $v_0 = s$, $v_k = v$, and $k \\le |V| - 1$.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Theorem — Path-Relaxation Invariant (CLRS Lemma 22.15)</div>
+        <div class="box-title">Formal Theorem - Path-Relaxation Invariant (CLRS Lemma 22.15)</div>
         <p>If $G = (V, E)$ contains no negative-weight cycles reachable from $s$, then after $i$ complete passes of relaxing every edge in $E$, for every vertex $v$ that has a shortest path from $s$ consisting of at most $i$ edges, $d[v] = \\delta(s, v)$.</p>
         <p><strong>Corollary (Negative Cycle Certificate on Pass $V$):</strong> Since every simple path has $\\le |V| - 1$ edges, if no negative cycle is reachable from $s$, no distance $d[v]$ can decrease on the $|V|$-th pass. Conversely, if any edge $(u, v)$ satisfies $d[u] + w(u, v) &lt; d[v]$ on pass $|V|$, then $v$ is reachable from a negative-weight cycle! Walking backward $|V|$ steps along $\\text{parent}[\\cdot]$ pointers from $v$ is <strong>guaranteed</strong> to land strictly inside the negative cycle itself.</p>
       </div>
 
       <h3>1. Reconstructing the Exact Negative Cycle</h3>
-      <p>Notice a subtle trap: if vertex $v$ is relaxed on pass $V$, $v$ might not lie <em>on</em> the negative cycle itself—it might merely be a downstream vertex <em>reachable</em> from a negative cycle $C$. However, because the predecessor subgraph traced backward from $v$ has out-degree $1$ in the reversed sense and was updated within the last $V$ steps, executing <code>for (int i = 0; i &lt; V; ++i) x = parent[x];</code> walks backward out of the downstream tail and is guaranteed to place $x$ on the cycle $C$. From there, following $\\text{parent}$ until returning to $x$ extracts the exact cycle.</p>
+      <p>Notice a subtle trap: if vertex $v$ is relaxed on pass $V$, $v$ might not lie <em>on</em> the negative cycle itself, it might merely be a downstream vertex <em>reachable</em> from a negative cycle $C$. However, because the predecessor subgraph traced backward from $v$ has out-degree $1$ in the reversed sense and was updated within the last $V$ steps, executing <code>for (int i = 0; i &lt; V; ++i) x = parent[x];</code> walks backward out of the downstream tail and is guaranteed to place $x$ on the cycle $C$. From there, following $\\text{parent}$ until returning to $x$ extracts the exact cycle.</p>
 
       <h3>2. Systems of Difference Constraints ($x_v - x_u \\le w$)</h3>
       <p>Suppose a scheduling or VLSI layout problem gives $M$ linear inequalities of the form:</p>
@@ -1018,7 +1018,7 @@ long long astarShortestPath(int n, int start, int target,
       <div class="simulator-mount" data-sim="sim-bellman-ford-floyd-johnson"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Flat Edge-Struct Array vs. Adjacency Lists in Bellman-Ford, and the SPFA Anti-Pattern</div>
+        <div class="box-title">Hardware Reality - Flat Edge-Struct Array vs. Adjacency Lists in Bellman-Ford, and the SPFA Anti-Pattern</div>
         <p>Because Bellman-Ford relaxes <em>every</em> edge indiscriminately on each pass, iterating over a single contiguous <code>std::vector&lt;Edge&gt;</code> of 16-byte <code>{u, v, w}</code> structs is $3\\times$ faster than nested adjacency list loops. Conversely, the Queue-based Bellman-Ford variant (<strong>SPFA</strong>) has worst-case $O(V \\cdot E)$ complexity and is easily forced into $O(V \\cdot E)$ with terrible random-access cache misses by grid/ladder anti-SPFA test cases.</p>
       </div>
 
@@ -1097,7 +1097,7 @@ std::vector&lt;int&gt; findNegativeCycle(int n, const std::vector&lt;BFEdge&gt;&
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — relaxing from <code>INF</code> Causes Signed Overflow with Negative Edges</div>
+        <div class="callout-title">Failure Mode, relaxing from <code>INF</code> Causes Signed Overflow with Negative Edges</div>
         <p>When finding single-source shortest paths from $s$ (where unreachable vertices start at <code>dist[u] = INF</code>), if edge $(u, v)$ has weight $-10$ and $u$ is unreachable ($d[u] = \\text{INF}$), evaluating <code>dist[u] + (-10) &lt; dist[v]</code> will evaluate to <code>INF - 10 &lt; INF</code> (True!), propagating fake finite distances through unreachable components! Always guard single-source relaxations with <code>if (dist[e.u] != INF &amp;&amp; dist[e.u] + e.weight &lt; dist[e.v])</code>.</p>
       </div>
     </div>`,
@@ -1108,9 +1108,9 @@ std::vector&lt;int&gt; findNegativeCycle(int n, const std::vector&lt;BFEdge&gt;&
       "A system of difference constraints x_v - x_u <= w is feasible iff the graph with edges (u -> v, weight w) has no negative cycle."
     ],
     furtherReading: [
-      { title: "Bellman, R. (1958) — On a routing problem", url: "https://doi.org/10.1090/qam/102435" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 22.1 & 22.4: Bellman-Ford & Difference Constraints", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Bellman-Ford & Finding a Negative Cycle in the Graph", url: "https://cp-algorithms.com/graph/bellman_ford.html" }
+      { title: "Bellman, R. (1958) - On a routing problem", url: "https://doi.org/10.1090/qam/102435" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 22.1 & 22.4: Bellman-Ford & Difference Constraints", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Bellman-Ford & Finding a Negative Cycle in the Graph", url: "https://cp-algorithms.com/graph/bellman_ford.html" }
     ]
   },
 
@@ -1132,7 +1132,7 @@ std::vector&lt;int&gt; findNegativeCycle(int n, const std::vector&lt;BFEdge&gt;&
       $$d^{(k)}[i][j] = \\min\\Big(d^{(k-1)}[i][j],\\; d^{(k-1)}[i][k] + d^{(k-1)}[k][j]\\Big)$$
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Why $k$ Must Be the Outermost Loop &amp; In-Place Space Compression</div>
+        <div class="box-title">Formal Invariant - Why $k$ Must Be the Outermost Loop &amp; In-Place Space Compression</div>
         <p>Why can we overwrite a single 2D matrix $d[i][j]$ in-place without corrupting phase $k$'s dependencies? Notice that during phase $k$, $d[i][j]$ reads $d[i][k]$ and $d[k][j]$. In phase $k$ itself, $d[i][k]$ is updated to $\\min(d[i][k], d[i][k] + d[k][k])$. As long as no negative cycle passes through $k$ ($d[k][k] \\ge 0$), $d^{(k)}[i][k] == d^{(k-1)}[i][k]$ and $d^{(k)}[k][j] == d^{(k-1)}[k][j]$! Thus in-place updates are exact.</p>
         <p><strong>Negative Cycle Detection:</strong> A vertex $u$ lies on a negative cycle if and only if after completion (or during execution) its diagonal entry satisfies $d[u][u] &lt; 0$.</p>
       </div>
@@ -1143,7 +1143,7 @@ std::vector&lt;int&gt; findNegativeCycle(int n, const std::vector&lt;BFEdge&gt;&
       $$w_h(u, v) = w(u, v) + h(u) - h(v)$$
       <p>Along <em>any</em> path $P = \\langle v_0, v_1, \\dots, v_k \\rangle$ from $v_0 = u$ to $v_k = v$, the intermediate potentials telescope and cancel completely:</p>
       $$w_h(P) = \\sum_{i=1}^k \\big(w(v_{i-1}, v_i) + h(v_{i-1}) - h(v_i)\\big) = w(P) + h(u) - h(v)$$
-      <p>Because $h(u) - h(v)$ depends only on the endpoints $(u, v)$ and not on the path $P$, <strong>every path from $u$ to $v$ shifts by the exact same constant $h(u) - h(v)$</strong>! To guarantee $w_h(u, v) \\ge 0$ for all $(u, v) \\in E$, we need $h(v) - h(u) \\le w(u, v)$—which is satisfied by setting $h(v) = \\delta(s^*, v)$ from a single Bellman-Ford run starting at a virtual super-source $s^*$!</p>
+      <p>Because $h(u) - h(v)$ depends only on the endpoints $(u, v)$ and not on the path $P$, <strong>every path from $u$ to $v$ shifts by the exact same constant $h(u) - h(v)$</strong>! To guarantee $w_h(u, v) \\ge 0$ for all $(u, v) \\in E$, we need $h(v) - h(u) \\le w(u, v)$ - which is satisfied by setting $h(v) = \\delta(s^*, v)$ from a single Bellman-Ford run starting at a virtual super-source $s^*$!</p>
 
       <div class="svg-container" style="margin: 1.5rem 0; text-align: center;">
         <svg viewBox="0 0 700 185" width="100%" style="max-width: 700px; background: var(--bg-elevated, #161922); border-radius: 8px; border: 1px solid var(--border-subtle, #2a2f3d);">
@@ -1185,7 +1185,7 @@ std::vector&lt;int&gt; findNegativeCycle(int n, const std::vector&lt;BFEdge&gt;&
       <div class="simulator-mount" data-sim="sim-bellman-ford-floyd-johnson"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Auto-Vectorization &amp; Cache Row-Major Access in Floyd-Warshall</div>
+        <div class="box-title">Hardware Reality - Auto-Vectorization &amp; Cache Row-Major Access in Floyd-Warshall</div>
         <p>In Floyd-Warshall's loop order <code>for k ... for i ... for j</code>, the inner loop over <code>j</code> streams sequentially across row <code>d[i][0..V-1]</code> and row <code>d[k][0..V-1]</code> while holding <code>d[i][k]</code> in a scalar register. Compilers (<code>-O3 -mavx2</code>) auto-vectorize this inner loop using <code>VPMINSD</code> / <code>VPADDD</code> SIMD instructions, processing 8 distances per clock cycle!</p>
       </div>
 
@@ -1247,7 +1247,7 @@ void floydWarshall(int n, std::vector&lt;std::vector&lt;long long&gt;&gt;&amp; d
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Writing <code>for i ... for j ... for k</code> in Floyd-Warshall</div>
+        <div class="callout-title">Failure Mode - Writing <code>for i ... for j ... for k</code> in Floyd-Warshall</div>
         <p>Permuting the loops of Floyd-Warshall to place <code>k</code> on the inside (<code>for i ... for j ... for k</code>) is one of the most notorious bugs in competitive and production programming: it only considers paths of length $\\le 2$ (single intermediate hop $i \\to k \\to j$) or corrupts transitive dependencies across multi-hop paths! The intermediate vertex <code>k</code> <strong>must always be the outermost loop</strong>.</p>
       </div>
     </div>`,
@@ -1258,9 +1258,9 @@ void floydWarshall(int n, std::vector&lt;std::vector&lt;long long&gt;&gt;&amp; d
       "After Floyd-Warshall finishes, vertex u belongs to a negative cycle if and only if dist[u][u] < 0."
     ],
     furtherReading: [
-      { title: "Floyd, R. W. (1962) — Algorithm 97: Shortest Path", url: "https://doi.org/10.1145/367766.368168" },
-      { title: "Johnson, D. B. (1977) — Efficient Algorithms for Shortest Paths in Sparse Networks", url: "https://doi.org/10.1145/321992.321993" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 23: All-Pairs Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Floyd, R. W. (1962) - Algorithm 97: Shortest Path", url: "https://doi.org/10.1145/367766.368168" },
+      { title: "Johnson, D. B. (1977) - Efficient Algorithms for Shortest Paths in Sparse Networks", url: "https://doi.org/10.1145/321992.321993" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 23: All-Pairs Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   }
 });
@@ -1279,13 +1279,13 @@ Object.assign(window.MODULE_CONTENT["m13"], {
       length: "13m",
       why: "Shows how augmenting vertex definitions with auxiliary state variables turns constrained optimization problems into standard Dijkstra."
     },
-    intuition: "<p>Senior engineers rarely modify the internal code of Dijkstra's algorithm; instead, they <strong>modify the definition of a vertex</strong>. Whenever a shortest-path problem introduces resource constraints, coupons, fuel tanks, or required key collections, the naive graph $G = (V, E)$ violates the Markov property because the best future path from $u$ depends on <em>how</em> you arrived at $u$.</p><p>By lifting the graph into a product state space $V' = V \\times \\mathcal{S}$—such as $(u, k)$ where $k$ is the number of free-edge coupons used, or $(u, \\text{mask})$ where $\\text{mask} \\in [0, 2^K - 1]$ tracks collected keys—the problem becomes memoryless again and is solved by unmodified Dijkstra on $G' = (V', E')$.</p>",
+    intuition: "<p>Senior engineers rarely modify the internal code of Dijkstra's algorithm; instead, they <strong>modify the definition of a vertex</strong>. Whenever a shortest-path problem introduces resource constraints, coupons, fuel tanks, or required key collections, the naive graph $G = (V, E)$ violates the Markov property because the best future path from $u$ depends on <em>how</em> you arrived at $u$.</p><p>By lifting the graph into a product state space $V' = V \\times \\mathcal{S}$ - such as $(u, k)$ where $k$ is the number of free-edge coupons used, or $(u, \\text{mask})$ where $\\text{mask} \\in [0, 2^K - 1]$ tracks collected keys, the problem becomes memoryless again and is solved by unmodified Dijkstra on $G' = (V', E')$.</p>",
     content: `<div class="lesson-content">
       <h2>The Product Graph Lifting Principle</h2>
       <p>Suppose we want the shortest path from $s$ to $t$ in $G = (V, E, w)$, given at most $K$ uses of a special transition (e.g., halving or zeroing an edge's weight). In the base graph $G$, reaching $u$ with cost $10$ and $0$ coupons left is incomparable to reaching $u$ with cost $15$ and $2$ coupons left. We restore total ordering per state by defining the <strong>$(K+1)$-Layer Graph</strong>:</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Construction — Layered State-Space Graph $G_K = (V \\times \\{0..K\\}, E_K)$</div>
+        <div class="box-title">Formal Construction - Layered State-Space Graph $G_K = (V \\times \\{0..K\\}, E_K)$</div>
         <p>For each original vertex $u \\in V$ and layer $k \\in \\{0, 1, \\dots, K\\}$, create state $(u, k)$ indexed in a flat 1D array as $\\text{id}(u, k) = u \\cdot (K + 1) + k$. For each original edge $(u, v)$ of weight $w$:</p>
         <ul>
           <li><strong>Intra-Layer Transition (Normal Edge):</strong> For all $0 \\le k \\le K$, add edge $(u, k) \\to (v, k)$ with weight $w$.</li>
@@ -1354,7 +1354,7 @@ Object.assign(window.MODULE_CONTENT["m13"], {
       <div class="simulator-mount" data-sim="sim-dijkstra-astar-grid"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Implicit Transitions vs. Materializing $G_K$ in RAM</div>
+        <div class="box-title">Hardware Reality - Implicit Transitions vs. Materializing $G_K$ in RAM</div>
         <p>Never allocate a physical adjacency list for $G_K$! Generating $K$ copies of $E$ edges wastes $O(K \\cdot E)$ memory and pollutes L3 cache. Instead, keep the original graph $G$ read-only in L1/L2 cache, flatten the distance table to <code>dist[u * (K + 1) + k]</code>, and generate the intra-layer and inter-layer transitions on-the-fly inside the Dijkstra loop.</p>
       </div>
 
@@ -1443,7 +1443,7 @@ long long shortestPathWithKCoupons(int n, int kMax, int src, int dst,
 }</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Dominance Pruning Neglect &amp; State Explosion</div>
+        <div class="callout-title">Failure Mode - Dominance Pruning Neglect &amp; State Explosion</div>
         <p>In layered graphs where a larger resource $k$ is strictly worse (i.e., $k$ counts coupons <em>used</em>), if you already have $\\text{dist}[v][k'] \\le d_{\\text{new}}$ for some $k' &lt; k$, then state $(v, k)$ is <strong>Pareto-dominated</strong> by $(v, k')$ and never needs to be pushed! Checking dominance or propagating downward bounds across layers prevents redundant heap expansions.</p>
       </div>
     </div>`,
@@ -1454,9 +1454,9 @@ long long shortestPathWithKCoupons(int n, int kMax, int src, int dst,
       "Because Dijkstra pops states in non-decreasing order of cost, the first time any target state (dst, k) is popped is guaranteed to be the minimum across all layers."
     ],
     furtherReading: [
-      { title: "Jeff Erickson — Algorithms, Chapter 8: Shortest Paths (State-Space Graphs)", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 22: Single-Source Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "CP-Algorithms — Dijkstra on Sparse Graphs", url: "https://cp-algorithms.com/graph/dijkstra_sparse.html" }
+      { title: "Jeff Erickson - Algorithms, Chapter 8: Shortest Paths (State-Space Graphs)", url: "https://jeffe.cs.illinois.edu/teaching/algorithms/" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 22: Single-Source Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "CP-Algorithms - Dijkstra on Sparse Graphs", url: "https://cp-algorithms.com/graph/dijkstra_sparse.html" }
     ]
   },
 
@@ -1473,13 +1473,13 @@ long long shortestPathWithKCoupons(int n, int kMax, int src, int dst,
       length: "14m",
       why: "Explains why standard Dijkstra and A* are too slow for continental road networks and how hierarchical preprocessing enables sub-millisecond queries."
     },
-    intuition: "<p>A continental road network (such as Europe or North America in OpenStreetMap) contains $|V| \\approx 5 \\times 10^7$ intersections and $|E| \\approx 1.2 \\times 10^8$ road segments. Running standard Dijkstra from Lisbon to Moscow visits 50 million vertices and takes <strong>3 to 8 seconds</strong>—even with A* Euclidean heuristics, it still takes hundreds of milliseconds, which is $500\\times$ too slow for ride-sharing dispatch or logistics engines handling $10{,}000$ queries per second.</p><p>Production routing engines like <strong>OSRM (Open Source Routing Machine)</strong> and <strong>Valhalla</strong> achieve <strong>0.3-millisecond</strong> queries via <strong>Contraction Hierarchies (CH, Geisberger et al. 2008)</strong>: an offline preprocessing phase orders vertices by highway importance and inserts shortcut edges so that an online bidirectional search only climbs <em>upward</em> in rank, visiting fewer than 400 vertices per continental query!</p>",
+    intuition: "<p>A continental road network (such as Europe or North America in OpenStreetMap) contains $|V| \\approx 5 \\times 10^7$ intersections and $|E| \\approx 1.2 \\times 10^8$ road segments. Running standard Dijkstra from Lisbon to Moscow visits 50 million vertices and takes <strong>3 to 8 seconds</strong>, even with A* Euclidean heuristics, it still takes hundreds of milliseconds, which is $500\\times$ too slow for ride-sharing dispatch or logistics engines handling $10{,}000$ queries per second.</p><p>Production routing engines like <strong>OSRM (Open Source Routing Machine)</strong> and <strong>Valhalla</strong> achieve <strong>0.3-millisecond</strong> queries via <strong>Contraction Hierarchies (CH, Geisberger et al. 2008)</strong>: an offline preprocessing phase orders vertices by highway importance and inserts shortcut edges so that an online bidirectional search only climbs <em>upward</em> in rank, visiting fewer than 400 vertices per continental query!</p>",
     content: `<div class="lesson-content">
       <h2>The Mechanics of Contraction Hierarchies (CH)</h2>
       <p>Contraction Hierarchies separate routing into two phases: a one-time offline preprocessing phase (taking ~10 minutes for a continent) and an ultra-fast online query phase.</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Witness Search &amp; Upward-Downward Path Canonical Form</div>
+        <div class="box-title">Formal Invariant - Witness Search &amp; Upward-Downward Path Canonical Form</div>
         <p>Assign every vertex $v \\in V$ a distinct importance rank $\\text{rank}(v) \\in \\{1, 2, \\dots, |V|\\}$ (residential dead-ends lowest, interstate highway junctions highest). We <strong>contract</strong> vertices one by one in increasing order of rank:</p>
         <p>When contracting vertex $v$, for every pair of remaining higher-rank neighbors $(u, w)$ with $\\text{rank}(u) &gt; \\text{rank}(v)$ and $\\text{rank}(w) &gt; \\text{rank}(v)$ such that edges $(u, v)$ and $(v, w)$ exist, we run a local <strong>witness search</strong> to check if the shortest path $\\delta(u, w)$ in the remaining graph is strictly $\\le w(u, v) + w(v, w)$ without using $v$. If <em>not</em> (i.e., $u \\to v \\to w$ is the unique shortest path), we insert a <strong>shortcut edge</strong> $(u, w)$ of weight $w(u, v) + w(v, w)$.</p>
         <p><strong>CH Optimality Theorem:</strong> In the shortcut-augmented graph $G^*$, for every pair $(s, t) \\in V \\times V$, there exists a shortest path of the canonical <strong>up-down form</strong>:</p>
@@ -1545,7 +1545,7 @@ long long shortestPathWithKCoupons(int n, int kMax, int src, int dst,
       <div class="simulator-mount" data-sim="sim-dijkstra-astar-grid"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Stall-on-Demand &amp; Unpacking Shortcuts</div>
+        <div class="box-title">Hardware Reality - Stall-on-Demand &amp; Unpacking Shortcuts</div>
         <p>To reconstruct the full turn-by-turn geometry of a route without storing path lists on every shortcut, each shortcut edge $e = (u, w)$ stores only a single 32-bit integer: <code>middleVertex = v</code>. Once the optimal meeting apex $m$ is found, a recursive in-order traversal unpacks $(u, w) \\to (u, v) + (v, w)$ in $O(|P|)$ time proportional to the number of edges on the final path!</p>
       </div>
 
@@ -1653,7 +1653,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Stopping Bidirectional CH on the First Meeting Vertex</div>
+        <div class="callout-title">Failure Mode - Stopping Bidirectional CH on the First Meeting Vertex</div>
         <p>In both standard Bidirectional Dijkstra and Contraction Hierarchies, the <strong>first</strong> vertex $v$ reached by both the forward and backward searches is <em>not</em> necessarily the optimal apex $m$! You must maintain an upper bound <code>best = min(best, dF[u] + dB[u])</code> and continue expanding each queue until its minimum key exceeds <code>best</code>.</p>
       </div>
     </div>`,
@@ -1664,9 +1664,9 @@ private:
       "Storing a single middleVertex integer per shortcut enables recursive unpacking into the full original road geometry in O(|path|) time."
     ],
     furtherReading: [
-      { title: "Geisberger, R., Sanders, P., Schultes, D., & Delling, D. (2008) — Contraction Hierarchies: Faster and Simpler Hierarchical Routing in Road Networks", url: "https://doi.org/10.1007/978-3-540-68552-4_24" },
-      { title: "Bast, H. et al. (2016) — Route Planning in Transportation Networks (Microsoft Research / KIT Survey)", url: "https://doi.org/10.1007/978-3-319-49487-6_2" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 22: Single-Source Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Geisberger, R., Sanders, P., Schultes, D., & Delling, D. (2008) - Contraction Hierarchies: Faster and Simpler Hierarchical Routing in Road Networks", url: "https://doi.org/10.1007/978-3-540-68552-4_24" },
+      { title: "Bast, H. et al. (2016) - Route Planning in Transportation Networks (Microsoft Research / KIT Survey)", url: "https://doi.org/10.1007/978-3-319-49487-6_2" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 22: Single-Source Shortest Paths", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1689,7 +1689,7 @@ private:
       <p>When a routing engine serves thousands of queries per second over a graph of $V = 10^6$ vertices, each individual query might touch only $k = 500$ vertices. Calling <code>std::fill(dist.begin(), dist.end(), INF)</code> at the start of every query touches $8\\text{ MB}$ of RAM ($O(V)$ work), destroying the sub-linear advantage of A* and Bidirectional Search!</p>
 
       <div class="invariant-box">
-        <div class="box-title">Formal Invariant — Generation Timestamp Array &amp; Bidirectional Stopping Rule</div>
+        <div class="box-title">Formal Invariant - Generation Timestamp Array &amp; Bidirectional Stopping Rule</div>
         <ol>
           <li><strong>$O(1)$ Generation-Counter Reset:</strong> Maintain a global <code>queryId</code> counter and an array <code>seenGen[0..V-1]</code>. Whenever vertex $u$ is accessed during query <code>queryId</code>, if <code>seenGen[u] != queryId</code>, lazily initialize <code>dist[u] = INF; parent[u] = -1; seenGen[u] = queryId;</code> on-the-fly in $O(1)$ time! Total memory touched per query is strictly $O(k)$ where $k$ is the number of visited vertices.</li>
           <li><strong>Exact Bidirectional Dijkstra Stopping Criterion:</strong> Let $\\mu$ be the minimum total path weight $d_F[w] + d_B[w]$ observed across any vertex $w$ reached by both directions so far (updated whenever an edge $(u, v)$ is relaxed and $v$ was already reached by the opposite search). The search can safely terminate if and only if:
@@ -1748,7 +1748,7 @@ private:
       <div class="simulator-mount" data-sim="sim-dijkstra-astar-grid"></div>
 
       <div class="hardware-box">
-        <div class="box-title">Hardware Reality — Zero-Fill Elimination via Epoch Stamps</div>
+        <div class="box-title">Hardware Reality - Zero-Fill Elimination via Epoch Stamps</div>
         <p>On a graph of $V = 10^6$ vertices, <code>std::vector<long long> dist(V, INF)</code> allocates and zeroes $8\\text{ MB}$ of heap memory, taking ~1.8 milliseconds per call just in <code>memset</code> page faults. Reusing a persistent workspace struct with <code>uint32_t epoch</code> and <code>vector<uint32_t> stamp(V, 0)</code> reduces per-query initialization time from $1.8\\text{ ms}$ to $0.4\\text{ nanoseconds}$ (a single <code>++epoch</code> instruction)!</p>
       </div>
 
@@ -1876,7 +1876,7 @@ private:
 };</code></pre>
 
       <div class="callout callout-warning">
-        <div class="callout-title">Failure Mode — Using Outgoing Edges Instead of Reversed Edges in the Backward Search</div>
+        <div class="callout-title">Failure Mode - Using Outgoing Edges Instead of Reversed Edges in the Backward Search</div>
         <p>On a <strong>directed</strong> graph (e.g., road networks with one-way streets), the backward search from $t$ must traverse edges <em>backward</em> (in the transpose graph <code>revAdj</code> where edge $(u, v)$ is traversed from $v$ to $u$). Traversing forward outgoing edges from $t$ finds paths $t \\leadsto m$ instead of $m \\leadsto t$, routing cars the wrong way down one-way streets!</p>
       </div>
     </div>`,
@@ -1887,9 +1887,9 @@ private:
       "Splicing the forward predecessor chain s ~> meetNode with the backward successor chain meetNode ~> t reconstructs the exact shortest path in O(|path|) time."
     ],
     furtherReading: [
-      { title: "Goldberg, A. V. & Harrelson, C. (2005) — Computing the Shortest Path: A* Search Meets Graph Theory", url: "https://doi.org/10.5555/1070432.1070455" },
-      { title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Ch. 22.3: Dijkstra's Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Russell & Norvig — Artificial Intelligence: A Modern Approach (4th Ed.), Ch. 3.4–3.5: Bidirectional & Heuristic Search", url: "https://aima.cs.berkeley.edu/" }
+      { title: "Goldberg, A. V. & Harrelson, C. (2005) - Computing the Shortest Path: A* Search Meets Graph Theory", url: "https://doi.org/10.5555/1070432.1070455" },
+      { title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Ch. 22.3: Dijkstra's Algorithm", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Russell & Norvig - Artificial Intelligence: A Modern Approach (4th Ed.), Ch. 3.4–3.5: Bidirectional & Heuristic Search", url: "https://aima.cs.berkeley.edu/" }
     ]
   }
 });

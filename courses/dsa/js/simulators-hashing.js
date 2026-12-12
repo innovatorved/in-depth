@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track II Simulators (Hashing, Sketches & Caches)
+   DSA In Depth - Track II Simulators (Hashing, Sketches & Caches)
    1. sim-universal-siphash-dos
    2. sim-robin-hood-swisstable (alias: sim-open-addressing-swisstable)
    3. sim-cuckoo-hashing
@@ -114,7 +114,7 @@ window.SIMULATORS = window.SIMULATORS || {};
             v: ['v0 += v1; rotl(v1,13)', 'v1 ^= v0; rotl(v0,32)', 'v2 += v3; rotl(v3,16)', 'v3 ^= v2; v0 += v3'],
             buckets: ['"Aa"', '"E%"', '"BB"', '·', '·', '"C#"', '·', '"D$"'],
             match: [0, 1, 2, 5, 7],
-            inv: 'Each SipRound applies branchless 64-bit ADD (⊞), ROTL (≪), and XOR (⊕) — achieving full avalanche in ~1.5 cycles/byte.',
+            inv: 'Each SipRound applies branchless 64-bit ADD (⊞), ROTL (≪), and XOR (⊕), achieving full avalanche in ~1.5 cycles/byte.',
             log: 'Execute 2 compression SipRounds per 8-byte block: adversarial collider strings scatter across independent buckets!'
           },
           {
@@ -130,7 +130,7 @@ window.SIMULATORS = window.SIMULATORS || {};
         return steps.map((st) => {
           const svg = `
             <svg viewBox="0 0 640 120" style="width:100%;max-height:125px;display:block;margin-bottom:8px;background:rgba(15,23,42,0.45);border:1px solid var(--border-subtle,#334155);border-radius:8px;">
-              <text x="14" y="20" fill="#38bdf8" font-size="11" font-family="monospace" font-weight="bold">SipHash-2-4 ARX Pipeline — ${esc(st.round)}</text>
+              <text x="14" y="20" fill="#38bdf8" font-size="11" font-family="monospace" font-weight="bold">SipHash-2-4 ARX Pipeline - ${esc(st.round)}</text>
               ${st.v.map((reg, i) => `
                 <rect x="${14 + i * 154}" y="32" width="144" height="36" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.2"/>
                 <text x="${86 + i * 154}" y="54" fill="#e2e8f0" font-size="10.5" font-family="monospace" text-anchor="middle">${esc(reg)}</text>
@@ -646,7 +646,7 @@ window.SIMULATORS = window.SIMULATORS || {};
             log: 'Hash("user_101") = 010_0001101...₂ -> Register M[2] updated to ρ = 4.'
           },
           {
-            item: 'stream("user_202") — Freak Outlier!',
+            item: 'stream("user_202") - Freak Outlier!',
             bits: '101 | 0000000001... (bucket j=5, ρ=10!)',
             regs: [1, 2, 4, 1, 2, 10, 2, 1],
             focus: 5,

@@ -196,7 +196,7 @@ window.QUESTION_BANK["consistency-models"] = [
     "answer": 80,
     "tolerance": 0.2,
     "hint": "The read is stale if replication lag `L > 120 ms`. On `[0, 600]`, `(600 - 120) / 600 = 480 / 600`.",
-    "explanation": "When replication lag is uniformly distributed between 0 and 600 ms, a read at 120 ms sees stale state whenever lag exceeds 120 ms: `(600 - 120) / 600 = 80%` of the time—violating Read-Your-Writes.",
+    "explanation": "When replication lag is uniformly distributed between 0 and 600 ms, a read at 120 ms sees stale state whenever lag exceeds 120 ms: `(600 - 120) / 600 = 80%` of the time, violating Read-Your-Writes.",
     "tags": [
       "consistency-models",
       "numeric",
@@ -347,7 +347,7 @@ window.QUESTION_BANK["replication"] = [
       "option": 1,
       "reason": 1
     },
-    "hint": "Speed of light across the US takes ~65-70 ms RTT—incompatible with a <10 ms write budget.",
+    "hint": "Speed of light across the US takes ~65-70 ms RTT, incompatible with a <10 ms write budget.",
     "explanation": "Synchronous acknowledgment from a peer AZ in the same region adds only ~1–2 ms, meeting the <10 ms write SLO while guaranteeing zero data loss (`RPO = 0`) if an entire AZ fails.",
     "tags": [
       "replication",
@@ -434,7 +434,7 @@ window.QUESTION_BANK["cap-and-pacelc"] = [
     "answer": 70,
     "tolerance": 0.2,
     "hint": "Replica 1 is local (~0-1 ms); Replica 2 is the closer of US-West (70 ms) and EU-West (85 ms).",
-    "explanation": "To reach a majority (`W = 2` of 3), the coordinator in US-East acknowledges locally (~0 ms) and must wait for the fastest remote region (US-West at 70 ms RTT)—the \"EL\" (Else Latency vs Consistency) side of PACELC.",
+    "explanation": "To reach a majority (`W = 2` of 3), the coordinator in US-East acknowledges locally (~0 ms) and must wait for the fastest remote region (US-West at 70 ms RTT), the \"EL\" (Else Latency vs Consistency) side of PACELC.",
     "tags": [
       "cap-and-pacelc",
       "numeric",
@@ -1029,7 +1029,7 @@ window.QUESTION_BANK["redis-redlock-and-fencing-tokens"] = [
     "answer": 4000,
     "tolerance": 0.25,
     "hint": "Wake-up time (8,000 + 6,000 = 14,000 ms) minus lock expiration time (10,000 ms).",
-    "explanation": "The lock expired at `t = 10,000 ms`, while Worker 1 resumed execution at `t = 8,000 + 6,000 = 14,000 ms`—meaning its lease has been expired for 4,000 ms (4 seconds), during which Worker 2 may have acquired the lock and mutated the storage resource.",
+    "explanation": "The lock expired at `t = 10,000 ms`, while Worker 1 resumed execution at `t = 8,000 + 6,000 = 14,000 ms`, meaning its lease has been expired for 4,000 ms (4 seconds), during which Worker 2 may have acquired the lock and mutated the storage resource.",
     "tags": [
       "redis-redlock-and-fencing-tokens",
       "numeric",
@@ -1386,7 +1386,7 @@ window.QUESTION_BANK["metadata-service-and-node-discovery"] = [
     "answer": 133,
     "tolerance": 0.2,
     "hint": "4,000 routers × 2 updates per 60 seconds = 8,000 / 60.",
-    "explanation": "8,000 watch notifications per 60 seconds = 133.3 (~133) msg/s instead of 200,000 QPS—keeping the Raft consensus cluster completely off the data-plane hot path.",
+    "explanation": "8,000 watch notifications per 60 seconds = 133.3 (~133) msg/s instead of 200,000 QPS, keeping the Raft consensus cluster completely off the data-plane hot path.",
     "tags": [
       "metadata-service-and-node-discovery",
       "numeric",

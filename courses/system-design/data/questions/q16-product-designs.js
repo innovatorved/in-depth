@@ -333,7 +333,7 @@ window.QUESTION_BANK["payment-system-design"] = [
     "question": "Which architecture guarantees zero lost or double-charged payments across crashes and timeouts?",
     "options": [
       "Hold an open SQL serializable transaction lock while making the synchronous 2-second HTTPS call to the external PSP, and roll back the SQL transaction if the HTTPS call times out",
-      "Persist the payment intent + client `Idempotency-Key` in state `PENDING` via a local ACID transaction (Outbox pattern) before calling the PSP with a deterministic PSP idempotency key; on timeout, never blindly mark failed—poll/reconcile PSP state and verify T+1 settlement files against the immutable double-entry ledger",
+      "Persist the payment intent + client `Idempotency-Key` in state `PENDING` via a local ACID transaction (Outbox pattern) before calling the PSP with a deterministic PSP idempotency key; on timeout, never blindly mark failed, poll/reconcile PSP state and verify T+1 settlement files against the immutable double-entry ledger",
       "Charge the external PSP first and ignore database write failures"
     ],
     "correctOption": 1,
@@ -453,7 +453,7 @@ window.QUESTION_BANK["search-engine-system-design"] = [
     "options": [
       "Use only Dense Embeddings because 768-dim vectors memorize every rare alphanumeric SKU and error code perfectly",
       "Use only BM25 because keyword matching understands paraphrases with zero shared words",
-      "Run Hybrid Retrieval in parallel—Lexical BM25 (for exact SKU/identifier/keyword precision) + Dense/Sparse Vector ANN (for semantic recall)—and merge candidate sets via Reciprocal Rank Fusion (`RRF`) before Stage 2 neural reranking"
+      "Run Hybrid Retrieval in parallel, Lexical BM25 (for exact SKU/identifier/keyword precision) + Dense/Sparse Vector ANN (for semantic recall), and merge candidate sets via Reciprocal Rank Fusion (`RRF`) before Stage 2 neural reranking"
     ],
     "correctOption": 2,
     "reasons": [
@@ -672,7 +672,7 @@ window.QUESTION_BANK["chat-and-messaging-system-design"] = [
     "answer": 2,
     "tolerance": 0.25,
     "hint": "10,000 channels × 1 event/s × 200 recipients = 2,000,000 msg/s = 2 million msg/s.",
-    "explanation": "Even at just 1 typing event/sec per channel across 10,000 channels of 200 members, outbound fan-out reaches `10,000 × 200 = 2,000,000 (2 million) msg/s`—often exceeding actual persisted chat message traffic!",
+    "explanation": "Even at just 1 typing event/sec per channel across 10,000 channels of 200 members, outbound fan-out reaches `10,000 × 200 = 2,000,000 (2 million) msg/s`, often exceeding actual persisted chat message traffic!",
     "tags": [
       "chat-and-messaging-system-design",
       "numeric",
@@ -810,7 +810,7 @@ window.QUESTION_BANK["social-feed-system-design-case-study"] = [
     "options": [
       "Duplicating 2 KB JSON across 5,000 inboxes makes updating the author's avatar or post like count O(1)",
       "Hydrating 20 post IDs via a single batched `MGET` from an in-memory Post Cache takes several minutes",
-      "Storing only `post_id` references keeps inbox RAM tiny (~80× smaller) and avoids updating 5,000 cached copies whenever a post's reaction count changes, an author changes their avatar, or a post is deleted—while read-time `MGET` hydration only fetches the 20 posts actually scrolled into view"
+      "Storing only `post_id` references keeps inbox RAM tiny (~80× smaller) and avoids updating 5,000 cached copies whenever a post's reaction count changes, an author changes their avatar, or a post is deleted, while read-time `MGET` hydration only fetches the 20 posts actually scrolled into view"
     ],
     "correctOption": 2,
     "reasons": [

@@ -77,7 +77,7 @@ window.QUESTION_BANK["requirements-clarification"] = [
     "answer": 20,
     "tolerance": 0.25,
     "hint": "Daily redirects = 1,000,000 × 100 = 100,000,000 events/day. Multiply by 200 bytes/event and divide by 10^9 bytes/GB.",
-    "explanation": "With 1M link creations/day and a 100:1 read-to-write ratio, the service handles 100M redirects/day. Because the requirements mandate recording a 200-byte click event per redirect, event storage grows by 100,000,000 × 200 bytes = 20 × 10^9 bytes = 20 GB/day—turning an apparently read-heavy service into a sustained 1,000 writes/sec event ingestion workload.",
+    "explanation": "With 1M link creations/day and a 100:1 read-to-write ratio, the service handles 100M redirects/day. Because the requirements mandate recording a 200-byte click event per redirect, event storage grows by 100,000,000 × 200 bytes = 20 × 10^9 bytes = 20 GB/day, turning an apparently read-heavy service into a sustained 1,000 writes/sec event ingestion workload.",
     "tags": [
       "requirements-clarification",
       "numeric",
@@ -434,7 +434,7 @@ window.QUESTION_BANK["system-design-tradeoffs"] = [
     "answer": 30,
     "tolerance": 0.25,
     "hint": "Total series = 5 histograms × 12 buckets × 500,000 users. Express the result in millions.",
-    "explanation": "5 histograms × 12 buckets/histogram = 60 series per user. Multiplying by 500,000 active users yields 30,000,000 (30 million) active time series—enough to OOM-crash standard TSDB ingesters and inflate observability bills by tens of thousands of dollars per month.",
+    "explanation": "5 histograms × 12 buckets/histogram = 60 series per user. Multiplying by 500,000 active users yields 30,000,000 (30 million) active time series, enough to OOM-crash standard TSDB ingesters and inflate observability bills by tens of thousands of dollars per month.",
     "tags": [
       "system-design-tradeoffs",
       "numeric",
@@ -586,7 +586,7 @@ window.QUESTION_BANK["availability-durability-consistency-cost"] = [
       "reason": 1
     },
     "hint": "Match the cost of RPO=0 and linearizability only to state transitions that cannot be reconstructed or approximated.",
-    "explanation": "Strong consistency and zero-RPO durability carry steep latency and network replication costs. Partitioning state by business criticality—synchronous quorum persistence for financial transactions, batched asynchronous writes for high-frequency telemetry—reduces infrastructure spend dramatically without compromising ledger invariants.",
+    "explanation": "Strong consistency and zero-RPO durability carry steep latency and network replication costs. Partitioning state by business criticality, synchronous quorum persistence for financial transactions, batched asynchronous writes for high-frequency telemetry, reduces infrastructure spend dramatically without compromising ledger invariants.",
     "tags": [
       "availability-durability-consistency-cost",
       "tradeoff",
@@ -1148,7 +1148,7 @@ window.QUESTION_BANK["repository-pattern"] = [
     "answer": 102.5,
     "tolerance": 0.2,
     "hint": "Total queries = 1 (orders) + 40 (items per order) = 41 sequential round-trips × 2.5 ms.",
-    "explanation": "Executing 1 query for the orders plus 40 sequential queries for each order's line items results in 41 round-trips × 2.5 ms = 102.5 ms of pure network/query latency—41x slower than a repository method designed around the aggregate root or a batched `WHERE order_id IN (...)` fetch.",
+    "explanation": "Executing 1 query for the orders plus 40 sequential queries for each order's line items results in 41 round-trips × 2.5 ms = 102.5 ms of pure network/query latency - 41x slower than a repository method designed around the aggregate root or a batched `WHERE order_id IN (...)` fetch.",
     "tags": [
       "repository-pattern",
       "numeric",
@@ -1505,7 +1505,7 @@ window.QUESTION_BANK["when-not-to-add-infrastructure"] = [
     "answer": 8,
     "tolerance": 0.2,
     "hint": "Divide full fallback load (20,000 reads/s) by the database's maximum safe capacity (2,500 reads/s).",
-    "explanation": "During normal operation, the 95% cache hit rate sends only 5% of 20,000 = 1,000 reads/s to PostgreSQL. When the cache goes cold or fails, load jumps to 20,000 reads/s—which is 20,000 / 2,500 = 8x the database's safe capacity, triggering an immediate cascading meltdown unless load shedding or singleflight coalescing is in place.",
+    "explanation": "During normal operation, the 95% cache hit rate sends only 5% of 20,000 = 1,000 reads/s to PostgreSQL. When the cache goes cold or fails, load jumps to 20,000 reads/s, which is 20,000 / 2,500 = 8x the database's safe capacity, triggering an immediate cascading meltdown unless load shedding or singleflight coalescing is in place.",
     "tags": [
       "when-not-to-add-infrastructure",
       "numeric",

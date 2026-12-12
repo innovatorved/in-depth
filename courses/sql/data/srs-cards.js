@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — SuperMemo SM-2 Spaced Repetition Flashcard Deck (540 Cards)
+ * SQL In Depth - SuperMemo SM-2 Spaced Repetition Flashcard Deck (540 Cards)
  * 3 cards per unit across all 180 curriculum units:
  *   1. Execution & I/O Cost Bounds ('complexity')
  *   2. Relational, Algebraic & Transactional Invariants ('invariant')

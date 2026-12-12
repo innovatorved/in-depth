@@ -77,7 +77,7 @@ window.QUESTION_BANK["counting-at-scale"] = [
     "answer": 25,
     "tolerance": 0.2,
     "hint": "50 servers each flush once every 2 seconds (`50 / 2`).",
-    "explanation": "50 servers flushing once per 2 seconds emit just `50 / 2 = 25` SQL updates/sec instead of 150,000 updates/sec—a 6,000× reduction in row-lock contention!",
+    "explanation": "50 servers flushing once per 2 seconds emit just `50 / 2 = 25` SQL updates/sec instead of 150,000 updates/sec, a 6,000× reduction in row-lock contention!",
     "tags": [
       "counting-at-scale",
       "numeric",
@@ -434,7 +434,7 @@ window.QUESTION_BANK["hyperloglog-cardinality-estimation"] = [
     "answer": 120,
     "tolerance": 0.25,
     "hint": "Multiply 10,000 sketches × 12 KB/sketch and divide by 1,000 KB/MB.",
-    "explanation": "10,000 sketches × 12 KB = 120,000 KB = 120 MB total—regardless of whether each article has 1,000 or 100,000,000 unique visitors!",
+    "explanation": "10,000 sketches × 12 KB = 120,000 KB = 120 MB total, regardless of whether each article has 1,000 or 100,000,000 unique visitors!",
     "tags": [
       "hyperloglog-cardinality-estimation",
       "numeric",
@@ -910,7 +910,7 @@ window.QUESTION_BANK["count-min-sketch"] = [
     "answer": 400,
     "tolerance": 0.25,
     "hint": "Total cells = 5 × 20,000 = 100,000 counters. Multiply by 4 bytes/counter and divide by 1,000 bytes/KB.",
-    "explanation": "5 rows × 20,000 columns = 100,000 counters. At 4 bytes per counter, the entire sketch fits in 400,000 bytes = 400 KB—small enough to reside entirely in a CPU core's L2/L3 cache for line-rate packet inspection.",
+    "explanation": "5 rows × 20,000 columns = 100,000 counters. At 4 bytes per counter, the entire sketch fits in 400,000 bytes = 400 KB, small enough to reside entirely in a CPU core's L2/L3 cache for line-rate packet inspection.",
     "tags": [
       "count-min-sketch",
       "numeric",
@@ -1505,7 +1505,7 @@ window.QUESTION_BANK["live-reactions-high-throughput-design"] = [
     "answer": 8,
     "tolerance": 0.2,
     "hint": "Multiply 2 million viewers by 4 frames/sec.",
-    "explanation": "Coalescing inbound reactions into a 250 ms (`4 Hz`) summary frame bounds outbound delivery to `2,000,000 × 4 = 8,000,000` frames/sec (8 million/sec) regardless of whether 1,000 or 1,000,000 reactions/sec arrive—a 25,000× reduction!",
+    "explanation": "Coalescing inbound reactions into a 250 ms (`4 Hz`) summary frame bounds outbound delivery to `2,000,000 × 4 = 8,000,000` frames/sec (8 million/sec) regardless of whether 1,000 or 1,000,000 reactions/sec arrive, a 25,000× reduction!",
     "tags": [
       "live-reactions-high-throughput-design",
       "numeric",

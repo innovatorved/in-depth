@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Theme Manager — Dark/Light mode toggle, icon sync & Mermaid theme
+   Theme Manager - Dark/Light mode toggle, icon sync & Mermaid theme
    ═══════════════════════════════════════════════════════════════ */
 
 window.ThemeManager = (() => {

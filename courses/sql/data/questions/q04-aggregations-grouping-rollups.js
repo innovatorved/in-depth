@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M04: Grouping, Aggregations & Multi-Dimensional Rollups
+// SQL In Depth - Question Bank M04: Grouping, Aggregations & Multi-Dimensional Rollups
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["aggregate-functions-internals"] = [
   {
     "id": "aggregate-functions-internals-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG — Core Relational Invariant",
+    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["aggregate-functions-internals"] = [
     "id": "aggregate-functions-internals-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG — Execution Order & NULL Semantics",
+    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG (aggregates, count, null-semantics), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG (aggregates, count, null-semantics), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["aggregate-functions-internals"] = [
     "id": "aggregate-functions-internals-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG — Physical Plan & SARGability Analysis",
+    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["aggregate-functions-internals"] = [
     "id": "aggregate-functions-internals-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG — Staff Database Architecture Trade-Off",
+    "title": "Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Aggregate Internals: COUNT(*) vs COUNT(col), COUNT(DISTINCT), SUM & AVG across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["group-by-execution-mechanics"] = [
     "id": "group-by-execution-mechanics-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency — Core Relational Invariant",
+    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["group-by-execution-mechanics"] = [
     "id": "group-by-execution-mechanics-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency — Execution Order & NULL Semantics",
+    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency (group-by, hash-aggregate, functional-dependency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency (group-by, hash-aggregate, functional-dependency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["group-by-execution-mechanics"] = [
     "id": "group-by-execution-mechanics-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency — Physical Plan & SARGability Analysis",
+    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["group-by-execution-mechanics"] = [
     "id": "group-by-execution-mechanics-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency — Staff Database Architecture Trade-Off",
+    "title": "GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting GROUP BY Execution Mechanics, HashAggregate vs GroupAggregate & Functional Dependency across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["having-vs-where-pipeline"] = [
     "id": "having-vs-where-pipeline-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline — Core Relational Invariant",
+    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["having-vs-where-pipeline"] = [
     "id": "having-vs-where-pipeline-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline — Execution Order & NULL Semantics",
+    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline (having, where, query-pipeline), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline (having, where, query-pipeline), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["having-vs-where-pipeline"] = [
     "id": "having-vs-where-pipeline-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline — Physical Plan & SARGability Analysis",
+    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["having-vs-where-pipeline"] = [
     "id": "having-vs-where-pipeline-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline — Staff Database Architecture Trade-Off",
+    "title": "Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Pre-Filter (WHERE) vs Post-Aggregate Filter (HAVING) Pipeline across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["conditional-aggregation-filter"] = [
     "id": "conditional-aggregation-filter-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) — Core Relational Invariant",
+    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...)?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["conditional-aggregation-filter"] = [
     "id": "conditional-aggregation-filter-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) — Execution Order & NULL Semantics",
+    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) (conditional-aggregation, filter-clause, pivot), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) (conditional-aggregation, filter-clause, pivot), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["conditional-aggregation-filter"] = [
     "id": "conditional-aggregation-filter-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) — Physical Plan & SARGability Analysis",
+    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["conditional-aggregation-filter"] = [
     "id": "conditional-aggregation-filter-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) — Staff Database Architecture Trade-Off",
+    "title": "Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Pivoting & Conditional Aggregation: SUM(CASE WHEN) & FILTER (WHERE ...) across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["string-json-array-aggregation"] = [
     "id": "string-json-array-aggregation-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation — Core Relational Invariant",
+    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["string-json-array-aggregation"] = [
     "id": "string-json-array-aggregation-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation — Execution Order & NULL Semantics",
+    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation (string-agg, group-concat, json-agg), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation (string-agg, group-concat, json-agg), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["string-json-array-aggregation"] = [
     "id": "string-json-array-aggregation-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation — Physical Plan & SARGability Analysis",
+    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["string-json-array-aggregation"] = [
     "id": "string-json-array-aggregation-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation — Staff Database Architecture Trade-Off",
+    "title": "List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting List & Document Rollups: GROUP_CONCAT, STRING_AGG & JSON Aggregation across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["grouping-sets-rollup-cube"] = [
     "id": "grouping-sets-rollup-cube-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() — Core Relational Invariant",
+    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING()?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING()?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["grouping-sets-rollup-cube"] = [
     "id": "grouping-sets-rollup-cube-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() — Execution Order & NULL Semantics",
+    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() (grouping-sets, rollup, cube), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() (grouping-sets, rollup, cube), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["grouping-sets-rollup-cube"] = [
     "id": "grouping-sets-rollup-cube-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() — Physical Plan & SARGability Analysis",
+    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["grouping-sets-rollup-cube"] = [
     "id": "grouping-sets-rollup-cube-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() — Staff Database Architecture Trade-Off",
+    "title": "Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Multi-Dimensional OLAP: GROUPING SETS, ROLLUP, CUBE & GROUPING() across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["join-fanout-chasm-traps"] = [
     "id": "join-fanout-chasm-traps-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) — Core Relational Invariant",
+    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts)?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["join-fanout-chasm-traps"] = [
     "id": "join-fanout-chasm-traps-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) — Execution Order & NULL Semantics",
+    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) (fanout-trap, chasm-trap, double-counting), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) (fanout-trap, chasm-trap, double-counting), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["join-fanout-chasm-traps"] = [
     "id": "join-fanout-chasm-traps-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) — Physical Plan & SARGability Analysis",
+    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["join-fanout-chasm-traps"] = [
     "id": "join-fanout-chasm-traps-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) — Staff Database Architecture Trade-Off",
+    "title": "The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The One-to-Many Join Fanout & Chasm Traps (Why SUM Double-Counts) across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["histograms-percentiles-medians"] = [
     "id": "histograms-percentiles-medians-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians — Core Relational Invariant",
+    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Statistical SQL: Equi-Width Histograms, Percentiles & Medians?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Statistical SQL: Equi-Width Histograms, Percentiles & Medians?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["histograms-percentiles-medians"] = [
     "id": "histograms-percentiles-medians-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians — Execution Order & NULL Semantics",
+    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Statistical SQL: Equi-Width Histograms, Percentiles & Medians (percentiles, median, histograms), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Statistical SQL: Equi-Width Histograms, Percentiles & Medians (percentiles, median, histograms), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["histograms-percentiles-medians"] = [
     "id": "histograms-percentiles-medians-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians — Physical Plan & SARGability Analysis",
+    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Statistical SQL: Equi-Width Histograms, Percentiles & Medians degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Statistical SQL: Equi-Width Histograms, Percentiles & Medians degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["histograms-percentiles-medians"] = [
     "id": "histograms-percentiles-medians-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians — Staff Database Architecture Trade-Off",
+    "title": "Statistical SQL: Equi-Width Histograms, Percentiles & Medians - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Statistical SQL: Equi-Width Histograms, Percentiles & Medians across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Statistical SQL: Equi-Width Histograms, Percentiles & Medians across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-analytics-double-counting-bug"] = [
     "id": "case-analytics-double-counting-bug-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug — Core Relational Invariant",
+    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-analytics-double-counting-bug"] = [
     "id": "case-analytics-double-counting-bug-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug (fanout-bug, analytics, pre-aggregation), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug (fanout-bug, analytics, pre-aggregation), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-analytics-double-counting-bug"] = [
     "id": "case-analytics-double-counting-bug-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-analytics-double-counting-bug"] = [
     "id": "case-analytics-double-counting-bug-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Diagnosing a 3x Revenue Over-Reporting Fanout Bug across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-executive-kpi-aggregation-suite"] = [
     "id": "build-executive-kpi-aggregation-suite-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite — Core Relational Invariant",
+    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-executive-kpi-aggregation-suite"] = [
     "id": "build-executive-kpi-aggregation-suite-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite (build, aggregations, kpi-suite), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite (build, aggregations, kpi-suite), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-executive-kpi-aggregation-suite"] = [
     "id": "build-executive-kpi-aggregation-suite-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-executive-kpi-aggregation-suite"] = [
     "id": "build-executive-kpi-aggregation-suite-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Multi-Dimensional Revenue, Cohort & Funnel Aggregation Suite across OLTP and OLAP workloads?",
     "options": [

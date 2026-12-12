@@ -20,7 +20,7 @@ http://www.in-depth.vedgupta.in/*         https://in-depth.vedgupta.in/:splat 30
 /system-design/build                      /system-design/build/load-balancer-from-scratch/ 302
 /system-design/build/                     /system-design/build/load-balancer-from-scratch/ 302
 
-# SPA Hub rewrites — System Design (6)
+# SPA Hub rewrites - System Design (6)
 /system-design/roadmap/*                  /system-design/roadmap/ 200
 /system-design/challenges/*               /system-design/challenges/ 200
 /system-design/sandbox/*                  /system-design/sandbox/ 200
@@ -28,7 +28,7 @@ http://www.in-depth.vedgupta.in/*         https://in-depth.vedgupta.in/:splat 30
 /system-design/glossary/*                 /system-design/glossary/ 200
 /system-design/projects/*                 /system-design/projects/ 200
 
-# SPA Hub rewrites — DSA (6)
+# SPA Hub rewrites - DSA (6)
 /dsa/roadmap/*                            /dsa/roadmap/ 200
 /dsa/challenges/*                         /dsa/challenges/ 200
 /dsa/sandbox/*                            /dsa/sandbox/ 200
@@ -36,7 +36,7 @@ http://www.in-depth.vedgupta.in/*         https://in-depth.vedgupta.in/:splat 30
 /dsa/glossary/*                           /dsa/glossary/ 200
 /dsa/projects/*                           /dsa/projects/ 200
 
-# SPA Hub rewrites — SQL & Database Internals (7)
+# SPA Hub rewrites - SQL & Database Internals (7)
 /sql/roadmap/*                            /sql/roadmap/ 200
 /sql/challenges/*                         /sql/challenges/ 200
 /sql/sandbox/*                            /sql/sandbox/ 200
@@ -45,7 +45,7 @@ http://www.in-depth.vedgupta.in/*         https://in-depth.vedgupta.in/:splat 30
 /sql/projects/*                           /sql/projects/ 200
 /sql/postgres/*                           /sql/postgres/ 200
 
-# SPA Hub rewrites — Command Line (7)
+# SPA Hub rewrites - Command Line (7)
 /cmdline/roadmap/*                        /cmdline/roadmap/ 200
 /cmdline/challenges/*                     /cmdline/challenges/ 200
 /cmdline/sandbox/*                        /cmdline/sandbox/ 200

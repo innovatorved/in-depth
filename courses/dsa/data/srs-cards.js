@@ -1,5 +1,5 @@
 /**
- * DSA In Depth — SuperMemo SM-2 Spaced Repetition Flashcard Deck (540 Cards)
+ * DSA In Depth - SuperMemo SM-2 Spaced Repetition Flashcard Deck (540 Cards)
  * 3 cards per unit across all 180 curriculum units:
  *   1. Complexity Bounds & Trade-offs ('complexity')
  *   2. Structural & Algorithmic Invariants ('invariant')
@@ -6927,8 +6927,8 @@
     "type": "complexity",
     "prompt": "[6.1] What are the exact time/space complexity bounds and primary asymptotic trade-offs for \"Game Trees: Minimax, Alpha-Beta Pruning, Move Ordering & Zobrist Transposition Tables\"?",
     "front": "[6.1] What are the exact time/space complexity bounds and primary asymptotic trade-offs for \"Game Trees: Minimax, Alpha-Beta Pruning, Move Ordering & Zobrist Transposition Tables\"?",
-    "answer": "Complexity Bound: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)) — doubles searchable depth!. Overview: Zero-sum game evaluation, why optimal move ordering reduces branching factor from b^d to b^(d/2), iterative deepening, and 64-bit XOR Zobrist hashing.",
-    "back": "Complexity Bound: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)) — doubles searchable depth!. Overview: Zero-sum game evaluation, why optimal move ordering reduces branching factor from b^d to b^(d/2), iterative deepening, and 64-bit XOR Zobrist hashing.",
+    "answer": "Complexity Bound: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)), doubles searchable depth!. Overview: Zero-sum game evaluation, why optimal move ordering reduces branching factor from b^d to b^(d/2), iterative deepening, and 64-bit XOR Zobrist hashing.",
+    "back": "Complexity Bound: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)), doubles searchable depth!. Overview: Zero-sum game evaluation, why optimal move ordering reduces branching factor from b^d to b^(d/2), iterative deepening, and 64-bit XOR Zobrist hashing.",
     "category": "Track 6 · DP, Search & Paradigms",
     "track": "track-6",
     "trackId": "track-6",
@@ -6943,8 +6943,8 @@
     "type": "invariant",
     "prompt": "[6.1] State the core structural, loop, or mathematical invariant that guarantees correctness in \"Game Trees: Minimax, Alpha-Beta Pruning, Move Ordering & Zobrist Transposition Tables\".",
     "front": "[6.1] State the core structural, loop, or mathematical invariant that guarantees correctness in \"Game Trees: Minimax, Alpha-Beta Pruning, Move Ordering & Zobrist Transposition Tables\".",
-    "answer": "`α` is the minimum score Max is guaranteed; `β` is the maximum score Min will allow. Whenever `α ≥ β`, the current node cannot influence the root decision and is pruned. (Complexity: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)) — doubles searchable depth!)",
-    "back": "`α` is the minimum score Max is guaranteed; `β` is the maximum score Min will allow. Whenever `α ≥ β`, the current node cannot influence the root decision and is pruned. (Complexity: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)) — doubles searchable depth!)",
+    "answer": "`α` is the minimum score Max is guaranteed; `β` is the maximum score Min will allow. Whenever `α ≥ β`, the current node cannot influence the root decision and is pruned. (Complexity: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)), doubles searchable depth!)",
+    "back": "`α` is the minimum score Max is guaranteed; `β` is the maximum score Min will allow. Whenever `α ≥ β`, the current node cannot influence the root decision and is pruned. (Complexity: Worst ordering: O(b^d); Optimal move ordering (PV first): O(b^(d/2)), doubles searchable depth!)",
     "category": "Track 6 · DP, Search & Paradigms",
     "track": "track-6",
     "trackId": "track-6",

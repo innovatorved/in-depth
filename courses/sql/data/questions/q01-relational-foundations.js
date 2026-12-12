@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M01: The Relational Model, Tables & SELECT Foundations
+// SQL In Depth - Question Bank M01: The Relational Model, Tables & SELECT Foundations
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["why-databases-exist"] = [
   {
     "id": "why-databases-exist-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL — Core Relational Invariant",
+    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["why-databases-exist"] = [
     "id": "why-databases-exist-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL — Execution Order & NULL Semantics",
+    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL (relational-model, foundations, codd), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL (relational-model, foundations, codd), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["why-databases-exist"] = [
     "id": "why-databases-exist-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL — Physical Plan & SARGability Analysis",
+    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["why-databases-exist"] = [
     "id": "why-databases-exist-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL — Staff Database Architecture Trade-Off",
+    "title": "Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Filesystems vs. Relational DBMS, Codd's 12 Rules & Declarative SQL across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["tables-rows-columns-types"] = [
     "id": "tables-rows-columns-types-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types — Core Relational Invariant",
+    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Relations, Tuples, Attributes, Domains & SQL Data Types?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Relations, Tuples, Attributes, Domains & SQL Data Types?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["tables-rows-columns-types"] = [
     "id": "tables-rows-columns-types-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types — Execution Order & NULL Semantics",
+    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Relations, Tuples, Attributes, Domains & SQL Data Types (data-types, schema, numeric), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Relations, Tuples, Attributes, Domains & SQL Data Types (data-types, schema, numeric), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["tables-rows-columns-types"] = [
     "id": "tables-rows-columns-types-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types — Physical Plan & SARGability Analysis",
+    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Relations, Tuples, Attributes, Domains & SQL Data Types degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Relations, Tuples, Attributes, Domains & SQL Data Types degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["tables-rows-columns-types"] = [
     "id": "tables-rows-columns-types-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types — Staff Database Architecture Trade-Off",
+    "title": "Relations, Tuples, Attributes, Domains & SQL Data Types - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relations, Tuples, Attributes, Domains & SQL Data Types across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Relations, Tuples, Attributes, Domains & SQL Data Types across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["select-projection-aliases"] = [
     "id": "select-projection-aliases-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order — Core Relational Invariant",
+    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of SELECT Projection, Expressions, Aliases & Logical Execution Order?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of SELECT Projection, Expressions, Aliases & Logical Execution Order?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["select-projection-aliases"] = [
     "id": "select-projection-aliases-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order — Execution Order & NULL Semantics",
+    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving SELECT Projection, Expressions, Aliases & Logical Execution Order (select, projection, execution-order), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving SELECT Projection, Expressions, Aliases & Logical Execution Order (select, projection, execution-order), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["select-projection-aliases"] = [
     "id": "select-projection-aliases-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order — Physical Plan & SARGability Analysis",
+    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from SELECT Projection, Expressions, Aliases & Logical Execution Order degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from SELECT Projection, Expressions, Aliases & Logical Execution Order degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["select-projection-aliases"] = [
     "id": "select-projection-aliases-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order — Staff Database Architecture Trade-Off",
+    "title": "SELECT Projection, Expressions, Aliases & Logical Execution Order - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting SELECT Projection, Expressions, Aliases & Logical Execution Order across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting SELECT Projection, Expressions, Aliases & Logical Execution Order across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["where-filtering-predicates"] = [
     "id": "where-filtering-predicates-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability — Core Relational Invariant",
+    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["where-filtering-predicates"] = [
     "id": "where-filtering-predicates-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability — Execution Order & NULL Semantics",
+    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability (where, predicates, sargability), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability (where, predicates, sargability), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["where-filtering-predicates"] = [
     "id": "where-filtering-predicates-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability — Physical Plan & SARGability Analysis",
+    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["where-filtering-predicates"] = [
     "id": "where-filtering-predicates-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability — Staff Database Architecture Trade-Off",
+    "title": "WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting WHERE Clause, Comparison Operators, BETWEEN, IN, LIKE & SARGability across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["boolean-logic-three-valued-null"] = [
     "id": "boolean-logic-three-valued-null-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) — Core Relational Invariant",
+    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Boolean Logic, Operator Precedence & Three-Valued Logic (3VL)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Boolean Logic, Operator Precedence & Three-Valued Logic (3VL)?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["boolean-logic-three-valued-null"] = [
     "id": "boolean-logic-three-valued-null-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) — Execution Order & NULL Semantics",
+    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) (three-valued-logic, null, boolean), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) (three-valued-logic, null, boolean), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["boolean-logic-three-valued-null"] = [
     "id": "boolean-logic-three-valued-null-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) — Physical Plan & SARGability Analysis",
+    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["boolean-logic-three-valued-null"] = [
     "id": "boolean-logic-three-valued-null-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) — Staff Database Architecture Trade-Off",
+    "title": "Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Boolean Logic, Operator Precedence & Three-Valued Logic (3VL) across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["null-semantics-coalesce-nullif"] = [
     "id": "null-semantics-coalesce-nullif-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF — Core Relational Invariant",
+    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["null-semantics-coalesce-nullif"] = [
     "id": "null-semantics-coalesce-nullif-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF — Execution Order & NULL Semantics",
+    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF (null-handling, coalesce, nullif), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF (null-handling, coalesce, nullif), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["null-semantics-coalesce-nullif"] = [
     "id": "null-semantics-coalesce-nullif-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF — Physical Plan & SARGability Analysis",
+    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["null-semantics-coalesce-nullif"] = [
     "id": "null-semantics-coalesce-nullif-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF — Staff Database Architecture Trade-Off",
+    "title": "NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting NULL Semantics: IS NULL, IS DISTINCT FROM, COALESCE & NULLIF across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["order-by-limit-offset-distinct"] = [
     "id": "order-by-limit-offset-distinct-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT — Core Relational Invariant",
+    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["order-by-limit-offset-distinct"] = [
     "id": "order-by-limit-offset-distinct-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT — Execution Order & NULL Semantics",
+    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT (order-by, distinct, pagination), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT (order-by, distinct, pagination), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["order-by-limit-offset-distinct"] = [
     "id": "order-by-limit-offset-distinct-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT — Physical Plan & SARGability Analysis",
+    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["order-by-limit-offset-distinct"] = [
     "id": "order-by-limit-offset-distinct-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT — Staff Database Architecture Trade-Off",
+    "title": "Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Sorting & Deduplication: ORDER BY, NULLS FIRST/LAST, DISTINCT & LIMIT across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["case-expressions-type-casting"] = [
     "id": "case-expressions-type-casting-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning — Core Relational Invariant",
+    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["case-expressions-type-casting"] = [
     "id": "case-expressions-type-casting-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning — Execution Order & NULL Semantics",
+    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning (case-when, type-casting, data-cleaning), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning (case-when, type-casting, data-cleaning), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["case-expressions-type-casting"] = [
     "id": "case-expressions-type-casting-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning — Physical Plan & SARGability Analysis",
+    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["case-expressions-type-casting"] = [
     "id": "case-expressions-type-casting-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning — Staff Database Architecture Trade-Off",
+    "title": "Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Conditional SQL: CASE Expressions, CAST / :: & Data Cleaning across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-stripe-ledger-precision"] = [
     "id": "case-stripe-ledger-precision-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers — Core Relational Invariant",
+    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Why Floating-Point Corrupts Financial Ledgers?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Why Floating-Point Corrupts Financial Ledgers?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-stripe-ledger-precision"] = [
     "id": "case-stripe-ledger-precision-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Why Floating-Point Corrupts Financial Ledgers (fintech, numeric-precision, ledger), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Why Floating-Point Corrupts Financial Ledgers (fintech, numeric-precision, ledger), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-stripe-ledger-precision"] = [
     "id": "case-stripe-ledger-precision-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Why Floating-Point Corrupts Financial Ledgers degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Why Floating-Point Corrupts Financial Ledgers degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-stripe-ledger-precision"] = [
     "id": "case-stripe-ledger-precision-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Why Floating-Point Corrupts Financial Ledgers - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Why Floating-Point Corrupts Financial Ledgers across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Why Floating-Point Corrupts Financial Ledgers across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-sql-query-interpreter"] = [
     "id": "build-sql-query-interpreter-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine — Core Relational Invariant",
+    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Mini Relational Tuple Filter & Projection Engine?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Mini Relational Tuple Filter & Projection Engine?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-sql-query-interpreter"] = [
     "id": "build-sql-query-interpreter-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Mini Relational Tuple Filter & Projection Engine (build, relational-engine, query-pipeline), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Mini Relational Tuple Filter & Projection Engine (build, relational-engine, query-pipeline), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-sql-query-interpreter"] = [
     "id": "build-sql-query-interpreter-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Mini Relational Tuple Filter & Projection Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Mini Relational Tuple Filter & Projection Engine degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-sql-query-interpreter"] = [
     "id": "build-sql-query-interpreter-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Mini Relational Tuple Filter & Projection Engine - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Mini Relational Tuple Filter & Projection Engine across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Mini Relational Tuple Filter & Projection Engine across OLTP and OLAP workloads?",
     "options": [

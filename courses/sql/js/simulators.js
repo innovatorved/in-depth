@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL In Depth — Interactive Table-Level & Storage Engine Simulator
+   SQL In Depth - Interactive Table-Level & Storage Engine Simulator
    Engine, Audio/Voice Synthesizer & Universal Custom Input Dispatcher
    ═══════════════════════════════════════════════════════════════ */
 
@@ -52,7 +52,7 @@ window.Simulators = (() => {
   }[c]));
 
   /* ─────────────────────────────────────────────────────────────
-     1. SimAudio — Web Audio API Procedural SFX + SpeechSynthesis Voice
+     1. SimAudio - Web Audio API Procedural SFX + SpeechSynthesis Voice
      ───────────────────────────────────────────────────────────── */
   const sound = (() => {
     let ctx = null;
@@ -558,7 +558,7 @@ window.Simulators = (() => {
           ],
           log: isMatch
             ? `Exact match of "${pat}" detected at index i = ${i}!`
-            : `Scanned T[${i}]='${chars[i]}' against pattern "${pat}" — ${activeIndices.length} prefix char(s) aligned.`
+            : `Scanned T[${i}]='${chars[i]}' against pattern "${pat}" - ${activeIndices.length} prefix char(s) aligned.`
         });
       }
       return out;
@@ -659,7 +659,7 @@ window.Simulators = (() => {
           { label: 'Running Extremum', value: `${best}` }
         ],
         log: isHit
-          ? `Step ${i + 1}: Inspected A[${i}] = ${val} — matches target ${target}! Prefix sum = ${acc}.`
+          ? `Step ${i + 1}: Inspected A[${i}] = ${val} - matches target ${target}! Prefix sum = ${acc}.`
           : `Step ${i + 1}: Processed A[${i}] = ${val}; updated invariant state (sum=${acc}, max=${best}).`
       });
     }
@@ -730,7 +730,7 @@ window.Simulators = (() => {
         `,
         invariant: lastOrig.invariant || lastSynth.invariant,
         metrics: lastOrig.metrics?.length ? lastOrig.metrics : lastSynth.metrics,
-        log: `${lastOrig.log || ''} — ${lastSynth.log || 'Trace verified.'}`
+        log: `${lastOrig.log || ''} - ${lastSynth.log || 'Trace verified.'}`
       });
     }
     return combined;
@@ -1064,7 +1064,7 @@ window.Simulators = (() => {
     const rowsSvg = slots.map((c, i) => {
       const pal = cellPalette(c);
       const ry = 22 + i * rowH;
-      const isOccupied = c.val !== '—' && c.val !== '-' && c.val !== 'empty' && c.val !== '0';
+      const isOccupied = c.val !== '-' && c.val !== 'empty' && c.val !== '0';
       const fillW = isOccupied ? Math.min(200, Math.max(55, (Math.abs(c.num) % 160) + 45)) : 24;
       return `
         <g transform="translate(${rightX}, ${ry})">

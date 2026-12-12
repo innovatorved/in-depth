@@ -191,7 +191,7 @@ window.QUESTION_BANK["robin-hood-cuckoo-hashing"] = [
     prompt: "In standard 2-table Cuckoo Hashing (d = 2 hash functions, bucket size b = 1), each key x corresponds to an undirected edge (h1(x), h2(x)) in the bipartite Cuckoo graph G. Under what exact graph-theoretic condition can a set of n keys be validly placed into the Cuckoo table without collision, and what load factor threshold does this impose?",
     question: "In standard 2-table Cuckoo Hashing (d = 2 hash functions, bucket size b = 1), each key x corresponds to an undirected edge (h1(x), h2(x)) in the bipartite Cuckoo graph G. Under what exact graph-theoretic condition can a set of n keys be validly placed into the Cuckoo table without collision, and what load factor threshold does this impose?",
     options: [
-      "Every connected component of G must have at most as many edges as vertices (i.e., be a tree or unicyclic—containing at most one cycle), which holds with high probability iff load factor α = n/(2m) < 0.50",
+      "Every connected component of G must have at most as many edges as vertices (i.e., be a tree or unicyclic, containing at most one cycle), which holds with high probability iff load factor α = n/(2m) < 0.50",
       "G must be completely acyclic (a forest of trees), which requires α < 0.25",
       "G must be Eulerian, which holds up to α < 0.75",
       "G must have maximum vertex degree at most 2, which holds up to α < 0.875"
@@ -584,7 +584,7 @@ Object.assign(window.QUESTION_BANK, {
         "SwissTable allocates a secondary overflow red-black tree whenever a 16-slot group reaches 14 full elements."
       ],
       answer: 0,
-      explanation: "At α = 7/8, an average 16-slot group still contains 2 empty slots, so most searches terminate within the very first 16-byte control group! Even when a group is completely full, scanning an entire 16-slot group costs only a single 16-byte SIMD comparison against the contiguous `ctrl_` array—zero cache lines of the actual `Slot { K, V }` array are touched unless the 7-bit H2 fingerprint matches."
+      explanation: "At α = 7/8, an average 16-slot group still contains 2 empty slots, so most searches terminate within the very first 16-byte control group! Even when a group is completely full, scanning an entire 16-slot group costs only a single 16-byte SIMD comparison against the contiguous `ctrl_` array, zero cache lines of the actual `Slot { K, V }` array are touched unless the 7-bit H2 fingerprint matches."
     },
     {
       id: "m04-swiss-q4",
@@ -635,7 +635,7 @@ Object.assign(window.QUESTION_BANK, {
         "Slot 2 holds (D, 3, 0) because D had the largest PSL in the cluster."
       ],
       answer: 0,
-      explanation: " Wait—let's check the Robin Hood invariant on the initial state! In a valid Robin Hood table, could Slot 4 have (C,4,0) while Slot 5 has (D,3,2)? No! Because when D (home=3) probed through Slot 4 (where D had dist=1 and C had psl=0), D would have evicted C from Slot 4! Thus in a valid Robin Hood table, if Slot 4 has psl=0, no element at Slot 5 can have a home ≤ 4. Consequently, backward shift at `erase(A)` shifts Slot 3 (B, psl=1 → 0) into Slot 2, then inspects Slot 4 (`C.psl == 0`), and immediately terminates, marking Slot 3 empty."
+      explanation: " Wait, let's check the Robin Hood invariant on the initial state! In a valid Robin Hood table, could Slot 4 have (C,4,0) while Slot 5 has (D,3,2)? No! Because when D (home=3) probed through Slot 4 (where D had dist=1 and C had psl=0), D would have evicted C from Slot 4! Thus in a valid Robin Hood table, if Slot 4 has psl=0, no element at Slot 5 can have a home ≤ 4. Consequently, backward shift at `erase(A)` shifts Slot 3 (B, psl=1 → 0) into Slot 2, then inspects Slot 4 (`C.psl == 0`), and immediately terminates, marking Slot 3 empty."
     },
     {
       id: "m04-build-q3",

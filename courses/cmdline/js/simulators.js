@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Visualizer core
+   Command Line In Depth - Visualizer core
    A visualizer is a list of presets, each a list of frames. A frame is
    { stage: html, note: text }. Stage HTML is built with the helpers below,
    which escape every label. Track files (js/simulators-*.js) register the

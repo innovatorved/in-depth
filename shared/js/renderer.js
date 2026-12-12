@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Renderer — Content rendering for lessons, builds, and overview
+   Renderer - Content rendering for lessons, builds, and overview
    ═══════════════════════════════════════════════════════════════ */
 
 window.loadScript = window.loadScript || function loadScript(src) {
@@ -617,7 +617,7 @@ window.Renderer = (() => {
 
     const steps = Array.isArray(lab.steps) ? lab.steps : [];
     const isDsa = window.COURSE?.id === 'dsa';
-    const labTitle = lab.title || `${unit?.title || 'Interactive'} — Guided Coding Practice`;
+    const labTitle = lab.title || `${unit?.title || 'Interactive'} - Guided Coding Practice`;
     const labSummary = lab.summary || (isDsa
       ? 'Hands-on algorithm implementation with step-by-step progressive hints and automated C++20 verification.'
       : 'Hands-on implementation with step-by-step progressive hints and automated verification.');
@@ -794,7 +794,7 @@ window.Renderer = (() => {
           <a href="#cheatsheet/${mod.id}" class="btn btn--secondary btn--sm" title="View printable cheat sheet for this module">
             Cheat Sheet
           </a>
-          <button type="button" class="ds-share-btn" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}" title="Share link to this lesson">
+          <button type="button" class="ds-share-btn" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} - ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}" title="Share link to this lesson">
             ${shareIconSvg}
             <span class="ds-share-btn__label">Share</span>
           </button>
@@ -970,7 +970,7 @@ window.Renderer = (() => {
           <div class="ds-toc__progress-bar" aria-hidden="true">
             <div class="ds-toc__progress-fill" style="width:${modPct}%"></div>
           </div>
-          <button type="button" class="ds-share-btn" style="width:100%;justify-content:center;margin-top:4px;" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} — ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}">
+          <button type="button" class="ds-share-btn" style="width:100%;justify-content:center;margin-top:4px;" data-action="share-page" data-share-url="${canonicalLessonUrl}" data-share-title="${escapeHtml(unit.title)} - ${escapeHtml((window.COURSE && window.COURSE.title) || 'In-Depth Engineering Series')}">
             ${shareIconSvg}
             <span class="ds-share-btn__label">Copy lesson link</span>
           </button>
@@ -1014,7 +1014,7 @@ window.Renderer = (() => {
     if (!builds.length) return '';
     return `
       <div class="lesson-builds">
-        <h2 class="lesson-builds__title">${icons.code} Multi-File Capstone Build Lab — Guided Implementation</h2>
+        <h2 class="lesson-builds__title">${icons.code} Multi-File Capstone Build Lab - Guided Implementation</h2>
         ${builds.map(([id, b]) => {
           const prog = window.Progress?.getBuildProgress ? window.Progress.getBuildProgress(id) : null;
           const stepCount = prog?.completedSteps?.length || 0;
@@ -1047,7 +1047,7 @@ window.Renderer = (() => {
     if (!challenges.length) return '';
     return `
       <div class="lesson-builds lesson-challenges">
-        <h2 class="lesson-builds__title">${icons.target} Debug This in Production — Incident Simulator &amp; Code Hotfix</h2>
+        <h2 class="lesson-builds__title">${icons.target} Debug This in Production - Incident Simulator &amp; Code Hotfix</h2>
         ${challenges.map(c => `
           <a class="lesson-builds__item" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/challenges/' + c.id + '/') : ('/challenges/' + c.id + '/')}" data-nav="challenges" data-challenge="${c.id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -1069,7 +1069,7 @@ window.Renderer = (() => {
     if (!bps.length) return '';
     return `
       <div class="lesson-builds lesson-blueprints">
-        <h2 class="lesson-builds__title">${icons.globe} Interactive Architecture Blueprint — Capacity Sandbox</h2>
+        <h2 class="lesson-builds__title">${icons.globe} Interactive Architecture Blueprint - Capacity Sandbox</h2>
         ${bps.map(bp => `
           <a class="lesson-builds__item" href="${typeof window.courseUrl === 'function' ? window.courseUrl('/sandbox/?blueprint=' + bp.id) : ('/sandbox/?blueprint=' + bp.id)}" data-nav="sandbox" data-blueprint="${bp.id}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -1148,8 +1148,8 @@ window.Renderer = (() => {
             <h2 class="build-lab-card__title">${window.COURSE?.id === 'dsa' ? 'Code &amp; Verify Algorithm Invariants in the Browser Workbench' : 'Build &amp; Verify From Scratch in the Browser Workbench'}</h2>
             <p class="build-lab-card__desc">
               ${window.COURSE?.id === 'dsa'
-                ? `Complete ${totalSteps} progressive algorithmic steps with guided hints in <strong>C++20 (WebAssembly)</strong>, <strong>TypeScript</strong>, or <strong>JavaScript</strong> against automated unit test assertions — zero local setup required.`
-                : `Complete ${totalSteps} progressive implementation steps with guided hints and automated unit test assertions directly in your browser — zero local setup required.`}
+                ? `Complete ${totalSteps} progressive algorithmic steps with guided hints in <strong>C++20 (WebAssembly)</strong>, <strong>TypeScript</strong>, or <strong>JavaScript</strong> against automated unit test assertions, zero local setup required.`
+                : `Complete ${totalSteps} progressive implementation steps with guided hints and automated unit test assertions directly in your browser, zero local setup required.`}
             </p>
             <div class="build-lab-progress-track" aria-hidden="true">
               <div class="build-lab-progress-track__fill" style="width:${progressPct}%"></div>
@@ -2004,7 +2004,7 @@ window.Renderer = (() => {
           <span class="lesson-header__kind lesson-header__kind--lesson">Module ${targetMod.number}</span>
           <span class="tag">Printable</span>
         </div>
-        <h1 class="lesson-header__title">${targetMod.title} — Cheat Sheet</h1>
+        <h1 class="lesson-header__title">${targetMod.title} - Cheat Sheet</h1>
         <p class="hero__subtitle" style="margin-top:0.5rem;">${targetMod.summary}</p>
         <div class="lesson-header__actions" style="margin-top:1rem;">
           <button class="btn btn--sm btn--primary" data-action="window-print">

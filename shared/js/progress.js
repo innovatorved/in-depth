@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Progress Tracking v2 — localStorage-based learning progress
+   Progress Tracking v2, localStorage-based learning progress
    Migrates from v1 (sd-progress) on first load.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -156,7 +156,7 @@ window.Progress = (() => {
       state.lastVisited = typeof v1.lastVisited === 'string' ? v1.lastVisited : null;
       state.startedAt = typeof v1.startedAt === 'string' ? v1.startedAt : null;
       save();
-      // Never delete legacy keys — keep as backup
+      // Never delete legacy keys, keep as backup
     } catch {
       // legacy data is corrupt, start fresh
     }

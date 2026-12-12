@@ -77,7 +77,7 @@ window.QUESTION_BANK["caching-layers"] = [
     "answer": 5000,
     "tolerance": 0.25,
     "hint": "L1 misses = 100,000 × (1 - 0.50) = 50,000 req/s. L2 misses = 50,000 × (1 - 0.90) = 5,000 req/s.",
-    "explanation": "Of 100,000 req/s, 50% (50,000 req/s) miss L1 and reach L2 Redis. Of those 50,000 req/s, 10% (5,000 req/s) miss L2 and hit the database—an effective combined hit rate of 95%.",
+    "explanation": "Of 100,000 req/s, 50% (50,000 req/s) miss L1 and reach L2 Redis. Of those 50,000 req/s, 10% (5,000 req/s) miss L2 and hit the database, an effective combined hit rate of 95%.",
     "tags": [
       "caching-layers",
       "numeric",

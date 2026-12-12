@@ -196,7 +196,7 @@ constexpr std::size_t lower_bound_branchless(const T* a, std::size_t n, const T&
 
         <div class="callout callout-warning">
           <div class="callout-title">Finding the "Last False" with <code>lo = mid</code> Requires Upper-Midpoint Rounding!</div>
-          <p>Suppose you use a closed interval $[lo, hi]$ to find the <strong>last False</strong> index, updating <code>lo = mid</code> when $P(mid)$ is False and <code>hi = mid - 1</code> when $P(mid)$ is True. If you compute <code>mid = lo + (hi - lo) / 2</code> (floor division), then when $hi = lo + 1$ and $P(lo)$ is False, $mid = lo$ and <code>lo = mid</code> loops forever! Whenever a binary search branch assigns <code>lo = mid</code>, you <strong>must</strong> round the midpoint <em>up</em> via <code>mid = lo + (hi - lo + 1) / 2</code>—or better yet, use the open sentinel loop <code>while (hi - lo &gt; 1)</code> where $lo < mid < hi$ is guaranteed automatically!</p>
+          <p>Suppose you use a closed interval $[lo, hi]$ to find the <strong>last False</strong> index, updating <code>lo = mid</code> when $P(mid)$ is False and <code>hi = mid - 1</code> when $P(mid)$ is True. If you compute <code>mid = lo + (hi - lo) / 2</code> (floor division), then when $hi = lo + 1$ and $P(lo)$ is False, $mid = lo$ and <code>lo = mid</code> loops forever! Whenever a binary search branch assigns <code>lo = mid</code>, you <strong>must</strong> round the midpoint <em>up</em> via <code>mid = lo + (hi - lo + 1) / 2</code>, or better yet, use the open sentinel loop <code>while (hi - lo &gt; 1)</code> where $lo < mid < hi$ is guaranteed automatically!</p>
         </div>
       </div>
     `,
@@ -208,15 +208,15 @@ constexpr std::size_t lower_bound_branchless(const T* a, std::size_t n, const T&
     ],
     furtherReading: [
       {
-        title: "Khuong & Morin (2017) — Array Layouts for Comparison-Based Searching (ACM JEA)",
+        title: "Khuong & Morin (2017) - Array Layouts for Comparison-Based Searching (ACM JEA)",
         url: "https://arxiv.org/abs/1509.05053"
       },
       {
-        title: "Knuth — The Art of Computer Programming, Vol. 3: Sorting and Searching (§6.2.1 Searching an Ordered Table)",
+        title: "Knuth - The Art of Computer Programming, Vol. 3: Sorting and Searching (§6.2.1 Searching an Ordered Table)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html"
       },
       {
-        title: "Bentley — Programming Pearls (2nd Ed.), Column 4: Writing Correct Programs",
+        title: "Bentley - Programming Pearls (2nd Ed.), Column 4: Writing Correct Programs",
         url: "https://www.cs.bell-labs.com/cm/cs/pearls/"
       }
     ]
@@ -241,7 +241,7 @@ constexpr std::size_t lower_bound_branchless(const T* a, std::size_t n, const T&
         <h2>Optimization vs. Decision Duality (Megiddo's Parametric Search)</h2>
         <p>Many combinatorial optimization problems have the form:</p>
         $$\\min \\,\\{ X \\in [L, R] : \\text{feasible}(X) = \\text{True} \\} \\quad \\text{or} \\quad \\max \\,\\{ X \\in [L, R] : \\text{feasible}(X) = \\text{True} \\}$$
-        <p>Constructing the globally optimal schedule or partition from scratch can require dynamic programming in $O(N^2 K)$ time. Yet checking the <strong>decision problem</strong>—given a candidate threshold $X$, does there exist a valid configuration with cost $\\le X$?—can often be solved by a simple <strong>$O(N)$ greedy scan</strong>! This reduction is valid whenever the feasibility predicate satisfies <strong>monotonicity</strong>:</p>
+        <p>Constructing the globally optimal schedule or partition from scratch can require dynamic programming in $O(N^2 K)$ time. Yet checking the <strong>decision problem</strong>, given a candidate threshold $X$, does there exist a valid configuration with cost $\\le X$?, can often be solved by a simple <strong>$O(N)$ greedy scan</strong>! This reduction is valid whenever the feasibility predicate satisfies <strong>monotonicity</strong>:</p>
         <ul>
           <li><strong>Minimization (False $\\to$ True):</strong> If budget $X$ is sufficient, any larger budget $X' > X$ is also sufficient ($[F, F, \\dots, F, T, T, \\dots, T]$). We seek the <em>first True</em>.</li>
           <li><strong>Maximization (True $\\to$ False):</strong> If minimum separation $X$ is achievable, any smaller separation $X' < X$ is also achievable ($[T, T, \\dots, T, F, F, \\dots, F]$). We seek the <em>last True</em>.</li>
@@ -423,15 +423,15 @@ double maximize_ratio_subset(const std::vector&lt;double&gt;&amp; a,
     ],
     furtherReading: [
       {
-        title: "Megiddo (1983) — Applying Parallel Computation Algorithms in the Design of Serial Algorithms (Parametric Search, JACM)",
+        title: "Megiddo (1983) - Applying Parallel Computation Algorithms in the Design of Serial Algorithms (Parametric Search, JACM)",
         url: "https://doi.org/10.1145/2157.322410"
       },
       {
-        title: "Erickson — Algorithms, Binary Search & Parametric Reductions",
+        title: "Erickson - Algorithms, Binary Search & Parametric Reductions",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/"
       },
       {
-        title: "CP-Algorithms — Binary Search & Fractional Programming",
+        title: "CP-Algorithms - Binary Search & Fractional Programming",
         url: "https://cp-algorithms.com/num_methods/binary_search.html"
       }
     ]
@@ -450,11 +450,11 @@ double maximize_ratio_subset(const std::vector&lt;double&gt;&amp; a,
       length: "14m",
       why: "Covers peak-finding invariants on bitonic/unimodal sequences, rotated sorted array midpoint classification, and unbounded search."
     },
-    intuition: "Even when an array is not globally sorted—whether it is unbounded in length, cyclically rotated at an unknown pivot, or rises to a single peak before falling—we can still eliminate a constant fraction of the search space at every probe by comparing adjacent slopes or endpoint sentinels.",
+    intuition: "Even when an array is not globally sorted, whether it is unbounded in length, cyclically rotated at an unknown pivot, or rises to a single peak before falling, we can still eliminate a constant fraction of the search space at every probe by comparing adjacent slopes or endpoint sentinels.",
     content: `
       <div class="lesson-content">
         <h2>1. Exponential (Galloping / Bentley-Yao) Search in $O(\\log i)$ Time</h2>
-        <p>Suppose you want to search for a target $x$ in a sorted array of unknown (or enormous) size $N$, where $x$ is known to sit near the beginning (at index $i \\ll N$)—such as advancing a posting-list cursor in an inverted search index (Lucene/ripgrep) or TimSort's galloping merge. Standard binary search across $[0, N)$ always pays $\\lceil \\log_2 N \\rceil$ comparisons. <strong>Exponential Search</strong> (Bentley &amp; Yao, 1976) finds $x$ in $\\mathbf{2\\lfloor \\log_2 i \\rfloor + 2 = O(\\log i)}$ comparisons:</p>
+        <p>Suppose you want to search for a target $x$ in a sorted array of unknown (or enormous) size $N$, where $x$ is known to sit near the beginning (at index $i \\ll N$), such as advancing a posting-list cursor in an inverted search index (Lucene/ripgrep) or TimSort's galloping merge. Standard binary search across $[0, N)$ always pays $\\lceil \\log_2 N \\rceil$ comparisons. <strong>Exponential Search</strong> (Bentley &amp; Yao, 1976) finds $x$ in $\\mathbf{2\\lfloor \\log_2 i \\rfloor + 2 = O(\\log i)}$ comparisons:</p>
         <ol>
           <li><strong>Doubling Phase:</strong> Probe indices $b = 1, 2, 4, 8, \\dots, 2^k$ until $A[2^k] \\ge x$ (or $2^k \\ge N$). Since $2^{k-1} \\le i \\le 2^k$, this takes $\\lfloor \\log_2 i \\rfloor + 1$ comparisons.</li>
           <li><strong>Binary Search Phase:</strong> Run standard binary search inside the bracketed half-open window $(2^{k-1}, \\min(2^k, N)]$, which has length $\\le 2^{k-1} \\le i$ and takes at most $\\lfloor \\log_2 i \\rfloor + 1$ comparisons!</li>
@@ -574,7 +574,7 @@ flowchart TD
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Why Exponential Search Beats Binary Search on Inverted Indexes</div>
-          <p>In full-text search engines (Lucene, Tantivy) and columnar databases (ClickHouse, DuckDB), intersecting two sorted posting lists $L_1$ and $L_2$ requires advancing the cursor in $L_2$ to the first document ID $\\ge d_1$. Because successive jumps $i = \\text{next\\_pos} - \\text{cur\\_pos}$ are usually small ($i \\in [1, 64]$), <strong>Exponential Search</strong> probes $cur + 1, cur + 3, cur + 7, \\dots$—staying completely inside the <strong>current 64-byte L1d cache line</strong>! By contrast, a full binary search over $L_2[cur \\dots N]$ immediately jumps to the midpoint $(cur + N)/2$ megabytes away in DRAM, suffering an guaranteed L3/DRAM cache miss on the very first comparison!</p>
+          <p>In full-text search engines (Lucene, Tantivy) and columnar databases (ClickHouse, DuckDB), intersecting two sorted posting lists $L_1$ and $L_2$ requires advancing the cursor in $L_2$ to the first document ID $\\ge d_1$. Because successive jumps $i = \\text{next\\_pos} - \\text{cur\\_pos}$ are usually small ($i \\in [1, 64]$), <strong>Exponential Search</strong> probes $cur + 1, cur + 3, cur + 7, \\dots$ - staying completely inside the <strong>current 64-byte L1d cache line</strong>! By contrast, a full binary search over $L_2[cur \\dots N]$ immediately jumps to the midpoint $(cur + N)/2$ megabytes away in DRAM, suffering an guaranteed L3/DRAM cache miss on the very first comparison!</p>
         </div>
 
         <h2>Production C++20 Implementation: Exponential Search, Rotated Search &amp; Golden-Section Unimodal Optimizer</h2>
@@ -658,11 +658,11 @@ double golden_section_maximize(Func f, double lo, double hi, int iterations = 70
     ],
     furtherReading: [
       {
-        title: "Bentley & Yao (1976) — An Almost Optimal Algorithm for Unbounded Searching (Information Processing Letters)",
+        title: "Bentley & Yao (1976) - An Almost Optimal Algorithm for Unbounded Searching (Information Processing Letters)",
         url: "https://doi.org/10.1016/0020-0190(76)90071-5"
       },
       {
-        title: "Kiefer (1953) — Sequential Minimax Search for a Maximum (Golden Section & Fibonacci Search, Proc. AMS)",
+        title: "Kiefer (1953) - Sequential Minimax Search for a Maximum (Golden Section & Fibonacci Search, Proc. AMS)",
         url: "https://doi.org/10.1090/S0002-9939-1953-0055639-3"
       }
     ]
@@ -681,7 +681,7 @@ double golden_section_maximize(Func f, double lo, double hi, int iterations = 70
       length: "84m",
       why: "Erik Demaine explains Chazelle and Guibas's Fractional Cascading technique, showing how propagating every second element upward eliminates K-1 binary searches."
     },
-    intuition: "Searching for the same query key $q$ across $k$ separate sorted lists of length $n$ naively costs $O(k \\log n)$ time. <strong>Fractional Cascading</strong> (Chazelle &amp; Guibas, 1986) bubbles every <em>second</em> element of list $L_{i+1}$ upward into list $L_i$ with cross-list bridge pointers—so after a single $O(\\log n)$ binary search in the top list $L_0$, each subsequent list is resolved in $O(1)$ time using at most <em>one</em> local comparison!",
+    intuition: "Searching for the same query key $q$ across $k$ separate sorted lists of length $n$ naively costs $O(k \\log n)$ time. <strong>Fractional Cascading</strong> (Chazelle &amp; Guibas, 1986) bubbles every <em>second</em> element of list $L_{i+1}$ upward into list $L_i$ with cross-list bridge pointers, so after a single $O(\\log n)$ binary search in the top list $L_0$, each subsequent list is resolved in $O(1)$ time using at most <em>one</em> local comparison!",
     content: `
       <div class="lesson-content">
         <h2>The $O(k \\log n) \\to O(\\log n + k)$ Iterative Search Bottleneck</h2>
@@ -704,7 +704,7 @@ double golden_section_maximize(Func f, double lo, double hi, int iterations = 70
           <p><strong>Why Space Remains Strictly Linear $\\sum_{i=0}^{k-1} |M_i| \\le 2 \\sum_{i=0}^{k-1} |L_i|$:</strong></p>
           <p>Each list $L_j$ contributes $|L_j|$ elements to $M_j$, $\\frac{1}{2}|L_j|$ elements to $M_{j-1}$, $\\frac{1}{4}|L_j|$ elements to $M_{j-2}$, and so on. Summing the geometric series $1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots = 2$ proves that the total size of all augmented lists is at most <strong>$2N$</strong> ($O(kn)$ space, zero asymptotic blowup)!</p>
           <p><strong>Why Query Time per Level Is $O(1)$ (At Most 1 Comparison!):</strong></p>
-          <p>Because every <em>second</em> element of $M_{i+1}$ was promoted into $M_i$, any two promoted elements in $M_i$ have <strong>at most one unpromoted element of $M_{i+1}$ sitting between them</strong>! Thus, once we know the successor of $q$ in $M_i$ (at index $p$), following $p$'s bridge pointer into $M_{i+1}$ lands at an index $c$ such that the true successor of $q$ in $M_{i+1}$ is <strong>guaranteed to be either $c - 1$ or $c$</strong>—requiring just a single <code>if (c > 0 && M_{i+1}[c - 1].val >= q) --c;</code> comparison!</p>
+          <p>Because every <em>second</em> element of $M_{i+1}$ was promoted into $M_i$, any two promoted elements in $M_i$ have <strong>at most one unpromoted element of $M_{i+1}$ sitting between them</strong>! Thus, once we know the successor of $q$ in $M_i$ (at index $p$), following $p$'s bridge pointer into $M_{i+1}$ lands at an index $c$ such that the true successor of $q$ in $M_{i+1}$ is <strong>guaranteed to be either $c - 1$ or $c$</strong>, requiring just a single <code>if (c > 0 && M_{i+1}[c - 1].val >= q) --c;</code> comparison!</p>
         </div>
 
         <div class="simulator-mount" data-sim="sim-fractional-cascading-eytzinger"></div>
@@ -795,7 +795,7 @@ flowchart LR
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Cache Misses per List vs. Computational Geometry Range Trees</div>
-          <p>In a 2D Orthogonal Range Tree (answering "count or report all points in $[x_1, x_2] \\times [y_1, y_2]$"), a standard tree builds a sorted $Y$-array at every internal node of the primary $X$-tree. A query visits $O(\\log N)$ canonical $X$-nodes and runs binary search on each node's $Y$-array in $O(\\log^2 N)$ time. By applying Fractional Cascading from each parent $Y$-array to its left and right child $Y$-arrays, we run binary search <strong>only once at the root $Y$-array</strong> ($O(\\log N)$) and follow $O(1)$ bridge pointers down the $O(\\log N)$ tree levels—shaving a full $\\log N$ factor off both asymptotic complexity ($O(\\log N + K)$) and L3 cache misses!</p>
+          <p>In a 2D Orthogonal Range Tree (answering "count or report all points in $[x_1, x_2] \\times [y_1, y_2]$"), a standard tree builds a sorted $Y$-array at every internal node of the primary $X$-tree. A query visits $O(\\log N)$ canonical $X$-nodes and runs binary search on each node's $Y$-array in $O(\\log^2 N)$ time. By applying Fractional Cascading from each parent $Y$-array to its left and right child $Y$-arrays, we run binary search <strong>only once at the root $Y$-array</strong> ($O(\\log N)$) and follow $O(1)$ bridge pointers down the $O(\\log N)$ tree levels, shaving a full $\\log N$ factor off both asymptotic complexity ($O(\\log N + K)$) and L3 cache misses!</p>
         </div>
 
         <h2>Production C++20 Implementation: Complete <code>FractionalCascadingCatalog</code></h2>
@@ -901,15 +901,15 @@ private:
     ],
     furtherReading: [
       {
-        title: "Chazelle & Guibas (1986) — Fractional Cascading: I. A Data Structuring Technique (Algorithmica)",
+        title: "Chazelle & Guibas (1986) - Fractional Cascading: I. A Data Structuring Technique (Algorithmica)",
         url: "https://doi.org/10.1007/BF01840440"
       },
       {
-        title: "de Berg, Cheong, van Kreveld, Overmars — Computational Geometry (3rd Ed.), §5.6 Fractional Cascading",
+        title: "de Berg, Cheong, van Kreveld, Overmars - Computational Geometry (3rd Ed.), §5.6 Fractional Cascading",
         url: "https://www.springer.com/gp/book/9783540779735"
       },
       {
-        title: "MIT 6.851 Lecture Notes — Geometric Data Structures & Fractional Cascading",
+        title: "MIT 6.851 Lecture Notes - Geometric Data Structures & Fractional Cascading",
         url: "https://ocw.mit.edu/"
       }
     ]
@@ -928,7 +928,7 @@ private:
       length: "18m",
       why: "Erik Demaine derives the O(N log N) planar closest-pair divide-and-conquer algorithm and proves the geometric packing lemma bounding strip comparisons to at most 7 neighbors."
     },
-    intuition: "Checking all N(N-1)/2 pairs of 2D points takes O(N^2) time. Splitting the plane at the median X-coordinate solves the left and right halves recursively to get minimum distance delta = min(delta_L, delta_R). The cross-boundary merge only needs to inspect points inside a vertical strip of width 2*delta centered at the split line—and because no two points in the same half can be closer than delta, a simple 8-box pigeonhole packing proves each point in the Y-sorted strip only needs to be compared against the next 7 points!",
+    intuition: "Checking all N(N-1)/2 pairs of 2D points takes O(N^2) time. Splitting the plane at the median X-coordinate solves the left and right halves recursively to get minimum distance delta = min(delta_L, delta_R). The cross-boundary merge only needs to inspect points inside a vertical strip of width 2*delta centered at the split line, and because no two points in the same half can be closer than delta, a simple 8-box pigeonhole packing proves each point in the Y-sorted strip only needs to be compared against the next 7 points!",
     content: `
       <div class="lesson-content">
         <h2>The Naive Bottleneck vs. Shamos-Hoey (1975) Divide-and-Conquer</h2>
@@ -1041,7 +1041,7 @@ flowchart TD
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Combining Bottom-Up Y-Merge vs. Top-Down Partitioning</div>
-          <p>Instead of passing down a pre-sorted $P_Y$ vector and partitioning it on the way down (which requires scattered writes depending on whether a point belongs to $P_L$ or $P_R$), production implementations perform the $Y$-sort <strong>bottom-up during the unwind phase</strong>—identical to standard Merge Sort! After recursive calls on $[lo, mid)$ and $[mid, hi)$ return $\\delta_L$ and $\\delta_R$ AND leave both subarrays sorted by $Y$, a single streaming <code>std::merge</code> by $Y$ takes $O(N)$ sequential L1-cached reads, followed immediately by the strip filter and 7-neighbor scan. Furthermore, comparing <strong>squared Euclidean distances</strong> $\\Delta x^2 + \\Delta y^2 &lt; \\delta^2$ inside the inner loop avoids hardware <code>sqrtpd</code> latency (~12–15 cycles) until the final return.</p>
+          <p>Instead of passing down a pre-sorted $P_Y$ vector and partitioning it on the way down (which requires scattered writes depending on whether a point belongs to $P_L$ or $P_R$), production implementations perform the $Y$-sort <strong>bottom-up during the unwind phase</strong>, identical to standard Merge Sort! After recursive calls on $[lo, mid)$ and $[mid, hi)$ return $\\delta_L$ and $\\delta_R$ AND leave both subarrays sorted by $Y$, a single streaming <code>std::merge</code> by $Y$ takes $O(N)$ sequential L1-cached reads, followed immediately by the strip filter and 7-neighbor scan. Furthermore, comparing <strong>squared Euclidean distances</strong> $\\Delta x^2 + \\Delta y^2 &lt; \\delta^2$ inside the inner loop avoids hardware <code>sqrtpd</code> latency (~12–15 cycles) until the final return.</p>
         </div>
 
         <h2>Production C++20 Implementation: $O(N \\log N)$ Closest Pair of Points</h2>
@@ -1156,15 +1156,15 @@ ClosestPairResult solve_closest_pair(std::vector&lt;Point2D&gt;&amp; pts) {
     ],
     furtherReading: [
       {
-        title: "Shamos & Hoey (1975) — Closest-Point Problems (IEEE FOCS)",
+        title: "Shamos & Hoey (1975) - Closest-Point Problems (IEEE FOCS)",
         url: "https://doi.org/10.1109/SFCS.1975.8"
       },
       {
-        title: "Rabin (1976) — Probabilistic Algorithms (Expected O(N) Closest Pair via Grid Hashing)",
+        title: "Rabin (1976) - Probabilistic Algorithms (Expected O(N) Closest Pair via Grid Hashing)",
         url: "https://apps.dtic.mil/sti/citations/ADA030647"
       },
       {
-        title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), §33.4 Finding the Closest Pair of Points",
+        title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), §33.4 Finding the Closest Pair of Points",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -1389,15 +1389,15 @@ std::vector&lt;std::int64_t&gt; karatsuba_multiply(const std::vector&lt;std::int
     ],
     furtherReading: [
       {
-        title: "Karatsuba & Ofman (1962) — Multiplication of Many-Digital Numbers by Automatic Computers",
+        title: "Karatsuba & Ofman (1962) - Multiplication of Many-Digital Numbers by Automatic Computers",
         url: "https://www.mathnet.ru/eng/dan26914"
       },
       {
-        title: "Strassen (1969) — Gaussian Elimination is Not Optimal (Numerische Mathematik)",
+        title: "Strassen (1969) - Gaussian Elimination is Not Optimal (Numerische Mathematik)",
         url: "https://doi.org/10.1007/BF02165411"
       },
       {
-        title: "Higham — Accuracy and Stability of Numerical Algorithms (2nd Ed.), §23.2 Strassen's Method",
+        title: "Higham - Accuracy and Stability of Numerical Algorithms (2nd Ed.), §23.2 Strassen's Method",
         url: "https://doi.org/10.1137/1.9780898718027"
       }
     ]
@@ -1414,7 +1414,7 @@ std::vector&lt;std::int64_t&gt; karatsuba_multiply(const std::vector&lt;std::int
       length: 1653,
       why: "Crystal-clear visual derivation of polynomial evaluation vs interpolation, +/- pairing symmetry, complex roots of unity, and the Cooley-Tukey O(N log N) butterfly."
     },
-    intuition: "Multiplying two degree-N polynomials in coefficient form takes O(N^2) convolutions, but multiplying them in point-value form at 2N sample points takes O(N) pointwise products! Evaluating a polynomial at 2N arbitrary points still takes O(N^2)—unless we split the polynomial into even and odd powers A(x) = A_even(x^2) + x * A_odd(x^2) and choose the 2N-th complex roots of unity, whose squares collapse by half at every level down to O(N log N).",
+    intuition: "Multiplying two degree-N polynomials in coefficient form takes O(N^2) convolutions, but multiplying them in point-value form at 2N sample points takes O(N) pointwise products! Evaluating a polynomial at 2N arbitrary points still takes O(N^2), unless we split the polynomial into even and odd powers A(x) = A_even(x^2) + x * A_odd(x^2) and choose the 2N-th complex roots of unity, whose squares collapse by half at every level down to O(N log N).",
     content: `
       <div class="lesson-content">
         <h2>Coefficient Representation vs. Point-Value Representation</h2>
@@ -1628,15 +1628,15 @@ std::vector&lt;std::int64_t&gt; multiply_polynomials_fft(const std::vector&lt;st
     ],
     furtherReading: [
       {
-        title: "Cooley & Tukey (1965) — An Algorithm for the Machine Calculation of Complex Fourier Series",
+        title: "Cooley & Tukey (1965) - An Algorithm for the Machine Calculation of Complex Fourier Series",
         url: "https://doi.org/10.1090/S0025-5718-1965-0178586-1"
       },
       {
-        title: "Cormen, Leiserson, Rivest, Stein — Introduction to Algorithms (4th Ed.), Chapter 30: Polynomials and the FFT",
+        title: "Cormen, Leiserson, Rivest, Stein - Introduction to Algorithms (4th Ed.), Chapter 30: Polynomials and the FFT",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "CP-Algorithms — Fast Fourier Transform & Number Theoretic Transform",
+        title: "CP-Algorithms - Fast Fourier Transform & Number Theoretic Transform",
         url: "https://cp-algorithms.com/algebra/fft.html"
       }
     ]
@@ -1646,21 +1646,21 @@ std::vector&lt;std::int64_t&gt; multiply_polynomials_fft(const std::vector&lt;st
     title: "Meet-in-the-Middle: Halving the Exponent from O(2^N) to O(2^(N/2) log(2^(N/2)))",
     video: {
       youtubeId: "57SUNQL4JFA",
-      title: "Meet in the Middle Algorithm — Bidirectional Exponential Search",
+      title: "Meet in the Middle Algorithm - Bidirectional Exponential Search",
       channel: "Gaurav Sen",
       duration: "19:42",
       start: 0,
       length: 1182,
       why: "Demonstrates how splitting an N=40 exponential search space into two N/2=20 halves turns an impossible 10^12-operation brute force into a 10^6-element two-pointer sweep."
     },
-    intuition: "When N = 40 and weights are arbitrary 64-bit integers, dynamic programming O(N * W) fails because W = 10^18, and brute-force enumeration O(2^40) = 1.1 * 10^12 times out. Splitting the 40 items into two independent halves of 20 items each produces only 2^20 = 1,048,576 subset sums per half—which easily fit in L3 cache and can be combined via two-pointer sweep in ~10 milliseconds!",
+    intuition: "When N = 40 and weights are arbitrary 64-bit integers, dynamic programming O(N * W) fails because W = 10^18, and brute-force enumeration O(2^40) = 1.1 * 10^12 times out. Splitting the 40 items into two independent halves of 20 items each produces only 2^20 = 1,048,576 subset sums per half, which easily fit in L3 cache and can be combined via two-pointer sweep in ~10 milliseconds!",
     content: `
       <div class="lesson-content">
         <h2>The Exponential Wall at $N = 40$ and Horowitz-Sahni (1974)</h2>
         <p>Consider the exact or closest <strong>Subset Sum</strong> problem: given $N$ signed 64-bit integers $A = [a_0, a_1, \\dots, a_{N-1}]$ and a target sum $T$ (where $|a_i|, |T| \\le 10^{18}$), find a subset $S \\subseteq \\{0, \\dots, N-1\\}$ whose sum $\\sum_{i \\in S} a_i$ equals $T$ (or is the largest sum $\\le T$). Why do standard techniques fail when $N = 40$?</p>
         <ul>
           <li><strong>Pseudo-polynomial DP ($O(N \\cdot T)$):</strong> Fails catastrophically when $T = 10^{18}$ (requires exabytes of RAM).</li>
-          <li><strong>Exhaustive Brute Force ($O(2^N)$):</strong> At $N = 40$, $2^{40} = 1{,}099{,}511{,}627{,}776 \\approx 1.1 \\times 10^{12}$ states—requiring minutes of CPU time.</li>
+          <li><strong>Exhaustive Brute Force ($O(2^N)$):</strong> At $N = 40$, $2^{40} = 1{,}099{,}511{,}627{,}776 \\approx 1.1 \\times 10^{12}$ states, requiring minutes of CPU time.</li>
         </ul>
         <p>In 1974, Ellis Horowitz and Sartaj Sahni introduced the <strong>Meet-in-the-Middle</strong> paradigm: partition the input array $A$ into two disjoint halves of size $n_1 = \\lfloor N/2 \\rfloor$ and $n_2 = \\lceil N/2 \\rceil$:</p>
         $$A_L = A[0 .. n_1 - 1], \\qquad A_R = A[n_1 .. N - 1]$$
@@ -1710,7 +1710,7 @@ std::vector&lt;std::int64_t&gt; multiply_polynomials_fft(const std::vector&lt;st
           <p>If you generate all $2^{N/2}$ subset sums in arbitrary bitmask order and then call <code>std::sort</code>, sorting takes $O(2^{N/2} \\log(2^{N/2})) = O(N \\cdot 2^{N/2})$ time. Instead, build the sorted subset-sum array $L$ <strong>incrementally one element at a time</strong>:</p>
           <p>Suppose after processing $k$ items, $L[0 .. 2^k - 1]$ is already sorted. Adding item $a_k$ produces $2^k$ new sums $L[0]+a_k, \\dots, L[2^k-1]+a_k$, which are <strong>already in sorted order</strong>! Merging these two sorted halves of size $2^k$ takes $O(2^{k+1})$ linear time. Summing over all $k = 0 \\dots N/2 - 1$ gives a geometric series:</p>
           $$\\sum_{k=0}^{N/2 - 1} O(2^{k+1}) = O(2 + 4 + 8 + \\dots + 2^{N/2}) = \\Theta\\!\\left(2^{N/2}\\right)$$
-          <p>Once both $L$ and $R$ are generated in sorted order in $\\Theta(2^{N/2})$ time, a single linear <strong>two-pointer sweep</strong> ($i$ ascending in $L$, $j$ descending in $R$) finds the optimal pair in $\\Theta(2^{N/2})$ time—completely eliminating the factor of $N/2 = 20$!</p>
+          <p>Once both $L$ and $R$ are generated in sorted order in $\\Theta(2^{N/2})$ time, a single linear <strong>two-pointer sweep</strong> ($i$ ascending in $L$, $j$ descending in $R$) finds the optimal pair in $\\Theta(2^{N/2})$ time, completely eliminating the factor of $N/2 = 20$!</p>
         </div>
 
         <svg viewBox="0 0 680 225" width="100%" height="225" role="img" aria-label="Meet in the Middle splitting N=40 into two halves of N/2=20 and sweeping with two pointers">
@@ -1753,7 +1753,7 @@ flowchart LR
 
         <div class="hardware-box">
           <div class="hardware-title">Hardware Reality: Why $2^{20}$ Int64s Fly in L3 Cache vs. Hash Table Disasters</div>
-          <p>A common beginner mistake in Meet-in-the-Middle is inserting the $2^{20} = 1{,}048{,}576$ left subset sums into an <code>std::unordered_set&lt;int64_t&gt;</code> and probing it $2^{20}$ times. An <code>std::unordered_set</code> of $10^6$ nodes allocates $10^6$ separate heap objects (~32–48 MB of pointer-chasing nodes) and incurs millions of L3 cache/TLB misses. By contrast, a flat <code>std::vector&lt;int64_t&gt;</code> of size $2^{20}$ occupies exactly <strong>$8\\text{ MB}$ of contiguous RAM</strong>—fitting entirely inside modern CPU L3 cache ($16\\text{–}64\\text{ MB}$)—and both the incremental merge and two-pointer sweep access memory purely sequentially at hardware prefetcher speed!</p>
+          <p>A common beginner mistake in Meet-in-the-Middle is inserting the $2^{20} = 1{,}048{,}576$ left subset sums into an <code>std::unordered_set&lt;int64_t&gt;</code> and probing it $2^{20}$ times. An <code>std::unordered_set</code> of $10^6$ nodes allocates $10^6$ separate heap objects (~32–48 MB of pointer-chasing nodes) and incurs millions of L3 cache/TLB misses. By contrast, a flat <code>std::vector&lt;int64_t&gt;</code> of size $2^{20}$ occupies exactly <strong>$8\\text{ MB}$ of contiguous RAM</strong>, fitting entirely inside modern CPU L3 cache ($16\\text{–}64\\text{ MB}$), and both the incremental merge and two-pointer sweep access memory purely sequentially at hardware prefetcher speed!</p>
         </div>
 
         <h2>Production C++20 Implementation: $O(2^{N/2})$ Subset Sum via Incremental Merge &amp; Two Pointers</h2>
@@ -1836,15 +1836,15 @@ std::int64_t max_subset_sum_at_most(const std::vector&lt;std::int64_t&gt;&amp; n
     ],
     furtherReading: [
       {
-        title: "Horowitz & Sahni (1974) — Computing Partitions with Applications to the Knapsack Problem (JACM)",
+        title: "Horowitz & Sahni (1974) - Computing Partitions with Applications to the Knapsack Problem (JACM)",
         url: "https://doi.org/10.1145/321812.321823"
       },
       {
-        title: "Schroeppel & Shamir (1981) — A T = O(2^(n/2)), S = O(2^(n/4)) Algorithm for Certain NP-Complete Problems (SIAM J. Comput.)",
+        title: "Schroeppel & Shamir (1981) - A T = O(2^(n/2)), S = O(2^(n/4)) Algorithm for Certain NP-Complete Problems (SIAM J. Comput.)",
         url: "https://doi.org/10.1137/0210033"
       },
       {
-        title: "CP-Algorithms / USACO Guide — Meet in the Middle",
+        title: "CP-Algorithms / USACO Guide - Meet in the Middle",
         url: "https://usaco.guide/gold/meet-in-the-middle"
       }
     ]
@@ -1863,7 +1863,7 @@ std::int64_t max_subset_sum_at_most(const std::vector&lt;std::int64_t&gt;&amp; n
       length: "82m",
       why: "Explains how divide-and-conquer eliminates one coordinate dimension per recursion level, the foundational principle behind CDQ divide-and-conquer."
     },
-    intuition: "In 2D dominance (counting inversions), Merge Sort sorts by X first and merges by Y while counting how many left-half elements beat each right-half element. What about 3D dominance (x_i <= x_j, y_i <= y_j, z_i <= z_j)? Instead of building an expensive 2D Segment Tree of O(N log^2 N) space, CDQ Divide-and-Conquer sorts by X, recurses on [lo, mid) and [mid, hi), and merges by Y while maintaining a lightweight 1D Fenwick Tree on Z—eliminating one dimension via D&C in O(N) space!",
+    intuition: "In 2D dominance (counting inversions), Merge Sort sorts by X first and merges by Y while counting how many left-half elements beat each right-half element. What about 3D dominance (x_i <= x_j, y_i <= y_j, z_i <= z_j)? Instead of building an expensive 2D Segment Tree of O(N log^2 N) space, CDQ Divide-and-Conquer sorts by X, recurses on [lo, mid) and [mid, hi), and merges by Y while maintaining a lightweight 1D Fenwick Tree on Z, eliminating one dimension via D&C in O(N) space!",
     content: `
       <div class="lesson-content">
         <h2>What Is CDQ Divide-and-Conquer?</h2>
@@ -1874,9 +1874,9 @@ std::int64_t max_subset_sum_at_most(const std::vector&lt;std::int64_t&gt;&amp; n
         $$x_i \\le x_j \\quad \\land \\quad y_i \\le y_j \\quad \\land \\quad z_i \\le z_j$$
         <p>Let's see how each dimension is systematically neutralized:</p>
         <ol>
-          <li><strong>Dimension 1 ($X$-Coordinate) — Initial Presort:</strong> Sort all points lexicographically by $(x, y, z)$ and collapse identical points $(x, y, z)$ into weighted unique points. Now, throughout the entire recursion on $[lo, hi)$, every point in the left half $i \\in [lo, mid)$ is guaranteed to satisfy $x_i \\le x_j$ for every point in the right half $j \\in [mid, hi)$!</li>
-          <li><strong>Dimension 2 ($Y$-Coordinate) — Two-Pointer Merge:</strong> Assume recursively that $[lo, mid)$ and $[mid, hi)$ are sorted by $Y$. Sweep pointer $p_L$ across $[lo, mid)$ and pointer $p_R$ across $[mid, hi)$ in ascending $Y$-order. Whenever $P[p_L].y \\le P[p_R].y$, advance $p_L$; otherwise advance $p_R$. At the moment we process $p_R$, <strong>every left-half point already passed by $p_L$ satisfies both $x_i \\le x_j$ and $y_i \\le y_j$</strong>!</li>
-          <li><strong>Dimension 3 ($Z$-Coordinate) — 1D Fenwick Tree (BIT):</strong> When advancing $p_L$, insert its $Z$-coordinate into a 1D Fenwick Tree: <code>bit.add(P[p_L].z, P[p_L].weight)</code>. When advancing $p_R$, query prefix sum <code>bit.query(P[p_R].z)</code> to count how many active left-half points also satisfy $z_i \\le z_j$! Finally, <strong>rollback</strong> the Fenwick tree by subtracting only the touched $P[p_L].z$ entries in $O(hi - lo)$ time.</li>
+          <li><strong>Dimension 1 ($X$-Coordinate) - Initial Presort:</strong> Sort all points lexicographically by $(x, y, z)$ and collapse identical points $(x, y, z)$ into weighted unique points. Now, throughout the entire recursion on $[lo, hi)$, every point in the left half $i \\in [lo, mid)$ is guaranteed to satisfy $x_i \\le x_j$ for every point in the right half $j \\in [mid, hi)$!</li>
+          <li><strong>Dimension 2 ($Y$-Coordinate) - Two-Pointer Merge:</strong> Assume recursively that $[lo, mid)$ and $[mid, hi)$ are sorted by $Y$. Sweep pointer $p_L$ across $[lo, mid)$ and pointer $p_R$ across $[mid, hi)$ in ascending $Y$-order. Whenever $P[p_L].y \\le P[p_R].y$, advance $p_L$; otherwise advance $p_R$. At the moment we process $p_R$, <strong>every left-half point already passed by $p_L$ satisfies both $x_i \\le x_j$ and $y_i \\le y_j$</strong>!</li>
+          <li><strong>Dimension 3 ($Z$-Coordinate) - 1D Fenwick Tree (BIT):</strong> When advancing $p_L$, insert its $Z$-coordinate into a 1D Fenwick Tree: <code>bit.add(P[p_L].z, P[p_L].weight)</code>. When advancing $p_R$, query prefix sum <code>bit.query(P[p_R].z)</code> to count how many active left-half points also satisfy $z_i \\le z_j$! Finally, <strong>rollback</strong> the Fenwick tree by subtracting only the touched $P[p_L].z$ entries in $O(hi - lo)$ time.</li>
         </ol>
 
         <div class="simulator-mount" data-sim="sim-fft-butterfly-karatsuba"></div>
@@ -2083,20 +2083,20 @@ void solve_3d_dominance_cdq(std::vector&lt;Point3D&gt;&amp; pts, int max_z) {
     keyTakeaways: [
       "CDQ Divide-and-Conquer eliminates one coordinate (or time) dimension by sorting on X initially and computing only left-half-to-right-half interactions across the recursion tree.",
       "For 3D Dominance, X is handled by the divide split, Y is handled by a two-pointer merge, and Z is handled by a 1D Fenwick Tree.",
-      "Total complexity is O(N log^2 N) time and O(N) space—avoiding the O(N log^2 N) memory explosion and pointer-chasing overhead of 2D Segment Trees.",
+      "Total complexity is O(N log^2 N) time and O(N) space, avoiding the O(N log^2 N) memory explosion and pointer-chasing overhead of 2D Segment Trees.",
       "Always deduplicate identical (x, y, z) points upfront and rollback the Fenwick Tree by undoing only the [lo, p_L) insertions rather than zeroing the entire BIT array."
     ],
     furtherReading: [
       {
-        title: "Bentley (1980) — Multidimensional Divide-and-Conquer (Communications of the ACM)",
+        title: "Bentley (1980) - Multidimensional Divide-and-Conquer (Communications of the ACM)",
         url: "https://doi.org/10.1145/358841.358850"
       },
       {
-        title: "USACO Guide Platinum — Offline Divide & Conquer (CDQ)",
+        title: "USACO Guide Platinum - Offline Divide & Conquer (CDQ)",
         url: "https://usaco.guide/plat/DC-SRQ"
       },
       {
-        title: "Codeforces — A Tutorial on CDQ Divide and Conquer",
+        title: "Codeforces - A Tutorial on CDQ Divide and Conquer",
         url: "https://codeforces.com/blog/entry/47096"
       }
     ]
@@ -2285,15 +2285,15 @@ private:
     ],
     furtherReading: [
       {
-        title: "Khuong & Morin (2017) — Array Layouts for Comparison-Based Searching (ACM J. Exp. Algorithmics)",
+        title: "Khuong & Morin (2017) - Array Layouts for Comparison-Based Searching (ACM J. Exp. Algorithmics)",
         url: "https://arxiv.org/abs/1509.05053"
       },
       {
-        title: "Algorithmica (Sergey Slotin) — Eytzinger Binary Search & SIMD Search Trees",
+        title: "Algorithmica (Sergey Slotin) - Eytzinger Binary Search & SIMD Search Trees",
         url: "https://en.algorithmica.org/hpc/data-structures/binary-search/"
       },
       {
-        title: "Git Documentation — Fighting Regressions with git bisect (Binary Search in Production)",
+        title: "Git Documentation - Fighting Regressions with git bisect (Binary Search in Production)",
         url: "https://git-scm.com/docs/git-bisect-lk2009"
       }
     ]

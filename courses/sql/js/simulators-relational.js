@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SQL In Depth — Track I — Relational Foundations, DDL/DML & Multi-Table Joins
+   SQL In Depth - Track I - Relational Foundations, DDL/DML & Multi-Table Joins
    Interactive Table-Level Relational & Storage Engine Simulators
    ═══════════════════════════════════════════════════════════════ */
 
@@ -476,9 +476,9 @@ window.SIMULATORS = window.SIMULATORS || {};
       } else if (spec.id === 'sim-semi-anti-null-notin') {
         rows = [
           [10, 'ada@analytical.io', 'EXISTS (10 == 10)', 'TRUE (Short-Circuit)', 'NO (Filtered by NOT EXISTS)'],
-          [20, 'alan@enigma.uk', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES — Emitted ✓'],
-          [30, 'grace@navy.mil', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES — Emitted ✓'],
-          [40, 'edsger@utexas.edu', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES — Emitted ✓']
+          [20, 'alan@enigma.uk', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES - Emitted ✓'],
+          [30, 'grace@navy.mil', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES - Emitted ✓'],
+          [40, 'edsger@utexas.edu', 'NOT EXISTS (No Match)', 'TRUE (NULL Ignored Safely)', 'YES - Emitted ✓']
         ];
       }
     }
@@ -505,12 +505,12 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummary0 = baseRows.map((r, idx) => String(r[0]) + ':' + String(r[2] ?? r[1]));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Initial Relation State', cols, baseRows, {
+        renderRelTable(spec.title + ' - Initial Relation State', cols, baseRows, {
           activeRows: [0],
           rowTags: { 0: 'CURSOR START' }
         }) +
         renderArrayCells(cellSummary0, { active: [0], tags: { 0: 'Tuple #0' } }),
-      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}) — preset: ${preset.label}.`,
+      invariant: `Relation initialized with ${baseRows.length} tuples across schema (${cols.join(', ')}), preset: ${preset.label}.`,
       metrics: [
         { label: 'Input Tuples', value: String(baseRows.length) },
         { label: 'Columns', value: String(cols.length) },
@@ -551,7 +551,7 @@ window.SIMULATORS = window.SIMULATORS || {};
 
       frames.push({
         stageHtml:
-          renderRelTable(`${spec.title} — Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
+          renderRelTable(`${spec.title} - Step ${i + 1} of ${baseRows.length}`, cols, baseRows, {
             activeRows,
             matchRows,
             warnRows,
@@ -592,7 +592,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     const cellSummaryEnd = baseRows.map(r => String(r[0]) + ':' + String(r[r.length - 1] ?? r[1]).slice(0, 12));
     frames.push({
       stageHtml:
-        renderRelTable(spec.title + ' — Final Verified Result Set', cols, baseRows, {
+        renderRelTable(spec.title + ' - Final Verified Result Set', cols, baseRows, {
           matchRows: finalMatch,
           warnRows: finalWarn,
           rowTags: finalTags

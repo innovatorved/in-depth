@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — PostgreSQL 18 Learn-by-Doing Mastery
+ * SQL In Depth - PostgreSQL 18 Learn-by-Doing Mastery
  * Track 05 (`pg-m05`): PostgreSQL Rich Native Data Types & Search
  * 8 Hands-On Labs × 3 Progressive SQL Missions = 24 Verified PostgreSQL 18.6 Steps
  */
@@ -10,7 +10,7 @@
 
   root.PG_LAB_MODULES['pg-m05'] = [
     /* ========================================================================
-       LAB 01: pg-m05-t01 — JSONB Extraction & GIN Containment
+       LAB 01: pg-m05-t01 - JSONB Extraction & GIN Containment
        ======================================================================== */
     {
       id: 'pg-m05-t01',
@@ -48,7 +48,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — GIN Containment (@>) & Nested Scalar Path Extraction',
+          title: 'Step 1 - GIN Containment (@>) & Nested Scalar Path Extraction',
           mission: 'Query `api_audit_events` for events where `payload` contains `{"user": {"mfa": false}}` using the GIN-indexable `@>` operator. Project 6 columns in exact order: `event_id`, `tenant_id`, `endpoint`, `actor_id` (nested `user.id` as `TEXT`), `actor_role` (nested `user.role` as `TEXT`), and `region` (top-level `region` as `TEXT`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -91,7 +91,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Top-Level Key Existence (?, ?|) for Error & Key-Rotation Triage',
+          title: 'Step 2 - Top-Level Key Existence (?, ?|) for Error & Key-Rotation Triage',
           mission: 'Query `api_audit_events` for rows where `payload` contains **either** top-level key `\'error\'` **or** `\'rotated_keys\'` using `?|`. Project 5 columns in exact order: `event_id`, `tenant_id`, `status_code`, `has_error` (boolean testing whether top-level key `\'error\'` exists via `?`), and `error_code` (`payload #>> \'{error,code}\'` falling back to `\'NONE\'` via `COALESCE`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -134,7 +134,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Multi-Key Existence (?&) & JSONB Array Element Indexing',
+          title: 'Step 3 - Multi-Key Existence (?&) & JSONB Array Element Indexing',
           mission: 'Query `api_audit_events` where `payload` possesses **all** top-level keys `ARRAY[\'user\', \'items\']` (via `?&`) and `jsonb_array_length(payload->\'items\') > 0`. Project 5 columns in exact order: `event_id`, `tenant_id`, `actor_role` (`user.role` as `TEXT`), `item_count` (`jsonb_array_length(payload->\'items\')`), and `first_sku` (the `sku` of index `0` inside `items` as `TEXT`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -178,7 +178,7 @@
     },
 
     /* ========================================================================
-       LAB 02: pg-m05-t02 — In-Place JSONB Surgery & Builders
+       LAB 02: pg-m05-t02 - In-Place JSONB Surgery & Builders
        ======================================================================== */
     {
       id: 'pg-m05-t02',
@@ -205,7 +205,7 @@
         internalsAndGotchas: [
           'If the `new_value` argument passed to `jsonb_set(target, path, new_value)` is SQL `NULL`, `jsonb_set` returns `NULL` for the **entire document** (`STRICT` function behavior)! Pass `\'null\'::jsonb` or use `jsonb_set_lax` when a replacement could be SQL `NULL`.',
           'In `jsonb_set(target, \'{a,b}\', val, true)`, `create_if_missing` only creates the **leaf** key `b` if parent object `a` already exists; it will not auto-vivify missing intermediate objects.',
-          'The `||` operator performs a **shallow** top-level merge on two `JSONB` objects—nested sub-objects with matching keys are overwritten wholesale, not recursively merged.',
+          'The `||` operator performs a **shallow** top-level merge on two `JSONB` objects, nested sub-objects with matching keys are overwritten wholesale, not recursively merged.',
           'Under MVCC, even a 1-byte `jsonb_set` update writes a new heap tuple version (and new TOAST chunks if the column exceeds ~2 KB), so keep high-frequency counters in native scalar columns.'
         ],
         whenToUse: 'Use `#-`, `||`, and `jsonb_set` for PII redaction, atomic flag updates inside JSONB metadata, and `jsonb_build_object` + `jsonb_strip_nulls` to emit compact JSON summaries directly from SQL.'
@@ -218,8 +218,8 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Nested PII Redaction (#-) & Shallow Merge (||)',
-          mission: 'Query `api_audit_events` for failed requests (`status_code >= 400`). Project 3 columns in exact order: `event_id`, `status_code`, and `sanitized_payload` — computed by deleting nested path `{user,id}` from `payload` via `#-` and merging `{"reviewed": true}` at the top level via `||`. Sort by `event_id ASC`.',
+          title: 'Step 1 - Nested PII Redaction (#-) & Shallow Merge (||)',
+          mission: 'Query `api_audit_events` for failed requests (`status_code >= 400`). Project 3 columns in exact order: `event_id`, `status_code`, and `sanitized_payload`, computed by deleting nested path `{user,id}` from `payload` via `#-` and merging `{"reviewed": true}` at the top level via `||`. Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -257,7 +257,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Atomic Deep Patch with UPDATE & jsonb_set()',
+          title: 'Step 2 - Atomic Deep Patch with UPDATE & jsonb_set()',
           mission: 'Write an `UPDATE` on `api_audit_events` targeting only events where `payload` contains `{"error": {"retryable": true}}`. Use `jsonb_set` to set nested path `{error,escalated}` to JSON boolean `true` (`\'true\'::jsonb`), creating the leaf key if missing. (Verification inspects the updated rows automatically.)',
           setupSql: '',
           probeSql: 'SELECT event_id, tenant_id, payload #>> \'{error,code}\' AS error_code, (payload #>> \'{error,escalated}\')::boolean AS escalated FROM api_audit_events WHERE payload ? \'error\' ORDER BY event_id ASC;',
@@ -273,7 +273,7 @@
             'WHERE payload @> \'{"error": {"retryable": true}}\'::jsonb;'
           ].join('\n'),
           hints: [
-            'Call `jsonb_set(payload, \'{error,escalated}\', \'true\'::jsonb, true)` — the 4th argument `true` creates `escalated` inside `error`.',
+            'Call `jsonb_set(payload, \'{error,escalated}\', \'true\'::jsonb, true)`, the 4th argument `true` creates `escalated` inside `error`.',
             'Filter target rows with `WHERE payload @> \'{"error": {"retryable": true}}\'::jsonb` so non-retryable errors (`MFA_REQUIRED` on event `1002`) remain untouched.',
             'No `RETURNING` clause is required; the verification probe checks `api_audit_events` after your `UPDATE`.'
           ],
@@ -290,8 +290,8 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Compact Per-Tenant Rollups with jsonb_build_object & jsonb_strip_nulls',
-          mission: 'Aggregate `api_audit_events` grouped by `tenant_id` and project 2 columns: `tenant_id` and `tenant_summary` — a `JSONB` object built with `jsonb_build_object` containing exact keys `\'events\'` (`COUNT(*)`), `\'max_latency_ms\'` (`MAX(latency_ms)`), and `\'last_error\'` (`MAX(payload #>> \'{error,code}\')`), wrapped in `jsonb_strip_nulls(...)` so tenants with zero errors omit `\'last_error\'`. Sort by `tenant_id ASC`.',
+          title: 'Step 3 - Compact Per-Tenant Rollups with jsonb_build_object & jsonb_strip_nulls',
+          mission: 'Aggregate `api_audit_events` grouped by `tenant_id` and project 2 columns: `tenant_id` and `tenant_summary`, a `JSONB` object built with `jsonb_build_object` containing exact keys `\'events\'` (`COUNT(*)`), `\'max_latency_ms\'` (`MAX(latency_ms)`), and `\'last_error\'` (`MAX(payload #>> \'{error,code}\')`), wrapped in `jsonb_strip_nulls(...)` so tenants with zero errors omit `\'last_error\'`. Sort by `tenant_id ASC`.',
           setupSql: '',
           probeSql: '',
           starterCode: [
@@ -338,7 +338,7 @@
     },
 
     /* ========================================================================
-       LAB 03: pg-m05-t03 — SQL/JSON Path Queries & PG 17/18 JSON_TABLE()
+       LAB 03: pg-m05-t03 - SQL/JSON Path Queries & PG 17/18 JSON_TABLE()
        ======================================================================== */
     {
       id: 'pg-m05-t03',
@@ -351,7 +351,7 @@
       clauses: ['JSON_TABLE', 'jsonb_path_query', '@?', 'COLUMNS'],
       tags: ['json-table', 'jsonpath', 'pg17', 'pg18', 'jsonb'],
       guide: {
-        mentalModel: 'Containment (`@>`) excels at exact equality inside nested arrays, but cannot express **range predicates** like *"any array item with `fee_cents >= 2000`"*. PostgreSQL\'s SQL/JSON `jsonpath` engine (`@?`, `jsonb_path_exists`, `jsonb_path_query`) evaluates filter expressions such as `\'$.items[*] ? (@.fee_cents >= 2000)\'` directly inside the binary `JSONB` tree—and `@?` can even leverage `GIN` indexes!\n\nStarting in PostgreSQL 17 and refined in PostgreSQL 18, standard SQL/JSON **`JSON_TABLE()`** bridges semi-structured documents and relational algebra in a single declarative `FROM` clause: it unnests nested JSON arrays, assigns `FOR ORDINALITY` positions, casts scalar paths directly to `INTEGER`/`NUMERIC`/`TEXT`, and supports `NESTED PATH` hierarchies without brittle multi-layer `jsonb_array_elements` lateral chains.',
+        mentalModel: 'Containment (`@>`) excels at exact equality inside nested arrays, but cannot express **range predicates** like *"any array item with `fee_cents >= 2000`"*. PostgreSQL\'s SQL/JSON `jsonpath` engine (`@?`, `jsonb_path_exists`, `jsonb_path_query`) evaluates filter expressions such as `\'$.items[*] ? (@.fee_cents >= 2000)\'` directly inside the binary `JSONB` tree, and `@?` can even leverage `GIN` indexes!\n\nStarting in PostgreSQL 17 and refined in PostgreSQL 18, standard SQL/JSON **`JSON_TABLE()`** bridges semi-structured documents and relational algebra in a single declarative `FROM` clause: it unnests nested JSON arrays, assigns `FOR ORDINALITY` positions, casts scalar paths directly to `INTEGER`/`NUMERIC`/`TEXT`, and supports `NESTED PATH` hierarchies without brittle multi-layer `jsonb_array_elements` lateral chains.',
         syntaxAnatomy: [
           '-- 1. GIN-capable SQL/JSON path filter (@?):',
           'SELECT event_id FROM api_audit_events',
@@ -369,7 +369,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'Do not confuse `@?` (returns `TRUE` if the `jsonpath` returns at least one item, e.g. `\'$.items[*] ? (@.qty > 1)\'`) with `@@` (evaluates a boolean `jsonpath` predicate directly, e.g. `\'$.items[*].qty > 1\'`).',
-          'By default, `jsonpath` runs in **lax** mode: `$.items[*]` automatically unwraps scalars or silently returns empty when `.items` is absent—no `CASE WHEN jsonb_typeof(...) = \'array\'` boilerplate needed!',
+          'By default, `jsonpath` runs in **lax** mode: `$.items[*]` automatically unwraps scalars or silently returns empty when `.items` is absent, no `CASE WHEN jsonb_typeof(...) = \'array\'` boilerplate needed!',
           'In `JSON_TABLE(doc, \'$.items[*]\' COLUMNS (...))`, rows whose `$.items[*]` produces zero matches are omitted (like an implicit `CROSS JOIN LATERAL`); use `LEFT JOIN LATERAL JSON_TABLE(...) ON TRUE` when parent rows without items must be preserved.',
           'Inside `jsonpath` filter expressions (`? (@.fee_cents >= $min_fee)`), pass dynamic SQL parameters via `jsonb_path_query(payload, path, vars_jsonb)` rather than string-concatenating untrusted input.'
         ],
@@ -383,7 +383,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Nested Array Range Filtering with SQL/JSON @?',
+          title: 'Step 1 - Nested Array Range Filtering with SQL/JSON @?',
           mission: 'Query `api_audit_events` for events whose `payload` has at least one `$.items[*]` element with `fee_cents >= 2000` using the `@?` operator. Project 4 columns in exact order: `event_id`, `tenant_id`, `endpoint`, and `region` (`payload->>\'region\'`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -424,7 +424,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Extracting Filtered Array Elements via jsonb_path_query()',
+          title: 'Step 2 - Extracting Filtered Array Elements via jsonb_path_query()',
           mission: 'Use `CROSS JOIN LATERAL jsonb_path_query(...)` on `api_audit_events` to emit one row per nested item matching `\'$.items[*] ? (@.fee_cents >= 1000)\'`. Project 4 columns in exact order: `event_id`, `tenant_id`, `sku` (`TEXT`), and `fee_cents` (`INTEGER`). Sort by `fee_cents DESC, event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -459,11 +459,11 @@
               { pattern: '\\bjsonb_path_query\\s*\\(', flags: 'i', message: 'Use `jsonb_path_query(...)` to extract matching nested array elements.' }
             ]
           },
-          solutionExplanation: 'Unlike `jsonb_array_elements` (which fails on events missing `items` unless guarded), `jsonb_path_query` runs in lax mode—silently skipping non-item events while filtering `fee_cents >= 1000` inside C.'
+          solutionExplanation: 'Unlike `jsonb_array_elements` (which fails on events missing `items` unless guarded), `jsonb_path_query` runs in lax mode, silently skipping non-item events while filtering `fee_cents >= 1000` inside C.'
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Declarative Relational Projection with PG 17/18 JSON_TABLE()',
+          title: 'Step 3 - Declarative Relational Projection with PG 17/18 JSON_TABLE()',
           mission: 'Flatten all `$.items[*]` entries from `api_audit_events` using `JSON_TABLE` into typed columns (`item_ord FOR ORDINALITY`, `sku TEXT`, `qty INTEGER`, `fee_cents INTEGER`). Project 7 columns in exact order: `event_id`, `tenant_id`, `item_ord`, `sku`, `qty`, `fee_cents`, and `line_total_usd` (`ROUND((qty * fee_cents)::numeric / 100, 2)`). Sort by `event_id ASC, item_ord ASC`.',
           setupSql: '',
           probeSql: '',
@@ -517,7 +517,7 @@
     },
 
     /* ========================================================================
-       LAB 04: pg-m05-t04 — Native PostgreSQL ARRAYs & UNNEST WITH ORDINALITY
+       LAB 04: pg-m05-t04 - Native PostgreSQL ARRAYs & UNNEST WITH ORDINALITY
        ======================================================================== */
     {
       id: 'pg-m05-t04',
@@ -530,7 +530,7 @@
       clauses: ['TEXT[]', '@>', '&&', '= ANY', 'UNNEST', 'WITH ORDINALITY'],
       tags: ['arrays', 'unnest', 'ordinality', 'gin'],
       guide: {
-        mentalModel: 'When a column holds a homogeneous list of scalar tags, roles, or OAuth scopes (`TEXT[]`, `INT[]`, `UUID[]`), a native PostgreSQL **`ARRAY`** has lower storage overhead and stricter type safety than `JSONB`. Paired with a `GIN` index (`CREATE INDEX ... USING gin (scopes)`), set-algebra operators `@>` (*contains all*), `<@` (*is contained by*), and `&&` (*overlaps any*) execute via fast inverted-list bitmap scans without join tables.\n\nWhen you need relational row-per-element processing, `CROSS JOIN LATERAL UNNEST(scopes) WITH ORDINALITY AS s(scope, pos)` expands the array while guaranteeing the **1-based element index** (`pos`)—crucial because SQL sets are otherwise unordered.',
+        mentalModel: 'When a column holds a homogeneous list of scalar tags, roles, or OAuth scopes (`TEXT[]`, `INT[]`, `UUID[]`), a native PostgreSQL **`ARRAY`** has lower storage overhead and stricter type safety than `JSONB`. Paired with a `GIN` index (`CREATE INDEX ... USING gin (scopes)`), set-algebra operators `@>` (*contains all*), `<@` (*is contained by*), and `&&` (*overlaps any*) execute via fast inverted-list bitmap scans without join tables.\n\nWhen you need relational row-per-element processing, `CROSS JOIN LATERAL UNNEST(scopes) WITH ORDINALITY AS s(scope, pos)` expands the array while guaranteeing the **1-based element index** (`pos`), crucial because SQL sets are otherwise unordered.',
         syntaxAnatomy: [
           '-- GIN-indexed array overlap (&&) and containment (@>):',
           'SELECT event_id, scopes[1] AS primary_scope, cardinality(scopes) AS n_scopes',
@@ -558,7 +558,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — GIN-Indexed Scope Overlap (&&), Containment (@>) & cardinality()',
+          title: 'Step 1 - GIN-Indexed Scope Overlap (&&), Containment (@>) & cardinality()',
           mission: 'Query `api_audit_events` where `scopes` overlaps (`&&`) `ARRAY[\'payments:write\', \'ledger:admin\']`. Project 5 columns in exact order: `event_id`, `tenant_id`, `endpoint`, `scope_count` (`cardinality(scopes)`), and `has_read_and_write` (boolean testing whether `scopes` contains **both** `\'payments:read\'` and `\'payments:write\'` via `@>`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -601,7 +601,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Scalar Membership (= ANY) & 1-Based Array Subscripting',
+          title: 'Step 2 - Scalar Membership (= ANY) & 1-Based Array Subscripting',
           mission: 'Query `api_audit_events` where `\'audit:read\' = ANY(scopes)` or `\'billing:read\' = ANY(scopes)`. Project 4 columns in exact order: `event_id`, `tenant_id`, `primary_scope` (the first element of `scopes` using PostgreSQL 1-based subscripting), and `scope_count` (`cardinality(scopes)`). Sort by `event_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -642,7 +642,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Order-Preserving Array Expansion with UNNEST WITH ORDINALITY',
+          title: 'Step 3 - Order-Preserving Array Expansion with UNNEST WITH ORDINALITY',
           mission: 'Expand `scopes` for all `api_audit_events` belonging to `tenant_id = \'acme\'` using `CROSS JOIN LATERAL UNNEST(scopes) WITH ORDINALITY`. Project 4 columns in exact order: `event_id`, `endpoint`, `scope_pos` (the 1-based ordinality `BIGINT`), and `scope` (the unnested scope `TEXT`). Sort by `event_id ASC, scope_pos ASC`.',
           setupSql: '',
           probeSql: '',
@@ -686,7 +686,7 @@
     },
 
     /* ========================================================================
-       LAB 05: pg-m05-t05 — Temporal Algebra with tstzrange & Multiranges
+       LAB 05: pg-m05-t05 - Temporal Algebra with tstzrange & Multiranges
        ======================================================================== */
     {
       id: 'pg-m05-t05',
@@ -727,7 +727,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Half-Open [) Boundary Containment (@>) & Range Bounds',
+          title: 'Step 1 - Half-Open [) Boundary Containment (@>) & Range Bounds',
           mission: 'Query `room_bookings` for reservations active at the exact handoff instant `TIMESTAMPTZ \'2025-03-15 10:30:00+00\'` using `@>`. Project 5 columns in exact order: `booking_id`, `room_name`, `booked_by`, `starts_at` (`lower(during)`), and `ends_at` (`upper(during)`). Sort by `booking_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -769,7 +769,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Overlap Detection (&&) & Exact Intersection Duration (*)',
+          title: 'Step 2 - Overlap Detection (&&) & Exact Intersection Duration (*)',
           mission: 'Join `booking_requests r` to `room_bookings b` on matching `room_name` where `r.requested_during` overlaps (`&&`) `b.during`. Project 5 columns in exact order: `request_id`, `room_name`, `requested_by`, `conflicting_booking_id` (`b.booking_id`), and `overlap_minutes` (exact minutes of the intersection range `r.requested_during * b.during` as `INTEGER`). Sort by `request_id ASC, conflicting_booking_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -816,7 +816,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Free Availability Discovery with range_agg() & Multirange Subtraction',
+          title: 'Step 3 - Free Availability Discovery with range_agg() & Multirange Subtraction',
           mission: 'For each `room_name` in `room_bookings`, subtract `range_agg(during)` from the full business window `tstzmultirange(tstzrange(\'2025-03-15 09:00:00+00\', \'2025-03-15 17:00:00+00\', \'[)\'))` and `unnest` the resulting free intervals. Project 4 columns in exact order: `room_name`, `free_start` (`lower(free_slot)`), `free_end` (`upper(free_slot)`), and `free_minutes` (slot duration in integer minutes). Sort by `room_name ASC, free_start ASC`.',
           setupSql: '',
           probeSql: '',
@@ -869,7 +869,7 @@
     },
 
     /* ========================================================================
-       LAB 06: pg-m05-t06 — Zero-Race Scheduling with btree_gist & EXCLUDE
+       LAB 06: pg-m05-t06 - Zero-Race Scheduling with btree_gist & EXCLUDE
        ======================================================================== */
     {
       id: 'pg-m05-t06',
@@ -882,7 +882,7 @@
       clauses: ['EXCLUDE USING gist', 'btree_gist', 'WITH =', 'WITH &&'],
       tags: ['exclude-constraint', 'gist', 'btree-gist', 'concurrency', 'ranges'],
       guide: {
-        mentalModel: 'Application-level *"SELECT count(*) ... IF 0 THEN INSERT"* checks fail under `READ COMMITTED` concurrency: two transactions both observe zero conflicts and commit overlapping reservations. A `UNIQUE` constraint only forbids **equality** (`=`), whereas PostgreSQL\'s **`EXCLUDE USING gist`** generalizes uniqueness to **arbitrary symmetric operators**—forbidding any two rows where `room_name = room_name` **AND** `during && during` simultaneously.\n\nBecause native `GiST` only ships operator classes for geometric/range types out of the box, enabling the **`btree_gist`** extension teaches `GiST` how to index scalar equality (`TEXT`, `INT`, `UUID` `WITH =`) alongside `TSTZRANGE WITH &&` inside a single composite GiST index—blocking concurrent race conditions at the index-page lock level!',
+        mentalModel: 'Application-level *"SELECT count(*) ... IF 0 THEN INSERT"* checks fail under `READ COMMITTED` concurrency: two transactions both observe zero conflicts and commit overlapping reservations. A `UNIQUE` constraint only forbids **equality** (`=`), whereas PostgreSQL\'s **`EXCLUDE USING gist`** generalizes uniqueness to **arbitrary symmetric operators** - forbidding any two rows where `room_name = room_name` **AND** `during && during` simultaneously.\n\nBecause native `GiST` only ships operator classes for geometric/range types out of the box, enabling the **`btree_gist`** extension teaches `GiST` how to index scalar equality (`TEXT`, `INT`, `UUID` `WITH =`) alongside `TSTZRANGE WITH &&` inside a single composite GiST index, blocking concurrent race conditions at the index-page lock level!',
         syntaxAnatomy: [
           'CREATE EXTENSION IF NOT EXISTS btree_gist;',
           '',
@@ -899,7 +899,7 @@
         ].join('\n'),
         internalsAndGotchas: [
           'Without `CREATE EXTENSION btree_gist`, declaring `EXCLUDE USING gist (service_name WITH =, ...)` fails with `data type text has no default operator class for access method "gist"`.',
-          'Always attach a partial `WHERE (status = \'active\')` (or `status <> \'cancelled\'`) clause when rows can be soft-cancelled—otherwise historical cancelled bookings block future re-bookings of the same slot!',
+          'Always attach a partial `WHERE (status = \'active\')` (or `status <> \'cancelled\'`) clause when rows can be soft-cancelled, otherwise historical cancelled bookings block future re-bookings of the same slot!',
           'In `pg_constraint`, exclusion constraints carry `contype = \'x\'` (alongside `\'p\'` PK, `\'u\'` UNIQUE, `\'f\'` FK, `\'c\'` CHECK) and automatically create a backing GiST index (`conindid`).',
           '`INSERT ... ON CONFLICT DO NOTHING` supports `ON CONFLICT ON CONSTRAINT <exclude_constraint_name> DO NOTHING`, though `DO UPDATE` is restricted to unique/PK arbiters because multiple existing rows could overlap a single incoming range.'
         ],
@@ -913,7 +913,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Pre-Screening Conflict-Free Requests with NOT EXISTS & &&',
+          title: 'Step 1 - Pre-Screening Conflict-Free Requests with NOT EXISTS & &&',
           mission: 'Query `booking_requests r` for requests that have **no** overlapping (`&&`) reservation for the same `room_name` in `room_bookings`. Project 5 columns in exact order: `request_id`, `room_name`, `requested_by`, `priority`, and `slot_start` (`lower(r.requested_during)`). Sort by `priority ASC, request_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -961,7 +961,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Partial EXCLUDE USING gist Constraint for Soft-Cancelled Shifts',
+          title: 'Step 2 - Partial EXCLUDE USING gist Constraint for Soft-Cancelled Shifts',
           mission: 'Create table `oncall_shifts` (`shift_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY`, `service_name TEXT NOT NULL`, `engineer TEXT NOT NULL`, `shift_window TSTZRANGE NOT NULL`, `status TEXT NOT NULL DEFAULT \'active\'`) with named partial exclusion constraint `no_overlapping_active_shifts` enforcing `EXCLUDE USING gist (service_name WITH =, shift_window WITH &&) WHERE (status = \'active\')`. Then insert two overlapping shifts for `\'ledger-api\'`: `(\'ledger-api\', \'alice\', \'[2025-03-16 08:00:00+00, 2025-03-16 16:00:00+00)\', \'cancelled\')` and `(\'ledger-api\', \'bob\', \'[2025-03-16 12:00:00+00, 2025-03-16 20:00:00+00)\', \'active\')`.',
           setupSql: 'DROP TABLE IF EXISTS oncall_shifts;',
           probeSql: 'SELECT s.service_name, s.engineer, s.status, lower(s.shift_window) AS starts_at, EXISTS (SELECT 1 FROM pg_constraint c WHERE c.conname = \'no_overlapping_active_shifts\' AND c.contype = \'x\') AS has_exclude_constraint FROM oncall_shifts s ORDER BY s.shift_id ASC;',
@@ -1012,7 +1012,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Auditing Exclusion Constraints in pg_constraint (contype = \'x\')',
+          title: 'Step 3 - Auditing Exclusion Constraints in pg_constraint (contype = \'x\')',
           mission: 'Query `pg_constraint c` joined to `pg_class rel` (`c.conrelid = rel.oid`), `pg_namespace nsp` (`rel.relnamespace = nsp.oid`), `pg_class idx` (`c.conindid = idx.oid`), and `pg_am am` (`idx.relam = am.oid`) for exclusion constraints (`c.contype = \'x\'`) in schema `nsp.nspname = \'pg_ops\'`. Project 4 columns in exact order: `table_name` (`rel.relname`), `constraint_name` (`c.conname`), `index_am` (`am.amname`), and `constraint_def` (`pg_get_constraintdef(c.oid)`). Sort by `table_name ASC, constraint_name ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1061,7 +1061,7 @@
     },
 
     /* ========================================================================
-       LAB 07: pg-m05-t07 — Native Full-Text Search (tsvector, tsquery, Ranking)
+       LAB 07: pg-m05-t07 - Native Full-Text Search (tsvector, tsquery, Ranking)
        ======================================================================== */
     {
       id: 'pg-m05-t07',
@@ -1087,8 +1087,8 @@
           'ORDER BY rank_score DESC;'
         ].join('\n'),
         internalsAndGotchas: [
-          'Never pass raw user search strings to `to_tsquery()`—unbalanced quotes or `&`/`!` operators throw a SQL syntax error! Always use `websearch_to_tsquery()` (or `plainto_tsquery()`).',
-          'Store weighted vectors in a **`GENERATED ALWAYS AS (...) STORED`** `TSVECTOR` column (`search_tsv`) indexed with `GIN`, or match the **exact** `to_tsvector(\'english\', ...)` language config of an expression index—using single-arg `to_tsvector(col)` (`STABLE`, depends on `default_text_search_config`) prevents `GENERATED STORED` and breaks expression index matching!',
+          'Never pass raw user search strings to `to_tsquery()`, unbalanced quotes or `&`/`!` operators throw a SQL syntax error! Always use `websearch_to_tsquery()` (or `plainto_tsquery()`).',
+          'Store weighted vectors in a **`GENERATED ALWAYS AS (...) STORED`** `TSVECTOR` column (`search_tsv`) indexed with `GIN`, or match the **exact** `to_tsvector(\'english\', ...)` language config of an expression index, using single-arg `to_tsvector(col)` (`STABLE`, depends on `default_text_search_config`) prevents `GENERATED STORED` and breaks expression index matching!',
           '`ts_headline()` re-tokenizes raw document text in CPU; apply it **only** to the filtered/paginated `LIMIT` rows (e.g., via an outer query or post-`WHERE` target list), never across millions of unindexed rows.',
           '`setweight(tsv, \'A\')` assigns weight labels whose default `ts_rank_cd` multipliers are `{D=0.1, C=0.2, B=0.4, A=1.0}`, making title hits outrank body mentions naturally.'
         ],
@@ -1102,7 +1102,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Phrase & Negation Search with websearch_to_tsquery & ts_rank_cd',
+          title: 'Step 1 - Phrase & Negation Search with websearch_to_tsquery & ts_rank_cd',
           mission: 'Search `search_documents` against stored column `search_tsv` using `websearch_to_tsquery(\'english\', \'"idle in transaction" OR replication -debezium\')` and `@@`. Project 4 columns in exact order: `doc_id`, `category`, `title`, and `rank_score` (`ROUND(ts_rank_cd(search_tsv, tsq)::numeric, 4)`). Sort by `rank_score DESC, doc_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1136,7 +1136,7 @@
           hints: [
             'Filter `WHERE d.search_tsv @@ q.tsq` so PostgreSQL uses `idx_search_docs_tsv` (`GIN`).',
             'Compute cover-density rank via `ROUND(ts_rank_cd(d.search_tsv, q.tsq)::numeric, 4) AS rank_score`.',
-            'Sort by `rank_score DESC, d.doc_id ASC` — notice doc `5` (which mentions Debezium) is excluded by `-debezium`!'
+            'Sort by `rank_score DESC, d.doc_id ASC`, notice doc `5` (which mentions Debezium) is excluded by `-debezium`!'
           ],
           assertions: {
             orderMatters: true,
@@ -1152,7 +1152,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Custom Multi-Column Boosting with setweight()',
+          title: 'Step 2 - Custom Multi-Column Boosting with setweight()',
           mission: 'Construct a custom weighted `tsvector` per row of `search_documents` combining `setweight(to_tsvector(\'english\', service_name), \'A\') || setweight(to_tsvector(\'english\', title), \'B\') || setweight(to_tsvector(\'english\', body), \'C\')`. Filter rows matching `websearch_to_tsquery(\'english\', \'postgres OR index\')` via `@@`, and project 4 columns in exact order: `doc_id`, `service_name`, `title`, and `weighted_rank` (`ROUND(ts_rank_cd(custom_tsv, tsq)::numeric, 4)`). Sort by `weighted_rank DESC, doc_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1210,7 +1210,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Highlighted Search Excerpts with ts_headline()',
+          title: 'Step 3 - Highlighted Search Excerpts with ts_headline()',
           mission: 'Filter `search_documents` where `search_tsv @@ websearch_to_tsquery(\'english\', \'lock OR skip\')`. Project 4 columns in exact order: `doc_id`, `category`, `title`, and `snippet` generated by `ts_headline(\'english\', body, websearch_to_tsquery(\'english\', \'lock OR skip\'), \'StartSel=<mark>, StopSel=</mark>, MaxWords=15, MinWords=6\')`. Sort by `doc_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1261,7 +1261,7 @@
     },
 
     /* ========================================================================
-       LAB 08: pg-m05-t08 — Typo-Tolerant pg_trgm & Hierarchical ltree
+       LAB 08: pg-m05-t08 - Typo-Tolerant pg_trgm & Hierarchical ltree
        ======================================================================== */
     {
       id: 'pg-m05-t08',
@@ -1274,7 +1274,7 @@
       clauses: ['similarity', '%', '<->', 'LTREE', '<@', 'nlevel'],
       tags: ['pg-trgm', 'fuzzy-search', 'trigrams', 'ltree', 'hierarchies'],
       guide: {
-        mentalModel: 'Dictionary-based Full-Text Search fails when an engineer under stress types `Autovaccum Transacton Wraparond`—misspelled tokens do not stem to dictionary words. **`pg_trgm`** decomposes strings into overlapping 3-character **trigrams** (`"  a"`, `" au"`, `"aut"`, `"uto"`, ...), allowing `GIN` and `GiST` indexes (`gin_trgm_ops` / `gist_trgm_ops`) to accelerate fuzzy `%` threshold matches, KNN trigram-distance sorting (`<->` = `1 - similarity`), and even **unanchored `ILIKE \'%foo%\'` or regex substrings**!\n\nFor tree-structured taxonomies and org charts, **`ltree`** materializes dot-delimited lineage paths (`corp.eng.infra.storage`) directly in a compact binary type. A single `GiST` index on `org_path` answers ancestor (`@>`), descendant (`<@`), depth (`nlevel()`), and subtree budget rollups in one index scan—eliminating recursive CTE roundtrips on read-heavy hierarchies.',
+        mentalModel: 'Dictionary-based Full-Text Search fails when an engineer under stress types `Autovaccum Transacton Wraparond`, misspelled tokens do not stem to dictionary words. **`pg_trgm`** decomposes strings into overlapping 3-character **trigrams** (`"  a"`, `" au"`, `"aut"`, `"uto"`, ...), allowing `GIN` and `GiST` indexes (`gin_trgm_ops` / `gist_trgm_ops`) to accelerate fuzzy `%` threshold matches, KNN trigram-distance sorting (`<->` = `1 - similarity`), and even **unanchored `ILIKE \'%foo%\'` or regex substrings**!\n\nFor tree-structured taxonomies and org charts, **`ltree`** materializes dot-delimited lineage paths (`corp.eng.infra.storage`) directly in a compact binary type. A single `GiST` index on `org_path` answers ancestor (`@>`), descendant (`<@`), depth (`nlevel()`), and subtree budget rollups in one index scan, eliminating recursive CTE roundtrips on read-heavy hierarchies.',
         syntaxAnatomy: [
           '-- 1. pg_trgm fuzzy similarity (%) & KNN distance (<->):',
           'SELECT doc_id, title, ROUND(similarity(title, \'Autovaccum Wraparound\')::numeric, 3) AS sim',
@@ -1290,8 +1290,8 @@
         internalsAndGotchas: [
           'A `pg_trgm` `GIN` index accelerates `title % query` and `ILIKE \'%substr%\'`, whereas **KNN `ORDER BY title <-> query LIMIT k`** index-order scans specifically require a **`GiST`** index (`gist_trgm_ops`).',
           'Very short search strings (`< 3` characters) generate too few trigrams for `pg_trgm` to narrow candidates effectively; guard autocomplete endpoints with a minimum length or prefix B-Tree `text_pattern_ops`.',
-          'In `ltree`, `<@` (*is descendant of — or equal to!*) is **reflexive**: `\'corp.eng\'::ltree <@ \'corp.eng\'::ltree` evaluates to `TRUE`, so subtree joins automatically include the root node itself unless you filter `c.org_path <> p.org_path`.',
-          '`ltree` labels only permit `[A-Za-z0-9_-]` (in PG 16+, hyphens are allowed alongside underscores) separated by dots—sanitize arbitrary user slugs before casting to `::ltree`.'
+          'In `ltree`, `<@` (*is descendant of, or equal to!*) is **reflexive**: `\'corp.eng\'::ltree <@ \'corp.eng\'::ltree` evaluates to `TRUE`, so subtree joins automatically include the root node itself unless you filter `c.org_path <> p.org_path`.',
+          '`ltree` labels only permit `[A-Za-z0-9_-]` (in PG 16+, hyphens are allowed alongside underscores) separated by dots, sanitize arbitrary user slugs before casting to `::ltree`.'
         ],
         whenToUse: 'Use `pg_trgm` for typo-tolerant search, fuzzy deduplication, and `ILIKE \'%...%\'` acceleration; use `ltree` for read-heavy org charts, cost-center rollups, category trees, and threaded comment paths.'
       },
@@ -1303,7 +1303,7 @@
       steps: [
         {
           stepNumber: 1,
-          title: 'Step 1 — Typo-Tolerant Runbook Recovery with pg_trgm (%, similarity, <->)',
+          title: 'Step 1 - Typo-Tolerant Runbook Recovery with pg_trgm (%, similarity, <->)',
           mission: 'Recover matching runbooks from `search_documents` for the misspelled query string `\'Autovaccum Transaction Wraparound\'` using the `%` trigram similarity operator (`WHERE title % \'Autovaccum Transaction Wraparound\'`). Project 4 columns in exact order: `doc_id`, `title`, `sim_score` (`ROUND(similarity(title, \'Autovaccum Transaction Wraparound\')::numeric, 3)`), and `trgm_dist` (`ROUND((title <-> \'Autovaccum Transaction Wraparound\')::numeric, 3)`). Sort by `trgm_dist ASC, doc_id ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1345,7 +1345,7 @@
         },
         {
           stepNumber: 2,
-          title: 'Step 2 — Hierarchical Subtree Slicing with ltree (<@, nlevel, subpath)',
+          title: 'Step 2 - Hierarchical Subtree Slicing with ltree (<@, nlevel, subpath)',
           mission: 'Query `org_units` for every unit in the `\'corp.eng\'::ltree` subtree using `<@`. Project 5 columns in exact order: `unit_id`, `unit_code`, `org_path` (`org_path::text`), `depth` (`nlevel(org_path)`), and `rel_eng_path` (`subpath(org_path, 1)::text`, slicing off the leading `corp` root label). Sort by `depth ASC, unit_code ASC`.',
           setupSql: '',
           probeSql: '',
@@ -1388,7 +1388,7 @@
         },
         {
           stepNumber: 3,
-          title: 'Step 3 — Multi-Level Cost-Center Budget Rollups via ltree Subtree Join',
+          title: 'Step 3 - Multi-Level Cost-Center Budget Rollups via ltree Subtree Join',
           mission: 'For every executive and division node at depth `<= 2` (`nlevel(p.org_path) <= 2` in `org_units p`), roll up its entire subtree (including `p` itself) by joining `org_units c ON c.org_path <@ p.org_path`. Project 5 columns in exact order: `unit_code` (`p.unit_code`), `org_path` (`p.org_path::text`), `subtree_units` (`COUNT(c.unit_id)`), `subtree_headcount` (`SUM(c.headcount)`), and `subtree_budget_usd` (`SUM(c.annual_budget_usd)`). Sort by `subtree_budget_usd DESC, unit_code ASC`.',
           setupSql: '',
           probeSql: '',

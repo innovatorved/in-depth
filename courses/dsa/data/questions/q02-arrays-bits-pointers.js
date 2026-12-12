@@ -299,7 +299,7 @@ window.QUESTION_BANK["kadane-subarray-invariants"] = [
       "Kadane's recurrence cannot be made associative without $O(N)$ work per merge."
     ],
     answer: 0,
-    explanation: "A maximum subarray across $L \\cdot R$ lies either entirely in $L$ (`best_L`), entirely in $R$ (`best_R`), or crosses the boundary—in which case it is the sum of the maximum suffix of $L$ (`suff_L`) and the maximum prefix of $R$ (`pref_R`). Updating `pref` and `suff` in turn requires `sum_L` and `sum_R`."
+    explanation: "A maximum subarray across $L \\cdot R$ lies either entirely in $L$ (`best_L`), entirely in $R$ (`best_R`), or crosses the boundary, in which case it is the sum of the maximum suffix of $L$ (`suff_L`) and the maximum prefix of $R$ (`pref_R`). Updating `pref` and `suff` in turn requires `sum_L` and `sum_R`."
   },
   {
     id: "q-ksi-3",
@@ -526,7 +526,7 @@ window.QUESTION_BANK["in-place-matrix-cyclic-shifts"] = [
     prompt: "You benchmark a naive in-place matrix transpose on an $N \\times N$ matrix of `float` (4 bytes) for $N = 1020$, $N = 1024$, and $N = 1028$. At $N = 1024$, execution time suddenly spikes by $7\\times$ compared to $N = 1020$ and $N = 1028$.",
     question: "What causes the $7\\times$ latency spike at $N = 1024$, and how does $B \\times B$ cache tiling solve it?",
     options: [
-      "At $N = 1024$, each row is $1024 \\times 4 = 4096$ bytes apart—an exact multiple of the L1d cache set index modulus—so reading a column `M[0..N-1][c]` maps every row to the exact same 8-way L1d cache set (conflict miss thrashing); $32 \\times 32$ cache tiling keeps active working blocks inside distinct cache sets.",
+      "At $N = 1024$, each row is $1024 \\times 4 = 4096$ bytes apart, an exact multiple of the L1d cache set index modulus, so reading a column `M[0..N-1][c]` maps every row to the exact same 8-way L1d cache set (conflict miss thrashing); $32 \\times 32$ cache tiling keeps active working blocks inside distinct cache sets.",
       "At $N = 1024$, the CPU switches from 32-bit addressing to 64-bit addressing.",
       "Compilers disable optimization when loop bounds are powers of two.",
       "At $N = 1024$, `r * N + c` overflows a 32-bit signed integer."
@@ -593,7 +593,7 @@ window.QUESTION_BANK["boyer-moore-majority-misra-gries"] = [
     prompt: "You need to find the majority element ($> N/2$) of a 100 TB dataset partitioned across 1,000 distributed worker nodes.",
     question: "How can the 1,000 worker nodes combine their local Boyer-Moore `(cand_i, count_i)` results in a single AllReduce pass without shuffling the raw data?",
     options: [
-      "The cancellation operator is associative: two summaries `(c1, k1)` and `(c2, k2)` merge in $O(1)$ into `(c1, k1 + k2)` if `c1 == c2`, or `(c1, k1 - k2)` if `k1 >= k2`, else `(c2, k2 - k1)`—preserving the exact pairwise cancellation invariant across a parallel reduction tree!",
+      "The cancellation operator is associative: two summaries `(c1, k1)` and `(c2, k2)` merge in $O(1)$ into `(c1, k1 + k2)` if `c1 == c2`, or `(c1, k1 - k2)` if `k1 >= k2`, else `(c2, k2 - k1)`, preserving the exact pairwise cancellation invariant across a parallel reduction tree!",
       "Each worker returns its local majority candidate with weight `1`, and we take the majority of the 1,000 unweighted votes.",
       "Boyer-Moore cannot be parallelized because candidate replacement depends on element order.",
       "Workers must sort their partitions first before running Boyer-Moore."
@@ -660,12 +660,12 @@ window.QUESTION_BANK["build-dynamic-circular-deque"] = [
     prompt: "Why does the C++ standard library implement `std::deque<T>` as an array of pointers to fixed-size heap chunks (e.g., 512-byte blocks in `libstdc++`) rather than a single geometrically resizing circular buffer like Rust's `VecDeque<T>` or Java's `ArrayDeque<E>`?",
     question: "Which C++ Standard specification requirement forces `std::deque` to use a segmented chunk directory instead of a single flat ring buffer?",
     options: [
-      "The C++ Standard mandates that `std::deque::push_front` and `std::deque::push_back` must NEVER invalidate pointers or references (`T&`) to existing elements in the deque—forbidding reallocating and moving existing elements to a new buffer.",
+      "The C++ Standard mandates that `std::deque::push_front` and `std::deque::push_back` must NEVER invalidate pointers or references (`T&`) to existing elements in the deque, forbidding reallocating and moving existing elements to a new buffer.",
       "C++ does not support bitwise AND masking on unsigned types.",
       "A segmented chunk directory has fewer L1 cache misses than a single contiguous ring buffer.",
       "The C++ Standard requires `std::deque::operator[]` to take $O(\\log N)$ time."
     ],
     answer: 0,
-    explanation: "In C++, `std::deque` guarantees reference stability across `push_front` and `push_back` (though iterators are invalidated). To keep existing elements at fixed memory addresses during growth, `std::deque` allocates new fixed-size chunks and only resizes the outer pointer-map array—trading away L1 cache locality and single-indirection indexing."
+    explanation: "In C++, `std::deque` guarantees reference stability across `push_front` and `push_back` (though iterators are invalidated). To keep existing elements at fixed memory addresses during growth, `std::deque` allocates new fixed-size chunks and only resizes the outer pointer-map array, trading away L1 cache locality and single-indirection indexing."
   }
 ];

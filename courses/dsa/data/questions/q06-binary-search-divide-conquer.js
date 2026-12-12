@@ -1,5 +1,5 @@
 // ============================================================================
-// Track II — Module m06: Binary Search, Parametric Search & Divide-and-Conquer
+// Track II - Module m06: Binary Search, Parametric Search & Divide-and-Conquer
 // Question Bank: data/questions/q06-binary-search-divide-conquer.js
 // 10 Units × 4 MCQs = 40 Questions (recall, apply, apply, staff)
 // ============================================================================
@@ -88,7 +88,7 @@ Object.assign(window.QUESTION_BANK, {
         "Submodularity: adding an extra day must yield diminishing marginal capacity reductions."
       ],
       answer: 0,
-      explanation: "Binary search on the answer space requires only that the boolean predicate feasible(X) be monotonic—transitioning at most once from false to true (for minimization) or from true to false (for maximization)."
+      explanation: "Binary search on the answer space requires only that the boolean predicate feasible(X) be monotonic, transitioning at most once from false to true (for minimization) or from true to false (for maximization)."
     },
     {
       id: "m06-u02-q02",
@@ -187,7 +187,7 @@ Object.assign(window.QUESTION_BANK, {
         "Both take exactly 27 comparisons because binary search cannot start before knowing the upper bound N."
       ],
       answer: 0,
-      explanation: "Bentley & Yao's exponential search finds the smallest power of two 2^m >= k in m = ceil(log_2 k) probes, then runs binary search on the bracket [2^{m-1}, 2^m] of size <= k in another ceil(log_2 k) probes, totaling 2 * log_2(k) + O(1) comparisons—AND keeping all memory accesses inside the first few cache lines!"
+      explanation: "Bentley & Yao's exponential search finds the smallest power of two 2^m >= k in m = ceil(log_2 k) probes, then runs binary search on the bracket [2^{m-1}, 2^m] of size <= k in another ceil(log_2 k) probes, totaling 2 * log_2(k) + O(1) comparisons - AND keeping all memory accesses inside the first few cache lines!"
     },
     {
       id: "m06-u03-q04",
@@ -203,7 +203,7 @@ Object.assign(window.QUESTION_BANK, {
         "Galloping mode reduces auxiliary memory from O(|A|) to O(1) by overwriting run B."
       ],
       answer: 0,
-      explanation: "When |A| << |B|, linear merging touches all |B| = 1,000,000 elements. Galloping search from the current cursor in B jumps over gaps d_1, d_2, ..., d_{|A|} (where sum d_i = |B|) in sum O(log d_i) <= O(|A| log(|B|/|A|)) time—matching the information-theoretic optimal bound for sorted set intersection!"
+      explanation: "When |A| << |B|, linear merging touches all |B| = 1,000,000 elements. Galloping search from the current cursor in B jumps over gaps d_1, d_2, ..., d_{|A|} (where sum d_i = |B|) in sum O(log d_i) <= O(|A| log(|B|/|A|)) time, matching the information-theoretic optimal bound for sorted set intersection!"
     }
   ],
 
@@ -423,7 +423,7 @@ Object.assign(window.QUESTION_BANK, {
         "Because e^{2*pi*i*k / N} is always an integer for every k."
       ],
       answer: 0,
-      explanation: "Wait—after squaring real numbers +/- x once, all values x^2 are positive, so at depth 2 you can no longer pair points as +u and -u (since u > 0 implies -u < 0 is not a square of a real number). Complex N-th roots of unity are closed under squaring and retain opposite-pair symmetry omega_m^{k + m/2} = -omega_m^k all the way down to m = 2!"
+      explanation: "Wait, after squaring real numbers +/- x once, all values x^2 are positive, so at depth 2 you can no longer pair points as +u and -u (since u > 0 implies -u < 0 is not a square of a real number). Complex N-th roots of unity are closed under squaring and retain opposite-pair symmetry omega_m^{k + m/2} = -omega_m^k all the way down to m = 2!"
     },
     {
       id: "m06-u07-q02",
@@ -500,7 +500,7 @@ Object.assign(window.QUESTION_BANK, {
       prompt: "Generating 2^{N/2} subset sums and calling `std::sort` takes O(2^{N/2} * log(2^{N/2})) = O(N * 2^{N/2}) time. For N = 44, that extra factor of 22 causes a timeout.",
       question: "How can we generate all 2^{N/2} subset sums in strictly sorted order in O(2^{N/2}) time without calling `std::sort`?",
       options: [
-        "Start with sums = {0}; for each new item x, append `sums[i] + x` for all current elements (which forms a second already-sorted run of size 2^k) and call `std::inplace_merge` in O(2^{k+1}) time—summing over k = 0..N/2-1 gives the geometric series 2 + 4 + 8 + ... + 2^{N/2} = Theta(2^{N/2})!",
+        "Start with sums = {0}; for each new item x, append `sums[i] + x` for all current elements (which forms a second already-sorted run of size 2^k) and call `std::inplace_merge` in O(2^{k+1}) time, summing over k = 0..N/2-1 gives the geometric series 2 + 4 + 8 + ... + 2^{N/2} = Theta(2^{N/2})!",
         "Use Counting Sort or Radix Sort with 2^{64} buckets.",
         "Sort the original N/2 items first; then standard bitmask order 0..2^{N/2}-1 automatically produces subset sums in sorted order.",
         "Insert each subset sum into a std::set<int64_t> as it is generated."
@@ -634,7 +634,7 @@ Object.assign(window.QUESTION_BANK, {
       prompt: "In an Eytzinger array of 32-bit integers (`uint32_t`, 4 bytes each), a search loop at index `k` executes `__builtin_prefetch(&B[16 * k])` before advancing `k = 2 * k + (B[k] < x)`.",
       question: "Why does prefetching the single address `&B[16 * k]` guarantee that the element needed 4 iterations in the future is prefetched, even though we don't know which way the next 4 branches will go?",
       options: [
-        "Because all 2^4 = 16 possible great-great-grandchildren of node k occupy the contiguous index range [16k .. 16k + 15], which spans 16 * 4 = 64 bytes—fitting into a single 64-byte CPU cache line!",
+        "Because all 2^4 = 16 possible great-great-grandchildren of node k occupy the contiguous index range [16k .. 16k + 15], which spans 16 * 4 = 64 bytes, fitting into a single 64-byte CPU cache line!",
         "Because `__builtin_prefetch` automatically follows pointer chains 4 levels deep in hardware.",
         "Because Eytzinger layout duplicates every element 16 times across adjacent cache lines.",
         "Because the branch predictor speculatively executes all 16 paths in parallel."

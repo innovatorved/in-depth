@@ -465,7 +465,7 @@ window.QUESTION_BANK["cache-oblivious-algorithms"] = [
       "Because Eytzinger arrays store keys in sorted In-Order, allowing linear stream prefetching"
     ],
     answer: 0,
-    explanation: "In a 1-indexed BFS layout, the 2 children of `k` are at `2k..2k+1`, the 4 grandchildren are at `4k..4k+3`, and the 16 great-great-grandchildren (4 levels down) occupy `16k..16k+15`. For 4-byte `int32_t` keys, those 16 nodes occupy `16 × 4 = 64` contiguous bytes—one exact cache line! Prefetching `a + 16*k` hides DRAM latency across 4 levels of the tree."
+    explanation: "In a 1-indexed BFS layout, the 2 children of `k` are at `2k..2k+1`, the 4 grandchildren are at `4k..4k+3`, and the 16 great-great-grandchildren (4 levels down) occupy `16k..16k+15`. For 4-byte `int32_t` keys, those 16 nodes occupy `16 × 4 = 64` contiguous bytes, one exact cache line! Prefetching `a + 16*k` hides DRAM latency across 4 levels of the tree."
   }
 ];
 
@@ -494,7 +494,7 @@ window.QUESTION_BANK["branch-prediction-simd-cost"] = [
     prompt: "In Edelkamp-Weiss BlockQuicksort (and Rust/C++ `pdqsort`), how does the partitioning loop `offsets[count] = i; count += (block[i] < pivot);` avoid branch mispredictions when partitioning random data?",
     question: "In Edelkamp-Weiss BlockQuicksort (and Rust/C++ `pdqsort`), how does the partitioning loop `offsets[count] = i; count += (block[i] < pivot);` avoid branch mispredictions when partitioning random data?",
     options: [
-      "It unconditionally writes index `i` to `offsets[count]` and increments `count` by the boolean `0` or `1` (`setl` + `add`), overwriting `offsets[count]` on the next iteration if the predicate was false—executing zero conditional jumps",
+      "It unconditionally writes index `i` to `offsets[count]` and increments `count` by the boolean `0` or `1` (`setl` + `add`), overwriting `offsets[count]` on the next iteration if the predicate was false, executing zero conditional jumps",
       "It sorts the 64-element block using Bubble Sort before comparing with `pivot`",
       "It uses hardware transactional memory (`RTM`) to roll back mispredicted swaps",
       "It skips elements that are larger than `pivot` using a `goto` statement"
@@ -666,6 +666,6 @@ window.QUESTION_BANK["case-v8-elements-kinds"] = [
       "V8 copies `Array.prototype` into every `PACKED_SMI_ELEMENTS` array"
     ],
     answer: 0,
-    explanation: "By ECMAScript rules, if `arr[i]` is a hole (`!(i in arr)`), property lookup must consult `Array.prototype[i]` and `Object.prototype[i]`. V8 elides this expensive prototype chain walk via the global `NoElementsProtector` cell—until any code defines an indexed property on `Array.prototype` or `Object.prototype`, which deoptimizes all `HOLEY` array fast paths."
+    explanation: "By ECMAScript rules, if `arr[i]` is a hole (`!(i in arr)`), property lookup must consult `Array.prototype[i]` and `Object.prototype[i]`. V8 elides this expensive prototype chain walk via the global `NoElementsProtector` cell, until any code defines an indexed property on `Array.prototype` or `Object.prototype`, which deoptimizes all `HOLEY` array fast paths."
   }
 ];

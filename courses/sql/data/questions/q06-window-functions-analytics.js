@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M06: Window Functions & Analytical SQL Mastery
+// SQL In Depth - Question Bank M06: Window Functions & Analytical SQL Mastery
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["window-functions-mental-model"] = [
   {
     "id": "window-functions-mental-model-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "The Window Function Mental Model: Preserving Row Identity + Context — Core Relational Invariant",
+    "title": "The Window Function Mental Model: Preserving Row Identity + Context - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of The Window Function Mental Model: Preserving Row Identity + Context?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of The Window Function Mental Model: Preserving Row Identity + Context?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["window-functions-mental-model"] = [
     "id": "window-functions-mental-model-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The Window Function Mental Model: Preserving Row Identity + Context — Execution Order & NULL Semantics",
+    "title": "The Window Function Mental Model: Preserving Row Identity + Context - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving The Window Function Mental Model: Preserving Row Identity + Context (window-functions, over-clause, analytical-sql), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving The Window Function Mental Model: Preserving Row Identity + Context (window-functions, over-clause, analytical-sql), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["window-functions-mental-model"] = [
     "id": "window-functions-mental-model-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "The Window Function Mental Model: Preserving Row Identity + Context — Physical Plan & SARGability Analysis",
+    "title": "The Window Function Mental Model: Preserving Row Identity + Context - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from The Window Function Mental Model: Preserving Row Identity + Context degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from The Window Function Mental Model: Preserving Row Identity + Context degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["window-functions-mental-model"] = [
     "id": "window-functions-mental-model-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "The Window Function Mental Model: Preserving Row Identity + Context — Staff Database Architecture Trade-Off",
+    "title": "The Window Function Mental Model: Preserving Row Identity + Context - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The Window Function Mental Model: Preserving Row Identity + Context across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting The Window Function Mental Model: Preserving Row Identity + Context across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["partition-by-order-by-mechanics"] = [
     "id": "partition-by-order-by-mechanics-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap — Core Relational Invariant",
+    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of PARTITION BY, ORDER BY & The Default RANGE Frame Trap?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of PARTITION BY, ORDER BY & The Default RANGE Frame Trap?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["partition-by-order-by-mechanics"] = [
     "id": "partition-by-order-by-mechanics-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap — Execution Order & NULL Semantics",
+    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving PARTITION BY, ORDER BY & The Default RANGE Frame Trap (partition-by, window-order, default-frame), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving PARTITION BY, ORDER BY & The Default RANGE Frame Trap (partition-by, window-order, default-frame), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["partition-by-order-by-mechanics"] = [
     "id": "partition-by-order-by-mechanics-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap — Physical Plan & SARGability Analysis",
+    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from PARTITION BY, ORDER BY & The Default RANGE Frame Trap degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from PARTITION BY, ORDER BY & The Default RANGE Frame Trap degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["partition-by-order-by-mechanics"] = [
     "id": "partition-by-order-by-mechanics-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap — Staff Database Architecture Trade-Off",
+    "title": "PARTITION BY, ORDER BY & The Default RANGE Frame Trap - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting PARTITION BY, ORDER BY & The Default RANGE Frame Trap across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting PARTITION BY, ORDER BY & The Default RANGE Frame Trap across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["ranking-functions-row-number-rank"] = [
     "id": "ranking-functions-row-number-rank-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST — Core Relational Invariant",
+    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["ranking-functions-row-number-rank"] = [
     "id": "ranking-functions-row-number-rank-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST — Execution Order & NULL Semantics",
+    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST (row-number, rank, dense-rank), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST (row-number, rank, dense-rank), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["ranking-functions-row-number-rank"] = [
     "id": "ranking-functions-row-number-rank-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST — Physical Plan & SARGability Analysis",
+    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["ranking-functions-row-number-rank"] = [
     "id": "ranking-functions-row-number-rank-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST — Staff Database Architecture Trade-Off",
+    "title": "Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Ranking Functions: ROW_NUMBER, RANK, DENSE_RANK, NTILE & CUME_DIST across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["top-n-per-group-deduplication"] = [
     "id": "top-n-per-group-deduplication-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY — Core Relational Invariant",
+    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["top-n-per-group-deduplication"] = [
     "id": "top-n-per-group-deduplication-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY — Execution Order & NULL Semantics",
+    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY (top-n-per-group, deduplication, qualify), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY (top-n-per-group, deduplication, qualify), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["top-n-per-group-deduplication"] = [
     "id": "top-n-per-group-deduplication-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY — Physical Plan & SARGability Analysis",
+    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["top-n-per-group-deduplication"] = [
     "id": "top-n-per-group-deduplication-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY — Staff Database Architecture Trade-Off",
+    "title": "Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Canonical Top-N-Per-Group, Stream Deduplication & QUALIFY across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["offset-functions-lag-lead-first-last"] = [
     "id": "offset-functions-lag-lead-first-last-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap — Core Relational Invariant",
+    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["offset-functions-lag-lead-first-last"] = [
     "id": "offset-functions-lag-lead-first-last-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap — Execution Order & NULL Semantics",
+    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap (lag, lead, last-value), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap (lag, lead, last-value), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["offset-functions-lag-lead-first-last"] = [
     "id": "offset-functions-lag-lead-first-last-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap — Physical Plan & SARGability Analysis",
+    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["offset-functions-lag-lead-first-last"] = [
     "id": "offset-functions-lag-lead-first-last-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap — Staff Database Architecture Trade-Off",
+    "title": "Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Navigational Offset Functions: LAG, LEAD, FIRST_VALUE & The LAST_VALUE Trap across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["window-frames-rows-range-groups"] = [
     "id": "window-frames-rows-range-groups-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages — Core Relational Invariant",
+    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["window-frames-rows-range-groups"] = [
     "id": "window-frames-rows-range-groups-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages — Execution Order & NULL Semantics",
+    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages (window-frames, rows-vs-range, moving-average), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages (window-frames, rows-vs-range, moving-average), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["window-frames-rows-range-groups"] = [
     "id": "window-frames-rows-range-groups-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages — Physical Plan & SARGability Analysis",
+    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["window-frames-rows-range-groups"] = [
     "id": "window-frames-rows-range-groups-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages — Staff Database Architecture Trade-Off",
+    "title": "Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Window Frames Deep Dive: ROWS vs RANGE vs GROUPS & Moving Averages across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["running-totals-cumulative-shares"] = [
     "id": "running-totals-cumulative-shares-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses — Core Relational Invariant",
+    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["running-totals-cumulative-shares"] = [
     "id": "running-totals-cumulative-shares-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses — Execution Order & NULL Semantics",
+    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses (running-total, pareto, named-window), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses (running-total, pareto, named-window), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["running-totals-cumulative-shares"] = [
     "id": "running-totals-cumulative-shares-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses — Physical Plan & SARGability Analysis",
+    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["running-totals-cumulative-shares"] = [
     "id": "running-totals-cumulative-shares-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses — Staff Database Architecture Trade-Off",
+    "title": "Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Running Totals, Pareto (80/20) Curves & Named WINDOW Clauses across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["gaps-and-islands-sessionization"] = [
     "id": "gaps-and-islands-sessionization-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization — Core Relational Invariant",
+    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["gaps-and-islands-sessionization"] = [
     "id": "gaps-and-islands-sessionization-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization — Execution Order & NULL Semantics",
+    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization (gaps-and-islands, sessionization, streaks), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization (gaps-and-islands, sessionization, streaks), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["gaps-and-islands-sessionization"] = [
     "id": "gaps-and-islands-sessionization-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization — Physical Plan & SARGability Analysis",
+    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["gaps-and-islands-sessionization"] = [
     "id": "gaps-and-islands-sessionization-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization — Staff Database Architecture Trade-Off",
+    "title": "Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Solving Classic Gaps and Islands, Streaks & Clickstream Sessionization across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-fintech-velocity-fraud-window"] = [
     "id": "case-fintech-velocity-fraud-window-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection — Core Relational Invariant",
+    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-fintech-velocity-fraud-window"] = [
     "id": "case-fintech-velocity-fraud-window-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection (fraud-detection, sliding-window, fintech), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection (fraud-detection, sliding-window, fintech), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-fintech-velocity-fraud-window"] = [
     "id": "case-fintech-velocity-fraud-window-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-fintech-velocity-fraud-window"] = [
     "id": "case-fintech-velocity-fraud-window-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Real-Time Sliding-Window Card Velocity Fraud Detection across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-sessionization-retention-engine"] = [
     "id": "build-sessionization-retention-engine-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer — Core Relational Invariant",
+    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-sessionization-retention-engine"] = [
     "id": "build-sessionization-retention-engine-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer (build, window-functions, sessionization), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer (build, window-functions, sessionization), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-sessionization-retention-engine"] = [
     "id": "build-sessionization-retention-engine-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-sessionization-retention-engine"] = [
     "id": "build-sessionization-retention-engine-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Clickstream Sessionizer, Streak Tracker & Rolling Window Analyzer across OLTP and OLAP workloads?",
     "options": [

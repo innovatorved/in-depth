@@ -87,7 +87,7 @@ Object.assign(window.QUESTION_BANK, {
       "question": "A 2D DP table of `int32_t` (4 bytes each) has dimensions $10{,}000 \\times 2{,}000$. If you replace the full 2D table with a single 1D rolling `int32_t` array over the shorter dimension ($2{,}000$ elements), by what factor does the memory footprint shrink?",
       "answer": 10000,
       "tolerance": 0,
-      "explanation": "The 2D table uses $10{,}000 \\times 2{,}000 \\times 4$ bytes $= 80{,}000{,}000$ bytes, whereas the single row of $2{,}000$ elements uses $1 \\times 2{,}000 \\times 4 = 8{,}000$ bytes—a reduction factor of exactly $10{,}000\\times$ (from 80 MB down to 8 KB in L1 cache)."
+      "explanation": "The 2D table uses $10{,}000 \\times 2{,}000 \\times 4$ bytes $= 80{,}000{,}000$ bytes, whereas the single row of $2{,}000$ elements uses $1 \\times 2{,}000 \\times 4 = 8{,}000$ bytes, a reduction factor of exactly $10{,}000\\times$ (from 80 MB down to 8 KB in L1 cache)."
     },
     {
       "id": "m16-q07",
@@ -113,7 +113,7 @@ Object.assign(window.QUESTION_BANK, {
       "prompt": "Consider a DP state space of size $N \\times W$ where we start at $(0, W)$ and each step transitions from $(i, w)$ to $(i+1, \\lfloor w/2 \\rfloor)$ or $(i+1, \\lfloor w/3 \\rfloor)$. Why does Top-Down Memoization (with a hash map or sparse table) asymptotically outperform Bottom-Up Tabulation over $0..N \\times 0..W$?",
       "question": "Consider a DP state space of size $N \\times W$ where we start at $(0, W)$ and each step transitions from $(i, w)$ to $(i+1, \\lfloor w/2 \\rfloor)$ or $(i+1, \\lfloor w/3 \\rfloor)$. Why does Top-Down Memoization (with a hash map or sparse table) asymptotically outperform Bottom-Up Tabulation over $0..N \\times 0..W$?",
       "options": [
-        "Only states of the form $\\lfloor W / (2^a 3^b) \\rfloor$ are reachable from $W$—there are only $O(\\log^2 W)$ reachable weight states per row instead of $W$, so Top-Down visits $O(N \\log^2 W)$ states while Bottom-Up visits $O(N \\cdot W)$",
+        "Only states of the form $\\lfloor W / (2^a 3^b) \\rfloor$ are reachable from $W$ - there are only $O(\\log^2 W)$ reachable weight states per row instead of $W$, so Top-Down visits $O(N \\log^2 W)$ states while Bottom-Up visits $O(N \\cdot W)$",
         "Top-Down Memoization uses zero memory because recursive calls are tail-call optimized",
         "Hash map lookups are faster in CPU clock cycles than L1 array indexing",
         "Bottom-Up Tabulation cannot evaluate division transitions $\\lfloor w/2 \\rfloor$"
@@ -357,7 +357,7 @@ Object.assign(window.QUESTION_BANK, {
       "prompt": "In the innermost loop `for (int k = i; k < j; ++k) best = min(best, dp[i][k] + dp[k+1][j] + ...)` of an $O(N^3)$ Interval DP, why does maintaining a transposed copy `dpT[j][k+1] = dp[k+1][j]` yield a $4\\times$–$6\\times$ speedup on modern CPUs?",
       "question": "In the innermost loop `for (int k = i; k < j; ++k) best = min(best, dp[i][k] + dp[k+1][j] + ...)` of an $O(N^3)$ Interval DP, why does maintaining a transposed copy `dpT[j][k+1] = dp[k+1][j]` yield a $4\\times$–$6\\times$ speedup on modern CPUs?",
       "options": [
-        "In row-major memory layout, `dp[k+1][j]` increments row index `k` with stride $N$ (jumping across cache lines on every step), whereas `dpT[j][k+1]` has unit stride 1 along `k`—enabling sequential L1 cache streaming and SIMD auto-vectorization",
+        "In row-major memory layout, `dp[k+1][j]` increments row index `k` with stride $N$ (jumping across cache lines on every step), whereas `dpT[j][k+1]` has unit stride 1 along `k`, enabling sequential L1 cache streaming and SIMD auto-vectorization",
         "It reduces the asymptotic number of loop iterations from $N^3 / 6$ to $N^2$",
         "It eliminates the need to initialize `best = INF`",
         "It allows the outer `len` loop to run in reverse order"
@@ -424,7 +424,7 @@ Object.assign(window.QUESTION_BANK, {
         "Rerooting DP only works for sum and XOR operations"
       ],
       "answer": 0,
-      "explanation": "Prefix and suffix arrays over the child list $v_0 \\dots v_{d-1}$ exclude child $v_i$ via $\\max(P[i-1], S[i+1])$ in $O(1)$ time per child and $O(\\sum \\text{deg}(u)) = O(N)$ total time/space—working for *any* associative commutative monoid ($\\max, \\min, \\gcd$, multiplication $\\bmod M$) without needing an inverse!"
+      "explanation": "Prefix and suffix arrays over the child list $v_0 \\dots v_{d-1}$ exclude child $v_i$ via $\\max(P[i-1], S[i+1])$ in $O(1)$ time per child and $O(\\sum \\text{deg}(u)) = O(N)$ total time/space, working for *any* associative commutative monoid ($\\max, \\min, \\gcd$, multiplication $\\bmod M$) without needing an inverse!"
     }
   ],
   "dag-dp-longest-path-counting": [

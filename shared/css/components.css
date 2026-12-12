@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Components — Cards, Buttons, Badges, Modals, Code Blocks
+   Components - Cards, Buttons, Badges, Modals, Code Blocks
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Buttons ───────────────────────────────────────────────── */
@@ -779,7 +779,7 @@
 }
 
 .takeaways__item::before {
-  content: '—';
+  content: '-';
   color: var(--accent);
   font-family: var(--font-mono);
   font-weight: var(--weight-bold);
@@ -2870,7 +2870,7 @@
 
 /* ═══════════════════════════════════════════════════════════════
    All-in-One Ecosystem Hubs (Roadmap, Challenges, Exams, Dashboard, Sandbox)
-   Ved Gupta Design System — Monochrome Geist / Geist Mono
+   Ved Gupta Design System - Monochrome Geist / Geist Mono
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Topbar Navigation ───────────────────────────────────────── */
@@ -4329,7 +4329,7 @@ body.view-ecosystem .main__content {
 
 /* ═══════════════════════════════════════════════════════════════
    5. Architecture Whiteboard & Capacity Sandbox (/sandbox)
-   Excalidraw-Style Multi-Board Studio — Ved Gupta Monochrome
+   Excalidraw-Style Multi-Board Studio - Ved Gupta Monochrome
    ═══════════════════════════════════════════════════════════════ */
 
 /* Multi-Board Tabs Bar */

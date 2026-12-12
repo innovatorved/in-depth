@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Landing page (home route):
+   DSA In Depth - Landing page (home route):
    Split hero with live algorithm trace workbench above the fold,
    flagship systems case studies, 69 step simulators, 6-track
    curriculum map, and 22 C++20/TS builds.
@@ -30,7 +30,7 @@ window.Landing = (() => {
         ['0', '[0, 8)', '4', '31 ≥ 29', 'hi ← 4'],
         ['1', '[0, 4)', '2', '19 < 29', 'lo ← 3'],
         ['2', '[3, 4)', '3', '29 ≥ 29', 'hi ← 3'],
-        ['done', '[3, 3)', '—', 'lo == hi == 3', 'return index 3']
+        ['done', '[3, 3)', '-', 'lo == hi == 3', 'return index 3']
       ],
       plan: ['O(log₂ N) comparisons', 'O(1) auxiliary space', 'Branchless cmov friendly']
     },
@@ -53,7 +53,7 @@ window.Landing = (() => {
         ['h=2', 'k=18', 'PSL 2', 'PSL 0', '0 < 2 → continue'],
         ['h=3', 'k=27', 'PSL 2', 'PSL 1', '1 < 2 → continue'],
         ['h=4', 'k=52', 'PSL 0', 'PSL 2', '2 > 0 → SWAP k=42 ↔ k=52'],
-        ['h=5', 'empty', '—', 'k=52 (PSL 1)', 'insert displaced key']
+        ['h=5', 'empty', '-', 'k=52 (PSL 1)', 'insert displaced key']
       ],
       plan: ['O(1) expected lookup', '64B cache-line contiguous', 'Backward-shift delete']
     },
@@ -189,7 +189,7 @@ window.Landing = (() => {
         <div class="landing-hero__grid">
           <div class="landing-hero__copy">
             <h1 class="landing-hero__title">Data structures &amp; algorithms, from CPU cache lines to graph flows.</h1>
-            <p class="landing-hero__subtitle">An open-source, hardware-grounded guide to algorithms. Trace loop invariants, 64-byte cache locality, balanced trees, and network flows — and run C++20 and TypeScript implementations directly in your browser.</p>
+            <p class="landing-hero__subtitle">An open-source, hardware-grounded guide to algorithms. Trace loop invariants, 64-byte cache locality, balanced trees, and network flows, and run C++20 and TypeScript implementations directly in your browser.</p>
 
             <div class="landing-resume" id="landing-resume" hidden>
               <a class="landing-resume__link" id="landing-resume-link" href="${esc(cu('/topic/' + (first?.slug || 'ram-model-vs-modern-cpu') + '/'))}">

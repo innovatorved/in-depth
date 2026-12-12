@@ -879,7 +879,7 @@
         var shareUrl = buildShareableQueryUrl(opts);
         if (root.App && typeof root.App.sharePageUrl === 'function') {
             root.App.sharePageUrl({
-                title: (opts && opts.title) || 'Runnable SQL Query — SQL in Depth',
+                title: (opts && opts.title) || 'Runnable SQL Query - SQL in Depth',
                 text: 'Run and step through this SQL query in your browser:',
                 url: shareUrl
             });
@@ -1991,7 +1991,7 @@
 
         if (!step || !step.columns || step.columns.length === 0) {
             var isReadQuery = /^\s*(?:--[^\n]*\n|\s|\/\*[\s\S]*?\*\/)*(SELECT|WITH|VALUES)\b/i.test(String((step && step.code) || ''));
-            return '<div class="sql-viz-empty">' + (isReadQuery ? '0 rows returned — query matched no rows.' : 'Statement executed successfully (0 columns returned).') + '</div>';
+            return '<div class="sql-viz-empty">' + (isReadQuery ? '0 rows returned, query matched no rows.' : 'Statement executed successfully (0 columns returned).') + '</div>';
         }
 
         var activeTables = [];
@@ -2548,7 +2548,7 @@
             if (!trimmedInput) {
                 container.innerHTML =
                     '<div class="sql-viz-panel sql-tviz sql-viz-idle">' +
-                        '<div class="sql-viz-empty">Ready — write SQL, create tables, import a <code>.csv</code> / <code>.json</code> file, or load an example from the sidebar, then press <strong>Run</strong>.</div>' +
+                        '<div class="sql-viz-empty">Ready, write SQL, create tables, import a <code>.csv</code> / <code>.json</code> file, or load an example from the sidebar, then press <strong>Run</strong>.</div>' +
                     '</div>';
                 return;
             }
@@ -2863,7 +2863,7 @@
         var sqlText = (opts.sql || '').trim() || 'SELECT * FROM customers LIMIT 10;';
         var dsId = opts.datasetId || inferDatasetFromSql(sqlText) || 'ecommerce';
         var titleEl = typeof document !== 'undefined' ? document.querySelector('.lesson-header__title, .lesson__title, h1') : null;
-        var titleText = opts.title || (titleEl ? (titleEl.textContent.trim() + ' — SQL Studio') : 'Interactive SQL & Table Studio (PostgreSQL 18 / SQLite WASM)');
+        var titleText = opts.title || (titleEl ? (titleEl.textContent.trim() + ' - SQL Studio') : 'Interactive SQL & Table Studio (PostgreSQL 18 / SQLite WASM)');
         var modalPayload = {
             slug: opts.slug || (root.App && typeof root.App.getCurrentSlug === 'function' ? root.App.getCurrentSlug() : ''),
             title: titleText,
@@ -3415,7 +3415,7 @@
                         reason = 'Output matches reference solution (' + userRes.rows.length + ' rows × ' + userRes.columns.length + ' columns)!';
                     } else {
                         var failedItem = (vCheck && vCheck.checks || []).find(function (c) { return !c.passed; });
-                        reason = failedItem ? (failedItem.name + ' — ' + failedItem.detail) : 'Output did not match reference assertions.';
+                        reason = failedItem ? (failedItem.name + ' - ' + failedItem.detail) : 'Output did not match reference assertions.';
                     }
                 } else {
                     passed = !userRes.error;
@@ -3428,7 +3428,7 @@
                     verifyBanner.textContent = '✓ Step Verified! ' + reason;
                 } else {
                     verifyBanner.className = 'sql-lab-verify-banner is-fail';
-                    verifyBanner.textContent = '✗ Not quite yet — ' + reason;
+                    verifyBanner.textContent = '✗ Not quite yet - ' + reason;
                 }
             });
 
@@ -3512,7 +3512,7 @@
         var antiPatternDetail = '';
         if (isUnmodifiedBuggy) {
             hasUnresolvedAntiPattern = true;
-            antiPatternDetail = 'Unmodified buggy SQL query submitted — apply the required hotfix transformation';
+            antiPatternDetail = 'Unmodified buggy SQL query submitted, apply the required hotfix transformation';
         } else if (normRef && normUser !== normRef) {
             if (normRef.indexOf('rows between unbounded preceding') !== -1 && normUser.indexOf('rows between') === -1) {
                 hasUnresolvedAntiPattern = true;

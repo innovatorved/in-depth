@@ -11,15 +11,15 @@ window.MODULE_CONTENT["m09"] = {
       length: 887,
       why: "Clear geometric visualization of how overlapping power-of-two intervals cover any query range [L, R] in O(1) time for idempotent operations."
     },
-    intuition: `<p>Every binary integer can be decomposed into a sum of powers of two, which lets us answer any range query over a static array in $O(\\log N)$ time by stitching together precomputed power-of-two blocks. When the combine operation is <strong>idempotent</strong> ($a \\oplus a = a$, such as $\\min$, $\\max$, $\\gcd$, bitwise OR/AND), we do not even need disjoint blocks: two potentially overlapping blocks of length $2^k$ where $k = \\lfloor \\log_2(R - L + 1) \\rfloor$—one anchored at $L$ and one ending at $R$—completely cover $[L, R]$ in $O(1)$ time with two array reads.</p>
-    <p>What if the operation is an associative <strong>non-idempotent</strong> semigroup like range sum, matrix multiplication, or modular product where overlapping elements would be double-counted? A <strong>Disjoint Sparse Table (DST)</strong> solves this in $O(N \\log N)$ preprocessing and $O(1)$ query time by building a divide-and-conquer tree of height $\\lceil \\log_2 N \\rceil$ where each level stores prefix and suffix accumulations radiating outward from the midpoint of each block. Any query $[L, R]$ is answered in $O(1)$ by finding the unique level where $L$ and $R$ straddle a midpoint—computable via the highest set bit of $L \\oplus R$ (<code> + "</code>__builtin_clz(L ^ R)<code>" + </code>)—and combining one precomputed suffix with one precomputed prefix.</p>`,
+    intuition: `<p>Every binary integer can be decomposed into a sum of powers of two, which lets us answer any range query over a static array in $O(\\log N)$ time by stitching together precomputed power-of-two blocks. When the combine operation is <strong>idempotent</strong> ($a \\oplus a = a$, such as $\\min$, $\\max$, $\\gcd$, bitwise OR/AND), we do not even need disjoint blocks: two potentially overlapping blocks of length $2^k$ where $k = \\lfloor \\log_2(R - L + 1) \\rfloor$ - one anchored at $L$ and one ending at $R$ - completely cover $[L, R]$ in $O(1)$ time with two array reads.</p>
+    <p>What if the operation is an associative <strong>non-idempotent</strong> semigroup like range sum, matrix multiplication, or modular product where overlapping elements would be double-counted? A <strong>Disjoint Sparse Table (DST)</strong> solves this in $O(N \\log N)$ preprocessing and $O(1)$ query time by building a divide-and-conquer tree of height $\\lceil \\log_2 N \\rceil$ where each level stores prefix and suffix accumulations radiating outward from the midpoint of each block. Any query $[L, R]$ is answered in $O(1)$ by finding the unique level where $L$ and $R$ straddle a midpoint, computable via the highest set bit of $L \\oplus R$ (<code> + "</code>__builtin_clz(L ^ R)<code>" + </code>), and combining one precomputed suffix with one precomputed prefix.</p>`,
     content: `<div class="lesson-content">
       <h2>1. The Algebra of Range Queries: Semigroups, Monoids, Groups, and Idempotence</h2>
       <p>Before selecting a range query structure, classify the binary operator $\\oplus: S \\times S \\to S$:</p>
       <ul>
-        <li><strong>Group (Invertible Associative Operation)</strong> — e.g., $+, \\oplus(\\text{XOR}), \\times \\pmod p$. Because every element has an inverse $a^{-1}$, any static range query $A[L \\dots R]$ reduces to a 1D prefix array $P[i] = P[i-1] \\oplus A[i]$ via $P[R] \\oplus P[L-1]^{-1}$ in $O(N)$ build and $O(1)$ query time.</li>
-        <li><strong>Idempotent Semigroup (Band)</strong> — e.g., $\\min, \\max, \\gcd, \\text{lcm}, \\&, |$. These operations have <em>no inverse</em> (knowing $\\min(A[0..R]) = 2$ and $\\min(A[0..L-1]) = 2$ tells you nothing about $\\min(A[L..R])$), so prefix arrays fail. However, they satisfy <strong>idempotence</strong>: $x \\oplus x = x$. Consequently, if two sub-intervals $I_1, I_2$ satisfy $I_1 \\cup I_2 = [L, R]$, then $\\text{ans}(I_1) \\oplus \\text{ans}(I_2) = \\text{ans}([L, R])$ even when $I_1 \\cap I_2 \\neq \\emptyset$.</li>
-        <li><strong>General Semigroup / Monoid (Non-Invertible, Non-Idempotent)</strong> — e.g., $2 \\times 2$ matrix multiplication, polynomial hashing, maximum subarray sum tuple, string concatenation. Neither prefix inversion nor overlapping intervals work; we must partition $[L, R]$ into strictly <strong>disjoint</strong> intervals.</li>
+        <li><strong>Group (Invertible Associative Operation)</strong>, e.g., $+, \\oplus(\\text{XOR}), \\times \\pmod p$. Because every element has an inverse $a^{-1}$, any static range query $A[L \\dots R]$ reduces to a 1D prefix array $P[i] = P[i-1] \\oplus A[i]$ via $P[R] \\oplus P[L-1]^{-1}$ in $O(N)$ build and $O(1)$ query time.</li>
+        <li><strong>Idempotent Semigroup (Band)</strong>, e.g., $\\min, \\max, \\gcd, \\text{lcm}, \\&, |$. These operations have <em>no inverse</em> (knowing $\\min(A[0..R]) = 2$ and $\\min(A[0..L-1]) = 2$ tells you nothing about $\\min(A[L..R])$), so prefix arrays fail. However, they satisfy <strong>idempotence</strong>: $x \\oplus x = x$. Consequently, if two sub-intervals $I_1, I_2$ satisfy $I_1 \\cup I_2 = [L, R]$, then $\\text{ans}(I_1) \\oplus \\text{ans}(I_2) = \\text{ans}([L, R])$ even when $I_1 \\cap I_2 \\neq \\emptyset$.</li>
+        <li><strong>General Semigroup / Monoid (Non-Invertible, Non-Idempotent)</strong>, e.g., $2 \\times 2$ matrix multiplication, polynomial hashing, maximum subarray sum tuple, string concatenation. Neither prefix inversion nor overlapping intervals work; we must partition $[L, R]$ into strictly <strong>disjoint</strong> intervals.</li>
       </ul>
 
       <div class="invariant-box">
@@ -92,7 +92,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Row-Major Layout &amp; Hardware <code>CLZ</code>:</strong> Always index your Sparse Table as <code>st[k][i]</code> (level major) rather than <code>st[i][k]</code>. During construction, <code>st[k][i] = min(st[k-1][i], st[k-1][i + (1 &lt;&lt; (k-1))])</code> streams sequentially across two contiguous rows of <code>st[k-1]</code>, allowing the CPU hardware prefetcher and AVX2 <code>_mm256_min_epi32</code> vector instructions to build 8 cells per clock cycle. During queries, never call floating-point <code>Math.log2(len)</code>; use integer bit intrinsics <code>31 - Math.clz32(len)</code> (or <code>__builtin_clz</code> in C++, which compiles to a single 1-cycle <code>LZCNT</code> / <code>BSR</code> instruction).
+        <strong>Hardware &amp; Cache Reality - Row-Major Layout &amp; Hardware <code>CLZ</code>:</strong> Always index your Sparse Table as <code>st[k][i]</code> (level major) rather than <code>st[i][k]</code>. During construction, <code>st[k][i] = min(st[k-1][i], st[k-1][i + (1 &lt;&lt; (k-1))])</code> streams sequentially across two contiguous rows of <code>st[k-1]</code>, allowing the CPU hardware prefetcher and AVX2 <code>_mm256_min_epi32</code> vector instructions to build 8 cells per clock cycle. During queries, never call floating-point <code>Math.log2(len)</code>; use integer bit intrinsics <code>31 - Math.clz32(len)</code> (or <code>__builtin_clz</code> in C++, which compiles to a single 1-cycle <code>LZCNT</code> / <code>BSR</code> instruction).
       </div>
 
       <div class="simulator-mount" data-sim="sim-sparse-table-lca-rmq"></div>
@@ -285,7 +285,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Using Standard Sparse Table on Non-Idempotent Operations:</strong> Never use the overlapping $O(1)$ query formula $\\text{st}[k][L] \\oplus \\text{st}[k][R - 2^k + 1]$ for range sum, XOR, or GCD-count! Unless $R - L + 1$ happens to be an exact power of two, the middle indices $[R - 2^k + 1, L + 2^k - 1]$ are included in <em>both</em> lookups and will be counted twice. Either use a Disjoint Sparse Table ($O(1)$) or iterate over the set bits of $R - L + 1$ in $O(\\log N)$ time.
+        <strong>Common Pitfall - Using Standard Sparse Table on Non-Idempotent Operations:</strong> Never use the overlapping $O(1)$ query formula $\\text{st}[k][L] \\oplus \\text{st}[k][R - 2^k + 1]$ for range sum, XOR, or GCD-count! Unless $R - L + 1$ happens to be an exact power of two, the middle indices $[R - 2^k + 1, L + 2^k - 1]$ are included in <em>both</em> lookups and will be counted twice. Either use a Disjoint Sparse Table ($O(1)$) or iterate over the set bits of $R - L + 1$ in $O(\\log N)$ time.
       </div>
     </div>`,
     keyTakeaways: [
@@ -296,15 +296,15 @@ public:
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Sparse Table for O(1) Range Minimum Query",
+        title: "CP-Algorithms - Sparse Table for O(1) Range Minimum Query",
         url: "https://cp-algorithms.com/data_structures/sparse-table.html"
       },
       {
-        title: "Bender & Farach-Colton (2000) — The LCA Problem Revisited (RMQ & Sparse Table Foundations)",
+        title: "Bender & Farach-Colton (2000) - The LCA Problem Revisited (RMQ & Sparse Table Foundations)",
         url: "https://doi.org/10.1007/3-540-44985-X_9"
       },
       {
-        title: "CodeChef Editorial — Disjoint Sparse Table (Tutorial by grounded principle)",
+        title: "CodeChef Editorial - Disjoint Sparse Table (Tutorial by grounded principle)",
         url: "https://discuss.codechef.com/t/tutorial-disjoint-sparse-table/17404"
       }
     ]
@@ -314,7 +314,7 @@ public:
     title: "Fenwick Trees (Binary Indexed Trees): lowbit Geometry, Point Updates & Range Updates",
     video: {
       youtubeId: "CWDQJGaN1gY",
-      title: "Fenwick Tree (Binary Indexed Tree) — Point Update & Prefix Sum",
+      title: "Fenwick Tree (Binary Indexed Tree) - Point Update & Prefix Sum",
       channel: "Tushar Roy - Coding Made Simple",
       duration: "14:52",
       start: 0,
@@ -410,10 +410,10 @@ flowchart LR
       <h2>3. Range Add &amp; Range Sum Using Two Dual Fenwick Trees</h2>
       <p>Let $D[i] = A[i] - A[i-1]$ be the difference array of $A$, so adding $+\\Delta$ to $A[l \\dots r]$ only requires two point updates: $D[l] \\mathrel{+}= \\Delta$ and $D[r+1] \\mathrel{-}= \\Delta$. How do we recover the prefix sum $\\sum_{i=1}^{x} A[i]$ from $D$? Using summation by parts:</p>
       <p>$$\\sum_{i=1}^{x} A[i] = \\sum_{i=1}^{x} \\sum_{j=1}^{i} D[j] = \\sum_{j=1}^{x} D[j] \\cdot (x - j + 1) = (x + 1)\\sum_{j=1}^{x} D[j] - \\sum_{j=1}^{x} j \\cdot D[j]$$</p>
-      <p>By maintaining two Fenwick trees—$B_1$ storing $D[j]$ and $B_2$ storing $j \\cdot D[j]$—both <code>rangeAdd(l, r, delta)</code> and <code>rangeSum(l, r)</code> execute in $O(\\log N)$ time with only $2N$ words of memory!</p>
+      <p>By maintaining two Fenwick trees, $B_1$ storing $D[j]$ and $B_2$ storing $j \\cdot D[j]$, both <code>rangeAdd(l, r, delta)</code> and <code>rangeSum(l, r)</code> execute in $O(\\log N)$ time with only $2N$ words of memory!</p>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Why Fenwick Beats Segment Trees by 3x–5x:</strong> A Fenwick tree uses exactly $N + 1$ contiguous words (4 MB for $10^6$ <code>int32</code>s, fitting entirely inside a modern CPU's L3 cache), has zero recursion overhead, and its loop condition <code>i -= i &amp; -i</code> executes in $\\frac{1}{2} \\log_2 N$ iterations on average (the average Hamming weight of an integer). On modern x86-64 CPUs with BMI1 (<code>BLSR</code> for <code>i &amp; (i - 1)</code> and <code>BLSI</code> for <code>i &amp; -i</code>), the inner loop is literally 3 machine instructions.
+        <strong>Hardware &amp; Cache Reality - Why Fenwick Beats Segment Trees by 3x–5x:</strong> A Fenwick tree uses exactly $N + 1$ contiguous words (4 MB for $10^6$ <code>int32</code>s, fitting entirely inside a modern CPU's L3 cache), has zero recursion overhead, and its loop condition <code>i -= i &amp; -i</code> executes in $\\frac{1}{2} \\log_2 N$ iterations on average (the average Hamming weight of an integer). On modern x86-64 CPUs with BMI1 (<code>BLSR</code> for <code>i &amp; (i - 1)</code> and <code>BLSI</code> for <code>i &amp; -i</code>), the inner loop is literally 3 machine instructions.
       </div>
 
       <div class="simulator-mount" data-sim="sim-fenwick-bit-tree"></div>
@@ -604,7 +604,7 @@ public:
           <tr>
             <td>Prefix <code>lowerBound</code> Search</td>
             <td>$O(\\log N)$ via Binary Lifting</td>
-            <td>—</td>
+            <td>-</td>
             <td>$O(\\log N)$ tree walk</td>
           </tr>
           <tr>
@@ -617,7 +617,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — 0-Indexed Infinite Loops &amp; Non-Invertible Arbitrary Range Queries:</strong> Never pass index <code>0</code> to <code>add(0, delta)</code> in a 1-indexed Fenwick Tree! Because <code>0 &amp; -0 === 0</code>, the loop <code>for (let i = 0; i &lt;= n; i += i &amp; -i)</code> never advances and hangs forever. Always use 1-based indexing inside the tree (or the 0-based variant <code>i |= i + 1</code> / <code>i = (i &amp; (i + 1)) - 1</code>). Also remember that while a Fenwick tree supports <em>prefix</em> $\\min(1..r)$ when updates only decrease values, it cannot compute arbitrary $\\min(l..r)$ via subtraction because $\\min$ has no inverse.
+        <strong>Common Pitfall - 0-Indexed Infinite Loops &amp; Non-Invertible Arbitrary Range Queries:</strong> Never pass index <code>0</code> to <code>add(0, delta)</code> in a 1-indexed Fenwick Tree! Because <code>0 &amp; -0 === 0</code>, the loop <code>for (let i = 0; i &lt;= n; i += i &amp; -i)</code> never advances and hangs forever. Always use 1-based indexing inside the tree (or the 0-based variant <code>i |= i + 1</code> / <code>i = (i &amp; (i + 1)) - 1</code>). Also remember that while a Fenwick tree supports <em>prefix</em> $\\min(1..r)$ when updates only decrease values, it cannot compute arbitrary $\\min(l..r)$ via subtraction because $\\min$ has no inverse.
       </div>
     </div>`,
     keyTakeaways: [
@@ -628,11 +628,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Fenwick (1994) — A New Data Structure for Cumulative Frequency Tables (Software: Practice and Experience)",
+        title: "Fenwick (1994) - A New Data Structure for Cumulative Frequency Tables (Software: Practice and Experience)",
         url: "https://doi.org/10.1002/spe.4380240306"
       },
       {
-        title: "CP-Algorithms — Fenwick Tree (Binary Indexed Tree) & Range Updates",
+        title: "CP-Algorithms - Fenwick Tree (Binary Indexed Tree) & Range Updates",
         url: "https://cp-algorithms.com/data_structures/fenwick.html"
       }
     ]
@@ -733,7 +733,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Eliminating Object Allocations in Tuple Segment Trees:</strong> In JavaScript, Java, or Python, allocating a 4-field object <code>{ sum, pref, suff, best }</code> on every <code>combine</code> call creates millions of short-lived heap objects per second and triggers GC pauses. Instead, pack the $k$ fields of node $i$ into a single flat <code>Float64Array(2 * N * k)</code> at base offset <code>i * k</code> (Structure-of-Arrays or Flat Interleaved Array), reducing memory by 4x and keeping the entire segment tree inside L2/L3 cache.
+        <strong>Hardware &amp; Cache Reality - Eliminating Object Allocations in Tuple Segment Trees:</strong> In JavaScript, Java, or Python, allocating a 4-field object <code>{ sum, pref, suff, best }</code> on every <code>combine</code> call creates millions of short-lived heap objects per second and triggers GC pauses. Instead, pack the $k$ fields of node $i$ into a single flat <code>Float64Array(2 * N * k)</code> at base offset <code>i * k</code> (Structure-of-Arrays or Flat Interleaved Array), reducing memory by 4x and keeping the entire segment tree inside L2/L3 cache.
       </div>
 
       <div class="simulator-mount" data-sim="sim-segment-tree-lazy"></div>
@@ -889,7 +889,7 @@ struct KadaneNode {
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Commutativity Bug in Iterative Segment Trees:</strong> Many tutorials write a single accumulator <code>res = combine(res, tree[a++]); res = combine(res, tree[--b]);</code>. That scrambles the left-to-right order of intervals and breaks non-commutative monoids like matrix multiplication, affine functions $f(x) = ax + b$, or Kadane's Maximum Subarray tuple! Always maintain two accumulators <code>resL</code> and <code>resR</code>, prepend <code>tree[--b]</code> to the left of <code>resR</code>, and return <code>combine(resL, resR)</code>.
+        <strong>Common Pitfall - Commutativity Bug in Iterative Segment Trees:</strong> Many tutorials write a single accumulator <code>res = combine(res, tree[a++]); res = combine(res, tree[--b]);</code>. That scrambles the left-to-right order of intervals and breaks non-commutative monoids like matrix multiplication, affine functions $f(x) = ax + b$, or Kadane's Maximum Subarray tuple! Always maintain two accumulators <code>resL</code> and <code>resR</code>, prepend <code>tree[--b]</code> to the left of <code>resR</code>, and return <code>combine(resL, resR)</code>.
       </div>
     </div>`,
     keyTakeaways: [
@@ -900,11 +900,11 @@ struct KadaneNode {
     ],
     furtherReading: [
       {
-        title: "Al.Cash (Codeforces) — Efficient and Easy Segment Trees (Iterative 2N ZKW Guide)",
+        title: "Al.Cash (Codeforces) - Efficient and Easy Segment Trees (Iterative 2N ZKW Guide)",
         url: "https://codeforces.com/blog/entry/18051"
       },
       {
-        title: "CP-Algorithms — Segment Tree & Advanced Monoid Aggregations",
+        title: "CP-Algorithms - Segment Tree & Advanced Monoid Aggregations",
         url: "https://cp-algorithms.com/data_structures/segment_tree.html"
       }
     ]
@@ -914,7 +914,7 @@ struct KadaneNode {
     title: "Lazy Propagation & Segment Tree Beats (Ji Driver Segment Tree for Range Chmin/Chmax)",
     video: {
       youtubeId: "xuoQdt5pHj0",
-      title: "Lazy Propagation Segment Tree — Range Updates in O(log N)",
+      title: "Lazy Propagation Segment Tree - Range Updates in O(log N)",
       channel: "Tushar Roy - Coding Made Simple",
       duration: "17:28",
       start: 0,
@@ -922,7 +922,7 @@ struct KadaneNode {
       why: "Shows how deferring O(N) descendant updates into O(log N) lazy tags preserves logarithmic time for both range updates and range queries."
     },
     intuition: `<p>If we apply a range update (such as adding $+\\Delta$ to every element in $A[L..R]$) by updating every leaf in $[L, R]$, a single range update degrades to $\\Theta(N)$ time. <strong>Lazy Propagation</strong> restores $O(\\log N)$ time by halting the recursion as soon as a segment tree node's interval $[tl, tr]$ is completely contained inside $[L, R]$: we update that node's aggregate summary immediately and attach a <strong>lazy tag</strong> recording the pending transformation for its descendants, pushing the tag down one level only when a subsequent update or query actually needs to inspect its children.</p>
-    <p>What if the range update is non-linear with respect to range sum—such as clamping every element $A[i] \\leftarrow \\min(A[i], x)$ (<strong>Range Chmin</strong>) while querying <strong>Range Sum</strong>? Standard lazy propagation fails because knowing the sum of $[tl, tr]$ and $x$ does not tell us how many elements in $[tl, tr]$ exceed $x$. Runze Ji's <strong>Segment Tree Beats</strong> (2016) solves this by storing at each node the <em>strict maximum</em> $\\text{max}_1$, the <em>count of maximums</em> $\\text{cntMax}$, and the <em>strictly second-largest value</em> $\\text{max}_2$. Whenever $\\text{max}_2 < x < \\text{max}_1$, only the $\\text{cntMax}$ copies of $\\text{max}_1$ change, so we can update the range sum in $O(1)$ time via $\\text{sum} \\mathrel{-}= (\\text{max}_1 - x) \\cdot \\text{cntMax}$! Potential function analysis proves this achieves $O(N \\log N)$ (or $O(N \\log^2 N)$ with range additions) amortized time.</p>`,
+    <p>What if the range update is non-linear with respect to range sum, such as clamping every element $A[i] \\leftarrow \\min(A[i], x)$ (<strong>Range Chmin</strong>) while querying <strong>Range Sum</strong>? Standard lazy propagation fails because knowing the sum of $[tl, tr]$ and $x$ does not tell us how many elements in $[tl, tr]$ exceed $x$. Runze Ji's <strong>Segment Tree Beats</strong> (2016) solves this by storing at each node the <em>strict maximum</em> $\\text{max}_1$, the <em>count of maximums</em> $\\text{cntMax}$, and the <em>strictly second-largest value</em> $\\text{max}_2$. Whenever $\\text{max}_2 < x < \\text{max}_1$, only the $\\text{cntMax}$ copies of $\\text{max}_1$ change, so we can update the range sum in $O(1)$ time via $\\text{sum} \\mathrel{-}= (\\text{max}_1 - x) \\cdot \\text{cntMax}$! Potential function analysis proves this achieves $O(N \\log N)$ (or $O(N \\log^2 N)$ with range additions) amortized time.</p>`,
     content: `<div class="lesson-content">
       <h2>1. The Algebraic Axioms of Lazy Propagation (Monoid Action)</h2>
       <p>Formally, a Lazy Segment Tree requires two monoids and a distributive action:</p>
@@ -988,7 +988,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Struct-of-Arrays (SoA) TypedArrays for Lazy Segment Trees:</strong> A Segment Tree Beats node tracks 4 fields (<code>sum</code>, <code>max1</code>, <code>max2</code>, <code>cntMax</code>). Storing 4 separate flat TypedArrays (<code>Float64Array</code> for <code>sum</code> and <code>Int32Array</code> for <code>max1</code>, <code>max2</code>, <code>cntMax</code>) of length $4N$ eliminates pointer chasing and object headers completely, packing 16 <code>Int32</code> values into a single 64-byte cache line.
+        <strong>Hardware &amp; Cache Reality - Struct-of-Arrays (SoA) TypedArrays for Lazy Segment Trees:</strong> A Segment Tree Beats node tracks 4 fields (<code>sum</code>, <code>max1</code>, <code>max2</code>, <code>cntMax</code>). Storing 4 separate flat TypedArrays (<code>Float64Array</code> for <code>sum</code> and <code>Int32Array</code> for <code>max1</code>, <code>max2</code>, <code>cntMax</code>) of length $4N$ eliminates pointer chasing and object headers completely, packing 16 <code>Int32</code> values into a single 64-byte cache line.
       </div>
 
       <div class="simulator-mount" data-sim="sim-segment-tree-lazy"></div>
@@ -1198,7 +1198,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Confusing <em>Strict</em> Second Maximum (<code>max2</code>) with Non-Strict Second Element:</strong> In Segment Tree Beats, <code>max2[v]</code> MUST be the <strong>strictly second-largest distinct value</strong> in node $v$'s subtree (if all elements in $v$ are equal to $7$, then <code>max1[v] = 7</code>, <code>cntMax[v] = tr - tl + 1</code>, and <code>max2[v] = -Infinity</code>). If you accidentally set <code>max2[v] = 7</code> when both children have <code>max1 = 7</code>, then <code>x > max2[v]</code> will never trigger for $x < 7$, causing your Segment Tree Beats to recurse all the way to the leaves on every update and degrade to $\\Theta(N)$ per query!
+        <strong>Common Pitfall - Confusing <em>Strict</em> Second Maximum (<code>max2</code>) with Non-Strict Second Element:</strong> In Segment Tree Beats, <code>max2[v]</code> MUST be the <strong>strictly second-largest distinct value</strong> in node $v$'s subtree (if all elements in $v$ are equal to $7$, then <code>max1[v] = 7</code>, <code>cntMax[v] = tr - tl + 1</code>, and <code>max2[v] = -Infinity</code>). If you accidentally set <code>max2[v] = 7</code> when both children have <code>max1 = 7</code>, then <code>x > max2[v]</code> will never trigger for $x < 7$, causing your Segment Tree Beats to recurse all the way to the leaves on every update and degrade to $\\Theta(N)$ per query!
       </div>
     </div>`,
     keyTakeaways: [
@@ -1209,11 +1209,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Codeforces (jiry_2 / Runze Ji) — A Simple Introduction to Segment Tree Beats",
+        title: "Codeforces (jiry_2 / Runze Ji) - A Simple Introduction to Segment Tree Beats",
         url: "https://codeforces.com/blog/entry/57319"
       },
       {
-        title: "AtCoder Library (ACL) — Lazy Segment Tree Monoid & Homomorphism Reference",
+        title: "AtCoder Library (ACL) - Lazy Segment Tree Monoid & Homomorphism Reference",
         url: "https://atcoder.github.io/ac-library/production/document_en/lazysegtree.html"
       }
     ]
@@ -1239,7 +1239,7 @@ public:
       <p>Both structures abandon the fixed $4N$ array layout in favor of an arena pool of nodes <code>(leftChild, rightChild, sum)</code>:</p>
       <ul>
         <li><strong>Dynamic (Sparse) Segment Tree</strong>: Used when the coordinate range $[0, U]$ is up to $10^{18}$ and online queries forbid offline coordinate compression. Unvisited children stay <code>0</code> (the null sentinel with sum <code>0</code>).</li>
-        <li><strong>Persistent Segment Tree (Prefix Histogram / Wavelet Isomorphism)</strong>: After coordinate-compressing $A[1..N]$ into ranks $[0, M-1]$ ($M \\le N$), version $R_i = \\text{update}(R_{i-1}, 0, M-1, \\text{rank}(A[i]), +1)$ creates $\\lceil \\log_2 M \\rceil + 1$ new nodes. Across all $N$ insertions, total memory is $O(N \\log N)$ nodes—never $O(N^2)$!</li>
+        <li><strong>Persistent Segment Tree (Prefix Histogram / Wavelet Isomorphism)</strong>: After coordinate-compressing $A[1..N]$ into ranks $[0, M-1]$ ($M \\le N$), version $R_i = \\text{update}(R_{i-1}, 0, M-1, \\text{rank}(A[i]), +1)$ creates $\\lceil \\log_2 M \\rceil + 1$ new nodes. Across all $N$ insertions, total memory is $O(N \\log N)$ nodes, never $O(N^2)$!</li>
       </ul>
 
       <div class="invariant-box">
@@ -1296,7 +1296,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Pre-Allocated TypedArray Arena Pool:</strong> For $N = 10^5$ elements, a Persistent Segment Tree allocates $N(\\lceil \\log_2 N \\rceil + 2) \\approx 1.9 \\times 10^6$ nodes. Allocating 1.9 million JS objects <code>{ left, right, sum }</code> consumes ~120 MB of heap and thrashes the garbage collector. Allocating three flat <code>Int32Array(maxNodes)</code> arrays (<code>lc</code>, <code>rc</code>, <code>cnt</code>) and bumping an integer cursor <code>ptr = 1</code> consumes just $3 \\times 4 \\times 1.9 \\times 10^6 \\approx 22.8\\text{ MB}$ with zero GC overhead!
+        <strong>Hardware &amp; Cache Reality - Pre-Allocated TypedArray Arena Pool:</strong> For $N = 10^5$ elements, a Persistent Segment Tree allocates $N(\\lceil \\log_2 N \\rceil + 2) \\approx 1.9 \\times 10^6$ nodes. Allocating 1.9 million JS objects <code>{ left, right, sum }</code> consumes ~120 MB of heap and thrashes the garbage collector. Allocating three flat <code>Int32Array(maxNodes)</code> arrays (<code>lc</code>, <code>rc</code>, <code>cnt</code>) and bumping an integer cursor <code>ptr = 1</code> consumes just $3 \\times 4 \\times 1.9 \\times 10^6 \\approx 22.8\\text{ MB}$ with zero GC overhead!
       </div>
 
       <div class="simulator-mount" data-sim="sim-segment-tree-lazy"></div>
@@ -1479,14 +1479,14 @@ public:
             <td>Merge Sort Tree (Subarray Binary Search)</td>
             <td>Static array of size $N$</td>
             <td>$O(N \\log N)$ words</td>
-            <td>—</td>
+            <td>-</td>
             <td>$O(\\log^3 N)$ for $k$-th smallest</td>
           </tr>
         </tbody>
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Using Naive Lazy Propagation Inside a Persistent Segment Tree:</strong> In a persistent segment tree, a single child node may be shared by dozens of historical parent roots. If <code>pushDown(v)</code> mutates <code>v.left</code> and <code>v.right</code> in place, it silently corrupts every historical version sharing those children! To combine persistence with range updates, either (1) use <strong>Permanent Lazy Tags</strong> (accumulate tags along the query path without pushing down) when the operation allows, or (2) allocate new cloned copies of <code>v.left</code> and <code>v.right</code> inside <code>pushDown(v)</code>.
+        <strong>Common Pitfall - Using Naive Lazy Propagation Inside a Persistent Segment Tree:</strong> In a persistent segment tree, a single child node may be shared by dozens of historical parent roots. If <code>pushDown(v)</code> mutates <code>v.left</code> and <code>v.right</code> in place, it silently corrupts every historical version sharing those children! To combine persistence with range updates, either (1) use <strong>Permanent Lazy Tags</strong> (accumulate tags along the query path without pushing down) when the operation allows, or (2) allocate new cloned copies of <code>v.left</code> and <code>v.right</code> inside <code>pushDown(v)</code>.
       </div>
     </div>`,
     keyTakeaways: [
@@ -1497,11 +1497,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Persistent Segment Tree & K-th Order Statistic in Subarray",
+        title: "CP-Algorithms - Persistent Segment Tree & K-th Order Statistic in Subarray",
         url: "https://cp-algorithms.com/data_structures/segment_tree.html#preserving-the-history-of-its-values-persistent-segment-tree"
       },
       {
-        title: "Driscoll, Sarnak, Sleator, & Tarjan (1989) — Making Data Structures Persistent (JCSS)",
+        title: "Driscoll, Sarnak, Sleator, & Tarjan (1989) - Making Data Structures Persistent (JCSS)",
         url: "https://doi.org/10.1016/0022-0000(89)90034-2"
       }
     ]
@@ -1519,7 +1519,7 @@ public:
       why: "Walks through block sizing B = sqrt(N) and how sorting offline queries by (L / B, R) bounds total pointer movement to O((N + Q) sqrt(N))."
     },
     intuition: `<p>Not every range query forms a clean monoid! Consider counting the number of distinct elements in $A[L..R]$, finding the mode (most frequent element) in $A[L..R]$, or counting pairs $(i, j) \\in [L, R]$ with $A[i] \\oplus A[j] = K$. Merging two halves $[L, M]$ and $[M+1, R]$ in $O(1)$ or $O(\\log N)$ time is impossible because frequency interactions cross the midpoint. However, incrementing or decrementing a single boundary pointer (<code>L--</code>, <code>L++</code>, <code>R++</code>, <code>R--</code>) updates a frequency table in $O(1)$ time!</p>
-    <p><strong>Mo's Algorithm</strong> exploits this $O(1)$ sliding-window transition for offline queries: divide the array into blocks of size $B = \\max(1, \\lfloor N / \\sqrt{Q} \\rfloor)$ and sort all $Q$ queries primarily by the left endpoint's block $\\lfloor L / B \\rfloor$, and secondarily by $R$ (alternating ascending and descending $R$ on odd/even blocks—the <strong>boustrophedon / snake order</strong>). Within a single block of width $B$, the right pointer $R$ sweeps monotonically across $[0, N-1]$ in at most $N$ steps; across all $N/B$ blocks, $R$ moves at most $N \\cdot (N/B) = N^2 / B$ times, while $L$ oscillates inside a block of width $B$ at most $Q \\cdot B$ times. Choosing $B = N / \\sqrt{Q}$ balances both terms to $O(N \\sqrt{Q})$!</p>`,
+    <p><strong>Mo's Algorithm</strong> exploits this $O(1)$ sliding-window transition for offline queries: divide the array into blocks of size $B = \\max(1, \\lfloor N / \\sqrt{Q} \\rfloor)$ and sort all $Q$ queries primarily by the left endpoint's block $\\lfloor L / B \\rfloor$, and secondarily by $R$ (alternating ascending and descending $R$ on odd/even blocks, the <strong>boustrophedon / snake order</strong>). Within a single block of width $B$, the right pointer $R$ sweeps monotonically across $[0, N-1]$ in at most $N$ steps; across all $N/B$ blocks, $R$ moves at most $N \\cdot (N/B) = N^2 / B$ times, while $L$ oscillates inside a block of width $B$ at most $Q \\cdot B$ times. Choosing $B = N / \\sqrt{Q}$ balances both terms to $O(N \\sqrt{Q})$!</p>`,
     content: `<div class="lesson-content">
       <h2>1. Online $\\sqrt{N}$ Block Decomposition vs Offline Mo's Algorithm</h2>
       <p>There are two primary ways to apply square-root decomposition to array range queries:</p>
@@ -1590,7 +1590,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Hilbert Curve Ordering vs Block Snake Ordering:</strong> While block-snake ordering guarantees $O(N \\sqrt{Q})$ Manhattan movement, mapping each query point $(L, R)$ to its 1D index along a space-filling <strong>Hilbert Curve</strong> of order $2^k \\ge N$ and sorting queries by <code>hilbertOrder(L, R)</code> eliminates the block-size parameter $B$ completely and improves cache locality on skewed query distributions by another 20%–35%.
+        <strong>Hardware &amp; Cache Reality - Hilbert Curve Ordering vs Block Snake Ordering:</strong> While block-snake ordering guarantees $O(N \\sqrt{Q})$ Manhattan movement, mapping each query point $(L, R)$ to its 1D index along a space-filling <strong>Hilbert Curve</strong> of order $2^k \\ge N$ and sorting queries by <code>hilbertOrder(L, R)</code> eliminates the block-size parameter $B$ completely and improves cache locality on skewed query distributions by another 20%–35%.
       </div>
 
       <div class="simulator-mount" data-sim="sim-mos-sqrt-decomposition"></div>
@@ -1772,7 +1772,7 @@ std::vector&lt;int&gt; mos_distinct_queries(const std::vector&lt;int&gt;&amp; ar
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Using $B = \\sqrt{N}$ When $Q \\gg N$ or $Q \\ll N$, and Contracting Before Expanding:</strong> First, if $N = 10^5$ and $Q = 4 \\times 10^5$, setting $B = \\sqrt{N} = 316$ instead of $N / \\sqrt{Q} = 158$ doubles the left-pointer movement cost. Second, never put the <code>curL &lt; l</code> or <code>curR &gt; r</code> removal loops before the expansion loops: if <code>curL</code> crosses past <code>curR + 1</code>, the window temporarily contains negative counts (<code>freq[v] = -1</code>), corrupting frequency-bucket invariants or causing out-of-bounds array accesses.
+        <strong>Common Pitfall - Using $B = \\sqrt{N}$ When $Q \\gg N$ or $Q \\ll N$, and Contracting Before Expanding:</strong> First, if $N = 10^5$ and $Q = 4 \\times 10^5$, setting $B = \\sqrt{N} = 316$ instead of $N / \\sqrt{Q} = 158$ doubles the left-pointer movement cost. Second, never put the <code>curL &lt; l</code> or <code>curR &gt; r</code> removal loops before the expansion loops: if <code>curL</code> crosses past <code>curR + 1</code>, the window temporarily contains negative counts (<code>freq[v] = -1</code>), corrupting frequency-bucket invariants or causing out-of-bounds array accesses.
       </div>
     </div>`,
     keyTakeaways: [
@@ -1783,11 +1783,11 @@ std::vector&lt;int&gt; mos_distinct_queries(const std::vector&lt;int&gt;&amp; ar
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Sqrt Decomposition & Mo's Algorithm",
+        title: "CP-Algorithms - Sqrt Decomposition & Mo's Algorithm",
         url: "https://cp-algorithms.com/data_structures/sqrt_decomposition.html"
       },
       {
-        title: "Codeforces (sergei_k / Gepardo) — An Alternative Sorting Order for Mo's Algorithm (Hilbert Curve)",
+        title: "Codeforces (sergei_k / Gepardo) - An Alternative Sorting Order for Mo's Algorithm (Hilbert Curve)",
         url: "https://codeforces.com/blog/entry/61203"
       }
     ]
@@ -1797,7 +1797,7 @@ std::vector&lt;int&gt; mos_distinct_queries(const std::vector&lt;int&gt;&amp; ar
     title: "Lowest Common Ancestor (LCA): Binary Lifting vs Euler Tour + ±1 RMQ Reduction",
     video: {
       youtubeId: "sD1IoalFomA",
-      title: "Lowest Common Ancestor (LCA) — Euler Tour & RMQ Reduction + Binary Lifting",
+      title: "Lowest Common Ancestor (LCA) - Euler Tour & RMQ Reduction + Binary Lifting",
       channel: "WilliamFiset",
       duration: "18:05",
       start: 0,
@@ -1805,7 +1805,7 @@ std::vector&lt;int&gt; mos_distinct_queries(const std::vector&lt;int&gt;&amp; ar
       why: "Clearly contrasts O(log N) binary lifting jump pointers against the O(1) query Euler Tour + Sparse Table RMQ reduction."
     },
     intuition: `<p>Given a rooted tree $T$ with $N$ vertices, the <strong>Lowest Common Ancestor $\\text{LCA}(u, v)$</strong> is the deepest node that is an ancestor of both $u$ and $v$. LCA is the key to computing the distance between any two tree vertices in fast time via $\\text{dist}(u, v) = \\text{depth}[u] + \\text{depth}[v] - 2 \\cdot \\text{depth}[\\text{LCA}(u, v)]$, as well as aggregating paths and building virtual trees.</p>
-    <p>Two paradigms dominate production and algorithmic practice. <strong>Binary Lifting</strong> precomputes $\\text{up}[k][u]$—the $2^k$-th ancestor of $u$—using the recurrence $\\text{up}[k][u] = \\text{up}[k-1][\\text{up}[k-1][u]]$, answering both $\\text{LCA}(u, v)$ and $k$-th ancestor queries (<code> + "</code>kthAncestor(u, k)<code>" + </code>) in $O(\\log N)$ time. Alternatively, <strong>Bender &amp; Farach-Colton's Euler Tour Reduction</strong> records every vertex visit (including return visits after each child subtree) in an array $E[0 \\dots 2N-2]$. Because the DFS must climb up to $\\text{LCA}(u, v)$ to pass from $u$'s subtree to $v$'s subtree and never climbs above $\\text{LCA}(u, v)$ in between, $\\text{LCA}(u, v)$ is simply the <strong>shallowest node in the Euler Tour subarray between $\\text{first}[u]$ and $\\text{first}[v]$</strong>—reducing LCA to an $O(1)$ Sparse Table RMQ!</p>`,
+    <p>Two paradigms dominate production and algorithmic practice. <strong>Binary Lifting</strong> precomputes $\\text{up}[k][u]$ - the $2^k$-th ancestor of $u$ - using the recurrence $\\text{up}[k][u] = \\text{up}[k-1][\\text{up}[k-1][u]]$, answering both $\\text{LCA}(u, v)$ and $k$-th ancestor queries (<code> + "</code>kthAncestor(u, k)<code>" + </code>) in $O(\\log N)$ time. Alternatively, <strong>Bender &amp; Farach-Colton's Euler Tour Reduction</strong> records every vertex visit (including return visits after each child subtree) in an array $E[0 \\dots 2N-2]$. Because the DFS must climb up to $\\text{LCA}(u, v)$ to pass from $u$'s subtree to $v$'s subtree and never climbs above $\\text{LCA}(u, v)$ in between, $\\text{LCA}(u, v)$ is simply the <strong>shallowest node in the Euler Tour subarray between $\\text{first}[u]$ and $\\text{first}[v]$</strong>, reducing LCA to an $O(1)$ Sparse Table RMQ!</p>`,
     content: `<div class="lesson-content">
       <h2>1. Paradigm A: Binary Lifting ($2^k$ Jump Pointers &amp; Path Aggregates)</h2>
       <p>Binary Lifting stores a table $\\text{up}[k][u]$ for $0 \\le k \\le \\lfloor \\log_2 N \\rfloor$, where $\\text{up}[0][u] = \\text{parent}[u]$ and $\\text{up}[k][u] = \\text{up}[k-1][\\text{up}[k-1][u]]$. Combined with entry/exit timestamps ($\\text{tin}[u], \\text{tout}[u]$), we can test whether $u$ is an ancestor of $v$ in $O(1)$ time:</p>
@@ -1872,7 +1872,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Packing <code>(depth &lt;&lt; 20) | node</code> into a Single 32-bit Integer:</strong> In the Euler Tour RMQ approach, instead of looking up <code>depth[euler[i]]</code> via a double pointer indirection inside your Sparse Table comparison, pack each Euler tour entry as a single 32-bit integer <code>packed[i] = (depth[u] &lt;&lt; 20) | u</code> (for $N < 2^{20} \\approx 10^6$). Now <code>Math.min(a, b)</code> automatically compares by <code>depth</code> first and breaks ties, and the winning node ID is extracted via <code>minVal &amp; ((1 &lt;&lt; 20) - 1)</code> with zero extra array lookups!
+        <strong>Hardware &amp; Cache Reality - Packing <code>(depth &lt;&lt; 20) | node</code> into a Single 32-bit Integer:</strong> In the Euler Tour RMQ approach, instead of looking up <code>depth[euler[i]]</code> via a double pointer indirection inside your Sparse Table comparison, pack each Euler tour entry as a single 32-bit integer <code>packed[i] = (depth[u] &lt;&lt; 20) | u</code> (for $N < 2^{20} \\approx 10^6$). Now <code>Math.min(a, b)</code> automatically compares by <code>depth</code> first and breaks ties, and the winning node ID is extracted via <code>minVal &amp; ((1 &lt;&lt; 20) - 1)</code> with zero extra array lookups!
       </div>
 
       <div class="simulator-mount" data-sim="sim-sparse-table-lca-rmq"></div>
@@ -2055,7 +2055,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Subtree Euler Tour ($N$ Entries) vs Full LCA Euler Tour ($2N - 1$ Entries):</strong> Do not confuse the $N$-element preorder traversal <code>tin[u]</code> (used for subtree queries) with the $(2N - 1)$-element Euler Tour <code>E[0..2N-2]</code> required for RMQ-LCA! In an $N$-element preorder array, the LCA of $u$ and $v$ does <em>not</em> appear between <code>tin[u]</code> and <code>tin[v]</code> (it appears before both of them!). Only when you re-append parent $u$ to <code>E[]</code> after returning from every child subtree does the LCA appear inside $[\\text{first}[u], \\text{first}[v]]$.
+        <strong>Common Pitfall - Subtree Euler Tour ($N$ Entries) vs Full LCA Euler Tour ($2N - 1$ Entries):</strong> Do not confuse the $N$-element preorder traversal <code>tin[u]</code> (used for subtree queries) with the $(2N - 1)$-element Euler Tour <code>E[0..2N-2]</code> required for RMQ-LCA! In an $N$-element preorder array, the LCA of $u$ and $v$ does <em>not</em> appear between <code>tin[u]</code> and <code>tin[v]</code> (it appears before both of them!). Only when you re-append parent $u$ to <code>E[]</code> after returning from every child subtree does the LCA appear inside $[\\text{first}[u], \\text{first}[v]]$.
       </div>
     </div>`,
     keyTakeaways: [
@@ -2066,11 +2066,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Bender & Farach-Colton (2000) — The LCA Problem Revisited (LATIN 2000)",
+        title: "Bender & Farach-Colton (2000) - The LCA Problem Revisited (LATIN 2000)",
         url: "https://doi.org/10.1007/3-540-44985-X_9"
       },
       {
-        title: "CP-Algorithms — Lowest Common Ancestor: Binary Lifting & Farach-Colton/Bender O(1) RMQ",
+        title: "CP-Algorithms - Lowest Common Ancestor: Binary Lifting & Farach-Colton/Bender O(1) RMQ",
         url: "https://cp-algorithms.com/graph/lca.html"
       }
     ]
@@ -2090,7 +2090,7 @@ public:
       why: "Explains the heavy/light edge classification, why every root-to-leaf path crosses at most log2(N) light edges, and how DFS ordering flattens both heavy chains and subtrees."
     },
     intuition: `<p>How do we support dynamic updates and range queries (sum, max, affine transformations) along the <strong>simple path between any two vertices $u$ and $v$</strong> in an arbitrary tree, AND simultaneously across any <strong>subtree $T_u$</strong>? If the tree is a single line, a Segment Tree solves it in $O(\\log N)$; if the tree branches arbitrarily, a naive DFS ordering keeps subtrees contiguous but shatters root-to-node paths into $O(N)$ disconnected pieces.</p>
-    <p>Sleator and Tarjan's <strong>Heavy-Light Decomposition (HLD)</strong> bridges the two: at every internal vertex $u$, classify the edge to the child $c$ with the largest subtree size $\\text{sz}[c]$ as <strong>heavy</strong>, and the edges to all other children as <strong>light</strong>. Whenever you step down a light edge $(u, v)$, the subtree size at least halves ($\\text{sz}[v] \\le \\text{sz}[u] / 2$)—for if $\\text{sz}[v] > \\text{sz}[u] / 2$, $v$ would be the heaviest child! Consequently, any path from a node to the root traverses <strong>at most $\\lfloor \\log_2 N \\rfloor$ light edges</strong> and therefore intersects <strong>at most $\\lfloor \\log_2 N \\rfloor + 1$ disjoint heavy paths</strong>. By visiting the heavy child <em>first</em> during DFS (the <code> + "</code>swap-to-front<code>" + </code> trick), every heavy chain AND every subtree simultaneously map to contiguous intervals in a single flat array <code> + "</code>pos[0..N-1]<code>" + </code>!</p>`,
+    <p>Sleator and Tarjan's <strong>Heavy-Light Decomposition (HLD)</strong> bridges the two: at every internal vertex $u$, classify the edge to the child $c$ with the largest subtree size $\\text{sz}[c]$ as <strong>heavy</strong>, and the edges to all other children as <strong>light</strong>. Whenever you step down a light edge $(u, v)$, the subtree size at least halves ($\\text{sz}[v] \\le \\text{sz}[u] / 2$), for if $\\text{sz}[v] > \\text{sz}[u] / 2$, $v$ would be the heaviest child! Consequently, any path from a node to the root traverses <strong>at most $\\lfloor \\log_2 N \\rfloor$ light edges</strong> and therefore intersects <strong>at most $\\lfloor \\log_2 N \\rfloor + 1$ disjoint heavy paths</strong>. By visiting the heavy child <em>first</em> during DFS (the <code> + "</code>swap-to-front<code>" + </code> trick), every heavy chain AND every subtree simultaneously map to contiguous intervals in a single flat array <code> + "</code>pos[0..N-1]<code>" + </code>!</p>`,
     content: `<div class="lesson-content">
       <h2>1. Heavy vs Light Edges &amp; The $\\lfloor \\log_2 N \\rfloor$ Path-Partition Bound</h2>
       <p>For each node $u$ with children $c_1, c_2, \\dots, c_k$, pick a child $c^*$ maximizing $\\text{sz}[c^*]$. Call $(u, c^*)$ the <strong>heavy edge</strong> out of $u$, and all other edges $(u, c_i)$ ($c_i \\neq c^*$) <strong>light edges</strong>.</p>
@@ -2184,7 +2184,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — The <code>swap(adj[u][0], adj[u][heavyIdx])</code> Trick &amp; Tight Bound on Segment Tree Calls:</strong> By moving the heavy child to <code>adj[u][0]</code> during the first size-computation DFS, the second decomposition DFS simply iterates over <code>adj[u]</code> in order. Even better: although a path crosses $O(\\log N)$ heavy chains and each chain call takes $O(\\log N)$ in a Segment Tree ($O(\\log^2 N)$ worst case), all chain intervals except the last one start at a chain head <code>pos[head[u]]</code>, and the sum of lengths of the sub-trees along any heavy path telescopes! In an iterative $2N$ segment tree, HLD path queries execute in microsecond-level cache-hot loops.
+        <strong>Hardware &amp; Cache Reality - The <code>swap(adj[u][0], adj[u][heavyIdx])</code> Trick &amp; Tight Bound on Segment Tree Calls:</strong> By moving the heavy child to <code>adj[u][0]</code> during the first size-computation DFS, the second decomposition DFS simply iterates over <code>adj[u]</code> in order. Even better: although a path crosses $O(\\log N)$ heavy chains and each chain call takes $O(\\log N)$ in a Segment Tree ($O(\\log^2 N)$ worst case), all chain intervals except the last one start at a chain head <code>pos[head[u]]</code>, and the sum of lengths of the sub-trees along any heavy path telescopes! In an iterative $2N$ segment tree, HLD path queries execute in microsecond-level cache-hot loops.
       </div>
 
       <div class="simulator-mount" data-sim="sim-mos-sqrt-decomposition"></div>
@@ -2425,7 +2425,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Swapping <code>depth[u] &lt; depth[v]</code> Instead of <code>depth[head[u]] &lt; depth[head[v]]</code>:</strong> Inside the <code>while (head[u] !== head[v])</code> loop of HLD, you MUST compare the depths of the <strong>chain heads</strong> (<code>depth[head[u]] &lt; depth[head[v]]</code>), NOT the depths of $u$ and $v$ themselves! A node $u$ can be deeper than $v$ while <code>head[u]</code> is actually the root of the entire tree (<code>depth[head[u]] = 0</code>); jumping from <code>head[u]</code> would jump above the root (<code>parent[root] = -1</code>) and crash or miss the LCA entirely.
+        <strong>Common Pitfall - Swapping <code>depth[u] &lt; depth[v]</code> Instead of <code>depth[head[u]] &lt; depth[head[v]]</code>:</strong> Inside the <code>while (head[u] !== head[v])</code> loop of HLD, you MUST compare the depths of the <strong>chain heads</strong> (<code>depth[head[u]] &lt; depth[head[v]]</code>), NOT the depths of $u$ and $v$ themselves! A node $u$ can be deeper than $v$ while <code>head[u]</code> is actually the root of the entire tree (<code>depth[head[u]] = 0</code>); jumping from <code>head[u]</code> would jump above the root (<code>parent[root] = -1</code>) and crash or miss the LCA entirely.
       </div>
     </div>`,
     keyTakeaways: [
@@ -2436,15 +2436,15 @@ public:
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Heavy-Light Decomposition (Path & Subtree Queries)",
+        title: "CP-Algorithms - Heavy-Light Decomposition (Path & Subtree Queries)",
         url: "https://cp-algorithms.com/graph/hld.html"
       },
       {
-        title: "Codeforces (AI.Cash) — Easiest HLD with Subtree Queries (Heavy-Child-First Trick)",
+        title: "Codeforces (AI.Cash) - Easiest HLD with Subtree Queries (Heavy-Child-First Trick)",
         url: "https://codeforces.com/blog/entry/53170"
       },
       {
-        title: "Sleator & Tarjan (1983) — A Data Structure for Dynamic Trees (JCSS — Original Heavy/Light Edge Analysis)",
+        title: "Sleator & Tarjan (1983) - A Data Structure for Dynamic Trees (JCSS - Original Heavy/Light Edge Analysis)",
         url: "https://doi.org/10.1016/0022-0000(83)90006-5"
       }
     ]
@@ -2462,7 +2462,7 @@ public:
       why: "Concise derivation of how a Cartesian Tree encodes array indices in-order and values in min-heap order, reducing Range Minimum Queries to Lowest Common Ancestor."
     },
     intuition: `<p>Given an array $A[0..N-1]$, its <strong>Min-Cartesian Tree</strong> (introduced by Jean Vuillemin in 1980) is the unique binary tree whose <strong>inorder traversal reproduces the array indices $0, 1, \\dots, N-1$</strong> and whose nodes satisfy the <strong>min-heap property on values $A[i]$</strong> ($A[\\text{parent}] \\le A[\\text{child}]$). Equivalently, the root of the Cartesian tree for $A[L..R]$ is the index $m = \\arg\\min_{i \\in [L, R]} A[i]$, its left subtree is the Cartesian tree of $A[L..m-1]$, and its right subtree is the Cartesian tree of $A[m+1..R]$.</p>
-    <p>Two remarkable consequences follow immediately. First, for any range $[L, R]$, the Lowest Common Ancestor $\\text{LCA}(L, R)$ in the Cartesian tree is the unique ancestor falling between $L$ and $R$ in inorder traversal—which is <strong>literally $\\arg\\min_{i \\in [L, R]} A[i]$</strong>! Thus <em>any</em> static Range Minimum Query (RMQ) reduces in $\\Theta(N)$ time to LCA on a Cartesian tree, and conversely LCA reduces to $\\pm 1$ RMQ via Euler Tour (<strong>RMQ-LCA Duality</strong>). Second, we can construct the Cartesian tree in <strong>strict $\\Theta(N)$ time</strong> by inserting indices $i = 0, 1, \\dots, N-1$ from left to right while maintaining the tree's <strong>right spine</strong> on a monotonic increasing stack!</p>`,
+    <p>Two remarkable consequences follow immediately. First, for any range $[L, R]$, the Lowest Common Ancestor $\\text{LCA}(L, R)$ in the Cartesian tree is the unique ancestor falling between $L$ and $R$ in inorder traversal, which is <strong>literally $\\arg\\min_{i \\in [L, R]} A[i]$</strong>! Thus <em>any</em> static Range Minimum Query (RMQ) reduces in $\\Theta(N)$ time to LCA on a Cartesian tree, and conversely LCA reduces to $\\pm 1$ RMQ via Euler Tour (<strong>RMQ-LCA Duality</strong>). Second, we can construct the Cartesian tree in <strong>strict $\\Theta(N)$ time</strong> by inserting indices $i = 0, 1, \\dots, N-1$ from left to right while maintaining the tree's <strong>right spine</strong> on a monotonic increasing stack!</p>`,
     content: `<div class="lesson-content">
       <h2>1. Linear-Time $\\Theta(N)$ Right-Spine Construction via Monotonic Stack</h2>
       <p>Suppose we have already built the Cartesian tree for prefix $A[0..i-1]$. Because index $i$ is larger than every index in $\{0, \\dots, i-1\}$, node $i$ <strong>must be placed somewhere along the rightmost spine</strong> of the current tree (and cannot have a right child yet). As we climb up the right spine from the bottommost node, any spine node $s$ with $A[s] > A[i]$ violates the min-heap invariant if $s$ remains above $i$. Therefore:</p>
@@ -2471,12 +2471,12 @@ public:
         <li>Make $last$ the <strong>left child</strong> of $i$ (<code>left[i] = last</code>), preserving the inorder requirement because all indices in $last$'s subtree are $< i$.</li>
         <li>If the stack is still non-empty, its top node $p$ satisfies $A[p] \\le A[i]$; attach $i$ as the <strong>right child</strong> of $p$ (<code>right[p] = i</code>). Push $i$ onto the right-spine stack.</li>
       </ol>
-      <p>Because each index $i \\in [0, N-1]$ is pushed onto the right-spine stack once and popped at most once, the entire construction runs in at most $2N$ stack operations—<strong>exact $\\Theta(N)$ time</strong>!</p>
+      <p>Because each index $i \\in [0, N-1]$ is pushed onto the right-spine stack once and popped at most once, the entire construction runs in at most $2N$ stack operations - <strong>exact $\\Theta(N)$ time</strong>!</p>
 
       <div class="invariant-box">
-        <strong>Cartesian Tree — Treap — Quicksort — RMQ-LCA Isomorphism:</strong>
+        <strong>Cartesian Tree - Treap - Quicksort - RMQ-LCA Isomorphism:</strong>
         <ul>
-          <li><strong>RMQ $\\iff$ LCA Duality:</strong> For any $0 \\le L \\le R < N$, $\\arg\\min_{i \\in [L, R]} A[i] = \\text{LCA}_{\\text{Cartesian}(A)}(L, R)$. Furthermore, node $i$'s subtree covers the exact maximal contiguous subarray $[L_i, R_i]$ around $i$ where $A[i]$ is the minimum—the foundation of the $O(N)$ Largest Rectangle in a Histogram algorithm!</li>
+          <li><strong>RMQ $\\iff$ LCA Duality:</strong> For any $0 \\le L \\le R < N$, $\\arg\\min_{i \\in [L, R]} A[i] = \\text{LCA}_{\\text{Cartesian}(A)}(L, R)$. Furthermore, node $i$'s subtree covers the exact maximal contiguous subarray $[L_i, R_i]$ around $i$ where $A[i]$ is the minimum, the foundation of the $O(N)$ Largest Rectangle in a Histogram algorithm!</li>
           <li><strong>Treap Isomorphism:</strong> A Treap with keys $0, 1, \\dots, N-1$ and random priorities $P[i]$ is <em>literally</em> the Cartesian tree of $P$.</li>
         </ul>
       </div>
@@ -2532,7 +2532,7 @@ flowchart LR
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Flat Pre-Allocated Stack &amp; Zero-Allocation Construction:</strong> Using a single pre-allocated <code>Int32Array(n)</code> as the right-spine stack and <code>Int32Array(n)</code> for <code>parent</code>, <code>left</code>, and <code>right</code> builds the Cartesian tree of $10^7$ integers in ~35 milliseconds in V8/C++—completely dominated by sequential L1 cache streaming with zero dynamic allocations.
+        <strong>Hardware &amp; Cache Reality - Flat Pre-Allocated Stack &amp; Zero-Allocation Construction:</strong> Using a single pre-allocated <code>Int32Array(n)</code> as the right-spine stack and <code>Int32Array(n)</code> for <code>parent</code>, <code>left</code>, and <code>right</code> builds the Cartesian tree of $10^7$ integers in ~35 milliseconds in V8/C++ - completely dominated by sequential L1 cache streaming with zero dynamic allocations.
       </div>
 
       <div class="simulator-mount" data-sim="sim-mos-sqrt-decomposition"></div>
@@ -2684,7 +2684,7 @@ int64_t sum_of_subarray_minimums(const std::vector&lt;int64_t&gt;&amp; arr) {
           </tr>
           <tr>
             <td>Reduce General RMQ to $\\pm 1$ RMQ</td>
-            <td>—</td>
+            <td>-</td>
             <td>$\\Theta(N)$ via Cartesian Tree + Euler Tour</td>
             <td>$\\Theta(N)$</td>
           </tr>
@@ -2698,7 +2698,7 @@ int64_t sum_of_subarray_minimums(const std::vector&lt;int64_t&gt;&amp; arr) {
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Duplicate Values &amp; Strict vs Non-Strict Inequality on the Spine:</strong> When $A$ contains duplicate values ($A[j] = A[i]$ for $j < i$), using strict inequality <code>arr[stack[top]] &gt; arr[i]</code> keeps the earlier index $j$ above $i$ (breaking ties to the left, so each duplicate range is counted exactly once in <code>sumOfSubarrayMinimums</code>). If you use <code>&gt;=</code> in one place and <code>&gt;</code> in another, duplicate subarrays will be either double-counted or skipped!
+        <strong>Common Pitfall - Duplicate Values &amp; Strict vs Non-Strict Inequality on the Spine:</strong> When $A$ contains duplicate values ($A[j] = A[i]$ for $j < i$), using strict inequality <code>arr[stack[top]] &gt; arr[i]</code> keeps the earlier index $j$ above $i$ (breaking ties to the left, so each duplicate range is counted exactly once in <code>sumOfSubarrayMinimums</code>). If you use <code>&gt;=</code> in one place and <code>&gt;</code> in another, duplicate subarrays will be either double-counted or skipped!
       </div>
     </div>`,
     keyTakeaways: [
@@ -2709,15 +2709,15 @@ int64_t sum_of_subarray_minimums(const std::vector&lt;int64_t&gt;&amp; arr) {
     ],
     furtherReading: [
       {
-        title: "Vuillemin (1980) — A Unifying Look at Data Structures (Communications of the ACM — Original Cartesian Tree Paper)",
+        title: "Vuillemin (1980) - A Unifying Look at Data Structures (Communications of the ACM - Original Cartesian Tree Paper)",
         url: "https://doi.org/10.1145/358841.358852"
       },
       {
-        title: "Bender & Farach-Colton (2000) — The LCA Problem Revisited (Cartesian Tree RMQ-to-LCA Reduction)",
+        title: "Bender & Farach-Colton (2000) - The LCA Problem Revisited (Cartesian Tree RMQ-to-LCA Reduction)",
         url: "https://doi.org/10.1007/3-540-44985-X_9"
       },
       {
-        title: "CP-Algorithms — Cartesian Tree Construction & RMQ Duality",
+        title: "CP-Algorithms - Cartesian Tree Construction & RMQ Duality",
         url: "https://cp-algorithms.com/graph/rmq_linear.html"
       }
     ]
@@ -2734,7 +2734,7 @@ int64_t sum_of_subarray_minimums(const std::vector&lt;int64_t&gt;&amp; arr) {
       length: 1455,
       why: "Walks through composing affine lazy tags f(x) = a*x + b so range assignment, range scaling, and range addition unify into a single bug-free lazy segment tree."
     },
-    intuition: `<p>In interviews and production analytics engines, the hardest lazy segment tree bug occurs when a problem combines <strong>multiple range update types</strong>—such as <code>rangeAdd(l, r, b)</code>, <code>rangeScale(l, r, a)</code>, and <code>rangeAssign(l, r, c)</code>—alongside range queries like <code>rangeSum(l, r)</code>, <code>rangeMin(l, r)</code>, and <code>maxRight(l, pred)</code>. Maintaining separate boolean flags and <code> + "</code>addTag<code>" + </code> / <code> + "</code>setTag<code>" + </code> fields leads to a tangle of 8+ conditional branches inside <code> + "</code>pushDown<code>" + </code>.</p>
+    intuition: `<p>In interviews and production analytics engines, the hardest lazy segment tree bug occurs when a problem combines <strong>multiple range update types</strong>, such as <code>rangeAdd(l, r, b)</code>, <code>rangeScale(l, r, a)</code>, and <code>rangeAssign(l, r, c)</code>, alongside range queries like <code>rangeSum(l, r)</code>, <code>rangeMin(l, r)</code>, and <code>maxRight(l, pred)</code>. Maintaining separate boolean flags and <code> + "</code>addTag<code>" + </code> / <code> + "</code>setTag<code>" + </code> fields leads to a tangle of 8+ conditional branches inside <code> + "</code>pushDown<code>" + </code>.</p>
     <p>Instead, notice that <strong>all three range updates are special cases of a single Range Affine Transformation $f(x) = a \\cdot x + b$</strong>!
     <ul>
       <li><code>rangeAdd(l, r, delta)</code> is the affine map $(a = 1, b = \\text{delta})$.</li>
@@ -2810,7 +2810,7 @@ flowchart TD
       </div>
 
       <div class="hardware-box">
-        <strong>Hardware &amp; Cache Reality — Why Tree-Walk <code>maxRight</code> Beats Binary Search + Query by $O(\\log N)$:</strong> Calling binary search over <code>rangeSum(l, mid)</code> performs $\\log_2 N$ segment tree queries, each taking $O(\\log N)$ time ($O(\\log^2 N)$ total, ~400 node visits for $N = 10^5$). By descending directly inside the Segment Tree while maintaining a running accumulator <code>acc</code>, <code>maxRight(l, pred)</code> consumes at most $O(\\log N)$ whole canonical subtrees in $O(1)$ each and descends down at most <strong>one</strong> leaf path where <code>pred(combine(acc, sum[v]))</code> first turns false—visiting at most $4 \\log_2 N \\approx 68$ nodes total!
+        <strong>Hardware &amp; Cache Reality - Why Tree-Walk <code>maxRight</code> Beats Binary Search + Query by $O(\\log N)$:</strong> Calling binary search over <code>rangeSum(l, mid)</code> performs $\\log_2 N$ segment tree queries, each taking $O(\\log N)$ time ($O(\\log^2 N)$ total, ~400 node visits for $N = 10^5$). By descending directly inside the Segment Tree while maintaining a running accumulator <code>acc</code>, <code>maxRight(l, pred)</code> consumes at most $O(\\log N)$ whole canonical subtrees in $O(1)$ each and descends down at most <strong>one</strong> leaf path where <code>pred(combine(acc, sum[v]))</code> first turns false, visiting at most $4 \\log_2 N \\approx 68$ nodes total!
       </div>
 
       <div class="simulator-mount" data-sim="sim-segment-tree-lazy"></div>
@@ -3024,7 +3024,7 @@ public:
       </table>
 
       <div class="callout callout-warning">
-        <strong>Common Pitfall — Forgetting to Multiply $b$ by Segment Length <code>len = tr - tl + 1</code>:</strong> When applying an affine tag $(a, b)$ to a single element $x$, the new value is $ax + b$. When applying $(a, b)$ to a segment sum $\\text{sum}[v] = \\sum_{i=tl}^{tr} A[i]$ covering $\\text{len} = tr - tl + 1$ elements, the additive constant $b$ is added to <em>every one of the $\\text{len}$ elements</em>, so $\\text{sum}[v] \\leftarrow a \\cdot \\text{sum}[v] + b \\cdot \\text{len}$! However, when composing the lazy tag <code>lazyB[v] = a * lazyB[v] + b</code>, you do <em>not</em> multiply $b$ by <code>len</code> because <code>lazyB[v]</code> is a per-element affine coefficient that will be multiplied by child lengths when pushed down.
+        <strong>Common Pitfall - Forgetting to Multiply $b$ by Segment Length <code>len = tr - tl + 1</code>:</strong> When applying an affine tag $(a, b)$ to a single element $x$, the new value is $ax + b$. When applying $(a, b)$ to a segment sum $\\text{sum}[v] = \\sum_{i=tl}^{tr} A[i]$ covering $\\text{len} = tr - tl + 1$ elements, the additive constant $b$ is added to <em>every one of the $\\text{len}$ elements</em>, so $\\text{sum}[v] \\leftarrow a \\cdot \\text{sum}[v] + b \\cdot \\text{len}$! However, when composing the lazy tag <code>lazyB[v] = a * lazyB[v] + b</code>, you do <em>not</em> multiply $b$ by <code>len</code> because <code>lazyB[v]</code> is a per-element affine coefficient that will be multiplied by child lengths when pushed down.
       </div>
     </div>`,
     keyTakeaways: [
@@ -3035,11 +3035,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "AtCoder Library (ACL) — Lazy Segment Tree Design & max_right Specification",
+        title: "AtCoder Library (ACL) - Lazy Segment Tree Design & max_right Specification",
         url: "https://atcoder.github.io/ac-library/production/document_en/lazysegtree.html"
       },
       {
-        title: "CP-Algorithms — Segment Tree with Lazy Propagation & Range Assignments",
+        title: "CP-Algorithms - Segment Tree with Lazy Propagation & Range Assignments",
         url: "https://cp-algorithms.com/data_structures/segment_tree.html#range-updates-lazy-propagation"
       }
     ]

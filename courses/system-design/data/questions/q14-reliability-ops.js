@@ -77,7 +77,7 @@ window.QUESTION_BANK["observability-for-distributed-systems"] = [
     "answer": 1,
     "tolerance": 0.2,
     "hint": "Multiply 200 base series by 5,000,000 distinct `user_id` values (`1,000,000,000`).",
-    "explanation": "200 × 5,000,000 = 1,000,000,000 (1 billion) active time series, which will immediately OOM-crash any time-series database—high-cardinality identifiers (`user_id`, `request_id`, `ip`) belong in structured logs/traces or exemplars, never metric labels.",
+    "explanation": "200 × 5,000,000 = 1,000,000,000 (1 billion) active time series, which will immediately OOM-crash any time-series database, high-cardinality identifiers (`user_id`, `request_id`, `ip`) belong in structured logs/traces or exemplars, never metric labels.",
     "tags": [
       "observability-for-distributed-systems",
       "numeric",
@@ -910,7 +910,7 @@ window.QUESTION_BANK["disaster-recovery"] = [
     "answer": 20,
     "tolerance": 0.2,
     "hint": "Multiply 4,000 orders/sec by the 5-second replication lag window, expressed in thousands.",
-    "explanation": "With a 5-second async replication lag (`RPO = 5s`), an ungraceful primary region loss leaves `4,000 × 5 = 20,000` acknowledged orders un-replicated—highlighting the exact business trade-off between `RPO = 0` (synchronous multi-region quorum) and low local write latency.",
+    "explanation": "With a 5-second async replication lag (`RPO = 5s`), an ungraceful primary region loss leaves `4,000 × 5 = 20,000` acknowledged orders un-replicated, highlighting the exact business trade-off between `RPO = 0` (synchronous multi-region quorum) and low local write latency.",
     "tags": [
       "disaster-recovery",
       "numeric",
@@ -1062,7 +1062,7 @@ window.QUESTION_BANK["data-retention-and-deletion"] = [
       "reason": 2
     },
     "hint": "How do you combine immediate user-visible deactivation, audited multi-service physical purge, and immutable backup compliance?",
-    "explanation": "A three-part erasure pipeline—(1) instant auth/profile tombstoning, (2) orchestrated multi-service deletion saga with completion audit logs, and (3) per-user DEK crypto-shredding for immutable backups—solves deletion at scale.",
+    "explanation": "A three-part erasure pipeline - (1) instant auth/profile tombstoning, (2) orchestrated multi-service deletion saga with completion audit logs, and (3) per-user DEK crypto-shredding for immutable backups, solves deletion at scale.",
     "tags": [
       "data-retention-and-deletion",
       "tradeoff",
@@ -1267,7 +1267,7 @@ window.QUESTION_BANK["rate-limiter-placement-and-keys"] = [
     "answer": 800,
     "tolerance": 0.2,
     "hint": "Multiply 80 gateway nodes by 10 syncs per second.",
-    "explanation": "80 nodes × 10 syncs/sec = 800 Redis RPCs/sec instead of 400,000 RPCs/sec—a 500× reduction in Redis load and zero added network latency on the request path!",
+    "explanation": "80 nodes × 10 syncs/sec = 800 Redis RPCs/sec instead of 400,000 RPCs/sec, a 500× reduction in Redis load and zero added network latency on the request path!",
     "tags": [
       "rate-limiter-placement-and-keys",
       "numeric",
@@ -1505,7 +1505,7 @@ window.QUESTION_BANK["multi-tenant-design"] = [
     "answer": 28,
     "tolerance": 0.25,
     "hint": "Compute C(8, 2) = (8 × 7) ÷ 2.",
-    "explanation": "`C(8, 2) = 56 / 2 = 28` unique 2-node combinations. If one tenant sends a poison-pill request that crashes both of its assigned nodes, any other tenant with a different 2-node pair still has at least 1 healthy node—cutting the multi-tenant outage blast radius from 25% (simple 4-shard partitioning) down to `1/28 ≈ 3.57%`!",
+    "explanation": "`C(8, 2) = 56 / 2 = 28` unique 2-node combinations. If one tenant sends a poison-pill request that crashes both of its assigned nodes, any other tenant with a different 2-node pair still has at least 1 healthy node, cutting the multi-tenant outage blast radius from 25% (simple 4-shard partitioning) down to `1/28 ≈ 3.57%`!",
     "tags": [
       "multi-tenant-design",
       "numeric",

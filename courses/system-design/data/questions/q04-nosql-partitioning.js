@@ -453,7 +453,7 @@ window.QUESTION_BANK["graph-database-decision-boundary"] = [
     "options": [
       "Yes, any schema with edges requires a specialized native graph database",
       "Store the entire social graph in a single unindexed JSON blob",
-      "No; 1-hop and 2-hop lookups with known keys are simple indexed adjacency-table queries in SQL/NoSQL—reserve dedicated graph engines for deep variable-length path traversals (`k >= 3`) and subgraph pattern matching"
+      "No; 1-hop and 2-hop lookups with known keys are simple indexed adjacency-table queries in SQL/NoSQL, reserve dedicated graph engines for deep variable-length path traversals (`k >= 3`) and subgraph pattern matching"
     ],
     "correctOption": 2,
     "reasons": [

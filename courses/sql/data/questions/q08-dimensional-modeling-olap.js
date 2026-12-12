@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M08: Dimensional Modeling & Analytical Schema Design
+// SQL In Depth - Question Bank M08: Dimensional Modeling & Analytical Schema Design
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["oltp-vs-olap-workload-physics"] = [
   {
     "id": "oltp-vs-olap-workload-physics-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans — Core Relational Invariant",
+    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["oltp-vs-olap-workload-physics"] = [
     "id": "oltp-vs-olap-workload-physics-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans — Execution Order & NULL Semantics",
+    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans (oltp, olap, workload-physics), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans (oltp, olap, workload-physics), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["oltp-vs-olap-workload-physics"] = [
     "id": "oltp-vs-olap-workload-physics-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans — Physical Plan & SARGability Analysis",
+    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["oltp-vs-olap-workload-physics"] = [
     "id": "oltp-vs-olap-workload-physics-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans — Staff Database Architecture Trade-Off",
+    "title": "OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting OLTP vs OLAP Workload Physics: Point Lookups vs Billion-Row Scans across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["star-schema-facts-dimensions"] = [
     "id": "star-schema-facts-dimensions-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions — Core Relational Invariant",
+    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["star-schema-facts-dimensions"] = [
     "id": "star-schema-facts-dimensions-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions — Execution Order & NULL Semantics",
+    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions (star-schema, kimball, fact-tables), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions (star-schema, kimball, fact-tables), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["star-schema-facts-dimensions"] = [
     "id": "star-schema-facts-dimensions-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions — Physical Plan & SARGability Analysis",
+    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["star-schema-facts-dimensions"] = [
     "id": "star-schema-facts-dimensions-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions — Staff Database Architecture Trade-Off",
+    "title": "Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Kimball Star Schema: Fact Table Grain, Additive Measures & Conformed Dimensions across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["snowflake-vs-star-vs-obt"] = [
     "id": "snowflake-vs-star-vs-obt-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses — Core Relational Invariant",
+    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["snowflake-vs-star-vs-obt"] = [
     "id": "snowflake-vs-star-vs-obt-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses — Execution Order & NULL Semantics",
+    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses (snowflake-schema, obt, data-warehouse), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses (snowflake-schema, obt, data-warehouse), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["snowflake-vs-star-vs-obt"] = [
     "id": "snowflake-vs-star-vs-obt-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses — Physical Plan & SARGability Analysis",
+    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["snowflake-vs-star-vs-obt"] = [
     "id": "snowflake-vs-star-vs-obt-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses — Staff Database Architecture Trade-Off",
+    "title": "Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Snowflake Schema vs Star Schema vs One Big Table (OBT) in Cloud Warehouses across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["slowly-changing-dimensions-scd"] = [
     "id": "slowly-changing-dimensions-scd-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 — Core Relational Invariant",
+    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["slowly-changing-dimensions-scd"] = [
     "id": "slowly-changing-dimensions-scd-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 — Execution Order & NULL Semantics",
+    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 (scd-type-2, dimensional-modeling, history-tracking), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 (scd-type-2, dimensional-modeling, history-tracking), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["slowly-changing-dimensions-scd"] = [
     "id": "slowly-changing-dimensions-scd-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 — Physical Plan & SARGability Analysis",
+    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["slowly-changing-dimensions-scd"] = [
     "id": "slowly-changing-dimensions-scd-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 — Staff Database Architecture Trade-Off",
+    "title": "Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Slowly Changing Dimensions: SCD Type 0, 1, 2 (Effective Dates), 3 & 6 across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["bridge-tables-junk-role-dimensions"] = [
     "id": "bridge-tables-junk-role-dimensions-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables — Core Relational Invariant",
+    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["bridge-tables-junk-role-dimensions"] = [
     "id": "bridge-tables-junk-role-dimensions-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables — Execution Order & NULL Semantics",
+    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables (role-playing-dimension, junk-dimension, bridge-table), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables (role-playing-dimension, junk-dimension, bridge-table), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["bridge-tables-junk-role-dimensions"] = [
     "id": "bridge-tables-junk-role-dimensions-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables — Physical Plan & SARGability Analysis",
+    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["bridge-tables-junk-role-dimensions"] = [
     "id": "bridge-tables-junk-role-dimensions-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables — Staff Database Architecture Trade-Off",
+    "title": "Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Role-Playing Dimensions, Junk Dimensions & Many-to-Many Bridge Tables across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["temporal-tables-bitemporal-sql"] = [
     "id": "temporal-tables-bitemporal-sql-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time — Core Relational Invariant",
+    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Temporal & Bitemporal SQL: System Time vs Valid Application Time?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Temporal & Bitemporal SQL: System Time vs Valid Application Time?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["temporal-tables-bitemporal-sql"] = [
     "id": "temporal-tables-bitemporal-sql-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time — Execution Order & NULL Semantics",
+    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Temporal & Bitemporal SQL: System Time vs Valid Application Time (bitemporal, temporal-tables, sql-2011), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Temporal & Bitemporal SQL: System Time vs Valid Application Time (bitemporal, temporal-tables, sql-2011), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["temporal-tables-bitemporal-sql"] = [
     "id": "temporal-tables-bitemporal-sql-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time — Physical Plan & SARGability Analysis",
+    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Temporal & Bitemporal SQL: System Time vs Valid Application Time degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Temporal & Bitemporal SQL: System Time vs Valid Application Time degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["temporal-tables-bitemporal-sql"] = [
     "id": "temporal-tables-bitemporal-sql-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time — Staff Database Architecture Trade-Off",
+    "title": "Temporal & Bitemporal SQL: System Time vs Valid Application Time - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Temporal & Bitemporal SQL: System Time vs Valid Application Time across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Temporal & Bitemporal SQL: System Time vs Valid Application Time across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["json-semi-structured-hybrid-schemas"] = [
     "id": "json-semi-structured-hybrid-schemas-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution — Core Relational Invariant",
+    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["json-semi-structured-hybrid-schemas"] = [
     "id": "json-semi-structured-hybrid-schemas-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution — Execution Order & NULL Semantics",
+    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution (jsonb, semi-structured, generated-columns), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution (jsonb, semi-structured, generated-columns), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["json-semi-structured-hybrid-schemas"] = [
     "id": "json-semi-structured-hybrid-schemas-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution — Physical Plan & SARGability Analysis",
+    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["json-semi-structured-hybrid-schemas"] = [
     "id": "json-semi-structured-hybrid-schemas-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution — Staff Database Architecture Trade-Off",
+    "title": "Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hybrid Relational + JSONB Schemas, Generated Columns & Schema Evolution across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["idempotency-audit-logs-event-tables"] = [
     "id": "idempotency-audit-logs-event-tables-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox — Core Relational Invariant",
+    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["idempotency-audit-logs-event-tables"] = [
     "id": "idempotency-audit-logs-event-tables-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox — Execution Order & NULL Semantics",
+    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox (audit-log, transactional-outbox, cdc), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox (audit-log, transactional-outbox, cdc), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["idempotency-audit-logs-event-tables"] = [
     "id": "idempotency-audit-logs-event-tables-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox — Physical Plan & SARGability Analysis",
+    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["idempotency-audit-logs-event-tables"] = [
     "id": "idempotency-audit-logs-event-tables-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox — Staff Database Architecture Trade-Off",
+    "title": "Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Immutable Ledger Tables, Append-Only Audit Logs & Transactional Outbox across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-airbnb-minerva-metric-layer"] = [
     "id": "case-airbnb-minerva-metric-layer-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale — Core Relational Invariant",
+    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Designing a Canonical Metric Store at Petabyte Scale?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Designing a Canonical Metric Store at Petabyte Scale?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-airbnb-minerva-metric-layer"] = [
     "id": "case-airbnb-minerva-metric-layer-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Designing a Canonical Metric Store at Petabyte Scale (metric-layer, star-schema, analytics-engineering), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Designing a Canonical Metric Store at Petabyte Scale (metric-layer, star-schema, analytics-engineering), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-airbnb-minerva-metric-layer"] = [
     "id": "case-airbnb-minerva-metric-layer-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Designing a Canonical Metric Store at Petabyte Scale degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Designing a Canonical Metric Store at Petabyte Scale degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-airbnb-minerva-metric-layer"] = [
     "id": "case-airbnb-minerva-metric-layer-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Designing a Canonical Metric Store at Petabyte Scale - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Designing a Canonical Metric Store at Petabyte Scale across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Designing a Canonical Metric Store at Petabyte Scale across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-scd-type2-warehouse-pipeline"] = [
     "id": "build-scd-type2-warehouse-pipeline-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline — Core Relational Invariant",
+    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-scd-type2-warehouse-pipeline"] = [
     "id": "build-scd-type2-warehouse-pipeline-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline (build, star-schema, scd2), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline (build, star-schema, scd2), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-scd-type2-warehouse-pipeline"] = [
     "id": "build-scd-type2-warehouse-pipeline-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-scd-type2-warehouse-pipeline"] = [
     "id": "build-scd-type2-warehouse-pipeline-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Star Schema with Automated SCD Type 2 Dimension Pipeline across OLTP and OLAP workloads?",
     "options": [

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   System Design In Depth — Landing page (home route):
+   System Design In Depth - Landing page (home route):
    Split hero with live Capacity & Architecture Envelope Workbench
    above the fold, flagship production postmortems, live course
    simulators, 6-track curriculum map, and 20 builds.

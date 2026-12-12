@@ -124,7 +124,7 @@ window.QUESTION_BANK["morris-threaded-traversal"] = [
     prompt: "Why is Morris Traversal hazardous in a multi-threaded read-shared cache or when implementing an early-terminating search (e.g., `findFirstMatchingNode(root)`)?",
     question: "Why is Morris Traversal hazardous in a multi-threaded read-shared cache or when implementing an early-terminating search (e.g., `findFirstMatchingNode(root)`)?",
     options: [
-      "It mutates `right` pointers in place—causing data races, MESI cache-line invalidations, and infinite cycles if a thread reads concurrently or if the function returns early before severing active threads",
+      "It mutates `right` pointers in place, causing data races, MESI cache-line invalidations, and infinite cycles if a thread reads concurrently or if the function returns early before severing active threads",
       "It allocates hidden thread-local storage that leaks on early return",
       "It permanently reorders the keys of the binary tree if duplicates exist",
       "It requires atomic 128-bit compare-and-swap (CAS) instructions on every node"
@@ -309,7 +309,7 @@ window.QUESTION_BANK["randomly-built-bst-height"] = [
     prompt: "Why does the total internal path length D(T) = ∑ d(z_i) of a Randomly Built BST equal the exact number of key comparisons executed by Randomized QuickSort using the same permutation of pivots?",
     question: "Why does the total internal path length D(T) = ∑ d(z_i) of a Randomly Built BST equal the exact number of key comparisons executed by Randomized QuickSort using the same permutation of pivots?",
     options: [
-      "Because two keys z_i and z_j are compared during QuickSort if and only if one is chosen as a pivot before any key strictly between them—which is the exact condition for one to be an ancestor of the other in the BST",
+      "Because two keys z_i and z_j are compared during QuickSort if and only if one is chosen as a pivot before any key strictly between them, which is the exact condition for one to be an ancestor of the other in the BST",
       "Because QuickSort internally builds a pointer-based BST in memory",
       "Because both algorithms perform exactly N log₂ N comparisons in the worst case",
       "Because both algorithms use median-of-three pivot selection"
@@ -382,7 +382,7 @@ window.QUESTION_BANK["binary-d-ary-heaps"] = [
       "Among the two children of the root `A[1]` and `A[2]`"
     ],
     answer: 0,
-    explanation: "Any internal node has at least one child strictly greater than itself, so the maximum element cannot be an internal node—it must be one of the `ceil(N/2)` leaves (`indices floor(N/2) .. N-1`). Because leaves have no mutual ordering constraint, all `ceil(N/2)` leaves must be scanned."
+    explanation: "Any internal node has at least one child strictly greater than itself, so the maximum element cannot be an internal node, it must be one of the `ceil(N/2)` leaves (`indices floor(N/2) .. N-1`). Because leaves have no mutual ordering constraint, all `ceil(N/2)` leaves must be scanned."
   },
   {
     id: "binary-d-ary-heaps-q4",

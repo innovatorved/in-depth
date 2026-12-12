@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SQL In Depth — PostgreSQL 18 Mastery Verifier (`tools/verify-pg-mastery.js`)
+ * SQL In Depth - PostgreSQL 18 Mastery Verifier (`tools/verify-pg-mastery.js`)
  * Validates structural quality, FAANG-grade prose completeness, starter-code non-passability,
  * solution-code 5-gate passability, and back-to-back idempotency against live PGlite 18.6 WASM.
  *

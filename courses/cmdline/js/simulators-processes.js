@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 4 visualizers (modules 10–12)
+   Command Line In Depth - Track 4 visualizers (modules 10–12)
    PIDs, device numbers and inode-like values are illustrative; the
    "Try it" command prints the real values on the lab machine.
    ═══════════════════════════════════════════════════════════════ */

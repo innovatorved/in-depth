@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — Production SQL, Query Optimizer, MVCC & Storage Incident Challenges
+ * SQL In Depth - Production SQL, Query Optimizer, MVCC & Storage Incident Challenges
  * 12 interactive debugging, execution-plan regression, and concurrency-anomaly labs.
  * Exposes window.CHALLENGES_DATA as an Array (with .challenges alias for backwards compatibility).
  */
@@ -1420,7 +1420,7 @@
       estimatedMinutes: 15,
       relatedSlugs: ["deadlocks-wait-for-graphs-detection","row-level-locks-for-update-skip-locked","lock-contention-zero-downtime-ddl"],
       symptoms: [
-        "PostgreSQL logs flood with ERROR: deadlock detected — Process 18421 waits for ShareLock on transaction 994120; blocked by process 18455.",
+        "PostgreSQL logs flood with ERROR: deadlock detected - Process 18421 waits for ShareLock on transaction 994120; blocked by process 18455.",
         "Checkout API p99 latency spikes to 1,000ms (the exact deadlock_timeout value) before failing with SQLSTATE 40P01.",
         "Two users checking out the same two SKUs in opposite order (SKU 10 then 20 vs SKU 20 then 10) deadlock every time."
 ],
@@ -1465,7 +1465,7 @@
                         "timestamp": "10:01:12.104",
                         "level": "WARN",
                         "service": "postgres-primary",
-                        "message": "PostgreSQL logs flood with ERROR: deadlock detected — Process 18421 waits for ShareLock on transaction 994120; blocked by process 18455."
+                        "message": "PostgreSQL logs flood with ERROR: deadlock detected - Process 18421 waits for ShareLock on transaction 994120; blocked by process 18455."
                 },
                 {
                         "timestamp": "10:02:12.104",
@@ -2028,11 +2028,11 @@
         "Always inspect `blocker.state` (`idle in transaction` vs `active`) and transaction age before calling `pg_cancel_backend()` or `pg_terminate_backend()`."
       ],
       hints: [
-        "Look closely at PID 4104 in `cluster_locks`: it blocks PIDs 4105, 4106, and 4107, so the buggy query lists 4104 as a blocker—even though 4104 itself has `granted = false`!",
+        "Look closely at PID 4104 in `cluster_locks`: it blocks PIDs 4105, 4106, and 4107, so the buggy query lists 4104 as a blocker, even though 4104 itself has `granted = false`!",
         "Filter to blockers `b` (`JOIN cluster_stat_activity b ON b.pid = l.blocking_pid`) that are NOT themselves waiting in `cluster_locks` (`NOT EXISTS (SELECT 1 FROM cluster_locks w WHERE w.pid = b.pid AND NOT w.granted)`).",
         "Group by `b.pid, b.usename, b.application_name, b.state` over `WHERE NOT l.granted`, project `COUNT(DISTINCT l.pid) AS direct_waiters` and `EXTRACT(EPOCH FROM (TIMESTAMPTZ '2025-03-15 14:30:00+00' - b.xact_start))::int AS xact_age_sec`, ordered by `xact_age_sec DESC`."
       ],
-      postmortemExplanation: "During a DDL lock convoy, naive `pg_locks` queries return the queued `ALTER TABLE` PID as the top blocker because hundreds of `SELECT`s wait directly on it—hiding the upstream `idle in transaction` worker holding `RowExclusiveLock` for 18 minutes. Filtering to root blockers (`NOT EXISTS (SELECT 1 FROM cluster_locks w WHERE w.pid = b.pid AND NOT w.granted)`) immediately isolates the true head-of-line culprits (`4101`, `4108`, `4102`).",
+      postmortemExplanation: "During a DDL lock convoy, naive `pg_locks` queries return the queued `ALTER TABLE` PID as the top blocker because hundreds of `SELECT`s wait directly on it, hiding the upstream `idle in transaction` worker holding `RowExclusiveLock` for 18 minutes. Filtering to root blockers (`NOT EXISTS (SELECT 1 FROM cluster_locks w WHERE w.pid = b.pid AND NOT w.granted)`) immediately isolates the true head-of-line culprits (`4101`, `4108`, `4102`).",
       interactiveTuning: [
         { id: "blockerTarget", label: "Backend Termination Target", type: "select", options: ["kill-waiting-selects", "terminate-root-idle-in-tx-and-cancel-ddl"], defaultValue: "kill-waiting-selects", description: "Which PIDs on-call terminates to drain the convoy." },
         { id: "lockTimeoutGuard", label: "Migration lock_timeout", type: "select", options: ["0-disabled", "2s-with-backoff"], defaultValue: "0-disabled", description: "Prevent DDL from parking in the lock queue." }
@@ -2296,7 +2296,7 @@
       },
       slaImpact: "Analytics and ETL temp-disk spills starve WAL fsync IOPS on shared NVMe volumes.",
       rootCauses: [
-        { id: "rc-wrong-1", description: "Setting global work_mem = 4GB in postgresql.conf is safe with max_connections = 500.", correct: false, feedback: "Incorrect! work_mem can be allocated per sort/hash node per connection—500 connections × 4 nodes × 4GB would OOM-kill the host." },
+        { id: "rc-wrong-1", description: "Setting global work_mem = 4GB in postgresql.conf is safe with max_connections = 500.", correct: false, feedback: "Incorrect! work_mem can be allocated per sort/hash node per connection - 500 connections × 4 nodes × 4GB would OOM-kill the host." },
         { id: "rc-correct", description: "Low-frequency analytical/ETL queries exceeded 4MB session work_mem, spilling `temp_blks_written * 8192` bytes to disk; scoping `SET LOCAL work_mem = '128MB'` to the reporting role eliminates spills safely.", correct: true, feedback: "Spot on! Role/transaction-scoped SET LOCAL work_mem fixes temp spills without risking global OOM." }
       ],
       invariants: [
@@ -2346,7 +2346,7 @@
       relatedSlugs: ["wal-write-ahead-logging-aries", "streaming-logical-replication-lag"],
       symptoms: [
         "Primary `pg_wal` volume grows by 12 GB/hour despite `max_wal_size = 8GB` and clean checkpoints.",
-        "Deleting files manually inside `pg_wal/` corrupts the cluster irrevocably—the culprit is a replication slot holding `restart_lsn` at `03/80000000` while current WAL is `14/80000000`!",
+        "Deleting files manually inside `pg_wal/` corrupts the cluster irrevocably, the culprit is a replication slot holding `restart_lsn` at `03/80000000` while current WAL is `14/80000000`!",
         "Inactive logical slots also pin `catalog_xmin`, preventing system catalog dead-tuple cleanup."
       ],
       metricsAndLogs: {
@@ -2438,7 +2438,7 @@
         { id: "rc-correct", description: "Using `<=` and `>=` on `lower()`/`upper()` treats half-open boundary adjacency (`upper(A) = lower(B)`) as an overlap and bypasses the GiST index; native `r.requested_during && b.during` matches `EXCLUDE USING gist` semantics exactly.", correct: true, feedback: "Spot on! The GiST-accelerated `&&` operator respects inclusive/exclusive range flags automatically." }
       ],
       invariants: [
-        "For half-open ranges `[s1, e1)` and `[s2, e2)`, overlap holds iff `s1 < e2 AND e1 > s2` — built directly into PostgreSQL's `&&` operator.",
+        "For half-open ranges `[s1, e1)` and `[s2, e2)`, overlap holds iff `s1 < e2 AND e1 > s2`, built directly into PostgreSQL's `&&` operator.",
         "Adjacent intervals `[10:30, 12:00)` and `[12:00, 13:00)` satisfy `NOT (A && B)` and are accepted by `EXCLUDE USING gist (room_name WITH =, during WITH &&)`.",
         "Using `&&` directly allows PostgreSQL to use the GiST index created by the exclusion constraint."
       ],

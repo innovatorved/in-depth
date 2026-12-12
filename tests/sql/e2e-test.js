@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SQL In Depth — 4-Tier End-to-End Verification Suite
+ * SQL In Depth - 4-Tier End-to-End Verification Suite
  *
  * Covers all platform invariants, requirement tracks (R1–R4), and audit features (F1–F10):
  *   Tier 1: Feature Coverage (156 checks: 70 baseline + 36 R1–R4 + 50 Audit F1–F10)
@@ -49,7 +49,7 @@ function assertCheck(tier, id, description, condition, detail = '') {
     bucket.passed++;
   } else {
     bucket.failed++;
-    const msg = `${id}: ${description}${detail ? ` — ${detail}` : ''}`;
+    const msg = `${id}: ${description}${detail ? ` - ${detail}` : ''}`;
     bucket.failures.push(msg);
     console.error(`${C.red}  ✖ [T${tier}] ${msg}${C.reset}`);
   }
@@ -149,7 +149,7 @@ function createMockDomNode(tag = 'div') {
 
 async function runSuite() {
   console.log(`${C.bold}${C.cyan}╔════════════════════════════════════════════════════════════════════════════╗${C.reset}`);
-  console.log(`${C.bold}${C.cyan}║   SQL In Depth — 4-Tier End-to-End Verification Suite (F1–F10 / R1–R4)     ║${C.reset}`);
+  console.log(`${C.bold}${C.cyan}║   SQL In Depth - 4-Tier End-to-End Verification Suite (F1–F10 / R1–R4)     ║${C.reset}`);
   console.log(`${C.bold}${C.cyan}╚════════════════════════════════════════════════════════════════════════════╝${C.reset}\n`);
 
   // Step 1: Load datasets & SQL engine in pure Node mode first so PGlite WASM initializes Node FS cleanly
@@ -467,7 +467,7 @@ async function runSuite() {
   assertCheck(1, 'T1-F11-05', 'css/components.css defines .wb-col-badge--pk and .sql-studio-col-badge--pk badge rules', componentsCss.includes('.wb-col-badge--pk') && componentsCss.includes('.sql-studio-col-badge--pk'));
 
   // --- F12: Fix KaTeX $ Currency Regex Corruption in Simulator <select> Options ---
-  const simCurrencyHtml = '<select><option value="1">Customer 104 ($120) — Pending</option><option value="2">Customer 109 ($300) — Committed</option></select>';
+  const simCurrencyHtml = '<select><option value="1">Customer 104 ($120) - Pending</option><option value="2">Customer 109 ($300) - Committed</option></select>';
   const renderedSimCurrency = Renderer.convertMarkdownToHTML(simCurrencyHtml);
   assertCheck(1, 'T1-F12-01', 'Currency values $120 ... $300 across <option> tags are not corrupted by KaTeX', renderedSimCurrency.includes('Customer 104 ($120)') && renderedSimCurrency.includes('Customer 109 ($300)') && !renderedSimCurrency.includes('katex'));
   const inlineMathHtml = Renderer.convertMarkdownToHTML('B+Tree lookup takes $\\mathcal{O}(\\log_B N)$ page reads.');
@@ -1085,7 +1085,7 @@ async function runSuite() {
 
   // --- R3 Boundaries (5 Checks) ---
   const specialCsv = TableVisualizer.serializeCsv(['col_a', 'col_b', 'col_c'], [['Has, comma', 'Has "quotes"', 'Line1\nLine2'], [null, undefined, 0]]);
-  assertCheck(2, 'T2-R3-01', 'serializeCsv escapes commas, double quotes (""), newlines, and NULLs per RFC 4180', specialCsv.includes('"Has, comma"') && specialCsv.includes('"Has ""quotes"""') && specialCsv.includes('"Line1\nLine2"') && specialCsv.endsWith(',,0'));
+  assertCheck(2, 'T2-R3-01', 'serializeCsv escapes commas, double quotes (""), newlines, and NULLs per RFC 4180', specialCsv.includes('"Has, comma"') && specialCsv.includes('"Has ""quotes"""') && specialCsv.includes('"Line1\nLine2"') && specialCsv.endsWith(',0'));
   const emptyCsv = TableVisualizer.serializeCsv([], []);
   const emptyJson = TableVisualizer.serializeJson(['a', 'b'], []);
   assertCheck(2, 'T2-R3-02', 'serializeCsv and serializeJson handle empty result sets cleanly', emptyCsv === '' && emptyJson === '[]');

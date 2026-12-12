@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   App Controller — Main application logic, routing, sidebar
+   App Controller - Main application logic, routing, sidebar
    ═══════════════════════════════════════════════════════════════ */
 
 window.MODULE_CONTENT = window.MODULE_CONTENT || {};
@@ -1060,7 +1060,7 @@ window.App = (() => {
 
           if (window.Analytics) {
             const title = build?.title || currentSlug;
-            window.Analytics.trackPageView(title + ' — Interactive Build Lab | ' + courseTitle(), cu('/build/' + currentSlug + '/'), window.location.href);
+            window.Analytics.trackPageView(title + ' - Interactive Build Lab | ' + courseTitle(), cu('/build/' + currentSlug + '/'), window.location.href);
             window.Analytics.trackBuildView({ buildId: currentSlug, title });
           }
         };
@@ -2034,7 +2034,7 @@ window.App = (() => {
         const code = codeEl ? codeEl.textContent : '';
         const lang = runSnippetBtn.getAttribute('data-lang') || 'javascript';
         const titleEl = document.querySelector('.lesson__title, h1');
-        const title = titleEl ? `${titleEl.textContent.trim()} — Live Snippet` : 'Lesson Code Snippet';
+        const title = titleEl ? `${titleEl.textContent.trim()} - Live Snippet` : 'Lesson Code Snippet';
         openSnippetInCodeLab(code, lang, title);
         return;
       }
@@ -2276,7 +2276,7 @@ window.App = (() => {
       '#include <codelab/dsa.hpp>',
       'using namespace std;',
       '',
-      `// ${title || labId} — C++20 WebAssembly Workspace`,
+      `// ${title || labId} - C++20 WebAssembly Workspace`,
       starterStepFns,
       ''
     ].join('\n');
@@ -2287,7 +2287,7 @@ window.App = (() => {
       '#include <codelab/dsa.hpp>',
       'using namespace std;',
       '',
-      `// ${title || labId} — C++20 Reference Solution`,
+      `// ${title || labId} - C++20 Reference Solution`,
       solutionStepFns,
       ''
     ].join('\n');
@@ -2372,73 +2372,73 @@ window.App = (() => {
       label: 'std::vector',
       insertText: 'std::vector<${1:int}> ${2:v}',
       detail: '<vector> Dynamic contiguous array',
-      doc: '**`std::vector<T>`** — Dynamic contiguous array (`<vector>` / `<bits/stdc++.h>`).\n\n- Random access: `O(1)`\n- Amortized push_back: `O(1)`\n- Methods: `.push_back(x)`, `.emplace_back(...)`, `.pop_back()`, `.size()`, `.empty()`, `.begin()`, `.end()`, `.clear()`, `.resize(n)`'
+      doc: '**`std::vector<T>`** - Dynamic contiguous array (`<vector>` / `<bits/stdc++.h>`).\n\n- Random access: `O(1)`\n- Amortized push_back: `O(1)`\n- Methods: `.push_back(x)`, `.emplace_back(...)`, `.pop_back()`, `.size()`, `.empty()`, `.begin()`, `.end()`, `.clear()`, `.resize(n)`'
     },
     {
       label: 'std::unordered_map',
       insertText: 'std::unordered_map<${1:int}, ${2:int}> ${3:mp}',
       detail: '<unordered_map> O(1) hash table',
-      doc: '**`std::unordered_map<K, V>`** — Hash table mapping keys to values (`<unordered_map>`).\n\n- Average lookup/insert/erase: `O(1)`\n- Methods: `mp[k]`, `.find(k)`, `.count(k)`, `.contains(k)` (C++20), `.erase(k)`, `.size()`'
+      doc: '**`std::unordered_map<K, V>`** - Hash table mapping keys to values (`<unordered_map>`).\n\n- Average lookup/insert/erase: `O(1)`\n- Methods: `mp[k]`, `.find(k)`, `.count(k)`, `.contains(k)` (C++20), `.erase(k)`, `.size()`'
     },
     {
       label: 'std::unordered_set',
       insertText: 'std::unordered_set<${1:int}> ${2:seen}',
       detail: '<unordered_set> O(1) hash set',
-      doc: '**`std::unordered_set<K>`** — Hash set of unique keys (`<unordered_set>`).\n\n- Average lookup/insert/erase: `O(1)`\n- Methods: `.insert(x)`, `.count(x)`, `.contains(x)` (C++20), `.erase(x)`'
+      doc: '**`std::unordered_set<K>`** - Hash set of unique keys (`<unordered_set>`).\n\n- Average lookup/insert/erase: `O(1)`\n- Methods: `.insert(x)`, `.count(x)`, `.contains(x)` (C++20), `.erase(x)`'
     },
     {
       label: 'std::priority_queue',
       insertText: 'std::priority_queue<${1:int}> ${2:pq}',
       detail: '<queue> Binary heap priority queue',
-      doc: '**`std::priority_queue<T>`** — Max-heap by default (`<queue>`).\n\n- Min-heap: `std::priority_queue<int, std::vector<int>, std::greater<int>>`\n- Operations: `.push(x)`, `.pop()`, `.top()`, `.empty()`, `.size()` (`O(log N)`)'
+      doc: '**`std::priority_queue<T>`** - Max-heap by default (`<queue>`).\n\n- Min-heap: `std::priority_queue<int, std::vector<int>, std::greater<int>>`\n- Operations: `.push(x)`, `.pop()`, `.top()`, `.empty()`, `.size()` (`O(log N)`)'
     },
     {
       label: 'std::map',
       insertText: 'std::map<${1:int}, ${2:int}> ${3:mp}',
       detail: '<map> Ordered Red-Black tree map',
-      doc: '**`std::map<K, V>`** — Ordered key-value map (`O(log N)` lookup/insert/erase, supports `.lower_bound(k)` / `.upper_bound(k)`).'
+      doc: '**`std::map<K, V>`** - Ordered key-value map (`O(log N)` lookup/insert/erase, supports `.lower_bound(k)` / `.upper_bound(k)`).'
     },
     {
       label: 'std::set',
       insertText: 'std::set<${1:int}> ${2:st}',
       detail: '<set> Ordered Red-Black tree set',
-      doc: '**`std::set<K>`** — Ordered unique set (`O(log N)` lookup/insert/erase, supports `.lower_bound(x)` / `.upper_bound(x)`).'
+      doc: '**`std::set<K>`** - Ordered unique set (`O(log N)` lookup/insert/erase, supports `.lower_bound(x)` / `.upper_bound(x)`).'
     },
     {
       label: 'std::queue',
       insertText: 'std::queue<${1:int}> ${2:q}',
       detail: '<queue> FIFO queue',
-      doc: '**`std::queue<T>`** — FIFO queue (`.push(x)`, `.pop()`, `.front()`, `.back()`, `.empty()`, `.size()`).'
+      doc: '**`std::queue<T>`** - FIFO queue (`.push(x)`, `.pop()`, `.front()`, `.back()`, `.empty()`, `.size()`).'
     },
     {
       label: 'std::deque',
       insertText: 'std::deque<${1:int}> ${2:dq}',
       detail: '<deque> Double-ended queue',
-      doc: '**`std::deque<T>`** — Double-ended queue (`O(1)` `.push_front(x)`, `.push_back(x)`, `.pop_front()`, `.pop_back()`, `dq[i]`).'
+      doc: '**`std::deque<T>`** - Double-ended queue (`O(1)` `.push_front(x)`, `.push_back(x)`, `.pop_front()`, `.pop_back()`, `dq[i]`).'
     },
     {
       label: 'std::stack',
       insertText: 'std::stack<${1:int}> ${2:st}',
       detail: '<stack> LIFO stack',
-      doc: '**`std::stack<T>`** — LIFO stack (`.push(x)`, `.pop()`, `.top()`, `.empty()`, `.size()`).'
+      doc: '**`std::stack<T>`** - LIFO stack (`.push(x)`, `.pop()`, `.top()`, `.empty()`, `.size()`).'
     },
     {
       label: 'std::sort',
       insertText: 'std::sort(${1:v}.begin(), ${1:v}.end());',
       detail: '<algorithm> O(N log N) Introsort',
-      doc: '**`std::sort(first, last, comp?)`** — Sorts range `[first, last)` in `O(N log N)` worst-case time.'
+      doc: '**`std::sort(first, last, comp?)`** - Sorts range `[first, last)` in `O(N log N)` worst-case time.'
     },
     {
       label: 'std::lower_bound',
       insertText: 'std::lower_bound(${1:v}.begin(), ${1:v}.end(), ${2:target})',
       detail: '<algorithm> O(log N) binary search >= target',
-      doc: '**`std::lower_bound(first, last, val)`** — Returns iterator to the first element `>= val` in sorted range `[first, last)` (`O(log N)`).'
+      doc: '**`std::lower_bound(first, last, val)`** - Returns iterator to the first element `>= val` in sorted range `[first, last)` (`O(log N)`).'
     },
     {
       label: 'std::upper_bound',
       insertText: 'std::upper_bound(${1:v}.begin(), ${1:v}.end(), ${2:target})',
       detail: '<algorithm> O(log N) binary search > target',
-      doc: '**`std::upper_bound(first, last, val)`** — Returns iterator to the first element `> val` in sorted range `[first, last)` (`O(log N)`).'
+      doc: '**`std::upper_bound(first, last, val)`** - Returns iterator to the first element `> val` in sorted range `[first, last)` (`O(log N)`).'
     },
     {
       label: 'ListNode',
@@ -2456,79 +2456,79 @@ window.App = (() => {
       label: 'buildLinkedList',
       insertText: 'buildLinkedList({${1:1, 2, 3}})',
       detail: '<codelab/dsa.hpp> Vector -> ListNode*',
-      doc: '**`ListNode* buildLinkedList(const std::vector<int>& values)`** — Builds a singly-linked list from an initializer vector.'
+      doc: '**`ListNode* buildLinkedList(const std::vector<int>& values)`** - Builds a singly-linked list from an initializer vector.'
     },
     {
       label: 'linkedListToVector',
       insertText: 'linkedListToVector(${1:head})',
       detail: '<codelab/dsa.hpp> ListNode* -> std::vector<int>',
-      doc: '**`std::vector<int> linkedListToVector(const ListNode* head)`** — Converts a `ListNode*` chain into `std::vector<int>` for assertions.'
+      doc: '**`std::vector<int> linkedListToVector(const ListNode* head)`** - Converts a `ListNode*` chain into `std::vector<int>` for assertions.'
     },
     {
       label: 'buildBinaryTree',
       insertText: 'buildBinaryTree({${1:1, 2, 3}})',
       detail: '<codelab/dsa.hpp> Level-order vector -> TreeNode*',
-      doc: '**`TreeNode* buildBinaryTree(const std::vector<int>& values, int nullSentinel = INT_MIN)`** — Constructs a binary tree from level-order values.'
+      doc: '**`TreeNode* buildBinaryTree(const std::vector<int>& values, int nullSentinel = INT_MIN)`** - Constructs a binary tree from level-order values.'
     },
     {
       label: 'DESCRIBE',
       insertText: 'DESCRIBE("${1:Suite Name}", {\n  TEST("${2:test case}", {\n    ASSERT_EQ(${3:actual}, ${4:expected});\n  });\n});',
       detail: '<codelab/test.hpp> Test suite block',
-      doc: '**`DESCRIBE(name, { ... })`** (`<codelab/test.hpp>`) — Defines a structured C++20 test suite that streams results to the CodeLab Test Runner.'
+      doc: '**`DESCRIBE(name, { ... })`** (`<codelab/test.hpp>`) - Defines a structured C++20 test suite that streams results to the CodeLab Test Runner.'
     },
     {
       label: 'TEST',
       insertText: 'TEST("${1:test name}", {\n  ASSERT_EQ(${2:actual}, ${3:expected});\n});',
       detail: '<codelab/test.hpp> Test case block',
-      doc: '**`TEST(name, { ... })`** (`<codelab/test.hpp>`) — Defines a test case inside `main()` or `DESCRIBE(...)`.'
+      doc: '**`TEST(name, { ... })`** (`<codelab/test.hpp>`) - Defines a test case inside `main()` or `DESCRIBE(...)`.'
     },
     {
       label: 'ASSERT_EQ',
       insertText: 'ASSERT_EQ(${1:actual}, ${2:expected});',
       detail: '<codelab/test.hpp> Equality assertion',
-      doc: '**`ASSERT_EQ(actual, expected)`** (`<codelab/test.hpp>`) — Asserts `actual == expected` and reports formatted values on failure.'
+      doc: '**`ASSERT_EQ(actual, expected)`** (`<codelab/test.hpp>`) - Asserts `actual == expected` and reports formatted values on failure.'
     },
     {
       label: 'ASSERT_NE',
       insertText: 'ASSERT_NE(${1:actual}, ${2:expected});',
       detail: '<codelab/test.hpp> Inequality assertion',
-      doc: '**`ASSERT_NE(actual, expected)`** (`<codelab/test.hpp>`) — Asserts `actual != expected`.'
+      doc: '**`ASSERT_NE(actual, expected)`** (`<codelab/test.hpp>`) - Asserts `actual != expected`.'
     },
     {
       label: 'ASSERT_TRUE',
       insertText: 'ASSERT_TRUE(${1:condition});',
       detail: '<codelab/test.hpp> Boolean true assertion',
-      doc: '**`ASSERT_TRUE(condition)`** (`<codelab/test.hpp>`) — Asserts `static_cast<bool>(condition) == true`.'
+      doc: '**`ASSERT_TRUE(condition)`** (`<codelab/test.hpp>`) - Asserts `static_cast<bool>(condition) == true`.'
     },
     {
       label: 'ASSERT_FALSE',
       insertText: 'ASSERT_FALSE(${1:condition});',
       detail: '<codelab/test.hpp> Boolean false assertion',
-      doc: '**`ASSERT_FALSE(condition)`** (`<codelab/test.hpp>`) — Asserts `static_cast<bool>(condition) == false`.'
+      doc: '**`ASSERT_FALSE(condition)`** (`<codelab/test.hpp>`) - Asserts `static_cast<bool>(condition) == false`.'
     },
     {
       label: 'CODELAB_TEST_EXIT_CODE',
       insertText: 'return CODELAB_TEST_EXIT_CODE();',
       detail: '<codelab/test.hpp> Return test runner exit code',
-      doc: '**`CODELAB_TEST_EXIT_CODE()`** (`<codelab/test.hpp>`) — Returns `0` if all `TEST(...)` blocks passed, or `1` if any failed.'
+      doc: '**`CODELAB_TEST_EXIT_CODE()`** (`<codelab/test.hpp>`) - Returns `0` if all `TEST(...)` blocks passed, or `1` if any failed.'
     },
     {
       label: '#include <bits/stdc++.h>',
       insertText: '#include <bits/stdc++.h>',
       detail: 'Competitive programming umbrella STL header',
-      doc: 'Pre-mounted in `/usr/include/bits/stdc++.h` — includes `<iostream>`, `<vector>`, `<string>`, `<algorithm>`, `<unordered_map>`, `<map>`, `<set>`, `<queue>`, `<stack>`, `<numeric>`, `<optional>`, etc.'
+      doc: 'Pre-mounted in `/usr/include/bits/stdc++.h`, includes `<iostream>`, `<vector>`, `<string>`, `<algorithm>`, `<unordered_map>`, `<map>`, `<set>`, `<queue>`, `<stack>`, `<numeric>`, `<optional>`, etc.'
     },
     {
       label: '#include <codelab/dsa.hpp>',
       insertText: '#include <codelab/dsa.hpp>',
       detail: 'CodeLab DSA structures (ListNode, TreeNode)',
-      doc: 'Pre-mounted in `/usr/include/codelab/dsa.hpp` — provides `ListNode`, `TreeNode`, `buildLinkedList`, `linkedListToVector`, `buildBinaryTree`, and `printVector`.'
+      doc: 'Pre-mounted in `/usr/include/codelab/dsa.hpp`, provides `ListNode`, `TreeNode`, `buildLinkedList`, `linkedListToVector`, `buildBinaryTree`, and `printVector`.'
     },
     {
       label: '#include <codelab/test.hpp>',
       insertText: '#include <codelab/test.hpp>',
       detail: 'CodeLab C++20 unit test framework',
-      doc: 'Pre-mounted in `/usr/include/codelab/test.hpp` — provides `DESCRIBE`, `TEST`, `ASSERT_EQ`, `ASSERT_NE`, `ASSERT_TRUE`, `ASSERT_FALSE`, and `CODELAB_TEST_EXIT_CODE()`.'
+      doc: 'Pre-mounted in `/usr/include/codelab/test.hpp`, provides `DESCRIBE`, `TEST`, `ASSERT_EQ`, `ASSERT_NE`, `ASSERT_TRUE`, `ASSERT_FALSE`, and `CODELAB_TEST_EXIT_CODE()`.'
     }
   ];
 
@@ -2591,7 +2591,7 @@ window.App = (() => {
                 word.endColumn
               ),
               contents: [
-                { value: `**${entry.label}** — *${entry.detail}*` },
+                { value: `**${entry.label}** - *${entry.detail}*` },
                 { value: entry.doc }
               ]
             };
@@ -3527,7 +3527,7 @@ window.App = (() => {
     }
     const curLab = window.TopicGuidedLabs?.getLab ? window.TopicGuidedLabs.getLab(slug) : null;
     const unitTitle = document.querySelector('.lesson__title, h1')?.textContent?.trim() || slug;
-    const title = curLab?.title || `${unitTitle} — C++20 Guided Lab`;
+    const title = curLab?.title || `${unitTitle} - C++20 Guided Lab`;
     const summary = curLab?.summary || `Hands-on C++20 implementation and algorithmic verification for ${unitTitle}.`;
     const rawSteps = curLab?.steps || [
       { id: 'step-1', title: 'Step 1: Core Implementation Invariants', concept: 'Memory & Time Bounds' },
@@ -3703,7 +3703,7 @@ window.App = (() => {
     const repoName = cleanRepo.split('/')[1] || 'repo';
     return openGlobalCodeLab({
       labId: 'repo-' + repoName,
-      title: `${title || cleanRepo} — Repository Explorer`,
+      title: `${title || cleanRepo} - Repository Explorer`,
       summary: `Clone and inspect https://github.com/${cleanRepo} inside the CodeLab terminal.`,
       mode: 'sandbox',
       files: {
@@ -3743,7 +3743,7 @@ window.App = (() => {
       files: {
         'hotfix.js': cf.buggyCode || '',
         'test.js': cf.testCode || '',
-        'README.md': `# ${ch.id} — ${cf.title || ch.title}\n\n${cf.summary || ''}\n\nRun \`node test.js\` to verify your hotfix.\n`
+        'README.md': `# ${ch.id} - ${cf.title || ch.title}\n\n${cf.summary || ''}\n\nRun \`node test.js\` to verify your hotfix.\n`
       },
       starterFiles: {
         'hotfix.js': cf.buggyCode || '',

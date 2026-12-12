@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 1 visualizers (modules 1–3)
+   Command Line In Depth - Track 1 visualizers (modules 1–3)
    PIDs, inode numbers and PATH entries are illustrative; the "Try it"
    command prints the real values on the lab machine.
    ═══════════════════════════════════════════════════════════════ */
@@ -198,7 +198,7 @@
           F(row(dir([['a', '1201'], ['b', '1201']], { 1: 'on' }), inodes([['1201', 'regular', '2', '"hi\\n"']], { 0: 'on' })), '`ln a b` adds a second entry pointing to the **same** inode. No data is copied. The link count becomes 2, and `ls -li` shows 1201 for both.'),
           F(row(dir([['a', '1201'], ['b', '1201']]), inodes([['1201', 'regular', '2', '"hi\\nmore\\n"']], { 0: 'on' })), 'Writing through either name changes the one inode, so both names see `more`. Neither name is the "original".'),
           F(row(dir([['b', '1201']]), inodes([['1201', 'regular', '1', '"hi\\nmore\\n"']], { 0: 'warn' })), '`rm a` is really `unlink()`: it removes one directory entry and decrements the link count. The data stays because `b` still points to it.'),
-          F(row(dir([]), inodes([['1201', 'free', '0', '—']], { 0: 'err' })), '`rm b` drops the count to 0. Once no process has the file open, the kernel frees the inode and its blocks.')
+          F(row(dir([]), inodes([['1201', 'free', '0', '-']], { 0: 'err' })), '`rm b` drops the count to 0. Once no process has the file open, the kernel frees the inode and its blocks.')
         ]
       },
       {

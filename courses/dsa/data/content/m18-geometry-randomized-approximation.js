@@ -12,10 +12,10 @@ window.MODULE_CONTENT["m18"] = {
       start: 0,
       why: "Demonstrates why slope-based geometry fails on vertical lines and floating-point rounding, and how exact 64-bit integer cross/dot products solve orientation, segment intersection, and polygon area without division."
     },
-    intuition: "In naive geometry code, computing slopes $\\Delta y / \\Delta x$ triggers division-by-zero on vertical segments and catastrophic floating-point cancellation on nearly parallel lines. Every foundational 2D geometric predicate—whether three points turn counter-clockwise (CCW), whether two line segments intersect, whether a point lies inside a polygon, or the area of a non-self-intersecting polygon—reduces to two division-free bilinear forms over exact 64-bit integers: the 2D **Cross Product** $\\vec{u} \\times \\vec{v} = u_x v_y - u_y v_x$ (signed parallelogram area) and the **Dot Product** $\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y$ (signed projection).",
+    intuition: "In naive geometry code, computing slopes $\\Delta y / \\Delta x$ triggers division-by-zero on vertical segments and catastrophic floating-point cancellation on nearly parallel lines. Every foundational 2D geometric predicate, whether three points turn counter-clockwise (CCW), whether two line segments intersect, whether a point lies inside a polygon, or the area of a non-self-intersecting polygon, reduces to two division-free bilinear forms over exact 64-bit integers: the 2D **Cross Product** $\\vec{u} \\times \\vec{v} = u_x v_y - u_y v_x$ (signed parallelogram area) and the **Dot Product** $\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y$ (signed projection).",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Exact Orientation &amp; Segment Intersection Predicates</h2>
+        <h2>1. Formal Invariant - Exact Orientation &amp; Segment Intersection Predicates</h2>
         <div class="invariant-box">
           <h4>Invariant: The CCW Orientation Determinant</h4>
           <p>Given three points $A(x_A, y_A)$, $B(x_B, y_B)$, and $C(x_C, y_C)$ in $\\mathbb{Z}^2$, define the displacement vectors $\\vec{AB} = B - A$ and $\\vec{AC} = C - A$. The 2D cross product (twice the signed area of $\\triangle ABC$) is:</p>
@@ -151,7 +151,7 @@ int64_t polygon_twice_area(const std::vector&lt;Point&gt;&amp; poly) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Using <code>atan2</code> for Polar Angle Sorting</h4>
+          <h4>Production Pitfall - Using <code>atan2</code> for Polar Angle Sorting</h4>
           <p>Sorting points or vectors around an origin by calling <code>std::atan2(y, x)</code> is both slow ($\sim 40$ CPU cycles per transcendental evaluation) and inaccurate for integer coordinates near $10^9$ where distinct rays have identical <code>double</code> angles. Instead, partition vectors by half-plane (<code>half(p) = (p.y > 0 || (p.y == 0 && p.x > 0)) ? 0 : 1</code>) and sort within each half-plane using exact cross products <code>cross(u, v) > 0</code>!</p>
         </div>
       </div>
@@ -164,11 +164,11 @@ int64_t polygon_twice_area(const std::vector&lt;Point&gt;&amp; poly) {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Basic Geometry, Cross Products & Segment Intersection",
+        title: "CP-Algorithms - Basic Geometry, Cross Products & Segment Intersection",
         url: "https://cp-algorithms.com/geometry/basic-geometry.html"
       },
       {
-        title: "Jonathan Richard Shewchuk — Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates (1997)",
+        title: "Jonathan Richard Shewchuk - Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates (1997)",
         url: "https://people.eecs.berkeley.edu/~jrs/papers/robustr.pdf"
       }
     ]
@@ -178,17 +178,17 @@ int64_t polygon_twice_area(const std::vector&lt;Point&gt;&amp; poly) {
     title: "2D Convex Hull: Graham Scan vs Andrew's Monotone Chain & Rotating Calipers",
     video: {
       youtubeId: "B2AJoQSZf4M",
-      title: "Convex Hull Algorithm — Graham Scan and Jarvis March Tutorial",
+      title: "Convex Hull Algorithm - Graham Scan and Jarvis March Tutorial",
       channel: "Stable Sort",
       duration: "24m",
       length: "24:10",
       start: 0,
       why: "Visually compares polar-angle sorting in Graham Scan against coordinate sorting in Andrew's Monotone Chain, showing how right-turn stack pruning builds the lower and upper hulls."
     },
-    intuition: "Stretch a rubber band around a scatter of nails on a board and let go—the polygon it snaps into is the **Convex Hull**. While Graham Scan (1972) sorts points by polar angle around the lowest pivot, **Andrew's Monotone Chain** (1979) avoids angle comparisons entirely: it sorts points lexicographically by $(x, y)$ and sweeps left-to-right to build the lower hull, then right-to-left to build the upper hull, popping any penultimate vertex that makes a clockwise (or collinear) turn. Once the convex hull is built, **Shamos's Rotating Calipers** (1978) sweeps two antipodal tangent lines around the hull in $O(H)$ linear time to find the farthest pair of points (polygon diameter) or minimum bounding box!",
+    intuition: "Stretch a rubber band around a scatter of nails on a board and let go, the polygon it snaps into is the **Convex Hull**. While Graham Scan (1972) sorts points by polar angle around the lowest pivot, **Andrew's Monotone Chain** (1979) avoids angle comparisons entirely: it sorts points lexicographically by $(x, y)$ and sweeps left-to-right to build the lower hull, then right-to-left to build the upper hull, popping any penultimate vertex that makes a clockwise (or collinear) turn. Once the convex hull is built, **Shamos's Rotating Calipers** (1978) sweeps two antipodal tangent lines around the hull in $O(H)$ linear time to find the farthest pair of points (polygon diameter) or minimum bounding box!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Monotone Chain Stack Convexity &amp; Antipodal Pairs</h2>
+        <h2>1. Formal Invariant - Monotone Chain Stack Convexity &amp; Antipodal Pairs</h2>
         <div class="invariant-box">
           <h4>Invariant 1: Andrew's Monotone Chain Stack Property</h4>
           <p>After sorting distinct points $P_0 < P_1 < \\dots < P_{N-1}$ lexicographically by $(x, y)$, both the Lower Hull and Upper Hull stacks satisfy the strict CCW invariant on every consecutive triple $(H_{k-2}, H_{k-1}, H_k)$:</p>
@@ -340,7 +340,7 @@ int64_t rotating_calipers_diameter_sq(const std::vector&lt;Pt&gt;&amp; hull) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Advancing Rotating Calipers by Euclidean Distance Instead of Cross-Product Area</h4>
+          <h4>Production Pitfall - Advancing Rotating Calipers by Euclidean Distance Instead of Cross-Product Area</h4>
           <p>When implementing Rotating Calipers for the farthest pair of points, a classic mistake is advancing pointer <code>j</code> while <code>dist_sq(hull[i], hull[j+1]) > dist_sq(hull[i], hull[j])</code>. Squared distance from a single vertex <code>hull[i]</code> is <strong>NOT necessarily unimodal</strong> around an arbitrary convex polygon, and two-pointer advancing on <code>dist_sq</code> fails on elongated polygons! Always advance <code>j</code> by comparing <strong>perpendicular height (triangle area)</strong> <code>cross(hull[i], hull[i+1], hull[j])</code> against the base edge $\\overline{H_i H_{i+1}}$, which is strictly unimodal on any convex hull.</p>
         </div>
       </div>
@@ -353,11 +353,11 @@ int64_t rotating_calipers_diameter_sq(const std::vector&lt;Pt&gt;&amp; hull) {
     ],
     furtherReading: [
       {
-        title: "A. M. Andrew — Another Efficient Algorithm for Convex Hulls in Two Dimensions (IPL, 1979)",
+        title: "A. M. Andrew - Another Efficient Algorithm for Convex Hulls in Two Dimensions (IPL, 1979)",
         url: "https://doi.org/10.1016/0020-0190(79)90072-3"
       },
       {
-        title: "CP-Algorithms — Convex Hull Construction & Rotating Calipers",
+        title: "CP-Algorithms - Convex Hull Construction & Rotating Calipers",
         url: "https://cp-algorithms.com/geometry/convex-hull.html"
       }
     ]
@@ -367,7 +367,7 @@ int64_t rotating_calipers_diameter_sq(const std::vector&lt;Pt&gt;&amp; hull) {
     title: "Sweep-Line Paradigm: Bentley-Ottmann Segment Intersection & Area of Union of Rectangles",
     video: {
       youtubeId: "dePDHVovJlE",
-      title: "Line Segment Intersection — Sweep-Line Algorithm (Robert Sedgewick)",
+      title: "Line Segment Intersection - Sweep-Line Algorithm (Robert Sedgewick)",
       channel: "Osiris Salazar (Princeton Algorithms)",
       duration: "50m",
       length: "50:35",
@@ -377,7 +377,7 @@ int64_t rotating_calipers_diameter_sq(const std::vector&lt;Pt&gt;&amp; hull) {
     intuition: "The **Sweep-Line Paradigm** transforms a static 2D geometric problem into a dynamic 1D problem along time $x$: imagine sweeping a vertical line $x = t$ from $-\\infty$ to $+\\infty$. Nothing interesting happens to the 1D cross-section except at discrete **Event Points** (segment endpoints, intersections, or rectangle left/right edges). In **Bentley-Ottmann (1979)**, maintaining active segments ordered by $y$-coordinate in a balanced BST means we only ever test *immediately adjacent* vertical neighbors for intersection! In **Klee's Measure Problem (Area of Union of $N$ Axis-Aligned Rectangles)**, maintaining the active $y$-intervals in a Segment Tree with `cover_count` tags computes the exact covered vertical length in $O(1)$ at the root, solving the entire 2D union area in $O(N \\log N)$ time.",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Sweep-Line Status &amp; No-Pushdown Coverage Segment Tree</h2>
+        <h2>1. Formal Invariant - Sweep-Line Status &amp; No-Pushdown Coverage Segment Tree</h2>
         <div class="invariant-box">
           <h4>Invariant 1: Bentley-Ottmann Local Adjacency Property</h4>
           <p>Suppose two segments $S_a$ and $S_b$ intersect at $x = x^*$. Immediately to the left of $x^*$ (after processing all events with $x < x^*$), $S_a$ and $S_b$ <strong>must be immediately adjacent</strong> in the vertical sweep-line status BST! Therefore, checking only newly adjacent pairs upon segment insertion, deletion, or intersection swap detects all $K$ intersections in $O((N + K) \\log N)$ time.</p>
@@ -532,7 +532,7 @@ int64_t rectangle_union_area(const std::vector&lt;Rect&gt;&amp; rects) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Point-Based vs Elementary-Interval Indexing in Segment Trees</h4>
+          <h4>Production Pitfall - Point-Based vs Elementary-Interval Indexing in Segment Trees</h4>
           <p>In a standard point Segment Tree, leaf $i$ represents point $Y[i]$, so $[Y[i], Y[i+1]]$ leaves a gap between $Y[i]$ and $Y[i+1]$! In Klee's Measure Problem, leaf $i$ MUST represent the <strong>continuous elementary interval $[Y[i], Y[i+1]]$</strong> of length <code>coords_y[i + 1] - coords_y[i]</code>. Consequently, a rectangle spanning $[y_1, y_2]$ updates leaf indices <code>[idx(y1), idx(y2) - 1]</code>, not <code>[idx(y1), idx(y2)]</code>!</p>
         </div>
       </div>
@@ -545,11 +545,11 @@ int64_t rectangle_union_area(const std::vector&lt;Rect&gt;&amp; rects) {
     ],
     furtherReading: [
       {
-        title: "Jon L. Bentley & Thomas A. Ottmann — Algorithms for Reporting and Counting Geometric Intersections (IEEE TC, 1979)",
+        title: "Jon L. Bentley & Thomas A. Ottmann - Algorithms for Reporting and Counting Geometric Intersections (IEEE TC, 1979)",
         url: "https://doi.org/10.1109/TC.1979.1675432"
       },
       {
-        title: "CP-Algorithms — Search for a Pair of Intersecting Segments & Sweep-Line",
+        title: "CP-Algorithms - Search for a Pair of Intersecting Segments & Sweep-Line",
         url: "https://cp-algorithms.com/geometry/intersecting_segments.html"
       }
     ]
@@ -569,7 +569,7 @@ int64_t rectangle_union_area(const std::vector&lt;Rect&gt;&amp; rects) {
     intuition: "How do PostgreSQL/PostGIS, game engines, and Lidar point-cloud processors find all objects inside a 2D/3D bounding box or the $K$ nearest neighbors to a query point without scanning all $N$ records? **Space-partitioning trees** like **k-d Trees** (Bentley 1975, cycling splitting axes $x, y, z$ at median points) and **Quadtrees/Octrees** recursively bisect space into disjoint cells. **Data-partitioning trees** like **R-Trees** (Guttman 1984) generalize B-Trees by grouping nearby geometric objects into Minimum Bounding Rectangles (MBRs) aligned with disk pages. And **Space-Filling Curves** like the **Z-Order (Morton) Curve** interleave the bits of $(x, y)$ into a single 64-bit integer so standard 1D B-Trees can answer 2D range queries with sequential memory scans!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Axis-Cycling Partitioning &amp; Bounding-Box Pruning</h2>
+        <h2>1. Formal Invariant - Axis-Cycling Partitioning &amp; Bounding-Box Pruning</h2>
         <div class="invariant-box">
           <h4>Invariant 1: k-d Tree Axis-Alternating Median Split</h4>
           <p>In a $k$-dimensional k-d Tree, a node at depth $d$ splits its point set along axis $a = d \\bmod k$ at the median coordinate <code>pivot[a]</code> (selected in $O(m)$ via <code>std::nth_element</code>). Every point in the left subtree has $p[a] \\le \\text{pivot}[a]$, and every point in the right subtree has $p[a] \\ge \\text{pivot}[a]$. Because each point set is halved at every level, the tree is perfectly balanced with height $\\lceil \\log_2 N \\rceil$ and builds in $O(N \\log N)$ time.</p>
@@ -662,7 +662,7 @@ inline uint64_t morton_encode_2d(uint32_t x, uint32_t y) {
 // T(N) = 2 * T(N / 4) + O(1) ===> T(N) = O(sqrt(N))!</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — The Curse of Dimensionality in High-Dimensional k-d Trees ($k > 20$)</h4>
+          <h4>Production Pitfall - The Curse of Dimensionality in High-Dimensional k-d Trees ($k > 20$)</h4>
           <p>In a $k$-dimensional k-d Tree, the orthogonal range query bound $O(N^{1 - 1/k})$ approaches $O(N)$ as $k$ grows, and a hypersphere of radius $r$ touches almost all $2^k$ orthants around a query point! When $k \\ge 20$ (e.g., 768-D or 1536-D LLM vector embeddings), exact k-d Trees visit nearly 100% of the tree and run slower than a brute-force SIMD linear scan. For high-dimensional vectors, always use **Approximate Nearest Neighbor (ANN)** indexes such as **HNSW** (Hierarchical Navigable Small World graphs) or **IVF-PQ** (Inverted File with Product Quantization).</p>
         </div>
       </div>
@@ -675,11 +675,11 @@ inline uint64_t morton_encode_2d(uint32_t x, uint32_t y) {
     ],
     furtherReading: [
       {
-        title: "Jon L. Bentley — Multidimensional Binary Search Trees Used for Associative Searching (CACM, 1975)",
+        title: "Jon L. Bentley - Multidimensional Binary Search Trees Used for Associative Searching (CACM, 1975)",
         url: "https://dl.acm.org/doi/10.1145/361002.361007"
       },
       {
-        title: "Antonin Guttman — R-Trees: A Dynamic Index Structure for Spatial Searching (SIGMOD, 1984)",
+        title: "Antonin Guttman - R-Trees: A Dynamic Index Structure for Spatial Searching (SIGMOD, 1984)",
         url: "https://dl.acm.org/doi/10.1145/602259.602266"
       }
     ]
@@ -696,10 +696,10 @@ inline uint64_t morton_encode_2d(uint32_t x, uint32_t y) {
       start: 0,
       why: "Derives Bezout's Identity, modular inverses for non-prime moduli, and constructive Chinese Remainder Theorem reconstruction step-by-step."
     },
-    intuition: "Division does not exist directly in modular arithmetic $\\mathbb{Z}/m\\mathbb{Z}$—to divide by $a \\pmod m$, we must multiply by its **modular inverse** $a^{-1}$ satisfying $a \\cdot a^{-1} \\equiv 1 \\pmod m$. When $m$ is prime, Fermat's Little Theorem gives $a^{-1} \\equiv a^{m-2} \\pmod m$ in $O(\\log m)$ time; when $m$ is composite and $\\gcd(a, m) = 1$, the **Extended Euclidean Algorithm** finds Bézout coefficients $a x + m y = 1$ in $O(\\log(\\min(a, m)))$ time. Extending Bézout's Identity to multiple moduli yields the **Chinese Remainder Theorem (CRT)**, while **Euler's Linear Sieve** factors all integers up to $N$ in strict $O(N)$ time by striking each composite out *exactly once* using its smallest prime factor!",
+    intuition: "Division does not exist directly in modular arithmetic $\\mathbb{Z}/m\\mathbb{Z}$ - to divide by $a \\pmod m$, we must multiply by its **modular inverse** $a^{-1}$ satisfying $a \\cdot a^{-1} \\equiv 1 \\pmod m$. When $m$ is prime, Fermat's Little Theorem gives $a^{-1} \\equiv a^{m-2} \\pmod m$ in $O(\\log m)$ time; when $m$ is composite and $\\gcd(a, m) = 1$, the **Extended Euclidean Algorithm** finds Bézout coefficients $a x + m y = 1$ in $O(\\log(\\min(a, m)))$ time. Extending Bézout's Identity to multiple moduli yields the **Chinese Remainder Theorem (CRT)**, while **Euler's Linear Sieve** factors all integers up to $N$ in strict $O(N)$ time by striking each composite out *exactly once* using its smallest prime factor!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Bézout's Identity, CRT &amp; Linear Sieve Uniqueness</h2>
+        <h2>1. Formal Invariant - Bézout's Identity, CRT &amp; Linear Sieve Uniqueness</h2>
         <div class="invariant-box">
           <h4>Invariant 1: Extended Euclidean Algorithm (Bézout's Identity)</h4>
           <p>For any integers $a, b$, <code>ext_gcd(a, b, x, y)</code> maintains $a x + b y = g = \\gcd(a, b)$. From the recursive step $(b, a \\bmod b)$ returning $b x_1 + (a - \\lfloor a/b \\rfloor b) y_1 = g$, rearranging terms yields the exact integer transition:</p>
@@ -847,8 +847,8 @@ struct LinearSieve {
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Using $a^{m-2} \\bmod m$ When $m$ Is Composite</h4>
-          <p>Fermat's Little Theorem ($a^{m-2} \\equiv a^{-1} \\pmod m$) holds <strong>only when $m$ is prime</strong>! If $m$ is composite (such as $m = 10^9$ or $m = 2^{64}$), $a^{m-2} \\bmod m$ produces garbage. For composite $m$ with $\\gcd(a, m) = 1$, either use Euler's Totient Theorem $a^{\\varphi(m)-1} \\pmod m$ or—better yet—call <code>ext_gcd(a, m, x, y)</code>, which works in $O(\\log m)$ time without needing to factor $m$ to find $\\varphi(m)$!</p>
+          <h4>Production Pitfall - Using $a^{m-2} \\bmod m$ When $m$ Is Composite</h4>
+          <p>Fermat's Little Theorem ($a^{m-2} \\equiv a^{-1} \\pmod m$) holds <strong>only when $m$ is prime</strong>! If $m$ is composite (such as $m = 10^9$ or $m = 2^{64}$), $a^{m-2} \\bmod m$ produces garbage. For composite $m$ with $\\gcd(a, m) = 1$, either use Euler's Totient Theorem $a^{\\varphi(m)-1} \\pmod m$ or, better yet, call <code>ext_gcd(a, m, x, y)</code>, which works in $O(\\log m)$ time without needing to factor $m$ to find $\\varphi(m)$!</p>
         </div>
       </div>
     `,
@@ -860,11 +860,11 @@ struct LinearSieve {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Extended Euclidean Algorithm, Modular Inverse & Chinese Remainder Theorem",
+        title: "CP-Algorithms - Extended Euclidean Algorithm, Modular Inverse & Chinese Remainder Theorem",
         url: "https://cp-algorithms.com/algebra/extended-euclid-algorithm.html"
       },
       {
-        title: "CP-Algorithms — Linear Sieve for Prime Numbers and Multiplicative Functions",
+        title: "CP-Algorithms - Linear Sieve for Prime Numbers and Multiplicative Functions",
         url: "https://cp-algorithms.com/algebra/prime-sieve-linear.html"
       }
     ]
@@ -884,7 +884,7 @@ struct LinearSieve {
     intuition: "Trial division up to $\\sqrt{N}$ takes $10^9$ iterations for a 64-bit integer $N \\sim 10^{18}$. **Miller-Rabin** tests primality in $O(k \\log^3 N)$ time by combining Fermat's Little Theorem ($a^{N-1} \\equiv 1 \\pmod N$) with the field property that the only square roots of $1$ modulo a prime $p$ are $\\pm 1$: factoring $N - 1 = 2^s d$ and squaring $a^d \\pmod N$ $s$ times exposes any non-trivial square root of $1$! Even better, testing just **7 deterministic bases** ($\\{2, 325, 9375, 28178, 450775, 9780504, 1795265022\\}$) is **100% deterministic** for all 64-bit integers! When $N$ is composite, **Pollard's $\\rho$ (Rho) algorithm** uses a pseudo-random walk $f(x) = (x^2 + c) \\bmod N$ and the **Birthday Paradox**: if $p$ is the smallest prime factor of $N$, the sequence $x_i \\bmod p$ collides in $O(\\sqrt{p}) = O(N^{1/4})$ steps, revealing $p = \\gcd(|x - y|, N)$ without knowing $p$ in advance!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Non-Trivial Square Roots of Unity &amp; Birthday Collisions</h2>
+        <h2>1. Formal Invariant - Non-Trivial Square Roots of Unity &amp; Birthday Collisions</h2>
         <div class="invariant-box">
           <h4>Invariant 1: Strong Pseudoprimality (Miller-Rabin Witness)</h4>
           <p>For an odd integer $N > 2$, write $N - 1 = 2^s d$ with $d$ odd. If $N$ is prime and $\\gcd(a, N) = 1$, then either:</p>
@@ -1043,7 +1043,7 @@ void factorize_rec(u64 n, std::vector&lt;u64&gt;&amp; factors) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Choosing $c = 0$ or $c = -2$ in Pollard's $\\rho$ Polynomial</h4>
+          <h4>Production Pitfall - Choosing $c = 0$ or $c = -2$ in Pollard's $\\rho$ Polynomial</h4>
           <p>In Pollard's $\\rho$, the iteration polynomial $f(x) = (x^2 + c) \\bmod N$ must NEVER use $c = 0$ (which simply powers $x^{2^k}$ and fails to mix residues) or $c = -2$ (which maps $x = 2 \\cos \\theta$ to $2 \\cos 2\\theta$, trapping the walk on a tiny algebraic subset). Start at $c = 1$ and increment $c$ whenever a full cycle lands on the trivial divisor $g = N$.</p>
         </div>
       </div>
@@ -1056,11 +1056,11 @@ void factorize_rec(u64 n, std::vector&lt;u64&gt;&amp; factors) {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — Primality Tests (Fermat and Miller-Rabin)",
+        title: "CP-Algorithms - Primality Tests (Fermat and Miller-Rabin)",
         url: "https://cp-algorithms.com/algebra/primality_tests.html"
       },
       {
-        title: "CP-Algorithms — Integer Factorization (Pollard's Rho & Brent's Algorithm)",
+        title: "CP-Algorithms - Integer Factorization (Pollard's Rho & Brent's Algorithm)",
         url: "https://cp-algorithms.com/algebra/factorization.html"
       }
     ]
@@ -1079,10 +1079,10 @@ void factorize_rec(u64 n, std::vector&lt;u64&gt;&amp; factors) {
       length: "11m",
       why: "Proves why randomly contracting edges in Karger's algorithm preserves a global minimum cut with probability at least 2 / (N(N-1)), and contrasts Las Vegas vs Monte Carlo guarantees."
     },
-    intuition: "Randomized algorithms split into two paradigms: **Las Vegas** algorithms (like Randomized Quicksort or Randomized Incremental Convex Hull) *always* return the exact correct answer, with only their runtime being a random variable; **Monte Carlo** algorithms (like Miller-Rabin, **Karger's Min-Cut**, or **Freivalds' $O(N^2)$ Matrix Multiplication Verification**) run in deterministic time but have a bounded probability of error that can be amplified to $2^{-k}$ by independent repetition! In Karger's algorithm, repeatedly picking a random edge and contracting its endpoints until only 2 super-vertices remain survives without touching a specific minimum cut $C^*$ with probability $\\ge \\frac{2}{N(N-1)}$—which simultaneously proves that **any undirected multigraph has at most $\\frac{N(N-1)}{2}$ minimum cuts**!",
+    intuition: "Randomized algorithms split into two paradigms: **Las Vegas** algorithms (like Randomized Quicksort or Randomized Incremental Convex Hull) *always* return the exact correct answer, with only their runtime being a random variable; **Monte Carlo** algorithms (like Miller-Rabin, **Karger's Min-Cut**, or **Freivalds' $O(N^2)$ Matrix Multiplication Verification**) run in deterministic time but have a bounded probability of error that can be amplified to $2^{-k}$ by independent repetition! In Karger's algorithm, repeatedly picking a random edge and contracting its endpoints until only 2 super-vertices remain survives without touching a specific minimum cut $C^*$ with probability $\\ge \\frac{2}{N(N-1)}$ - which simultaneously proves that **any undirected multigraph has at most $\\frac{N(N-1)}{2}$ minimum cuts**!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Karger's Contraction Survival &amp; Freivalds' Witness</h2>
+        <h2>1. Formal Invariant - Karger's Contraction Survival &amp; Freivalds' Witness</h2>
         <div class="invariant-box">
           <h4>Theorem 1: Karger's Contraction Survival Bound (1993)</h4>
           <p>Let $G = (V, E)$ be a connected undirected multigraph with $N$ vertices, and let $C^*$ be any specific global minimum cut of cardinality $k = |C^*|$. Since every vertex in $G$ has degree at least $k$, the total number of edges satisfies $|E| \\ge \\frac{N k}{2}$. Thus, the probability that the first random edge contraction hits $C^*$ is at most $\\frac{k}{N k / 2} = \\frac{2}{N}$. Conditioning across all $N - 2$ contractions down to 2 vertices, the probability that $C^*$ survives untouched is:</p>
@@ -1228,7 +1228,7 @@ bool freivalds_verify(const std::vector&lt;std::vector&lt;int64_t&gt;&gt;&amp; A
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Picking Random Vertex Pairs Instead of Random Edges in Karger's Algorithm</h4>
+          <h4>Production Pitfall - Picking Random Vertex Pairs Instead of Random Edges in Karger's Algorithm</h4>
           <p>If you implement Karger's algorithm by picking two <strong>uniformly random super-vertices</strong> $(u, v)$ to merge instead of a <strong>uniformly random remaining edge</strong> $e \\in E$, the algorithm fails exponentially! Why? Consider two $K_n$ cliques joined by a single bridge edge: picking two random vertices almost always merges vertices inside the same clique, except when it picks one vertex from each clique and destroys the bridge with probability $1/2$. Picking a random <em>edge</em> biases selection proportionally to vertex degree, protecting sparse cuts!</p>
         </div>
       </div>
@@ -1241,11 +1241,11 @@ bool freivalds_verify(const std::vector&lt;std::vector&lt;int64_t&gt;&gt;&amp; A
     ],
     furtherReading: [
       {
-        title: "David R. Karger & Clifford Stein — A New Approach to the Minimum Cut Problem (JACM, 1996)",
+        title: "David R. Karger & Clifford Stein - A New Approach to the Minimum Cut Problem (JACM, 1996)",
         url: "https://dl.acm.org/doi/10.1145/234533.234534"
       },
       {
-        title: "Rajeev Motwani & Prabhakar Raghavan — Randomized Algorithms (Cambridge University Press)",
+        title: "Rajeev Motwani & Prabhakar Raghavan - Randomized Algorithms (Cambridge University Press)",
         url: "https://doi.org/10.1017/CBO9780511814075"
       }
     ]
@@ -1262,10 +1262,10 @@ bool freivalds_verify(const std::vector&lt;std::vector&lt;int64_t&gt;&gt;&amp; A
       start: 0,
       why: "Clarifies the direction of Karp reductions (A <=_p B), the Cook-Levin theorem, and the canonical gadget chain from 3-SAT to Independent Set, Vertex Cover, Clique, and Subset Sum."
     },
-    intuition: "**NP** does *not* stand for 'Non-Polynomial'—it stands for **Nondeterministic Polynomial time**: the class of decision problems where a 'YES' answer has a short certificate (witness) that can be *verified* in polynomial time! By the **Cook-Levin Theorem (1971)**, any NP verification circuit can be encoded as a Boolean satisfiability formula (**SAT**). To prove a new problem $B$ is **NP-Hard**, we must construct a polynomial-time Karp reduction $A \\le_p B$ from a known NP-Hard problem $A$ TO $B$—showing that if someone gave us a magic polynomial-time solver for $B$, we could use it to solve $A$ in polynomial time!",
+    intuition: "**NP** does *not* stand for 'Non-Polynomial', it stands for **Nondeterministic Polynomial time**: the class of decision problems where a 'YES' answer has a short certificate (witness) that can be *verified* in polynomial time! By the **Cook-Levin Theorem (1971)**, any NP verification circuit can be encoded as a Boolean satisfiability formula (**SAT**). To prove a new problem $B$ is **NP-Hard**, we must construct a polynomial-time Karp reduction $A \\le_p B$ from a known NP-Hard problem $A$ TO $B$ - showing that if someone gave us a magic polynomial-time solver for $B$, we could use it to solve $A$ in polynomial time!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Complexity Classes &amp; Karp Reduction Direction</h2>
+        <h2>1. Formal Invariant - Complexity Classes &amp; Karp Reduction Direction</h2>
         <div class="invariant-box">
           <h4>Definition: P, NP, NP-Hard, NP-Complete &amp; $A \\le_p B$</h4>
           <ul>
@@ -1395,7 +1395,7 @@ IndependentSetInstance reduce_3sat_to_independent_set(const std::vector&lt;Claus
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Reversing the Reduction Direction ($B \\le_p \\text{3-SAT}$ Instead of $\\text{3-SAT} \\le_p B$)</h4>
+          <h4>Production Pitfall - Reversing the Reduction Direction ($B \\le_p \\text{3-SAT}$ Instead of $\\text{3-SAT} \\le_p B$)</h4>
           <p>The #1 mistake in algorithms interviews and exams is reducing your target problem $B$ <em>into</em> 3-SAT or an ILP solver to prove $B$ is NP-Hard! Showing $B \\le_p \\text{3-SAT}$ only proves that $B$ is <em>no harder than</em> 3-SAT (which is true even for trivial problems like sorting!). To prove $B$ is NP-Hard, you must reduce a known hard problem <strong>FROM $\\text{3-SAT} \\le_p B$</strong>, embedding any arbitrary 3-SAT formula into an instance of $B$.</p>
         </div>
       </div>
@@ -1408,11 +1408,11 @@ IndependentSetInstance reduce_3sat_to_independent_set(const std::vector&lt;Claus
     ],
     furtherReading: [
       {
-        title: "Richard M. Karp — Reducibility Among Combinatorial Problems (1972)",
+        title: "Richard M. Karp - Reducibility Among Combinatorial Problems (1972)",
         url: "https://doi.org/10.1007/978-1-4684-2001-2_9"
       },
       {
-        title: "CLRS Introduction to Algorithms — Chapter 34: NP-Completeness",
+        title: "CLRS Introduction to Algorithms - Chapter 34: NP-Completeness",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -1432,7 +1432,7 @@ IndependentSetInstance reduce_3sat_to_independent_set(const std::vector&lt;Claus
     intuition: "When a problem is NP-Hard and inputs are too large for exponential search, we trade exact optimality for a **provable worst-case approximation ratio $\\rho$**. Because we cannot compute the true optimum $OPT$ directly, every approximation proof hinges on finding a **structural lower bound** on $OPT$: the size of any maximal matching lower-bounds Vertex Cover (giving a **2-approximation**), the weight of an MST lower-bounds Metric TSP (giving a **2-approximation**, or **1.5-approximation** via Christofides' minimum-weight perfect matching on odd-degree vertices), harmonic dual prices bound **Greedy Set Cover** within $\\ln N$, and rounding item values turns pseudo-polynomial 0-1 Knapsack DP into a **$(1 - \\varepsilon)$-FPTAS** running in $O(N^3 / \\varepsilon)$ time!",
     content: `
       <div class="lesson-content">
-        <h2>1. Formal Invariant — Lower-Bound Certificates &amp; Value Scaling</h2>
+        <h2>1. Formal Invariant - Lower-Bound Certificates &amp; Value Scaling</h2>
         <div class="invariant-box">
           <h4>1. Unweighted Vertex Cover 2-Approximation (Maximal Matching Lower Bound)</h4>
           <p>Greedily pick any uncovered edge $(u, v) \\in E$, add <strong>both</strong> $u$ and $v$ to cover $C$, and delete all edges incident to $u$ or $v$. The chosen edges form a <strong>matching</strong> $M$ (pairwise vertex-disjoint). Since every valid Vertex Cover must pick at least $1$ endpoint from each edge in $M$, we have $OPT \\ge |M|$, while our cover has size $|C| = 2|M| \\le 2 \\cdot OPT$!</p>
@@ -1579,8 +1579,8 @@ int64_t knapsack_fptas(const std::vector&lt;int64_t&gt;&amp; weights,
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Why Greedy Max-Degree Vertex Cover Is NOT a 2-Approximation</h4>
-          <p>It is tempting to approximate Minimum Vertex Cover by repeatedly picking the vertex of highest remaining degree (just like Greedy Set Cover). Shockingly, Greedy Max-Degree Vertex Cover is <strong>NOT a constant-factor approximation</strong>—on bipartite graphs constructed with degree-harmonic layers, it returns a cover of size $\\Theta(\\log N) \\cdot OPT$! By contrast, the seemingly 'dumber' algorithm that picks <em>both</em> endpoints of any maximal matching is guaranteed to be within $2 \\cdot OPT$.</p>
+          <h4>Production Pitfall - Why Greedy Max-Degree Vertex Cover Is NOT a 2-Approximation</h4>
+          <p>It is tempting to approximate Minimum Vertex Cover by repeatedly picking the vertex of highest remaining degree (just like Greedy Set Cover). Shockingly, Greedy Max-Degree Vertex Cover is <strong>NOT a constant-factor approximation</strong>, on bipartite graphs constructed with degree-harmonic layers, it returns a cover of size $\\Theta(\\log N) \\cdot OPT$! By contrast, the seemingly 'dumber' algorithm that picks <em>both</em> endpoints of any maximal matching is guaranteed to be within $2 \\cdot OPT$.</p>
         </div>
       </div>
     `,
@@ -1592,11 +1592,11 @@ int64_t knapsack_fptas(const std::vector&lt;int64_t&gt;&amp; weights,
     ],
     furtherReading: [
       {
-        title: "Vijay V. Vazirani — Approximation Algorithms (Springer)",
+        title: "Vijay V. Vazirani - Approximation Algorithms (Springer)",
         url: "https://doi.org/10.1007/978-3-662-04565-7"
       },
       {
-        title: "David P. Williamson & David B. Shmoys — The Design of Approximation Algorithms",
+        title: "David P. Williamson & David B. Shmoys - The Design of Approximation Algorithms",
         url: "https://www.designofapproxalgs.com/book.pdf"
       }
     ]
@@ -1848,7 +1848,7 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Using a Min-Heap Instead of a Max-Heap for $K$-Nearest Neighbors</h4>
+          <h4>Production Pitfall - Using a Min-Heap Instead of a Max-Heap for $K$-Nearest Neighbors</h4>
           <p>During $K$-NN search, you want to track the $K$ <strong>smallest</strong> distances seen so far and quickly evict the <strong>largest</strong> among those $K$ candidates whenever a closer point is discovered. Therefore, the bounded priority queue of size $K$ must be a <strong>Max-Heap</strong> (<code>std::priority_queue&lt;Neighbor&gt;</code>), where <code>pq.top().dist_sq</code> is the current $K$-th nearest distance (the pruning radius)! Using a Min-Heap puts the 1st nearest neighbor at <code>top()</code>, making it impossible to prune against the $K$-th neighbor in $O(1)$ time.</p>
         </div>
       </div>
@@ -1861,11 +1861,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Jerome H. Friedman, Jon L. Bentley & Raphael A. Finkel — An Algorithm for Finding Best Matches in Logarithmic Expected Time (ACM TOMS, 1977)",
+        title: "Jerome H. Friedman, Jon L. Bentley & Raphael A. Finkel - An Algorithm for Finding Best Matches in Logarithmic Expected Time (ACM TOMS, 1977)",
         url: "https://dl.acm.org/doi/10.1145/355744.355745"
       },
       {
-        title: "CP-Algorithms — Nearest Neighbor Search & K-D Trees",
+        title: "CP-Algorithms - Nearest Neighbor Search & K-D Trees",
         url: "https://cp-algorithms.com/geometry/nearest_points.html"
       }
     ]

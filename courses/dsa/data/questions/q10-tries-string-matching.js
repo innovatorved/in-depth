@@ -15,7 +15,7 @@ window.QUESTION_BANK["tries-radix-trees-patricia"] = [
       "At most $K \\cdot |\\Sigma|$ nodes, depending on the alphabet size $|\\Sigma|$"
     ],
     "answer": 0,
-    "explanation": "In a compressed Radix Tree, every internal node that does not itself hold a terminal key must have at least 2 children (otherwise its single incoming and outgoing edges would be merged). A tree with $L \\le K$ leaves where every non-key internal node has degree $\\ge 2$ has at most $L - 1$ branching internal nodes, giving at most $2K - 1$ nodes in total—completely independent of string lengths."
+    "explanation": "In a compressed Radix Tree, every internal node that does not itself hold a terminal key must have at least 2 children (otherwise its single incoming and outgoing edges would be merged). A tree with $L \\le K$ leaves where every non-key internal node has degree $\\ge 2$ has at most $L - 1$ branching internal nodes, giving at most $2K - 1$ nodes in total, completely independent of string lengths."
   },
   {
     "id": "q10-trie-2",
@@ -63,7 +63,7 @@ window.QUESTION_BANK["tries-radix-trees-patricia"] = [
       "`u = next_id` copies the index by value instead of by reference"
     ],
     "answer": 0,
-    "explanation": "Taking `int& next_id = arena[u].child[c]` holds a raw memory address inside `arena.data()`. When `arena.emplace_back()` exceeds `arena.capacity()`, `std::vector` allocates a new buffer, moves existing elements, and frees the old buffer—leaving `next_id` pointing into deallocated memory. Always compute the new index first or assign `arena[u].child[c] = new_idx` after `emplace_back()`."
+    "explanation": "Taking `int& next_id = arena[u].child[c]` holds a raw memory address inside `arena.data()`. When `arena.emplace_back()` exceeds `arena.capacity()`, `std::vector` allocates a new buffer, moves existing elements, and frees the old buffer, leaving `next_id` pointing into deallocated memory. Always compute the new index first or assign `arena[u].child[c] = new_idx` after `emplace_back()`."
   }
 ];
 
@@ -382,7 +382,7 @@ window.QUESTION_BANK["boyer-moore-horspool-simd"] = [
       "Any text and pattern where $M > \\sqrt{N}$"
     ],
     "answer": 0,
-    "explanation": "When $P = \\texttt{\"baaa...a\"}$ and $T = \\texttt{\"aaaa...a\"}$, `shift['a'] = 1` because $\\texttt{'a'}$ appears at $P[M - 2]$. At every alignment $s$, $P[M-1]$ down to $P[1]$ match $\\texttt{'a'}$, $P[0] = \\texttt{'b'}$ mismatches after $M$ comparisons, and $s$ advances by only $1$—resulting in $(N - M + 1) \\cdot M = \\Theta(N \\cdot M)$ comparisons."
+    "explanation": "When $P = \\texttt{\"baaa...a\"}$ and $T = \\texttt{\"aaaa...a\"}$, `shift['a'] = 1` because $\\texttt{'a'}$ appears at $P[M - 2]$. At every alignment $s$, $P[M-1]$ down to $P[1]$ match $\\texttt{'a'}$, $P[0] = \\texttt{'b'}$ mismatches after $M$ comparisons, and $s$ advances by only $1$ - resulting in $(N - M + 1) \\cdot M = \\Theta(N \\cdot M)$ comparisons."
   },
   {
     "id": "q10-bmh-4",

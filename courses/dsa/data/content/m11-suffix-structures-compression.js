@@ -24,9 +24,9 @@ window.MODULE_CONTENT["m11"] = {
 <h2>2. Ukkonen's Three Extension Rules &amp; Amortized Linearity</h2>
 <p>In Phase $i$ ($i = 0..N-1$), Ukkonen's algorithm implicitly maintains the count $\\text{rem}$ (<code>remainder</code>) of suffixes waiting to be explicitly branched, alongside the <strong>Active Point</strong> $(\\text{active\\_node}, \\text{active\\_edge}, \\text{active\\_len})$ identifying the locus of the longest suffix of $S[0..i-1]$ that already appeared earlier in $S$ (so it sits inside the tree rather than at a leaf):</p>
 <ol>
-  <li><strong>Rule 1 (Leaf Extension — Free):</strong> Any suffix $S[j..i-1]$ that already ended at a leaf simply appends $S[i]$. By storing leaf right endpoints as $\\infty$ (implicitly the current phase index $i$), all existing leaves extend simultaneously in $O(1)$ time!</li>
-  <li><strong>Rule 2 (Branch Creation — New Leaf):</strong> While $\\text{rem} > 0$, if the character $S[i]$ does NOT exist next at the Active Point, we split the active edge (if $\\text{active\\_len} > 0$) to create a new internal node $w$, attach a new leaf $[i, \\infty)$ for $S[i]$, wire the previous internal node created in this phase to $w$ via a <strong>Suffix Link</strong> $\\text{link}[u] = w$, decrement $\\text{rem}$, and advance the Active Point to the next shorter suffix via $\\text{link}[\\text{active\\_node}]$.</li>
-  <li><strong>Rule 3 (Already Present — Showstopper):</strong> If character $S[i]$ ALREADY exists at the Active Point, we simply advance $\\text{active\\_len}$ by $1$ (canonicalizing across internal nodes via the <em>skip/count trick</em>) and <strong>break out of phase $i$ immediately</strong>! Why? Because if the longest unbranched suffix $S[j..i]$ is already in the tree, every shorter suffix $S[j+1..i], \\dots, S[i..i]$ is also already in the tree.</li>
+  <li><strong>Rule 1 (Leaf Extension - Free):</strong> Any suffix $S[j..i-1]$ that already ended at a leaf simply appends $S[i]$. By storing leaf right endpoints as $\\infty$ (implicitly the current phase index $i$), all existing leaves extend simultaneously in $O(1)$ time!</li>
+  <li><strong>Rule 2 (Branch Creation - New Leaf):</strong> While $\\text{rem} > 0$, if the character $S[i]$ does NOT exist next at the Active Point, we split the active edge (if $\\text{active\\_len} > 0$) to create a new internal node $w$, attach a new leaf $[i, \\infty)$ for $S[i]$, wire the previous internal node created in this phase to $w$ via a <strong>Suffix Link</strong> $\\text{link}[u] = w$, decrement $\\text{rem}$, and advance the Active Point to the next shorter suffix via $\\text{link}[\\text{active\\_node}]$.</li>
+  <li><strong>Rule 3 (Already Present - Showstopper):</strong> If character $S[i]$ ALREADY exists at the Active Point, we simply advance $\\text{active\\_len}$ by $1$ (canonicalizing across internal nodes via the <em>skip/count trick</em>) and <strong>break out of phase $i$ immediately</strong>! Why? Because if the longest unbranched suffix $S[j..i]$ is already in the tree, every shorter suffix $S[j+1..i], \\dots, S[i..i]$ is also already in the tree.</li>
 </ol>
 
 <table class="complexity-matrix">
@@ -67,7 +67,7 @@ window.MODULE_CONTENT["m11"] = {
 
 <div class="hardware-box">
   <div class="hardware-title">Why Production Systems Prefer Suffix Arrays + LCP Over Suffix Trees</div>
-  <p>Despite its $O(N)$ asymptotic elegance, a Suffix Tree node requires a child map, <code>l</code>, <code>r</code>, <code>parent</code>, and <code>suffix_link</code>—consuming $20\\text{N}$ to $48\\text{N}$ bytes of RAM with pointer-chasing cache misses at every branch. A Suffix Array (<code>4N</code> bytes) plus Kasai's LCP array (<code>4N</code> bytes) encodes the exact same tree topology in $8\\text{N}$ contiguous bytes ($3\\times$ to $6\\times$ less memory) with vastly superior cache locality.</p>
+  <p>Despite its $O(N)$ asymptotic elegance, a Suffix Tree node requires a child map, <code>l</code>, <code>r</code>, <code>parent</code>, and <code>suffix_link</code>, consuming $20\\text{N}$ to $48\\text{N}$ bytes of RAM with pointer-chasing cache misses at every branch. A Suffix Array (<code>4N</code> bytes) plus Kasai's LCP array (<code>4N</code> bytes) encodes the exact same tree topology in $8\\text{N}$ contiguous bytes ($3\\times$ to $6\\times$ less memory) with vastly superior cache locality.</p>
 </div>
 
 <h2>3. Visual Trace: Suffix Tree &amp; Suffix Links for $S = \\texttt{\"xabxa\\$\"}$</h2>
@@ -267,11 +267,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Ukkonen (1995) — On-Line Construction of Suffix Trees (Algorithmica)",
+        "title": "Ukkonen (1995) - On-Line Construction of Suffix Trees (Algorithmica)",
         "url": "https://doi.org/10.1007/BF01206331"
       },
       {
-        "title": "CP-Algorithms — Suffix Tree and Ukkonen's Linear-Time Algorithm",
+        "title": "CP-Algorithms - Suffix Tree and Ukkonen's Linear-Time Algorithm",
         "url": "https://cp-algorithms.com/string/suffix-tree-ukkonen.html"
       }
     ]
@@ -287,7 +287,7 @@ private:
       "length": 1785,
       "why": "Explains Manber-Myers 2^k prefix doubling, equivalence classes, cyclic shift sorting, and how counting sort on the second component reduces O(N log^2 N) to O(N log N)."
     },
-    "intuition": "<p>Udi Manber and Gene Myers (1990) asked: what if we discard all the nodes, child maps, and suffix links of a Suffix Tree and keep only the lexicographically sorted array of suffix starting indices $\\text{SA}[0..N-1]$? This <strong>Suffix Array</strong> occupies just $4N$ bytes (<code>int32_t SA[N]</code>) and corresponds to the left-to-right leaf order of the Suffix Tree. Because every occurrence of a pattern $P[0..M-1]$ is a prefix of a suffix, all occurrences of $P$ form a single contiguous range in $\\text{SA}$ that can be found via binary search!</p><p>To sort all $N$ suffixes without spending $O(N^2 \\log N)$ time comparing $O(N)$-length strings, Manber-Myers <strong>Prefix Doubling</strong> sorts suffixes by their prefixes of length $2^k$ in step $k$: since a prefix of length $2^{k+1}$ is the concatenation of two already-ranked prefixes of length $2^k$ at indices $i$ and $i + 2^k$, each doubling step sorts pairs of integers $(\\text{rank}_k[i],\\; \\text{rank}_k[i + 2^k])$ via stable counting sort in $O(N)$ time, completing in $O(N \\log N)$ time—or $O(N)$ time via Nong, Zhang &amp; Chan's <strong>SA-IS (Induced Sorting, 2009)</strong>.</p>",
+    "intuition": "<p>Udi Manber and Gene Myers (1990) asked: what if we discard all the nodes, child maps, and suffix links of a Suffix Tree and keep only the lexicographically sorted array of suffix starting indices $\\text{SA}[0..N-1]$? This <strong>Suffix Array</strong> occupies just $4N$ bytes (<code>int32_t SA[N]</code>) and corresponds to the left-to-right leaf order of the Suffix Tree. Because every occurrence of a pattern $P[0..M-1]$ is a prefix of a suffix, all occurrences of $P$ form a single contiguous range in $\\text{SA}$ that can be found via binary search!</p><p>To sort all $N$ suffixes without spending $O(N^2 \\log N)$ time comparing $O(N)$-length strings, Manber-Myers <strong>Prefix Doubling</strong> sorts suffixes by their prefixes of length $2^k$ in step $k$: since a prefix of length $2^{k+1}$ is the concatenation of two already-ranked prefixes of length $2^k$ at indices $i$ and $i + 2^k$, each doubling step sorts pairs of integers $(\\text{rank}_k[i],\\; \\text{rank}_k[i + 2^k])$ via stable counting sort in $O(N)$ time, completing in $O(N \\log N)$ time, or $O(N)$ time via Nong, Zhang &amp; Chan's <strong>SA-IS (Induced Sorting, 2009)</strong>.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Manber-Myers $O(N \\log N)$ Prefix Doubling</h2>
 <p>Append a sentinel $\\texttt{'\\$'}$ (smaller than any alphabet character) to $S$ so its length is $N$, and sort all cyclic shifts of $S$ (which is identical to sorting all suffixes because $\\texttt{'\\$'}$ breaks ties before wrapping around). At iteration $k = 0, 1, \\dots, \\lceil \\log_2 N \\rceil$:</p>
@@ -499,15 +499,15 @@ std::pair&lt;int, int&gt; suffix_array_search(std::string_view text,
     ],
     "furtherReading": [
       {
-        "title": "Manber & Myers (1993) — Suffix Arrays: A New Method for On-Line String Searches (SIAM J. Comput.)",
+        "title": "Manber & Myers (1993) - Suffix Arrays: A New Method for On-Line String Searches (SIAM J. Comput.)",
         "url": "https://doi.org/10.1137/0222058"
       },
       {
-        "title": "Nong, Zhang & Chan (2009) — Linear Suffix Array Construction by Almost Pure Induced-Sorting (DCC)",
+        "title": "Nong, Zhang & Chan (2009) - Linear Suffix Array Construction by Almost Pure Induced-Sorting (DCC)",
         "url": "https://doi.org/10.1109/DCC.2009.42"
       },
       {
-        "title": "CP-Algorithms — Suffix Array Construction in O(N log N)",
+        "title": "CP-Algorithms - Suffix Array Construction in O(N log N)",
         "url": "https://cp-algorithms.com/string/suffix-array.html"
       }
     ]
@@ -690,11 +690,11 @@ int64_t count_distinct_substrings(int64_t n, const std::vector&lt;int&gt;&amp; l
     ],
     "furtherReading": [
       {
-        "title": "Kasai et al. (2001) — Linear-Time Longest-Common-Prefix Computation in Suffix Arrays and Its Applications (CPM)",
+        "title": "Kasai et al. (2001) - Linear-Time Longest-Common-Prefix Computation in Suffix Arrays and Its Applications (CPM)",
         "url": "https://doi.org/10.1007/3-540-48194-X_17"
       },
       {
-        "title": "CP-Algorithms — Suffix Array and Kasai's Linear-Time LCP Construction",
+        "title": "CP-Algorithms - Suffix Array and Kasai's Linear-Time LCP Construction",
         "url": "https://cp-algorithms.com/string/suffix-array.html"
       }
     ]
@@ -948,11 +948,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Blumer et al. (1985) — The Smallest Automaton Recognizing the Subwords of a Text (Theoretical Computer Science)",
+        "title": "Blumer et al. (1985) - The Smallest Automaton Recognizing the Subwords of a Text (Theoretical Computer Science)",
         "url": "https://doi.org/10.1016/0304-3975(85)90047-7"
       },
       {
-        "title": "CP-Algorithms — Suffix Automaton (SAM) Theory, Proof of Linearity, and Applications",
+        "title": "CP-Algorithms - Suffix Automaton (SAM) Theory, Proof of Linearity, and Applications",
         "url": "https://cp-algorithms.com/string/suffix-automaton.html"
       }
     ]
@@ -968,7 +968,7 @@ private:
       "length": 1360,
       "why": "Ben Langmead clearly illustrates the BWT matrix, why the k-th occurrence of c in L is the exact same text character as the k-th occurrence of c in F, and how FM-Index backward search works."
     },
-    "intuition": "<p>How does <code>bzip2</code> permute a text so that identical characters cluster into long runs without losing a single bit of information, and how do genomics aligners (<code>Bowtie2</code>, <code>BWA</code>) index the 3-billion-base-pair human genome in under 2 GB of RAM while still counting exact occurrences of a length-$M$ DNA read in $O(M)$ time? Both feats rely on the <strong>Burrows-Wheeler Transform (BWT, 1994)</strong> and Paolo Ferragina and Giovanni Manzini's <strong>FM-Index (2000)</strong>.</p><p>If we write down all $N$ cyclic rotations of $S\\texttt{\\$}$ sorted lexicographically into an $N \\times N$ matrix $\\mathcal{M}$, the first column $F$ is just the sorted characters of $S\\texttt{\\$}$, while the last column $L$ is the <strong>Burrows-Wheeler Transform</strong>: $L[r] = S[(\\text{SA}[r] - 1 + N) \\bmod N]$, the character immediately preceding suffix $\\text{SA}[r]$! Because rotation shifts the last column into the first column while preserving the relative order of suffixes following identical characters, the $k$-th occurrence of character $c$ in $L$ corresponds to the <strong>exact same text position</strong> as the $k$-th occurrence of $c$ in $F$—the celebrated <strong>Last-to-First (LF) Mapping</strong>.</p>",
+    "intuition": "<p>How does <code>bzip2</code> permute a text so that identical characters cluster into long runs without losing a single bit of information, and how do genomics aligners (<code>Bowtie2</code>, <code>BWA</code>) index the 3-billion-base-pair human genome in under 2 GB of RAM while still counting exact occurrences of a length-$M$ DNA read in $O(M)$ time? Both feats rely on the <strong>Burrows-Wheeler Transform (BWT, 1994)</strong> and Paolo Ferragina and Giovanni Manzini's <strong>FM-Index (2000)</strong>.</p><p>If we write down all $N$ cyclic rotations of $S\\texttt{\\$}$ sorted lexicographically into an $N \\times N$ matrix $\\mathcal{M}$, the first column $F$ is just the sorted characters of $S\\texttt{\\$}$, while the last column $L$ is the <strong>Burrows-Wheeler Transform</strong>: $L[r] = S[(\\text{SA}[r] - 1 + N) \\bmod N]$, the character immediately preceding suffix $\\text{SA}[r]$! Because rotation shifts the last column into the first column while preserving the relative order of suffixes following identical characters, the $k$-th occurrence of character $c$ in $L$ corresponds to the <strong>exact same text position</strong> as the $k$-th occurrence of $c$ in $F$ - the celebrated <strong>Last-to-First (LF) Mapping</strong>.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Constructing the BWT from the Suffix Array &amp; Why It Compresses</h2>
 <p>Given $S[0..N-1]$ with unique smallest sentinel $S[N-1] = \\texttt{'\\$'}$ and its Suffix Array $\\text{SA}[0..N-1]$, we never materialize the $N \\times N$ rotation matrix $\\mathcal{M}$. Row $r$ of $\\mathcal{M}$ starts at $\\text{SA}[r]$ and ends at $(\\text{SA}[r] - 1 + N) \\bmod N$, so the BWT string $L[0..N-1]$ is computed in one linear pass:</p>
@@ -1137,11 +1137,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Burrows & Wheeler (1994) — A Block-Sorting Lossless Data Compression Algorithm (SRC Research Report 124)",
+        "title": "Burrows & Wheeler (1994) - A Block-Sorting Lossless Data Compression Algorithm (SRC Research Report 124)",
         "url": "https://www.hpl.hp.com/techreports/Compaq-DEC/SRC-RR-124.pdf"
       },
       {
-        "title": "Ferragina & Manzini (2000) — Opportunistic Data Structures with Applications (FOCS — The FM-Index Paper)",
+        "title": "Ferragina & Manzini (2000) - Opportunistic Data Structures with Applications (FOCS - The FM-Index Paper)",
         "url": "https://doi.org/10.1109/SFCS.2000.892127"
       }
     ]
@@ -1159,10 +1159,10 @@ private:
       length: "15m",
       why: "Contrasts recursive PCRE-style backtracking against Ken Thompson's 1968 lockstep multi-state NFA simulation and explains how Cloudflare and StackOverflow suffered ReDoS outages."
     },
-    "intuition": "<p>Why does matching the regular expression <code>(a+)+b</code> against a 35-character string <code>\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac\"</code> freeze Python's <code>re</code>, JavaScript's <code>RegExp</code>, Java's <code>java.util.regex</code>, and PCRE for tens of seconds, whereas Go's <code>regexp</code>, Rust's <code>regex</code>, and Google's <code>RE2</code> finish in 2 microseconds? Because most mainstream languages implement regexes via <strong>recursive depth-first backtracking</strong>, which tries all $2^N$ ways to partition $\\texttt{\"a\"}^N$ among the inner and outer <code>+</code> quantifiers before concluding that no path reaches <code>'b'</code>!</p><p>In 1968, Ken Thompson published a 4-page paper showing how to compile any regular expression of length $M$ into a Nondeterministic Finite Automaton (NFA) with at most $2M$ states and simulate <strong>all active states in lockstep</strong> as a deduplicated set (<code>clist</code> $\\to$ <code>nlist</code>). Because there are at most $M$ states in the entire NFA, tracking which states are active at text position $i$ does at most $O(M)$ work per character—guaranteeing $O(N \\cdot M)$ worst-case time and making <strong>Regular Expression Denial of Service (ReDoS)</strong> mathematically impossible.</p>",
+    "intuition": "<p>Why does matching the regular expression <code>(a+)+b</code> against a 35-character string <code>\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaac\"</code> freeze Python's <code>re</code>, JavaScript's <code>RegExp</code>, Java's <code>java.util.regex</code>, and PCRE for tens of seconds, whereas Go's <code>regexp</code>, Rust's <code>regex</code>, and Google's <code>RE2</code> finish in 2 microseconds? Because most mainstream languages implement regexes via <strong>recursive depth-first backtracking</strong>, which tries all $2^N$ ways to partition $\\texttt{\"a\"}^N$ among the inner and outer <code>+</code> quantifiers before concluding that no path reaches <code>'b'</code>!</p><p>In 1968, Ken Thompson published a 4-page paper showing how to compile any regular expression of length $M$ into a Nondeterministic Finite Automaton (NFA) with at most $2M$ states and simulate <strong>all active states in lockstep</strong> as a deduplicated set (<code>clist</code> $\\to$ <code>nlist</code>). Because there are at most $M$ states in the entire NFA, tracking which states are active at text position $i$ does at most $O(M)$ work per character, guaranteeing $O(N \\cdot M)$ worst-case time and making <strong>Regular Expression Denial of Service (ReDoS)</strong> mathematically impossible.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Why Recursive Backtracking Explodes to $\\Omega(2^N)$</h2>
-<p>Consider an NFA state with an $\\varepsilon$-split (created by alternation <code>e1|e2</code> or quantifiers <code>e*</code>, <code>e+</code>, <code>e?</code>). A <strong>backtracking engine</strong> treats the NFA like a maze and runs Depth-First Search (DFS) on a call stack: at each split, it guesses Branch 1 and explores all the way to the end of the text; if that fails, it pops the stack and tries Branch 2 from the same text index. On <code>(a+)+b</code> with input $\\texttt{\"a\"}^N\\texttt{\"c\"}$, every character $i \\in [0, N-1]$ offers two choices (stay in the inner <code>a+</code> or loop through the outer <code>(...)+</code>), creating a binary recursion tree of $2^N$ leaves—all of which fail at $\\texttt{'c'}$!</p>
+<p>Consider an NFA state with an $\\varepsilon$-split (created by alternation <code>e1|e2</code> or quantifiers <code>e*</code>, <code>e+</code>, <code>e?</code>). A <strong>backtracking engine</strong> treats the NFA like a maze and runs Depth-First Search (DFS) on a call stack: at each split, it guesses Branch 1 and explores all the way to the end of the text; if that fails, it pops the stack and tries Branch 2 from the same text index. On <code>(a+)+b</code> with input $\\texttt{\"a\"}^N\\texttt{\"c\"}$, every character $i \\in [0, N-1]$ offers two choices (stay in the inner <code>a+</code> or loop through the outer <code>(...)+</code>), creating a binary recursion tree of $2^N$ leaves, all of which fail at $\\texttt{'c'}$!</p>
 
 <h2>2. Thompson's Construction &amp; Lockstep Subset Simulation</h2>
 <p>Ken Thompson's algorithm replaces DFS over paths with <strong>Breadth-First Lockstep Simulation</strong> over states:</p>
@@ -1324,7 +1324,7 @@ private:
 
 <div class="callout callout-warning">
   <div class="callout-title">Why Backreferences (<code>\\1</code>, <code>\\2</code>) Break Linear-Time Automata</div>
-  <p>Why didn't Python, JavaScript, and PCRE simply switch to Thompson NFAs decades ago? Because POSIX/Perl backreferences (like <code>([a-z]+)_\\1</code>, matching any repeated word) are <strong>not regular expressions</strong> in the formal Chomsky hierarchy—in fact, matching regexes with backreferences is <strong>NP-complete</strong> (reducible from 3-SAT)! Engines like Google's <code>RE2</code> and Rust's <code>regex</code> deliberately omit backreferences and arbitrary lookaround assertions from their syntax so they can guarantee $O(N \\cdot M)$ worst-case execution on untrusted user inputs.</p>
+  <p>Why didn't Python, JavaScript, and PCRE simply switch to Thompson NFAs decades ago? Because POSIX/Perl backreferences (like <code>([a-z]+)_\\1</code>, matching any repeated word) are <strong>not regular expressions</strong> in the formal Chomsky hierarchy, in fact, matching regexes with backreferences is <strong>NP-complete</strong> (reducible from 3-SAT)! Engines like Google's <code>RE2</code> and Rust's <code>regex</code> deliberately omit backreferences and arbitrary lookaround assertions from their syntax so they can guarantee $O(N \\cdot M)$ worst-case execution on untrusted user inputs.</p>
 </div>
 </div>`,
     "keyTakeaways": [
@@ -1334,11 +1334,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Ken Thompson (1968) — Regular Expression Search Algorithm (Communications of the ACM)",
+        "title": "Ken Thompson (1968) - Regular Expression Search Algorithm (Communications of the ACM)",
         "url": "https://doi.org/10.1145/363347.363387"
       },
       {
-        "title": "Russ Cox (2007) — Regular Expression Matching Can Be Simple And Fast (swtch.com)",
+        "title": "Russ Cox (2007) - Regular Expression Matching Can Be Simple And Fast (swtch.com)",
         "url": "https://swtch.com/~rsc/regexp/regexp1.html"
       }
     ]
@@ -1356,7 +1356,7 @@ private:
       length: "14m",
       why: "Derives the edit graph, k = x - y diagonals, greedy snakes, and how Myers explores D = 0, 1, 2... edits in O((N + M)D) time."
     },
-    "intuition": "<p>When you run <code>git diff</code> on two 10,000-line source files that differ by only $D = 5$ edited lines, standard dynamic programming for Longest Common Subsequence (LCS) allocates a $10{,}000 \\times 10{,}000$ table ($400\\text{ MB}$) and executes $10^8$ operations regardless of how similar the files are. Eugene Myers (1986) reframed diffing as a shortest-path search on an <strong>Edit Graph</strong> where horizontal edges delete from $A$ (cost $1$), vertical edges insert from $B$ (cost $1$), and diagonal edges match $A[x] == B[y]$ for <strong>cost $0$</strong>.</p><p>By parameterizing the search by the number of non-diagonal edits $d = 0, 1, \\dots, D$ and tracking only the furthest-reaching $x$-coordinate $V[k]$ on each diagonal $k = x - y$, Myers finds the Shortest Edit Script in $O((N + M)D)$ time—which is $O(N + M)$ when $D$ is small! And when $D$ is large and we need the full alignment path in $O(N + M)$ memory instead of $O(N \\cdot D)$ memory, <strong>Hirschberg's Divide-and-Conquer Algorithm (1975)</strong> runs a forward DP from the top-left and a reverse DP from the bottom-right to find the exact midpoint split in $O(N + M)$ space.</p>",
+    "intuition": "<p>When you run <code>git diff</code> on two 10,000-line source files that differ by only $D = 5$ edited lines, standard dynamic programming for Longest Common Subsequence (LCS) allocates a $10{,}000 \\times 10{,}000$ table ($400\\text{ MB}$) and executes $10^8$ operations regardless of how similar the files are. Eugene Myers (1986) reframed diffing as a shortest-path search on an <strong>Edit Graph</strong> where horizontal edges delete from $A$ (cost $1$), vertical edges insert from $B$ (cost $1$), and diagonal edges match $A[x] == B[y]$ for <strong>cost $0$</strong>.</p><p>By parameterizing the search by the number of non-diagonal edits $d = 0, 1, \\dots, D$ and tracking only the furthest-reaching $x$-coordinate $V[k]$ on each diagonal $k = x - y$, Myers finds the Shortest Edit Script in $O((N + M)D)$ time, which is $O(N + M)$ when $D$ is small! And when $D$ is large and we need the full alignment path in $O(N + M)$ memory instead of $O(N \\cdot D)$ memory, <strong>Hirschberg's Divide-and-Conquer Algorithm (1975)</strong> runs a forward DP from the top-left and a reverse DP from the bottom-right to find the exact midpoint split in $O(N + M)$ space.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Myers Edit Graph: Diagonals $k = x - y$ &amp; Greedy Snakes</h2>
 <p>Given sequences $A[0..N-1]$ and $B[0..M-1]$, consider the grid of vertices $(x, y) \\in [0, N] \\times [0, M]$. Define <strong>diagonal $k$</strong> as the set of grid points satisfying $k = x - y$:</p>
@@ -1576,11 +1576,11 @@ std::string hirschberg_lcs(std::string_view a, std::string_view b) {
     ],
     "furtherReading": [
       {
-        "title": "Eugene W. Myers (1986) — An O(ND) Difference Algorithm and Its Variations (Algorithmica)",
+        "title": "Eugene W. Myers (1986) - An O(ND) Difference Algorithm and Its Variations (Algorithmica)",
         "url": "https://doi.org/10.1007/BF01840446"
       },
       {
-        "title": "Dan S. Hirschberg (1975) — A Linear Space Algorithm for Computing Maximal Common Subsequences (CACM)",
+        "title": "Dan S. Hirschberg (1975) - A Linear Space Algorithm for Computing Maximal Common Subsequences (CACM)",
         "url": "https://doi.org/10.1145/360825.360861"
       }
     ]
@@ -1596,7 +1596,7 @@ std::string hirschberg_lcs(std::string_view a, std::string_view b) {
       "length": 1182,
       "why": "Visualizes prefix-free Huffman trees, Kraft's inequality, Canonical Huffman bit-length tables, and how LZ77 (distance, length) back-references feed into DEFLATE."
     },
-    "intuition": "<p>Every <code>.zip</code> archive, <code>gzip</code> HTTP response, and <code>PNG</code> image relies on Phil Katz's <strong>DEFLATE (RFC 1951)</strong> pipeline, which marries two orthogonal compression paradigms: <strong>LZ77</strong> (Abraham Lempel and Jacob Ziv, 1977) eliminates <em>structural substring redundancy</em> by replacing repeated phrases with $(\\text{distance}, \\text{length})$ sliding-window back-references, and <strong>Huffman Coding</strong> (David Huffman, 1952) eliminates <em>statistical symbol redundancy</em> by assigning shorter prefix-free bitstrings to higher-frequency literals and match lengths.</p><p>Why is a prefix-free binary code guaranteed to decode unambiguously without delimiters, and why does Huffman's greedy bottom-up min-heap merge produce an optimal prefix-free code? Because in any binary tree where codeword symbols sit exclusively at the leaves, no leaf is an ancestor of another leaf—satisfying <strong>Kraft's Inequality</strong> $\\sum_{c \\in \\Sigma} 2^{-\\ell_c} \\le 1$—and an exchange argument proves that the two lowest-frequency symbols can always be placed as sibling leaves at the deepest level of an optimal tree.</p>",
+    "intuition": "<p>Every <code>.zip</code> archive, <code>gzip</code> HTTP response, and <code>PNG</code> image relies on Phil Katz's <strong>DEFLATE (RFC 1951)</strong> pipeline, which marries two orthogonal compression paradigms: <strong>LZ77</strong> (Abraham Lempel and Jacob Ziv, 1977) eliminates <em>structural substring redundancy</em> by replacing repeated phrases with $(\\text{distance}, \\text{length})$ sliding-window back-references, and <strong>Huffman Coding</strong> (David Huffman, 1952) eliminates <em>statistical symbol redundancy</em> by assigning shorter prefix-free bitstrings to higher-frequency literals and match lengths.</p><p>Why is a prefix-free binary code guaranteed to decode unambiguously without delimiters, and why does Huffman's greedy bottom-up min-heap merge produce an optimal prefix-free code? Because in any binary tree where codeword symbols sit exclusively at the leaves, no leaf is an ancestor of another leaf, satisfying <strong>Kraft's Inequality</strong> $\\sum_{c \\in \\Sigma} 2^{-\\ell_c} \\le 1$, and an exchange argument proves that the two lowest-frequency symbols can always be placed as sibling leaves at the deepest level of an optimal tree.</p>",
     "content": `<div class="lesson-content">
 <h2>1. Prefix-Free Codes, Kraft's Inequality &amp; Huffman Optimality Proof</h2>
 <p>Given an alphabet $\\Sigma$ with symbol frequencies $f_c > 0$, a <strong>prefix-free code</strong> assigns each $c \\in \\Sigma$ a bitstring of length $\\ell_c$ such that no codeword is a prefix of another codeword. Equivalently, symbols correspond to <strong>leaves</strong> of a binary tree where left edges are $0$ and right edges are $1$. We want to minimize the weighted path length $L(T) = \\sum_{c \\in \\Sigma} f_c \\cdot \\ell_c$. Huffman's algorithm repeatedly extracts the two minimum-frequency nodes $(x, y)$ from a min-heap and replaces them with a parent node of frequency $f_x + f_y$. Its optimality rests on two lemmas:</p>
@@ -1644,7 +1644,7 @@ std::string hirschberg_lcs(std::string_view a, std::string_view b) {
 
 <div class="invariant-box">
   <div class="invariant-title">Kraft-McMillan Prefix-Free Inequality Invariant</div>
-  <p>A multiset of codeword lengths $\\{\\ell_1, \\ell_2, \\dots, \\ell_k\\}$ can be realized as a binary prefix-free code if and only if $\\sum_{i=1}^k 2^{-\\ell_i} \\le 1$. Equality ($\\sum 2^{-\\ell_i} = 1$) holds if and only if the binary code tree is <strong>full</strong> (every internal node has exactly two children)—which is always true for an optimal Huffman tree with $|\\Sigma| \\ge 2$.</p>
+  <p>A multiset of codeword lengths $\\{\\ell_1, \\ell_2, \\dots, \\ell_k\\}$ can be realized as a binary prefix-free code if and only if $\\sum_{i=1}^k 2^{-\\ell_i} \\le 1$. Equality ($\\sum 2^{-\\ell_i} = 1$) holds if and only if the binary code tree is <strong>full</strong> (every internal node has exactly two children), which is always true for an optimal Huffman tree with $|\\Sigma| \\ge 2$.</p>
 </div>
 
 <div class="hardware-box">
@@ -1814,15 +1814,15 @@ std::vector&lt;LZ77Token&gt; lz77_encode(std::string_view src, size_t window_siz
     ],
     "furtherReading": [
       {
-        "title": "David A. Huffman (1952) — A Method for the Construction of Minimum-Redundancy Codes (Proc. IRE)",
+        "title": "David A. Huffman (1952) - A Method for the Construction of Minimum-Redundancy Codes (Proc. IRE)",
         "url": "https://doi.org/10.1109/JRPROC.1952.273898"
       },
       {
-        "title": "Ziv & Lempel (1977) — A Universal Algorithm for Sequential Data Compression (IEEE Trans. Inf. Theory)",
+        "title": "Ziv & Lempel (1977) - A Universal Algorithm for Sequential Data Compression (IEEE Trans. Inf. Theory)",
         "url": "https://doi.org/10.1109/TIT.1977.1055714"
       },
       {
-        "title": "RFC 1951 — DEFLATE Compressed Data Format Specification version 1.3",
+        "title": "RFC 1951 - DEFLATE Compressed Data Format Specification version 1.3",
         "url": "https://datatracker.ietf.org/doc/html/rfc1951"
       }
     ]
@@ -1840,7 +1840,7 @@ std::vector&lt;LZ77Token&gt; lz77_encode(std::string_view src, size_t window_siz
       length: "31m",
       why: "Compares git diff --myers, --patience, and --histogram on real C/Rust refactoring commits to show how low-frequency anchor lines prevent misaligned closing braces."
     },
-    "intuition": "<p>Have you ever added a new function to a source file, run <code>git diff</code>, and seen Git claim that you deleted the closing brace <code>}</code> of the previous function and inserted the closing brace of the new function inside the old one? Mathematically, Eugene Myers' $O(ND)$ algorithm found a valid <strong>Shortest Edit Script</strong>—because every line has weight $1$, matching two boilerplate <code>}</code> or blank lines is worth the exact same score as matching two unique function signatures!</p><p>To produce human-readable diffs that respect semantic code structure, Bram Cohen invented <strong>Patience Diff</strong> and <code>JGit</code> / <code>git diff --histogram</code> refined it into <strong>Histogram Diff</strong>: before running Myers, anchor the diff on the <strong>lowest-frequency matching lines</strong> (such as unique function headers <code>fn parse_header() {</code> that occur $1$ time in both files) via Longest Increasing Subsequence (LIS), and recursively diff the regions between those anchors!</p>",
+    "intuition": "<p>Have you ever added a new function to a source file, run <code>git diff</code>, and seen Git claim that you deleted the closing brace <code>}</code> of the previous function and inserted the closing brace of the new function inside the old one? Mathematically, Eugene Myers' $O(ND)$ algorithm found a valid <strong>Shortest Edit Script</strong>, because every line has weight $1$, matching two boilerplate <code>}</code> or blank lines is worth the exact same score as matching two unique function signatures!</p><p>To produce human-readable diffs that respect semantic code structure, Bram Cohen invented <strong>Patience Diff</strong> and <code>JGit</code> / <code>git diff --histogram</code> refined it into <strong>Histogram Diff</strong>: before running Myers, anchor the diff on the <strong>lowest-frequency matching lines</strong> (such as unique function headers <code>fn parse_header() {</code> that occur $1$ time in both files) via Longest Increasing Subsequence (LIS), and recursively diff the regions between those anchors!</p>",
     "content": `<div class="lesson-content">
 <h2>1. The Boilerplate Misalignment Problem in Pure Myers Diff</h2>
 <p>Suppose File $A$ and File $B$ differ because a developer rewrote the body of <code>func_one()</code> while adding <code>func_two()</code>. Inside those functions sit dozens of identical boilerplate lines (<code>}</code>, <code>return err;</code>, blank lines). Because pure Myers diff treats every line as an unweighted token and greedily slides along the first available diagonal snake, it readily matches the closing <code>}</code> of <code>func_one()</code> in File $A$ with the closing <code>}</code> of <code>func_two()</code> in File $B$, producing a tangled, unreadable diff hunk that splits across function boundaries.</p>
@@ -2016,11 +2016,11 @@ std::vector&lt;AnchorMatch&gt; find_patience_anchors(const std::vector&lt;std::s
     ],
     "furtherReading": [
       {
-        "title": "Lupien (2020) — How Different Are Different Diff Algorithms in Git? (Empirical Software Engineering)",
+        "title": "Lupien (2020) - How Different Are Different Diff Algorithms in Git? (Empirical Software Engineering)",
         "url": "https://doi.org/10.1007/s10664-019-09772-z"
       },
       {
-        "title": "Git Source Code — xdiff/xpatience.c and xdiff/xhistogram.c",
+        "title": "Git Source Code, xdiff/xpatience.c and xdiff/xhistogram.c",
         "url": "https://github.com/git/git/tree/master/xdiff"
       }
     ]
@@ -2086,7 +2086,7 @@ std::vector&lt;AnchorMatch&gt; find_patience_anchors(const std::vector&lt;std::s
 
 <div class="hardware-box">
   <div class="hardware-title">Encoding Dangling Pointers as Packed Arena Indices</div>
-  <p>In C, Russ Cox's reference implementation represents dangling arrows as <code>Ptrlist*</code> unions overlaid inside <code>State*</code> pointers—a trick that triggers strict-aliasing UB in modern C++ and breaks if states live in a resizable <code>std::vector&lt;State&gt;</code>. Packing a dangling slot as <code>(state_id &lt;&lt; 1) | is_out1</code> (<code>int32_t</code>) is 100% standards-compliant, survives <code>std::vector</code> reallocation, and keeps the entire NFA inside a single cache-hot array.</p>
+  <p>In C, Russ Cox's reference implementation represents dangling arrows as <code>Ptrlist*</code> unions overlaid inside <code>State*</code> pointers, a trick that triggers strict-aliasing UB in modern C++ and breaks if states live in a resizable <code>std::vector&lt;State&gt;</code>. Packing a dangling slot as <code>(state_id &lt;&lt; 1) | is_out1</code> (<code>int32_t</code>) is 100% standards-compliant, survives <code>std::vector</code> reallocation, and keeps the entire NFA inside a single cache-hot array.</p>
 </div>
 
 <h2>2. Visual Trace: Thompson NFA Fragments (<code>CONCAT</code>, <code>|</code>, <code>*</code>, <code>+</code>, <code>?</code>)</h2>
@@ -2332,11 +2332,11 @@ private:
     ],
     "furtherReading": [
       {
-        "title": "Russ Cox (2007) — Regular Expression Matching Can Be Simple And Fast (Full C Implementation)",
+        "title": "Russ Cox (2007) - Regular Expression Matching Can Be Simple And Fast (Full C Implementation)",
         "url": "https://swtch.com/~rsc/regexp/regexp1.html"
       },
       {
-        "title": "Google RE2 — Production C++ Thompson NFA and Lazy DFA Regular Expression Library",
+        "title": "Google RE2 - Production C++ Thompson NFA and Lazy DFA Regular Expression Library",
         "url": "https://github.com/google/re2"
       }
     ]

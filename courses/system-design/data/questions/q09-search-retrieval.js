@@ -553,7 +553,7 @@ window.QUESTION_BANK["bm25-production-ranking"] = [
     "answer": 2.5,
     "tolerance": 0.2,
     "hint": "Take the limit of `(tf × (k1 + 1)) / (tf + k1)` as `tf -> ∞`, which equals `k1 + 1`.",
-    "explanation": "As `tf -> ∞`, `tf / (tf + k1) -> 1`, so the BM25 TF factor is strictly bounded above by `k1 + 1 = 1.5 + 1 = 2.5`—meaning even 10,000 repetitions of a term can never score more than 2.5× a single occurrence!",
+    "explanation": "As `tf -> ∞`, `tf / (tf + k1) -> 1`, so the BM25 TF factor is strictly bounded above by `k1 + 1 = 1.5 + 1 = 2.5`, meaning even 10,000 repetitions of a term can never score more than 2.5× a single occurrence!",
     "tags": [
       "bm25-production-ranking",
       "numeric",
@@ -672,7 +672,7 @@ window.QUESTION_BANK["stop-words-and-champion-lists"] = [
     "answer": 40,
     "tolerance": 0.2,
     "hint": "Compute `500,000 × 0.08` and express in thousands.",
-    "explanation": "Skipping 92% of candidates means only `500,000 × 0.08 = 40,000` documents (40 thousand) undergo full BM25 evaluation—giving a >10× CPU speedup with exact top-K recall.",
+    "explanation": "Skipping 92% of candidates means only `500,000 × 0.08 = 40,000` documents (40 thousand) undergo full BM25 evaluation, giving a >10× CPU speedup with exact top-K recall.",
     "tags": [
       "stop-words-and-champion-lists",
       "numeric",
@@ -910,7 +910,7 @@ window.QUESTION_BANK["search-feedback-and-relevance-signals"] = [
     "answer": 60,
     "tolerance": 0.2,
     "hint": "Divide Document B's 12% raw CTR by its 0.20 examination propensity.",
-    "explanation": "Document B's de-biased relevance upon actually being seen is `12% / 0.20 = 60%`, whereas Document A at Rank 1 is only `20% / 0.80 = 25%`—proving that raw clicks without position-bias correction reward whatever happens to be ranked #1.",
+    "explanation": "Document B's de-biased relevance upon actually being seen is `12% / 0.20 = 60%`, whereas Document A at Rank 1 is only `20% / 0.80 = 25%`, proving that raw clicks without position-bias correction reward whatever happens to be ranked #1.",
     "tags": [
       "search-feedback-and-relevance-signals",
       "numeric",
@@ -1267,7 +1267,7 @@ window.QUESTION_BANK["search-index-sharding"] = [
     "answer": 40,
     "tolerance": 0.2,
     "hint": "Compare querying all 40 shards vs querying the 1 shard where `hash(tenant_id) % 40` resides.",
-    "explanation": "Routing by `tenant_id` directs both indexing and search to a single shard instead of scattering across all 40 shards—increasing cluster query throughput by nearly 40×.",
+    "explanation": "Routing by `tenant_id` directs both indexing and search to a single shard instead of scattering across all 40 shards, increasing cluster query throughput by nearly 40×.",
     "tags": [
       "search-index-sharding",
       "numeric",

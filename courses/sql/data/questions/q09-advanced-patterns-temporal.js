@@ -1,11 +1,11 @@
-// SQL In Depth — Question Bank M09: Advanced SQL Patterns, Temporal Queries & Programmability
+// SQL In Depth - Question Bank M09: Advanced SQL Patterns, Temporal Queries & Programmability
 window.QUESTION_BANK = window.QUESTION_BANK || {};
 window.QUESTION_BANK["calendar-tables-date-spines"] = [
   {
     "id": "calendar-tables-date-spines-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets — Core Relational Invariant",
+    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets?",
     "options": [
@@ -21,7 +21,7 @@ window.QUESTION_BANK["calendar-tables-date-spines"] = [
     "id": "calendar-tables-date-spines-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets — Execution Order & NULL Semantics",
+    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets (date-spine, calendar-table, time-series), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets (date-spine, calendar-table, time-series), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -37,7 +37,7 @@ window.QUESTION_BANK["calendar-tables-date-spines"] = [
     "id": "calendar-tables-date-spines-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets — Physical Plan & SARGability Analysis",
+    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -53,7 +53,7 @@ window.QUESTION_BANK["calendar-tables-date-spines"] = [
     "id": "calendar-tables-date-spines-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets — Staff Database Architecture Trade-Off",
+    "title": "Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Calendar Tables & Date Spines: Filling Missing Zero-Activity Time Buckets across OLTP and OLAP workloads?",
     "options": [
@@ -71,7 +71,7 @@ window.QUESTION_BANK["cohort-retention-matrix-sql"] = [
     "id": "cohort-retention-matrix-sql-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL — Core Relational Invariant",
+    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL?",
     "options": [
@@ -87,7 +87,7 @@ window.QUESTION_BANK["cohort-retention-matrix-sql"] = [
     "id": "cohort-retention-matrix-sql-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL — Execution Order & NULL Semantics",
+    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL (cohort-analysis, retention, ndr), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL (cohort-analysis, retention, ndr), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -103,7 +103,7 @@ window.QUESTION_BANK["cohort-retention-matrix-sql"] = [
     "id": "cohort-retention-matrix-sql-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL — Physical Plan & SARGability Analysis",
+    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -119,7 +119,7 @@ window.QUESTION_BANK["cohort-retention-matrix-sql"] = [
     "id": "cohort-retention-matrix-sql-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL — Staff Database Architecture Trade-Off",
+    "title": "Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Triangle Cohort Retention & Net Dollar Retention (NDR) Matrices in SQL across OLTP and OLAP workloads?",
     "options": [
@@ -137,7 +137,7 @@ window.QUESTION_BANK["funnel-conversion-attribution-sql"] = [
     "id": "funnel-conversion-attribution-sql-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution — Core Relational Invariant",
+    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution?",
     "options": [
@@ -153,7 +153,7 @@ window.QUESTION_BANK["funnel-conversion-attribution-sql"] = [
     "id": "funnel-conversion-attribution-sql-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution — Execution Order & NULL Semantics",
+    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution (funnel-analysis, attribution, conversion), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution (funnel-analysis, attribution, conversion), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -169,7 +169,7 @@ window.QUESTION_BANK["funnel-conversion-attribution-sql"] = [
     "id": "funnel-conversion-attribution-sql-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution — Physical Plan & SARGability Analysis",
+    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -185,7 +185,7 @@ window.QUESTION_BANK["funnel-conversion-attribution-sql"] = [
     "id": "funnel-conversion-attribution-sql-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution — Staff Database Architecture Trade-Off",
+    "title": "Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Multi-Step Ordered Funnel Conversion & First/Last-Touch Attribution across OLTP and OLAP workloads?",
     "options": [
@@ -203,7 +203,7 @@ window.QUESTION_BANK["interval-overlap-allen-algebra"] = [
     "id": "interval-overlap-allen-algebra-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals — Core Relational Invariant",
+    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals?",
     "options": [
@@ -219,7 +219,7 @@ window.QUESTION_BANK["interval-overlap-allen-algebra"] = [
     "id": "interval-overlap-allen-algebra-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals — Execution Order & NULL Semantics",
+    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals (interval-overlap, allens-algebra, temporal-sql), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals (interval-overlap, allens-algebra, temporal-sql), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -235,7 +235,7 @@ window.QUESTION_BANK["interval-overlap-allen-algebra"] = [
     "id": "interval-overlap-allen-algebra-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals — Physical Plan & SARGability Analysis",
+    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -251,7 +251,7 @@ window.QUESTION_BANK["interval-overlap-allen-algebra"] = [
     "id": "interval-overlap-allen-algebra-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals — Staff Database Architecture Trade-Off",
+    "title": "Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Temporal Interval Overlap (Allen's Algebra) & Packing Contiguous Intervals across OLTP and OLAP workloads?",
     "options": [
@@ -269,7 +269,7 @@ window.QUESTION_BANK["pivoting-unpivoting-cross-tabs"] = [
     "id": "pivoting-unpivoting-cross-tabs-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns — Core Relational Invariant",
+    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns?",
     "options": [
@@ -285,7 +285,7 @@ window.QUESTION_BANK["pivoting-unpivoting-cross-tabs"] = [
     "id": "pivoting-unpivoting-cross-tabs-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns — Execution Order & NULL Semantics",
+    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns (pivot, unpivot, cross-tab), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns (pivot, unpivot, cross-tab), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -301,7 +301,7 @@ window.QUESTION_BANK["pivoting-unpivoting-cross-tabs"] = [
     "id": "pivoting-unpivoting-cross-tabs-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns — Physical Plan & SARGability Analysis",
+    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -317,7 +317,7 @@ window.QUESTION_BANK["pivoting-unpivoting-cross-tabs"] = [
     "id": "pivoting-unpivoting-cross-tabs-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns — Staff Database Architecture Trade-Off",
+    "title": "Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Rows to Columns & Back: Cross-Tab Pivoting and Unpivoting Patterns across OLTP and OLAP workloads?",
     "options": [
@@ -335,7 +335,7 @@ window.QUESTION_BANK["triggers-stored-procedures-udfs"] = [
     "id": "triggers-stored-procedures-udfs-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead — Core Relational Invariant",
+    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead?",
     "options": [
@@ -351,7 +351,7 @@ window.QUESTION_BANK["triggers-stored-procedures-udfs"] = [
     "id": "triggers-stored-procedures-udfs-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead — Execution Order & NULL Semantics",
+    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead (triggers, stored-procedures, udf), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead (triggers, stored-procedures, udf), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -367,7 +367,7 @@ window.QUESTION_BANK["triggers-stored-procedures-udfs"] = [
     "id": "triggers-stored-procedures-udfs-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead — Physical Plan & SARGability Analysis",
+    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -383,7 +383,7 @@ window.QUESTION_BANK["triggers-stored-procedures-udfs"] = [
     "id": "triggers-stored-procedures-udfs-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead — Staff Database Architecture Trade-Off",
+    "title": "Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Database Programmability: Triggers (OLD/NEW), Stored Procedures & UDF Overhead across OLTP and OLAP workloads?",
     "options": [
@@ -401,7 +401,7 @@ window.QUESTION_BANK["materialized-views-incremental-refresh"] = [
     "id": "materialized-views-incremental-refresh-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) — Core Relational Invariant",
+    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM)?",
     "options": [
@@ -417,7 +417,7 @@ window.QUESTION_BANK["materialized-views-incremental-refresh"] = [
     "id": "materialized-views-incremental-refresh-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) — Execution Order & NULL Semantics",
+    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) (materialized-view, ivm, precomputation), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) (materialized-view, ivm, precomputation), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -433,7 +433,7 @@ window.QUESTION_BANK["materialized-views-incremental-refresh"] = [
     "id": "materialized-views-incremental-refresh-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) — Physical Plan & SARGability Analysis",
+    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -449,7 +449,7 @@ window.QUESTION_BANK["materialized-views-incremental-refresh"] = [
     "id": "materialized-views-incremental-refresh-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) — Staff Database Architecture Trade-Off",
+    "title": "Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Materialized Views, Refresh Strategies & Incremental View Maintenance (IVM) across OLTP and OLAP workloads?",
     "options": [
@@ -467,7 +467,7 @@ window.QUESTION_BANK["sql-injection-parameterized-security"] = [
     "id": "sql-injection-parameterized-security-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) — Core Relational Invariant",
+    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS)?",
     "options": [
@@ -483,7 +483,7 @@ window.QUESTION_BANK["sql-injection-parameterized-security"] = [
     "id": "sql-injection-parameterized-security-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) — Execution Order & NULL Semantics",
+    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) (sql-injection, prepared-statements, rls), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) (sql-injection, prepared-statements, rls), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -499,7 +499,7 @@ window.QUESTION_BANK["sql-injection-parameterized-security"] = [
     "id": "sql-injection-parameterized-security-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) — Physical Plan & SARGability Analysis",
+    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -515,7 +515,7 @@ window.QUESTION_BANK["sql-injection-parameterized-security"] = [
     "id": "sql-injection-parameterized-security-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) — Staff Database Architecture Trade-Off",
+    "title": "SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting SQL Injection AST Mechanics, Prepared Statements & Row-Level Security (RLS) across OLTP and OLAP workloads?",
     "options": [
@@ -533,7 +533,7 @@ window.QUESTION_BANK["case-double-booking-hotel-inventory"] = [
     "id": "case-double-booking-hotel-inventory-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings — Core Relational Invariant",
+    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Preventing Concurrent Calendar Double-Bookings?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Production Case Study: Preventing Concurrent Calendar Double-Bookings?",
     "options": [
@@ -549,7 +549,7 @@ window.QUESTION_BANK["case-double-booking-hotel-inventory"] = [
     "id": "case-double-booking-hotel-inventory-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings — Execution Order & NULL Semantics",
+    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Production Case Study: Preventing Concurrent Calendar Double-Bookings (double-booking, exclusion-constraints, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Production Case Study: Preventing Concurrent Calendar Double-Bookings (double-booking, exclusion-constraints, concurrency), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -565,7 +565,7 @@ window.QUESTION_BANK["case-double-booking-hotel-inventory"] = [
     "id": "case-double-booking-hotel-inventory-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings — Physical Plan & SARGability Analysis",
+    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Production Case Study: Preventing Concurrent Calendar Double-Bookings degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Production Case Study: Preventing Concurrent Calendar Double-Bookings degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -581,7 +581,7 @@ window.QUESTION_BANK["case-double-booking-hotel-inventory"] = [
     "id": "case-double-booking-hotel-inventory-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings — Staff Database Architecture Trade-Off",
+    "title": "Production Case Study: Preventing Concurrent Calendar Double-Bookings - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Preventing Concurrent Calendar Double-Bookings across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Production Case Study: Preventing Concurrent Calendar Double-Bookings across OLTP and OLAP workloads?",
     "options": [
@@ -599,7 +599,7 @@ window.QUESTION_BANK["build-saas-cohort-funnel-workbench"] = [
     "id": "build-saas-cohort-funnel-workbench-q1",
     "type": "mcq",
     "difficulty": "recall",
-    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) — Core Relational Invariant",
+    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) - Core Relational Invariant",
     "prompt": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels)?",
     "question": "Which statement accurately characterizes the primary mechanism and guarantee of Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels)?",
     "options": [
@@ -615,7 +615,7 @@ window.QUESTION_BANK["build-saas-cohort-funnel-workbench"] = [
     "id": "build-saas-cohort-funnel-workbench-q2",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) — Execution Order & NULL Semantics",
+    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) - Execution Order & NULL Semantics",
     "prompt": "When writing or reviewing a production SQL query involving Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) (build, cohort-retention, saas-analytics), how does the engine handle NULL values and logical evaluation order?",
     "question": "When writing or reviewing a production SQL query involving Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) (build, cohort-retention, saas-analytics), how does the engine handle NULL values and logical evaluation order?",
     "options": [
@@ -631,7 +631,7 @@ window.QUESTION_BANK["build-saas-cohort-funnel-workbench"] = [
     "id": "build-saas-cohort-funnel-workbench-q3",
     "type": "mcq",
     "difficulty": "apply",
-    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) — Physical Plan & SARGability Analysis",
+    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) - Physical Plan & SARGability Analysis",
     "prompt": "An engineer notices that a query using concepts from Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "question": "An engineer notices that a query using concepts from Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) degrades from 3ms in staging to 4.8 seconds in production on a 20-million-row table. What is the most effective diagnostic and remediation workflow?",
     "options": [
@@ -647,7 +647,7 @@ window.QUESTION_BANK["build-saas-cohort-funnel-workbench"] = [
     "id": "build-saas-cohort-funnel-workbench-q4",
     "type": "mcq",
     "difficulty": "staff",
-    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) — Staff Database Architecture Trade-Off",
+    "title": "Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) - Staff Database Architecture Trade-Off",
     "prompt": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) across OLTP and OLAP workloads?",
     "question": "At Staff/Principal engineer level, what fundamental systems trade-off must be balanced when architecting Hands-On Build: Complete SaaS Analytics Engine (MRR, Cohorts & Funnels) across OLTP and OLAP workloads?",
     "options": [

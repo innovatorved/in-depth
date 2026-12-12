@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DSA In Depth — Track I Simulators (Linear & Memory Hierarchy)
+   DSA In Depth - Track I Simulators (Linear & Memory Hierarchy)
    1. sim-memory-cache-stride
    2. sim-dynamic-array-amortized
    3. sim-two-pointers-window
@@ -87,7 +87,7 @@ window.SIMULATORS = window.SIMULATORS || {};
           return `
             <div style="border:1px dashed ${isCached ? '#10b981' : '#3f3f46'};border-radius:8px;padding:8px;margin-bottom:6px;background:${isCached ? 'rgba(16,185,129,0.05)' : 'transparent'};">
               <div style="font-size:11px;font-family:var(--font-mono,monospace);color:${isCached ? '#34d399' : '#71717a'};margin-bottom:6px;">
-                Cache Line #${lineIdx} (64 Bytes = 8 × int64) — ${isCached ? 'RESIDENT IN L1 CACHE' : 'NOT IN L1'}
+                Cache Line #${lineIdx} (64 Bytes = 8 × int64) - ${isCached ? 'RESIDENT IN L1 CACHE' : 'NOT IN L1'}
               </div>
               <div class="dsa-sim__array" style="min-height:auto;padding:2px;">${cellsHtml.join('')}</div>
             </div>
@@ -552,7 +552,7 @@ window.SIMULATORS = window.SIMULATORS || {};
             { label: 'Cycle Params', value: 'μ = 3, λ = 5' }
           ],
           log: found
-            ? `p1 and p2 converged at index [${p1}] (val ${vals[p1]}) — exact cycle entry μ = 3!`
+            ? `p1 and p2 converged at index [${p1}] (val ${vals[p1]}), exact cycle entry μ = 3!`
             : `Both pointers stepped 1×: p1 -> [${p1}], p2 -> [${p2}].`
         });
       }
@@ -569,7 +569,7 @@ window.SIMULATORS = window.SIMULATORS || {};
     title: 'Skip List Multi-Level Express Lane Search & Insertion',
     badge: 'Expected O(log N)',
     badgeClass: 'badge-ologn',
-    blurb: 'Traverse multi-level express towers from top level L_max down to L_0. Move right while next.key < target, otherwise drop down one level — achieving O(log N) search without tree rotations.',
+    blurb: 'Traverse multi-level express towers from top level L_max down to L_0. Move right while next.key < target, otherwise drop down one level, achieving O(log N) search without tree rotations.',
     slugs: [
       'skip-lists-probabilistic-indexing',
       'case-redis-skiplist-ziplist'

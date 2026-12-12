@@ -1,5 +1,5 @@
 /**
- * SQL In Depth — Interactive Query & Storage Architecture Decision Matrices & Capacity Blueprints
+ * SQL In Depth - Interactive Query & Storage Architecture Decision Matrices & Capacity Blueprints
  * 12 Database Engine Building Blocks + 10 Interactive Workload -> Schema/Index -> Execution Blueprints.
  * Exposes window.WHITEBOARD_DATA and window.WHITEBOARD_BLUEPRINTS.
  */

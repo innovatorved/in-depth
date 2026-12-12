@@ -12,22 +12,22 @@ window.MODULE_CONTENT["m16"] = {
       length: "21m",
       why: "Visualizes Dynamic Programming problems as finding shortest/longest paths over an explicit Directed Acyclic Graph (DAG) of subproblem transitions."
     },
-    intuition: "Dynamic Programming is not a bag of algebraic tricks—it is literally Shortest (or Longest) Path relaxation on an implicit Directed Acyclic Graph (DAG) whose vertices are subproblem states and whose directed edges are state transitions. If your state transitions contain a cycle, your DP is ill-defined; if they form a DAG, total runtime is simply (Number of Vertices) + (Number of Edges).",
+    intuition: "Dynamic Programming is not a bag of algebraic tricks, it is literally Shortest (or Longest) Path relaxation on an implicit Directed Acyclic Graph (DAG) whose vertices are subproblem states and whose directed edges are state transitions. If your state transitions contain a cycle, your DP is ill-defined; if they form a DAG, total runtime is simply (Number of Vertices) + (Number of Edges).",
     content: `
       <div class="lesson-content">
         <h2>1. The Implicit State-Space DAG & The SRTBOT Design Framework</h2>
         <p>Every Dynamic Programming problem reduces to evaluating a function on the vertices $V$ of an implicit <strong>Directed Acyclic Graph (DAG)</strong> $G = (V, E)$, where a directed edge $u \\to v$ means computing state $v$ depends on the value of state $u$. MIT's 6.006 <strong>SRTBOT Framework</strong> turns DP design into a mechanical 6-step checklist:</p>
         <ol>
-          <li><strong>S — Subproblem Definition:</strong> Define the exact meaning of state $x \\in V$ in plain English (often prefixes $A[0..i]$, suffixes $A[i..n]$, or substrings $A[i..j]$) and count $|V|$.</li>
-          <li><strong>R — Relate (Recurrence):</strong> Guess the last local decision among out-neighbors (or in-neighbors) of $x$ and express $dp[x] = \\bigoplus_{u \\to x} (dp[u] \\otimes w(u, x))$ over a semiring $(\\min, +)$, $(\\max, +)$, or $(+, \\times)$.</li>
-          <li><strong>T — Topological Order:</strong> Prove that the dependency graph $G$ is <strong>acyclic</strong> and specify an evaluation loop order (or DFS post-order) where every $u$ is finalized before $x$.</li>
-          <li><strong>B — Base Cases:</strong> Explicitly initialize source vertices in $G$ (in-degree $0$).</li>
-          <li><strong>O — Original Problem:</strong> Express the final answer as a single sink state $dp[t]$ or an aggregation over a subset of states.</li>
-          <li><strong>T — Time &amp; Space Analysis:</strong> $\\text{Time} = \\sum_{x \\in V} \\text{work}(x) = O(|V| + |E|)$.</li>
+          <li><strong>S - Subproblem Definition:</strong> Define the exact meaning of state $x \\in V$ in plain English (often prefixes $A[0..i]$, suffixes $A[i..n]$, or substrings $A[i..j]$) and count $|V|$.</li>
+          <li><strong>R - Relate (Recurrence):</strong> Guess the last local decision among out-neighbors (or in-neighbors) of $x$ and express $dp[x] = \\bigoplus_{u \\to x} (dp[u] \\otimes w(u, x))$ over a semiring $(\\min, +)$, $(\\max, +)$, or $(+, \\times)$.</li>
+          <li><strong>T - Topological Order:</strong> Prove that the dependency graph $G$ is <strong>acyclic</strong> and specify an evaluation loop order (or DFS post-order) where every $u$ is finalized before $x$.</li>
+          <li><strong>B - Base Cases:</strong> Explicitly initialize source vertices in $G$ (in-degree $0$).</li>
+          <li><strong>O - Original Problem:</strong> Express the final answer as a single sink state $dp[t]$ or an aggregation over a subset of states.</li>
+          <li><strong>T - Time &amp; Space Analysis:</strong> $\\text{Time} = \\sum_{x \\in V} \\text{work}(x) = O(|V| + |E|)$.</li>
         </ol>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Bellman's Principle of Optimality & Acyclicity</h4>
+          <h4>Core Invariant - Bellman's Principle of Optimality & Acyclicity</h4>
           <p>A problem exhibits <strong>Optimal Substructure</strong> if an optimal solution to state $x$ can be constructed strictly from optimal solutions to its predecessor subproblems $u \\in N^-(x)$, paired with a <strong>Markovian (memoryless)</strong> state definition: how we arrived at state $u$ does not restrict which future transitions are legal from $u$. If how you reached $u$ matters (e.g., Longest Simple Path in a graph with cycles, which is NP-hard), then $u$ is missing state dimensions!</p>
         </div>
 
@@ -51,7 +51,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Pull DP Register Accumulation vs. Push DP Store-to-Load Forwarding</h4>
+          <h4>Hardware Reality - Pull DP Register Accumulation vs. Push DP Store-to-Load Forwarding</h4>
           <p>In a tight inner loop, <strong>Pull DP</strong> accumulates <code>best = std::min(best, dp[u] + w)</code> inside a single CPU register (<code>%rax</code>) and performs <em>one</em> memory write <code>dp[x] = best</code> at the end of the loop. In contrast, <strong>Push DP</strong> repeatedly reads and writes different memory addresses <code>dp[u + step]</code>, which can stall the CPU's Store-to-Load forwarding buffer if addresses alias or exceed L1 cache lines. Conversely, when 95% of the state space is unreachable (<code>dp[u] == INF</code>), Push DP skips the inner loop entirely via a single branch, running orders of magnitude faster!</p>
         </div>
 
@@ -149,7 +149,7 @@ CoinChangeResult solve_coin_change_with_reconstruction(const std::vector&lt;int&
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Cyclic State Transitions & Sentinel Overflow (<code>INF + cost</code>)</h4>
+          <h4>Production Pitfall - Cyclic State Transitions & Sentinel Overflow (<code>INF + cost</code>)</h4>
           <p>Two errors break DP solvers in production: First, if a coin can have value $c = 0$ (or negative weight cycles exist), the transition $x \\to x - 0$ is a self-loop ($G$ is no longer a DAG!). Second, initializing unreachable states to <code>std::numeric_limits&lt;int&gt;::max()</code> and evaluating <code>dp[x - c] + 1</code> causes signed 32-bit integer overflow (Undefined Behavior in C++, wrapping around to <code>INT_MIN</code> and corrupting <code>std::min</code>). Always use a safe sentinel such as <code>1'000'000'000</code> (<code>0x3f3f3f3f</code>) so <code>INF + cost</code> cannot overflow.</p>
         </div>
       </div>
@@ -162,15 +162,15 @@ CoinChangeResult solve_coin_change_with_reconstruction(const std::vector&lt;int&
     ],
     furtherReading: [
       {
-        title: "MIT 6.006 Introduction to Algorithms — Lecture 19: Dynamic Programming I (SRTBOT)",
+        title: "MIT 6.006 Introduction to Algorithms - Lecture 19: Dynamic Programming I (SRTBOT)",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       },
       {
-        title: "Jeff Erickson — Algorithms, Chapter 3: Dynamic Programming",
+        title: "Jeff Erickson - Algorithms, Chapter 3: Dynamic Programming",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
       },
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Chapter 14/15: Dynamic Programming",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Chapter 14/15: Dynamic Programming",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       }
     ]
@@ -180,7 +180,7 @@ CoinChangeResult solve_coin_change_with_reconstruction(const std::vector&lt;int&
     title: "Top-Down Memoization vs Bottom-Up Tabulation & Rolling-Array Space Compression",
     video: {
       youtubeId: "YBSt1jYwVfU",
-      title: "Dynamic Programming Lecture #1 — Iteration vs Recursion & State Space Saving",
+      title: "Dynamic Programming Lecture #1 - Iteration vs Recursion & State Space Saving",
       channel: "Errichto Algorithms",
       duration: "50:48",
       length: "50:48",
@@ -195,7 +195,7 @@ CoinChangeResult solve_coin_change_with_reconstruction(const std::vector&lt;int&
         <ul>
           <li><strong>Top-Down Memoization (DFS Post-Order):</strong> Starts at the target state $t$ and recursively evaluates predecessors, caching results in a table or hash map.
             <ul>
-              <li><em>When Top-Down Wins:</em> When the state space $V$ is sparse—only a tiny fraction of states in the bounding box are actually reachable from the initial state (e.g., Digit DP with tight bounds, Game DP with strange step sizes, or Interval DP with sparse valid cuts).</li>
+              <li><em>When Top-Down Wins:</em> When the state space $V$ is sparse, only a tiny fraction of states in the bounding box are actually reachable from the initial state (e.g., Digit DP with tight bounds, Game DP with strange step sizes, or Interval DP with sparse valid cuts).</li>
               <li><em>Where Top-Down Loses:</em> Recursion stack frames cost $32$–$64$ bytes per depth (risking stack overflow at depth $N = 10^5$), function call prologue/epilogue overhead, non-contiguous memory access, and inability to apply rolling-array space compression.</li>
             </ul>
           </li>
@@ -207,7 +207,7 @@ CoinChangeResult solve_coin_change_with_reconstruction(const std::vector&lt;int&
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The Dependency Horizon & Rolling-Array Compression</h4>
+          <h4>Core Invariant - The Dependency Horizon & Rolling-Array Compression</h4>
           <p>Suppose a 2D recurrence $dp[i][j]$ depends only on states in rows $i$ and $i-1$: $dp[i][j] = f(dp[i-1][\\dots], dp[i][\\dots])$. Once row $i$ is completely computed, row $i-1$ is <strong>dead</strong> (out-degree $0$ to any future row $i' > i$). Thus we only ever need to store the <em>active dependency frontier</em>:<br/>
           1. <strong>Two-Row Ping-Pong (<code>dp[2][M]</code>):</strong> Index rows via <code>i &amp; 1</code> (current) and <code>(i - 1) &amp; 1</code> (previous).<br/>
           2. <strong>Single-Row In-Place (<code>dp[M]</code>):</strong> Overwrite <code>dp[j]</code> in-place by choosing the inner loop direction ($j = 0 \\to M$ vs. $j = M \\to 0$) so we never clobber a value from row $i-1$ that a later $j'$ in row $i$ still needs!</p>
@@ -230,8 +230,8 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why 1D Rolling Arrays Run $4\\times$–$10\\times$ Faster Than 2D Vector-of-Vectors</h4>
-          <p>Allocating <code>std::vector&lt;std::vector&lt;int&gt;&gt; dp(5000, std::vector&lt;int&gt;(5000))</code> allocates $5{,}000$ separate heap buffers totaling <strong>100 MB</strong>, completely blowing out the CPU's 32 KB L1 cache and 1 MB L2 cache and stalling on DRAM bandwidth. Compressing to a single 1D <code>std::vector&lt;int&gt; dp(5001)</code> occupies just <strong>20 KB</strong>—fitting 100% inside L1 data cache for the entire duration of the $2.5 \\times 10^7$ loop iterations!</p>
+          <h4>Hardware Reality - Why 1D Rolling Arrays Run $4\\times$–$10\\times$ Faster Than 2D Vector-of-Vectors</h4>
+          <p>Allocating <code>std::vector&lt;std::vector&lt;int&gt;&gt; dp(5000, std::vector&lt;int&gt;(5000))</code> allocates $5{,}000$ separate heap buffers totaling <strong>100 MB</strong>, completely blowing out the CPU's 32 KB L1 cache and 1 MB L2 cache and stalling on DRAM bandwidth. Compressing to a single 1D <code>std::vector&lt;int&gt; dp(5001)</code> occupies just <strong>20 KB</strong>, fitting 100% inside L1 data cache for the entire duration of the $2.5 \\times 10^7$ loop iterations!</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -334,7 +334,7 @@ long long min_falling_path_ping_pong(const std::vector&lt;std::vector&lt;int&gt;
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Failing to Reset <code>dp[i &amp; 1]</code> in Ping-Pong Buffers</h4>
+          <h4>Production Pitfall - Failing to Reset <code>dp[i &amp; 1]</code> in Ping-Pong Buffers</h4>
           <p>When using a two-row ping-pong buffer <code>dp[2][M]</code> with <code>dp[cur][j] = std::min(dp[cur][j], ...)</code> (especially in Push DP or multi-transition loops), remember that <code>dp[cur]</code> still holds stale values from row <code>i - 2</code>! You <strong>must</strong> reset <code>std::fill(dp[cur].begin(), dp[cur].end(), INF)</code> (or overwrite <code>dp[cur][j]</code> unconditionally first) at the start of every outer loop iteration.</p>
         </div>
       </div>
@@ -347,11 +347,11 @@ long long min_falling_path_ping_pong(const std::vector&lt;std::vector&lt;int&gt;
     ],
     furtherReading: [
       {
-        title: "MIT 6.006 Introduction to Algorithms — Lecture 20: Dynamic Programming II",
+        title: "MIT 6.006 Introduction to Algorithms - Lecture 20: Dynamic Programming II",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       },
       {
-        title: "CP-Algorithms — Introduction to Dynamic Programming & Space Optimization",
+        title: "CP-Algorithms - Introduction to Dynamic Programming & Space Optimization",
         url: "https://cp-algorithms.com/dynamic_programming/intro-to-dp.html"
       }
     ]
@@ -384,7 +384,7 @@ long long min_falling_path_ping_pong(const std::vector&lt;std::vector&lt;int&gt;
         </ol>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Binary Splitting ($O(N W \\log K)$) & Monotonic Queue ($O(N W)$) for Bounded Knapsack</h4>
+          <h4>Core Invariant - Binary Splitting ($O(N W \\log K)$) & Monotonic Queue ($O(N W)$) for Bounded Knapsack</h4>
           <p><strong>Method 1 (Binary Splitting):</strong> Any integer $k_i$ can be decomposed into $\\lfloor \\log_2 k_i \\rfloor + 1$ bundles with sizes $1, 2, 4, \\dots, 2^{p-1}$ plus the remainder $R = k_i - (2^p - 1)$. Every integer in $[0, k_i]$ is uniquely expressible as a subset sum of these $\\approx \\log_2 k_i$ bundles! Running standard 0/1 Knapsack on these bundles reduces time to $O(W \\sum \\log k_i)$.<br/>
           <strong>Method 2 (Monotonic Deque per Residue Class $\\bmod w_i$):</strong> For a fixed item $(w_i, v_i, k_i)$, transition $dp_{new}[w]$ only depends on capacities congruent to $w \\pmod{w_i}$. Writing $w = q \\cdot w_i + r$, we have:</p>
           $$dp_{new}[q w_i + r] = q \\cdot v_i + \\max_{q - k_i \\le j \\le q} \\big(dp_{old}[j w_i + r] - j \\cdot v_i\\big)$$
@@ -403,7 +403,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — AVX2 / AVX-512 Word-Level Bitset Parallelism</h4>
+          <h4>Hardware Reality - AVX2 / AVX-512 Word-Level Bitset Parallelism</h4>
           <p>In C++, <code>std::bitset&lt;100001&gt; dp; dp |= (dp &lt;&lt; w);</code> compiles under <code>-O3 -march=native</code> to a tight loop of 256-bit AVX2 (<code>VPXOR</code>/<code>VPOR</code>/<code>VPSLLQ</code>) or 512-bit AVX-512 instructions processing 256 to 512 capacity states <strong>per CPU clock cycle</strong>. For $N = 2000, W = 100{,}000$, scalar DP executes $2 \\times 10^8$ loop iterations (~150 ms), whereas <code>std::bitset</code> executes $2000 \\times (100000 / 256) \\approx 7.8 \\times 10^5$ SIMD instructions in <strong>under 1.2 milliseconds</strong>.</p>
         </div>
 
@@ -540,8 +540,8 @@ bool subset_sum_bitset(const std::vector&lt;int&gt;&amp; weights, int target) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Splitting $k_i$ into Powers of 2 Up to $\\lceil \\log_2 k_i \\rceil$ Instead of Remainder $R$</h4>
-          <p>When binary-splitting $k_i = 13$, if you emit powers of two $1, 2, 4, 8$, their sum is $15 > 13$—allowing the solver to illegally take 14 or 15 copies of the item! You must subtract $1, 2, 4, \\dots$ while $2^b \\le \\text{rem}$ ($13 - 1 - 2 - 4 = 6$) and emit the leftover remainder $R = 6$ as the final bundle so the bundle sum equals $1 + 2 + 4 + 6 = 13$ exactly. Also note: when weights $W \\le 10^9$ are huge but values $\\sum v_i \\le 10^5$ are small, <strong>invert the DP state and objective</strong>: let $dp[v]$ be the <em>minimum weight</em> required to achieve exact value $v$ in $O(N \\sum v_i)$ time!</p>
+          <h4>Production Pitfall - Splitting $k_i$ into Powers of 2 Up to $\\lceil \\log_2 k_i \\rceil$ Instead of Remainder $R$</h4>
+          <p>When binary-splitting $k_i = 13$, if you emit powers of two $1, 2, 4, 8$, their sum is $15 > 13$ - allowing the solver to illegally take 14 or 15 copies of the item! You must subtract $1, 2, 4, \\dots$ while $2^b \\le \\text{rem}$ ($13 - 1 - 2 - 4 = 6$) and emit the leftover remainder $R = 6$ as the final bundle so the bundle sum equals $1 + 2 + 4 + 6 = 13$ exactly. Also note: when weights $W \\le 10^9$ are huge but values $\\sum v_i \\le 10^5$ are small, <strong>invert the DP state and objective</strong>: let $dp[v]$ be the <em>minimum weight</em> required to achieve exact value $v$ in $O(N \\sum v_i)$ time!</p>
         </div>
       </div>
     `,
@@ -553,11 +553,11 @@ bool subset_sum_bitset(const std::vector&lt;int&gt;&amp; weights, int target) {
     ],
     furtherReading: [
       {
-        title: "CP-Algorithms — 0-1 Knapsack, Unbounded Knapsack, and Bounded Knapsack (Monotonic Queue & Binary Splitting)",
+        title: "CP-Algorithms - 0-1 Knapsack, Unbounded Knapsack, and Bounded Knapsack (Monotonic Queue & Binary Splitting)",
         url: "https://cp-algorithms.com/dynamic_programming/knapsack.html"
       },
       {
-        title: "MIT 6.006 Introduction to Algorithms — Pseudo-Polynomial Time and Knapsack DP",
+        title: "MIT 6.006 Introduction to Algorithms - Pseudo-Polynomial Time and Knapsack DP",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       }
     ]
@@ -574,7 +574,7 @@ bool subset_sum_bitset(const std::vector&lt;int&gt;&amp; weights, int target) {
       start: 0,
       why: "Visualizes card piles in Patience Sorting, why pile tops stay sorted, and how binary search finds the exact LIS length and reconstructs the sequence."
     },
-    intuition: "Instead of asking 'What is the longest increasing subsequence ending at index i?' in O(N^2) time, invert the state and ask: 'For each possible length L, what is the smallest possible tail value of an increasing subsequence of length L?' Because a shorter prefix of a valid subsequence always has a strictly smaller tail, this `tails` array is monotonically sorted—unlocking O(log N) binary search per element.",
+    intuition: "Instead of asking 'What is the longest increasing subsequence ending at index i?' in O(N^2) time, invert the state and ask: 'For each possible length L, what is the smallest possible tail value of an increasing subsequence of length L?' Because a shorter prefix of a valid subsequence always has a strictly smaller tail, this `tails` array is monotonically sorted, unlocking O(log N) binary search per element.",
     content: `
       <div class="lesson-content">
         <h2>1. State Inversion: From $O(N^2)$ Prefix DP to $O(N \\log N)$ Monotonic Tails</h2>
@@ -582,7 +582,7 @@ bool subset_sum_bitset(const std::vector&lt;int&gt;&amp; weights, int target) {
         <p>Define $\\text{tails}[L]$ (0-indexed for length $L + 1$) as the <strong>minimum possible ending value</strong> among all strictly increasing subsequences of length $L + 1$ seen so far in prefix $A[0..i]$.</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Strict Monotonicity of the Patience Sorting <code>tails</code> Array</h4>
+          <h4>Core Invariant - Strict Monotonicity of the Patience Sorting <code>tails</code> Array</h4>
           <p>After processing any prefix $A[0..i]$, the array $\\text{tails}$ satisfies:</p>
           $$\\text{tails}[0] < \\text{tails}[1] < \\dots < \\text{tails}[k - 1]$$
           <p><strong>Proof:</strong> If $\\text{tails}[L] \\le \\text{tails}[L-1]$ were ever true, then taking the second-to-last element of the length-$(L+1)$ subsequence ending in $\\text{tails}[L]$ would give a valid increasing subsequence of length $L$ with ending value $< \\text{tails}[L] \\le \\text{tails}[L-1]$, contradicting the minimality of $\\text{tails}[L-1]$!<br/>
@@ -611,8 +611,8 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why <code>tails</code> Alone Is NOT the LIS (Reconstruction via Index Tracking)</h4>
-          <p>A notorious interview and production bug is returning the final <code>tails</code> vector itself as the LIS! On $A = [10, 20, 30, 5]$, after processing $30$ we have <code>tails = [10, 20, 30]</code>, and when $5$ arrives it overwrites <code>tails[0] = 5</code>, leaving <code>tails = [5, 20, 30]</code>—which is <strong>not a valid subsequence</strong> because $5$ appeared after $20$ and $30$! To reconstruct the true sequence in $O(N \\log N)$ time, store the array index <code>tail_idx[pos] = i</code> and record <code>parent[i] = (pos &gt; 0 ? tail_idx[pos - 1] : -1)</code> at the moment $A[i]$ is placed at position <code>pos</code>.</p>
+          <h4>Hardware Reality - Why <code>tails</code> Alone Is NOT the LIS (Reconstruction via Index Tracking)</h4>
+          <p>A notorious interview and production bug is returning the final <code>tails</code> vector itself as the LIS! On $A = [10, 20, 30, 5]$, after processing $30$ we have <code>tails = [10, 20, 30]</code>, and when $5$ arrives it overwrites <code>tails[0] = 5</code>, leaving <code>tails = [5, 20, 30]</code>, which is <strong>not a valid subsequence</strong> because $5$ appeared after $20$ and $30$! To reconstruct the true sequence in $O(N \\log N)$ time, store the array index <code>tail_idx[pos] = i</code> and record <code>parent[i] = (pos &gt; 0 ? tail_idx[pos - 1] : -1)</code> at the moment $A[i]$ is placed at position <code>pos</code>.</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -717,7 +717,7 @@ int max_nested_envelopes(std::vector&lt;std::pair&lt;int, int&gt;&gt; envelopes)
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Using <code>lower_bound</code> Instead of <code>upper_bound</code> for Non-Decreasing Subsequences</h4>
+          <h4>Production Pitfall - Using <code>lower_bound</code> Instead of <code>upper_bound</code> for Non-Decreasing Subsequences</h4>
           <p>When a problem asks for the Longest <strong>Non-Decreasing</strong> Subsequence ($A[i_1] \\le A[i_2] \\le \\dots$), equal elements are allowed to extend an existing chain! If you use <code>std::lower_bound</code> ($\ge x$), an equal element overwrites the existing tail instead of extending it. Always remember the pairing: <strong>Strictly Increasing ($<$) $\\iff$ <code>lower_bound</code></strong>; <strong>Non-Decreasing ($\le$) $\\iff$ <code>upper_bound</code></strong>.</p>
         </div>
       </div>
@@ -730,11 +730,11 @@ int max_nested_envelopes(std::vector&lt;std::pair&lt;int, int&gt;&gt; envelopes)
     ],
     furtherReading: [
       {
-        title: "David Aldous & Persi Diaconis — Longest Increasing Subsequences: From Patience Sorting to the Baik-Deift-Johansson Theorem (Bulletin of the AMS, 1999)",
+        title: "David Aldous & Persi Diaconis - Longest Increasing Subsequences: From Patience Sorting to the Baik-Deift-Johansson Theorem (Bulletin of the AMS, 1999)",
         url: "https://www.ams.org/journals/bull/1999-36-04/S0273-0979-99-00796-X/S0273-0979-99-00796-X.pdf"
       },
       {
-        title: "CP-Algorithms — Longest Increasing Subsequence in O(N log N)",
+        title: "CP-Algorithms - Longest Increasing Subsequence in O(N log N)",
         url: "https://cp-algorithms.com/sequences/longest_increasing_subsequence.html"
       }
     ]
@@ -744,14 +744,14 @@ int max_nested_envelopes(std::vector&lt;std::pair&lt;int, int&gt;&gt; envelopes)
     title: "Sequence Alignment DP: Longest Common Subsequence (LCS) & Wagner-Fischer Edit Distance",
     video: {
       youtubeId: "ASoaQq66foQ",
-      title: "Longest Common Subsequence — Dynamic Programming & Competing Subproblems",
+      title: "Longest Common Subsequence - Dynamic Programming & Competing Subproblems",
       channel: "Back To Back SWE",
       duration: "51:04",
       length: "51:04",
       start: 0,
       why: "Erik Demaine derives the Wagner-Fischer Edit Distance DAG, sequence alignment in computational biology, and prefix-pair subproblem spaces."
     },
-    intuition: "Every `git diff`, spell-checker, and DNA sequence aligner walks a 2D grid graph where moving right deletes a character from A, moving down inserts a character from B, and moving diagonally matches or substitutes characters. When one string has no duplicate characters—or few matching pairs—we can even collapse the 2D grid into a 1D Longest Increasing Subsequence problem in O(N log N) time!",
+    intuition: "Every `git diff`, spell-checker, and DNA sequence aligner walks a 2D grid graph where moving right deletes a character from A, moving down inserts a character from B, and moving diagonally matches or substitutes characters. When one string has no duplicate characters, or few matching pairs, we can even collapse the 2D grid into a 1D Longest Increasing Subsequence problem in O(N log N) time!",
     content: `
       <div class="lesson-content">
         <h2>1. The Alignment Grid DAG: Wagner-Fischer Edit Distance & LCS</h2>
@@ -767,7 +767,7 @@ int max_nested_envelopes(std::vector&lt;std::pair&lt;int, int&gt;&gt; envelopes)
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Ukkonen's $O(N \\cdot K)$ Banded Diagonal Optimization & Hunt-Szymanski Reduction</h4>
+          <h4>Core Invariant - Ukkonen's $O(N \\cdot K)$ Banded Diagonal Optimization & Hunt-Szymanski Reduction</h4>
           <p><strong>1. Ukkonen's Banded Edit Distance (1985):</strong> Whenever we only care if $\\text{EditDistance}(A, B) \\le K$ (e.g., fuzzy search or spell-checking with threshold $K \\ll N$), any path in the alignment grid that strays further than $K$ diagonals away from the main diagonal ($|i - j| > K$) must pay at least $|i - j| > K$ insertions/deletions! Restricting DP evaluation to the band $j \\in [\\max(0, i - K), \\min(m, i + K)]$ reduces time from $O(N \\cdot M)$ to <strong>$O(N \\cdot K)$</strong>.<br/>
           <strong>2. Hunt–Szymanski LCS-to-LIS Reduction:</strong> When all elements of $A$ are distinct (e.g., a permutation), mapping each character in $B$ to its index in $A$ transforms LCS into <strong>Longest Increasing Subsequence (LIS)</strong> in $O((N + M) \\log N)$ time! Even with duplicates, mapping each $B[j]$ to its occurrences in $A$ sorted in <em>descending</em> order reduces LCS to LIS in $O(R \\log N)$ where $R$ is the number of matching pairs.</p>
         </div>
@@ -778,7 +778,7 @@ int max_nested_envelopes(std::vector&lt;std::pair&lt;int, int&gt;&gt; envelopes)
         <p>In computational genomics, mismatches carry penalty $-\\mu$ and gaps carry penalty $-\\delta$ while matches score $+\\sigma$:</p>
         <ul>
           <li><strong>Needleman–Wunsch (Global Alignment):</strong> Aligns full strings end-to-end; initializes $dp[i][0] = -i\\delta, dp[0][j] = -j\\delta$ and returns $dp[n][m]$.</li>
-          <li><strong>Smith–Waterman (Local Alignment):</strong> Finds the highest-scoring aligned <em>substrings</em> by adding a $0$ floor to every state transition ($dp[i][j] = \\max(0, \\dots)$)—allowing the alignment path to start fresh at any $(i, j)$ with score $0$—and returns $\\max_{i,j} dp[i][j]$.</li>
+          <li><strong>Smith–Waterman (Local Alignment):</strong> Finds the highest-scoring aligned <em>substrings</em> by adding a $0$ floor to every state transition ($dp[i][j] = \\max(0, \\dots)$), allowing the alignment path to start fresh at any $(i, j)$ with score $0$, and returns $\\max_{i,j} dp[i][j]$.</li>
         </ul>
 
         <div class="mermaid">
@@ -789,7 +789,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Myers' Bit-Parallel $O(N M / 64)$ Edit Distance & SETH Lower Bound</h4>
+          <h4>Hardware Reality - Myers' Bit-Parallel $O(N M / 64)$ Edit Distance & SETH Lower Bound</h4>
           <p>Can general Edit Distance or LCS be solved in $O(N^{2 - \\epsilon})$ time? Backurs and Indyk (STOC 2015) proved that any $O(N^{2 - \\epsilon})$ algorithm for Edit Distance or LCS would refute the <strong>Strong Exponential Time Hypothesis (SETH)</strong>! In practice, production libraries (like <code>agrep</code>, <code>ripgrep</code>, and Edlib) use <strong>Myers' Bit-Parallel Algorithm (1999)</strong>, encoding the horizontal and vertical $\\in \\{-1, 0, +1\\}$ differences along columns into 64-bit integers and computing 64 rows in $O(1)$ bitwise ALU operations ($O(N M / 64)$ time).</p>
         </div>
 
@@ -916,7 +916,7 @@ int lcs_distinct_via_lis(const std::vector&lt;int&gt;&amp; a, const std::vector&
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Forgetting to Update <code>dp[0] = i</code> in 1-Row Edit Distance</h4>
+          <h4>Production Pitfall - Forgetting to Update <code>dp[0] = i</code> in 1-Row Edit Distance</h4>
           <p>In Longest Common Subsequence, $dp[i][0] = 0$ for all $i$, so <code>dp[0]</code> stays <code>0</code> forever. In Levenshtein Edit Distance, transforming $A[0..i-1]$ into the empty string requires $i$ deletions ($dp[i][0] = i$)! Forgetting to set <code>prev_diag = dp[0]; dp[0] = i;</code> at the start of every outer row loop leaves <code>dp[0] == 0</code>, allowing free deletions of prefixes of $A$ and returning completely wrong distances.</p>
         </div>
       </div>
@@ -929,11 +929,11 @@ int lcs_distinct_via_lis(const std::vector&lt;int&gt;&amp; a, const std::vector&
     ],
     furtherReading: [
       {
-        title: "Robert A. Wagner & Michael J. Fischer — The String-to-String Correction Problem (Journal of the ACM, 1974)",
+        title: "Robert A. Wagner & Michael J. Fischer - The String-to-String Correction Problem (Journal of the ACM, 1974)",
         url: "https://dl.acm.org/doi/10.1145/321796.321811"
       },
       {
-        title: "MIT 6.006 Introduction to Algorithms — Lecture 21: Edit Distance & Sequence Alignment",
+        title: "MIT 6.006 Introduction to Algorithms - Lecture 21: Edit Distance & Sequence Alignment",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       }
     ]
@@ -943,23 +943,23 @@ int lcs_distinct_via_lis(const std::vector&lt;int&gt;&amp; a, const std::vector&
     title: "Interval DP: Matrix Chain Multiplication, Optimal BST & Polygon Triangulation",
     video: {
       youtubeId: "eKkXU3uu2zk",
-      title: "Matrix Chain Multiplication — Parenthesization & Interval Dynamic Programming",
+      title: "Matrix Chain Multiplication - Parenthesization & Interval Dynamic Programming",
       channel: "Abdul Bari",
       duration: "48:25",
       length: "48:25",
       start: 0,
       why: "Covers the Catalan-sized space of binary expression trees and why interval length must be the outer topological loop."
     },
-    intuition: "When a decision splits a contiguous range [i, j] into two independent sub-ranges [i, k] and [k+1, j]—like parenthesizing matrix multiplications, choosing the root of a Binary Search Tree, or slicing a convex polygon with a triangle—prefixes alone aren't enough. We must parameterize states by both endpoints (i, j) and iterate in increasing order of interval length L = j - i + 1.",
+    intuition: "When a decision splits a contiguous range [i, j] into two independent sub-ranges [i, k] and [k+1, j], like parenthesizing matrix multiplications, choosing the root of a Binary Search Tree, or slicing a convex polygon with a triangle, prefixes alone aren't enough. We must parameterize states by both endpoints (i, j) and iterate in increasing order of interval length L = j - i + 1.",
     content: `
       <div class="lesson-content">
         <h2>1. Catalan Tree Spaces & The Interval Length Topological Order</h2>
         <p>How many ways can we parenthesize a product of $n$ matrices $A_1 A_2 \\cdots A_n$, construct a Binary Search Tree on $n$ sorted keys, or triangulate a convex $(n+1)$-gon? The answer to all three is the $(n-1)$-th <strong>Catalan Number</strong>:</p>
         $$C_{n-1} = \\frac{1}{n}\\binom{2n-2}{n-1} = \\Theta\\!\\left(\\frac{4^n}{n^{3/2}}\\right)$$
-        <p>Because the last operation merges two contiguous sub-intervals $[i, k]$ and $[k+1, j]$ into $[i, j]$, any subproblem is uniquely identified by its pair of endpoints $(i, j)$ with $0 \\le i \\le j < n$—collapsing $\\Theta(4^n / n^{3/2})$ trees into just $\\binom{n+1}{2} = \\Theta(n^2)$ distinct subproblems!</p>
+        <p>Because the last operation merges two contiguous sub-intervals $[i, k]$ and $[k+1, j]$ into $[i, j]$, any subproblem is uniquely identified by its pair of endpoints $(i, j)$ with $0 \\le i \\le j < n$ - collapsing $\\Theta(4^n / n^{3/2})$ trees into just $\\binom{n+1}{2} = \\Theta(n^2)$ distinct subproblems!</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Interval Length Topological Ordering ($\\text{len} = j - i + 1$)</h4>
+          <h4>Core Invariant - Interval Length Topological Ordering ($\\text{len} = j - i + 1$)</h4>
           <p>In Interval DP, state $dp[i][j]$ depends on <strong>shorter</strong> intervals $dp[i][k]$ (to the left in row $i$) and $dp[k+1][j]$ (below in column $j$). Therefore, naive row-major iteration (<code>for i = 0..n-1: for j = i..n-1</code>) is <strong>invalid</strong> because $dp[k+1][j]$ belongs to a later row $k+1 > i$ that hasn't been computed yet!<br/>
           Two valid topological orders exist:<br/>
           1. <strong>By Increasing Length:</strong> <code>for (int len = 2; len &lt;= n; ++len) for (int i = 0; i + len - 1 &lt; n; ++i)</code>.<br/>
@@ -986,8 +986,8 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Transposing the Right Operand for Cache-Friendly $O(N^3)$ Loops</h4>
-          <p>In the innermost loop <code>for (int k = i; k &lt; j; ++k)</code> of <code>dp[i][k] + dp[k+1][j]</code>, accessing <code>dp[i][k]</code> streams sequentially across row $i$ (stride 1, L1 cache hit), whereas accessing <code>dp[k+1][j]</code> jumps down column $j$ with stride $N$—causing an L1/L2 cache miss on every step when $N \\ge 512$! Maintaining a transposed mirror array <code>dpT[j][k+1] = dp[k+1][j]</code> turns both inner-loop reads into unit-stride sequential scans, allowing the compiler to auto-vectorize the $k$-loop with AVX2 (<code>VPMINSD</code>/<code>VPADDD</code>) for a $4\\times$–$6\\times$ wall-clock speedup.</p>
+          <h4>Hardware Reality - Transposing the Right Operand for Cache-Friendly $O(N^3)$ Loops</h4>
+          <p>In the innermost loop <code>for (int k = i; k &lt; j; ++k)</code> of <code>dp[i][k] + dp[k+1][j]</code>, accessing <code>dp[i][k]</code> streams sequentially across row $i$ (stride 1, L1 cache hit), whereas accessing <code>dp[k+1][j]</code> jumps down column $j$ with stride $N$ - causing an L1/L2 cache miss on every step when $N \\ge 512$! Maintaining a transposed mirror array <code>dpT[j][k+1] = dp[k+1][j]</code> turns both inner-loop reads into unit-stride sequential scans, allowing the compiler to auto-vectorize the $k$-loop with AVX2 (<code>VPMINSD</code>/<code>VPADDD</code>) for a $4\\times$–$6\\times$ wall-clock speedup.</p>
         </div>
 
         <h2>3. Complexity Matrix</h2>
@@ -1097,7 +1097,7 @@ long long max_coins_burst_balloons(const std::vector&lt;int&gt;&amp; nums) {
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Guessing the First Action When Sub-Intervals Interact</h4>
+          <h4>Production Pitfall - Guessing the First Action When Sub-Intervals Interact</h4>
           <p>Whenever removing an element $k$ causes its left and right neighbors to become adjacent and interact (as in Burst Balloons, Minimum Cost to Merge Stones, or Zuma / Remove Boxes), guessing the <em>first</em> element to remove destroys subproblem independence because the left and right halves will later touch across the gap! Always invert time and guess the <strong>last</strong> operation performed on the interval $[i, j]$.</p>
         </div>
       </div>
@@ -1110,11 +1110,11 @@ long long max_coins_burst_balloons(const std::vector&lt;int&gt;&amp; nums) {
     ],
     furtherReading: [
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Section 15.2: Matrix-Chain Multiplication",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Section 15.2: Matrix-Chain Multiplication",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "Jeff Erickson — Algorithms, Section 3.6: Dynamic Programming on Intervals",
+        title: "Jeff Erickson - Algorithms, Section 3.6: Dynamic Programming on Intervals",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
       }
     ]
@@ -1124,7 +1124,7 @@ long long max_coins_burst_balloons(const std::vector&lt;int&gt;&amp; nums) {
     title: "DP on Trees: Maximum Independent Set, Subtree Knapsack (O(N^2) Amortized Proof) & All-Roots Rerooting",
     video: {
       youtubeId: "7_huTWwl5jM",
-      title: "Rerooting DP on Trees Tutorial — All-Roots Subtree Aggregation",
+      title: "Rerooting DP on Trees Tutorial - All-Roots Subtree Aggregation",
       channel: "Prince Gupta",
       duration: "38:15",
       length: "38:15",
@@ -1144,7 +1144,7 @@ long long max_coins_burst_balloons(const std::vector&lt;int&gt;&amp; nums) {
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — The $O(N^2)$ (and $O(N \\cdot K)$) Tree Knapsack Complexity Proof</h4>
+          <h4>Core Invariant - The $O(N^2)$ (and $O(N \\cdot K)$) Tree Knapsack Complexity Proof</h4>
           <p>When merging child $v$ into parent $u$'s partial subtree via nested loops of lengths $\\text{sz}_{\\text{cur}}[u]$ and $\\text{sz}[v]$, the number of inner-loop operations performed at that merge step is $\\text{sz}_{\\text{cur}}[u] \\times \\text{sz}[v]$.<br/>
           Combinatorial interpretation: $\\text{sz}_{\\text{cur}}[u] \\times \\text{sz}[v]$ equals the exact number of pairs of vertices $(x, y)$ such that $x$ belongs to a previously merged branch of $u$, $y \\in T_v$, and <strong>$\\text{LCA}(x, y) = u$</strong>! Since every pair of vertices $(x, y)$ in the tree has a <em>unique</em> Lowest Common Ancestor $u$, summing over the entire tree counts each pair $(x, y)$ at most once:</p>
           $$\\sum_{u} \\sum_{v \\in \\text{children}(u)} \\text{sz}_{\\text{cur}}[u] \\cdot \\text{sz}[v] = \\binom{N}{2} = O(N^2)$$
@@ -1172,7 +1172,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Why Bound-Capped Tree Knapsack Must Update <code>sz[u] += sz[v]</code> AFTER the Merge Loop</h4>
+          <h4>Hardware Reality - Why Bound-Capped Tree Knapsack Must Update <code>sz[u] += sz[v]</code> AFTER the Merge Loop</h4>
           <p>A single-line bug turns an $O(N^2)$ Tree Knapsack into an $O(N^3)$ TLE: if you increment <code>sz[u] += sz[v]</code> <em>before</em> the merge loop (or loop up to the precomputed total subtree size instead of the running accumulated size), the first child merge at the root iterates $N \\times \\text{sz}[v_1]$ instead of $1 \\times \\text{sz}[v_1]$, destroying the LCA pair-counting invariant!</p>
         </div>
 
@@ -1305,7 +1305,7 @@ std::vector&lt;long long&gt; tree_knapsack_Exact_ONK(
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Using Inverse Operations (Subtraction / Division) in Rerooting When Merging $\\max$ or $\\min$</h4>
+          <h4>Production Pitfall - Using Inverse Operations (Subtraction / Division) in Rerooting When Merging $\\max$ or $\\min$</h4>
           <p>For additive objectives like Sum of Distances, removing child $v$'s contribution from $u$ is a simple subtraction. However, when the DP transition uses a <strong>non-invertible operator</strong> like $\\max$ (e.g., Eccentricity / Longest Path from Every Node) or multiplication $\\bmod M$ (where a child factor could be $0 \\pmod M$), you <em>cannot</em> divide or subtract! Instead, for a node $u$ with $d$ children $v_0, \\dots, v_{d-1}$, precompute prefix merges $P[i] = \\bigoplus_{j < i} f(v_j)$ and suffix merges $S[i] = \\bigoplus_{j > i} f(v_j)$ in $O(d)$ time so child $v_i$ receives $P[i] \\oplus S[i] \\oplus \\text{up}[u]$ in $O(1)$ without inversion.</p>
         </div>
       </div>
@@ -1318,11 +1318,11 @@ std::vector&lt;long long&gt; tree_knapsack_Exact_ONK(
     ],
     furtherReading: [
       {
-        title: "USACO Guide — DP on Trees and All-Roots Rerooting Technique",
+        title: "USACO Guide - DP on Trees and All-Roots Rerooting Technique",
         url: "https://usaco.guide/gold/dp-trees"
       },
       {
-        title: "CP-Algorithms — Dynamic Programming on Trees & Rerooting",
+        title: "CP-Algorithms - Dynamic Programming on Trees & Rerooting",
         url: "https://cp-algorithms.com/graph/tree_rerooting.html"
       }
     ]
@@ -1339,7 +1339,7 @@ std::vector&lt;long long&gt; tree_knapsack_Exact_ONK(
       start: 0,
       why: "Shows how Kahn's topological sort and DAG relaxation solve Longest Path, Shortest Path with negative weights, and Path Counting in linear time."
     },
-    intuition: "In a general graph, finding the Longest Simple Path is NP-hard and counting paths is #P-complete because cycles allow infinite walks. On a Directed Acyclic Graph (DAG)—or on a cyclic graph condensed into a DAG of Strongly Connected Components via Tarjan's algorithm—both problems collapse to a single linear O(V + E) pass along topological order.",
+    intuition: "In a general graph, finding the Longest Simple Path is NP-hard and counting paths is #P-complete because cycles allow infinite walks. On a Directed Acyclic Graph (DAG), or on a cyclic graph condensed into a DAG of Strongly Connected Components via Tarjan's algorithm, both problems collapse to a single linear O(V + E) pass along topological order.",
     content: `
       <div class="lesson-content">
         <h2>1. Linear-Time Semiring Relaxation on DAGs</h2>
@@ -1352,7 +1352,7 @@ std::vector&lt;long long&gt; tree_knapsack_Exact_ONK(
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Kahn's In-Degree Peeling vs. Source Reachability Contamination</h4>
+          <h4>Core Invariant - Kahn's In-Degree Peeling vs. Source Reachability Contamination</h4>
           <p>When solving <strong>Single-Source</strong> Longest Path from a specific start vertex $s$ on a DAG, other vertices $r \\neq s$ may also have in-degree $0$! If you initialize all vertices to <code>dp[v] = 0</code> and run Kahn's algorithm from all in-degree-$0$ vertices, paths starting at $r \\neq s$ will contaminate <code>dp[v]</code>.<br/>
           <strong>Rule:</strong> For single-source queries from $s$, initialize <code>dp[s] = 0</code> and <code>dp[v] = -INF</code> for all $v \\neq s$. Still peel <em>all</em> in-degree-$0$ vertices in Kahn's queue so the topological dependencies unlock properly, and guard edge relaxations with <code>if (dp[u] != -INF)</code>!</p>
         </div>
@@ -1375,7 +1375,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Reordering Vertex IDs into Topological Order for Cache Streaming</h4>
+          <h4>Hardware Reality - Reordering Vertex IDs into Topological Order for Cache Streaming</h4>
           <p>In large sparse DAGs (such as neural network computation graphs or static timing analysis circuits with $10^7$ gates), vertex IDs are often numbered arbitrarily, so <code>dp[v] = max(dp[v], dp[u] + w)</code> triggers random memory writes across <code>dp[]</code>. Relabeling vertices so that new ID $i$ is the $i$-th vertex in topological order turns <code>dp[u]</code> reads into monotonically forward memory accesses and guarantees every edge $(i, j)$ satisfies $i < j$.</p>
         </div>
 
@@ -1487,7 +1487,7 @@ DagPathMetrics solve_dag_s_to_t(
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Pushing Only <code>s</code> into Kahn's Queue Instead of All <code>in_deg == 0</code> Nodes</h4>
+          <h4>Production Pitfall - Pushing Only <code>s</code> into Kahn's Queue Instead of All <code>in_deg == 0</code> Nodes</h4>
           <p>A frequent bug in Single-Source DAG DP is initializing Kahn's queue with <code>q.push(s)</code> instead of pushing all vertices with <code>in_deg[u] == 0</code>. If a vertex $v$ is reachable from $s$ (e.g., $s \\to v$) AND also has an incoming edge from an unreachable source $r \\to v$, then $v$'s <code>in_deg</code> starts at $2$. If $r$ is never processed, <code>in_deg[v]</code> only drops from $2$ to $1$ and $v$ is <strong>never pushed into the queue</strong>! Always push all <code>in_deg == 0</code> vertices (or run a reachability DFS from $s$ first to restrict <code>in_deg</code> to the reachable subgraph).</p>
         </div>
       </div>
@@ -1500,11 +1500,11 @@ DagPathMetrics solve_dag_s_to_t(
     ],
     furtherReading: [
       {
-        title: "Thomas H. Cormen et al. — Introduction to Algorithms (CLRS), Section 24.2: Single-Source Shortest Paths in Directed Acyclic Graphs",
+        title: "Thomas H. Cormen et al. - Introduction to Algorithms (CLRS), Section 24.2: Single-Source Shortest Paths in Directed Acyclic Graphs",
         url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
       },
       {
-        title: "CSES Problem Set / USACO Guide —Topological Sort and Dynamic Programming on DAGs",
+        title: "CSES Problem Set / USACO Guide -Topological Sort and Dynamic Programming on DAGs",
         url: "https://usaco.guide/gold/toposort"
       }
     ]
@@ -1535,10 +1535,10 @@ DagPathMetrics solve_dag_s_to_t(
         </ul>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Suffix DP Recurrence & Sparse Active Breakpoint Window</h4>
+          <h4>Core Invariant - Suffix DP Recurrence & Sparse Active Breakpoint Window</h4>
           <p>Let $dp[i]$ be the minimum total badness to typeset the suffix of words $i \\dots n-1$:<br/>
           $$dp[i] = \\min_{i < j \\le n,\\; W(i, j) \\le L} \\big(\\text{cost}(i, j) + dp[j]\\big), \\qquad dp[n] = 0$$
-          Because every word has width $w_k \\ge 1$ plus a space of width $1$, how many words $j - i$ can possibly fit on a single line of width $L$? At most $\\lceil L / 2 \\rceil$! As soon as $W(i, j) > L$, we <code>break</code> out of the inner $j$-loop immediately. Thus the time complexity is not $O(n^2)$, but <strong>$O(n \\cdot W_{\\text{max\\_words\\_per\\_line}}) = O(n \\cdot L)$</strong>—which is linear $O(n)$ for a fixed page width $L \\approx 80$!</p>
+          Because every word has width $w_k \\ge 1$ plus a space of width $1$, how many words $j - i$ can possibly fit on a single line of width $L$? At most $\\lceil L / 2 \\rceil$! As soon as $W(i, j) > L$, we <code>break</code> out of the inner $j$-loop immediately. Thus the time complexity is not $O(n^2)$, but <strong>$O(n \\cdot W_{\\text{max\\_words\\_per\\_line}}) = O(n \\cdot L)$</strong>, which is linear $O(n)$ for a fixed page width $L \\approx 80$!</p>
         </div>
 
         <h2>2. From $\\TeX$ Paragraphs to Code Formatters (<code>prettier</code>, <code>clang-format</code>, <code>rustfmt</code>)</h2>
@@ -1557,7 +1557,7 @@ flowchart LR
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Concave Monge Property & $O(N)$ SMAWK / Convex Hull Acceleration</h4>
+          <h4>Hardware Reality - Concave Monge Property & $O(N)$ SMAWK / Convex Hull Acceleration</h4>
           <p>What if line width $L$ is huge (so $O(N \\cdot L)$ is too slow)? Because the penalty function $f(x) = x^2$ or $x^3$ is convex, the transition matrix $C[i][j] = \\text{cost}(i, j) + dp[j]$ satisfies the <strong>Quadrangle Inequality (Monge Property)</strong>: optimal split points are monotonic ($\\text{opt}[i] \\le \\text{opt}[i+1]$). Using Wilber's algorithm or Hirschberg-Larmore's Convex Hull / Monge deque, Knuth-Plass line breaking runs in strict $O(N)$ time regardless of $L$!</p>
         </div>
 
@@ -1661,7 +1661,7 @@ LineBreakPlan knuth_plass_line_break(const std::vector&lt;int&gt;&amp; word_widt
 }</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Penalizing the Final Line ($j = n$) or Crashing on Overlong Words ($w_i > L$)</h4>
+          <h4>Production Pitfall - Penalizing the Final Line ($j = n$) or Crashing on Overlong Words ($w_i > L$)</h4>
           <p>In real-world typesetting and code formatting, two edge cases must be handled explicitly: First, the final line of a paragraph ($j = n$) is ragged-right and should incur <strong>$0$ badness penalty</strong> for leftover slack (otherwise the solver will artificially pull words down from earlier lines just to pad the last line!). Second, if a single word or URL has $w_i > L$, breaking immediately when <code>width > line_width</code> at $j = i + 1$ leaves <code>dp[i] = INF</code>; a production formatter must allow single overfull tokens ($j = i + 1$) as a fallback.</p>
         </div>
       </div>
@@ -1674,11 +1674,11 @@ LineBreakPlan knuth_plass_line_break(const std::vector&lt;int&gt;&amp; word_widt
     ],
     furtherReading: [
       {
-        title: "Donald E. Knuth & Michael F. Plass — Breaking Paragraphs into Lines (Software: Practice and Experience, 1981)",
+        title: "Donald E. Knuth & Michael F. Plass - Breaking Paragraphs into Lines (Software: Practice and Experience, 1981)",
         url: "https://www-cs-faculty.stanford.edu/~knuth/papers/plass.pdf"
       },
       {
-        title: "MIT 6.006 Introduction to Algorithms — Lecture 20: Text Justification via Dynamic Programming",
+        title: "MIT 6.006 Introduction to Algorithms - Lecture 20: Text Justification via Dynamic Programming",
         url: "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
       }
     ]
@@ -1688,21 +1688,21 @@ LineBreakPlan knuth_plass_line_break(const std::vector&lt;int&gt;&amp; word_widt
     title: "Build Lab: Hirschberg's O(NM)-Time O(min(N,M))-Space Sequence Alignment & Diff Reconstructor",
     video: {
       youtubeId: "3TfDm8GpWRU",
-      title: "Space-Efficient Sequence Alignment — Hirschberg's Linear-Space Divide & Conquer DP",
+      title: "Space-Efficient Sequence Alignment - Hirschberg's Linear-Space Divide & Conquer DP",
       channel: "Bioinformatics Algorithms: An Active Learning Approach",
       duration: "10:36",
       start: 0,
       length: "11m",
       why: "Shows how meeting in the middle with forward and reverse 2-row DP sweeps finds the optimal alignment midpoint in O(min(N, M)) space and O(NM) total time."
     },
-    intuition: "Rolling arrays compute the Edit Distance or LCS *score* in O(min(N, M)) memory, but throw away the parent pointers needed to reconstruct the actual diff! Hirschberg's algorithm (1975) marries Divide-and-Conquer with Rolling-Array DP: by running a 1D forward DP on the top half of A and a 1D backward DP on the bottom half of A, we find the exact column j* where the optimal alignment crosses the middle row mid = N/2—reconstructing the entire alignment in O(N*M) time and strict O(min(N, M)) space.",
+    intuition: "Rolling arrays compute the Edit Distance or LCS *score* in O(min(N, M)) memory, but throw away the parent pointers needed to reconstruct the actual diff! Hirschberg's algorithm (1975) marries Divide-and-Conquer with Rolling-Array DP: by running a 1D forward DP on the top half of A and a 1D backward DP on the bottom half of A, we find the exact column j* where the optimal alignment crosses the middle row mid = N/2, reconstructing the entire alignment in O(N*M) time and strict O(min(N, M)) space.",
     content: `
       <div class="lesson-content">
         <h2>1. The Memory Bottleneck of Full Alignment Tables</h2>
-        <p>When aligning two genomic sequences or source files of length $N = M = 100{,}000$, storing a 2D table of 32-bit parent pointers requires $10^{10} \\times 4 \\text{ bytes} = 40 \\text{ GB}$ of RAM—causing an immediate Out-Of-Memory (OOM) crash. Yet a 1D rolling array of length $M + 1$ takes only $400 \\text{ KB}$, at the cost of forgetting the path. How can we recover the full path using only $O(M)$ memory?</p>
+        <p>When aligning two genomic sequences or source files of length $N = M = 100{,}000$, storing a 2D table of 32-bit parent pointers requires $10^{10} \\times 4 \\text{ bytes} = 40 \\text{ GB}$ of RAM, causing an immediate Out-Of-Memory (OOM) crash. Yet a 1D rolling array of length $M + 1$ takes only $400 \\text{ KB}$, at the cost of forgetting the path. How can we recover the full path using only $O(M)$ memory?</p>
 
         <div class="invariant-box">
-          <h4>Core Invariant — Hirschberg's Midpoint Split Theorem (1975)</h4>
+          <h4>Core Invariant - Hirschberg's Midpoint Split Theorem (1975)</h4>
           <p>Let $\\text{mid} = \\lfloor n / 2 \\rfloor$ split string $A[0..n-1]$ into top half $A_{\\text{top}} = A[0..\\text{mid}-1]$ and bottom half $A_{\\text{bot}} = A[\\text{mid}..n-1]$. Any path from $(0, 0)$ to $(n, m)$ in the alignment DAG must pass through some vertex $(\\text{mid}, j)$ on row $\\text{mid}$ for $0 \\le j \\le m$. Therefore:</p>
           $$\\text{OPT}(A, B) = \\min_{0 \\le j \\le m} \\Big( \\underbrace{\\text{ForwardDP}(A[0..\\text{mid}-1],\\; B[0..j-1])}_{L[j]} + \\underbrace{\\text{BackwardDP}(A[\\text{mid}..n-1],\\; B[j..m-1])}_{R[j]} \\Big)$$
           <p>We compute the 1D row $L[0..m]$ using a standard rolling-array forward pass, and $R[0..m]$ using a rolling-array backward pass (on reversed suffixes), find $j^* = \\arg\\min_{0 \\le j \\le m} (L[j] + R[j])$ (or $\\arg\\max$ for LCS), and recursively solve the two subproblems:<br/>
@@ -1727,7 +1727,7 @@ flowchart TD
         </div>
 
         <div class="hardware-box">
-          <h4>Hardware Reality — Reusing Scratch Buffers vs. Allocating Vectors Inside Recursion</h4>
+          <h4>Hardware Reality - Reusing Scratch Buffers vs. Allocating Vectors Inside Recursion</h4>
           <p>If each recursive call in Hirschberg allocates new <code>std::vector&lt;int&gt;</code> buffers on the heap, the $O(N)$ recursive calls perform $O(N)$ <code>malloc</code>/<code>free</code> syscalls and risk $O(M \\log N)$ stack-accumulated memory if vectors stay alive across recursive calls. Production implementations Either shrink-to-fit/free temporary vectors <em>before</em> recursing, or write the 1D DP directly into a shared scratch arena slices of size $j^* + 1$ and $m - j^* + 1$.</p>
         </div>
 
@@ -1850,7 +1850,7 @@ public:
 };</code></pre>
 
         <div class="callout callout-warning">
-          <h4>Production Pitfall — Keeping <code>L</code> and <code>R</code> Vectors Alive on the Stack Across Recursive Calls</h4>
+          <h4>Production Pitfall - Keeping <code>L</code> and <code>R</code> Vectors Alive on the Stack Across Recursive Calls</h4>
           <p>Look closely at the inner block <code>{ std::vector&lt;int&gt; L = ...; std::vector&lt;int&gt; R = ...; }</code> in <code>solve_rec</code>: if you do <em>not</em> destroy or clear <code>L</code> and <code>R</code> before invoking the two recursive calls, each level of the recursion tree holds onto its $O(M)$ vectors while descending, inflating peak space from $O(M)$ to $O(M \\log N)$ (or $O(N + M)$)! Scoping <code>L</code> and <code>R</code> so their destructors run before <code>solve_rec</code> recurses guarantees strict $O(M)$ auxiliary heap memory at every instant.</p>
         </div>
       </div>
@@ -1863,11 +1863,11 @@ public:
     ],
     furtherReading: [
       {
-        title: "Daniel S. Hirschberg — A Linear Space Algorithm for Computing Maximal Common Subsequences (Communications of the ACM, 1975)",
+        title: "Daniel S. Hirschberg - A Linear Space Algorithm for Computing Maximal Common Subsequences (Communications of the ACM, 1975)",
         url: "https://dl.acm.org/doi/10.1145/360825.360861"
       },
       {
-        title: "Jeff Erickson — Algorithms, Section 3.8: Linear-Space Sequence Alignment (Hirschberg's Algorithm)",
+        title: "Jeff Erickson - Algorithms, Section 3.8: Linear-Space Sequence Alignment (Hirschberg's Algorithm)",
         url: "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
       }
     ]

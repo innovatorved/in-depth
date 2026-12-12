@@ -4,14 +4,14 @@ window.MODULE_CONTENT["m07"] = {
     title: "Tree Representations & Recursive vs Iterative Pre/In/Post/Level-Order Traversals",
     video: {
       youtubeId: "fAAZixBzIAI",
-      title: "Binary Tree Algorithms for Technical Interviews — Full Course",
+      title: "Binary Tree Algorithms for Technical Interviews - Full Course",
       channel: "freeCodeCamp.org (Alvin Zablan)",
       duration: "50:32",
       start: 0,
       length: "50m",
       why: "Erik Demaine establishes rigorous pointer representation semantics, subtree navigation invariants, and traversal orders as foundational primitive operations on hierarchical graphs."
     },
-    intuition: "<p>A rooted tree is a connected acyclic graph $G = (V, E)$ with $|E| = |V| - 1$ and a distinguished root node $r$. On physical hardware, however, a tree is not an abstract graph—it is a memory layout compromise between pointer flexibility and cache locality. Choosing between explicit tri-pointer nodes (<code>left</code>, <code>right</code>, <code>parent</code>), Left-Child Right-Sibling (LCRS) $k$-ary encodings, and implicit Eytzinger array layouts dictates whether each edge traversal executes as a zero-cycle bit-shift or a 60–100 ns DRAM row buffer miss.</p><p>Every depth-first traversal (Pre-Order, In-Order, Post-Order) is a projection of a single continuous <strong>Euler Tour walk</strong> around the perimeter of the tree, visiting each node exactly three times: on arrival from parent (Pre-Order), between left and right subtrees (In-Order), and before returning to parent (Post-Order). Translating recursive traversals into explicit iterative state machines eliminates $O(h)$ call-frame overhead and prevents OS thread stack overflow on degenerate $O(N)$ chains.</p>",
+    intuition: "<p>A rooted tree is a connected acyclic graph $G = (V, E)$ with $|E| = |V| - 1$ and a distinguished root node $r$. On physical hardware, however, a tree is not an abstract graph, it is a memory layout compromise between pointer flexibility and cache locality. Choosing between explicit tri-pointer nodes (<code>left</code>, <code>right</code>, <code>parent</code>), Left-Child Right-Sibling (LCRS) $k$-ary encodings, and implicit Eytzinger array layouts dictates whether each edge traversal executes as a zero-cycle bit-shift or a 60–100 ns DRAM row buffer miss.</p><p>Every depth-first traversal (Pre-Order, In-Order, Post-Order) is a projection of a single continuous <strong>Euler Tour walk</strong> around the perimeter of the tree, visiting each node exactly three times: on arrival from parent (Pre-Order), between left and right subtrees (In-Order), and before returning to parent (Post-Order). Translating recursive traversals into explicit iterative state machines eliminates $O(h)$ call-frame overhead and prevents OS thread stack overflow on degenerate $O(N)$ chains.</p>",
     content: `<div class="lesson-content">
       <h2>Memory Layouts: Explicit Pointers vs LCRS vs Eytzinger Implicit Arrays</h2>
       <p>Before analyzing traversal algorithms, a systems engineer must account for the memory footprint and cache behavior of the underlying node representation. In 64-bit architectures, every memory address consumes 8 bytes. A naive binary tree node storing a 64-bit key/payload plus <code>left</code>, <code>right</code>, and <code>parent</code> pointers occupies 32 bytes (plus allocator metadata header overhead of 8–16 bytes), meaning <strong>60% to 75% of L1 cache capacity is spent storing pointers rather than keys</strong>.</p>
@@ -69,7 +69,7 @@ window.MODULE_CONTENT["m07"] = {
         <h4>Formal Specification: Null-Link Lemma &amp; Euler Tour Tri-Visit</h4>
         <p><strong>Null-Link Theorem:</strong> In any non-empty binary tree $T$ with $N$ nodes, each node contributes exactly 2 outgoing child slots, yielding $2N$ total pointer fields. Every node except the root is the target of exactly 1 child pointer, consuming $N - 1$ non-null pointers. Therefore, the number of <code>null</code> child pointers is strictly invariant regardless of tree topology:</p>
         <p>$$\\text{NullPointers}(T) = 2N - (N - 1) = N + 1$$</p>
-        <p><strong>Euler Tour Unification:</strong> A depth-first walk traverses every tree edge $(u, v)$ exactly twice—once downward $(u \\to v)$ and once upward $(v \\to u)$, totaling $2(N - 1)$ edge transitions. Recording node $u$ upon first entry yields <strong>Pre-Order</strong>; recording $u$ upon returning from its left subtree yields <strong>In-Order</strong>; recording $u$ upon returning from its right subtree yields <strong>Post-Order</strong>.</p>
+        <p><strong>Euler Tour Unification:</strong> A depth-first walk traverses every tree edge $(u, v)$ exactly twice, once downward $(u \\to v)$ and once upward $(v \\to u)$, totaling $2(N - 1)$ edge transitions. Recording node $u$ upon first entry yields <strong>Pre-Order</strong>; recording $u$ upon returning from its left subtree yields <strong>In-Order</strong>; recording $u$ upon returning from its right subtree yields <strong>Post-Order</strong>.</p>
       </div>
 
       <h2>Visualizing the Euler Tour Perimeter Walk</h2>
@@ -119,7 +119,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Stack Frame Bloat vs Heap Vector &amp; Pointer Chasing</h4>
-        <p>A recursive function call on x86-64 pushes an 8-byte return address, saves frame/callee-saved registers (<code>%rbp</code>, <code>%rbx</code>, etc.), and aligns the stack pointer <code>%rsp</code> to a 16-byte ABI boundary—consuming <strong>32 to 48 bytes per recursion level</strong>. On a degenerate tree of $N = 200{,}000$ nodes, recursive traversal consumes $\\approx 9.6\\text{ MB}$ of stack space, immediately crashing default Linux ($8\\text{ MB}$) or Windows ($1\\text{ MB}$) thread stacks with <code>SIGSEGV</code>. By contrast, an explicit <code>std::vector&lt;const Node*&gt;</code> stack stores only 8 bytes per node on the heap, runs $4\\times$ denser inside L1 cache lines (8 node pointers per 64-byte line), and supports hardware linear stream prefetching during stack unwinds.</p>
+        <p>A recursive function call on x86-64 pushes an 8-byte return address, saves frame/callee-saved registers (<code>%rbp</code>, <code>%rbx</code>, etc.), and aligns the stack pointer <code>%rsp</code> to a 16-byte ABI boundary, consuming <strong>32 to 48 bytes per recursion level</strong>. On a degenerate tree of $N = 200{,}000$ nodes, recursive traversal consumes $\\approx 9.6\\text{ MB}$ of stack space, immediately crashing default Linux ($8\\text{ MB}$) or Windows ($1\\text{ MB}$) thread stacks with <code>SIGSEGV</code>. By contrast, an explicit <code>std::vector&lt;const Node*&gt;</code> stack stores only 8 bytes per node on the heap, runs $4\\times$ denser inside L1 cache lines (8 node pointers per 64-byte line), and supports hardware linear stream prefetching during stack unwinds.</p>
       </div>
 
       <h2>Production Implementations: Iterative Single-Stack Post-Order &amp; Parent-Pointer $O(1)$ Space Walk</h2>
@@ -202,8 +202,8 @@ std::vector&lt;int&gt; inorderParentWalk(const TreeNode* root) {
     ],
     furtherReading: [
       { title: "Knuth, TAOCP Vol. 1 §2.3.1: Traversing Binary Trees & Left-Child Right-Sibling Transform", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
-      { title: "Open Data Structures (Pat Morin) — Chapter 6: Binary Trees & O(1)-Space Parent Walks", url: "https://opendatastructures.org/ods-cpp/6_Binary_Trees.html" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 10.3: Representing Rooted Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Open Data Structures (Pat Morin) - Chapter 6: Binary Trees & O(1)-Space Parent Walks", url: "https://opendatastructures.org/ods-cpp/6_Binary_Trees.html" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 10.3: Representing Rooted Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -211,14 +211,14 @@ std::vector&lt;int&gt; inorderParentWalk(const TreeNode* root) {
     title: "Morris In-Order Traversal: O(1) Auxiliary Space via Temporary Threading",
     video: {
       youtubeId: "wGXB9OWhPTg",
-      title: "Morris Inorder Tree Traversal — O(1) Space Algorithm",
+      title: "Morris Inorder Tree Traversal - O(1) Space Algorithm",
       channel: "Tushar Roy - Coding Made Simple",
       duration: "14:58",
       start: 0,
       length: "15m",
       why: "Step-by-step trace of predecessor discovery, temporary right-pointer thread creation, and exact restoration of the original tree topology."
     },
-    intuition: "<p>How can you traverse a binary tree that lacks <code>parent</code> pointers in $O(N)$ time using <strong>strictly $O(1)$ auxiliary memory</strong>—no recursion call stack and no heap stack? In 1968, Alan Perlis and Charles Thornton observed that out of $2N$ child pointers in a binary tree, $N + 1$ are wasted <code>null</code> pointers, and introduced <em>threaded binary trees</em>. In 1979, Joseph M. Morris took this further: we do not even need a 1-bit boolean tag per node to distinguish threads from real children.</p><p>Morris Traversal dynamically locates the in-order predecessor $p$ of the current node $u$ (the rightmost node in $u$'s left subtree) and temporarily rewires $p.\\text{right} \\leftarrow u$ before descending left. When the walk eventually follows that thread back up to $u$, it searches $u$'s left spine again, detects the cycle $p.\\text{right} == u$, severs the thread ($p.\\text{right} \\leftarrow \\text{null}$), visits $u$, and advances to $u.\\text{right}$.</p>",
+    intuition: "<p>How can you traverse a binary tree that lacks <code>parent</code> pointers in $O(N)$ time using <strong>strictly $O(1)$ auxiliary memory</strong>, no recursion call stack and no heap stack? In 1968, Alan Perlis and Charles Thornton observed that out of $2N$ child pointers in a binary tree, $N + 1$ are wasted <code>null</code> pointers, and introduced <em>threaded binary trees</em>. In 1979, Joseph M. Morris took this further: we do not even need a 1-bit boolean tag per node to distinguish threads from real children.</p><p>Morris Traversal dynamically locates the in-order predecessor $p$ of the current node $u$ (the rightmost node in $u$'s left subtree) and temporarily rewires $p.\\text{right} \\leftarrow u$ before descending left. When the walk eventually follows that thread back up to $u$, it searches $u$'s left spine again, detects the cycle $p.\\text{right} == u$, severs the thread ($p.\\text{right} \\leftarrow \\text{null}$), visits $u$, and advances to $u.\\text{right}$.</p>",
     content: `<div class="lesson-content">
       <h2>The Threading Mechanism &amp; Cycle Detection Without Tag Bits</h2>
       <p>In a standard binary tree without parent pointers, descending into <code>curr.left</code> destroys our only reference back to <code>curr</code> unless we push <code>curr</code> onto a stack. Notice, however, that in an In-Order traversal, the very last node visited inside <code>curr.left</code> before returning to <code>curr</code> is the <strong>in-order predecessor</strong> of <code>curr</code>:</p>
@@ -407,8 +407,8 @@ std::vector&lt;int&gt; morrisInorder(Node* root) {
       <p>Assume a binary tree has $N$ distinct keys. When we attempt to reconstruct the tree recursively from two traversal arrays:</p>
       <ul>
         <li><strong>Pre-Order + In-Order (Uniquely Reconstructible in $O(N)$):</strong> The first element of Pre-Order is unconditionally the root $r$. Looking up $r$'s index in the In-Order array immediately tells us the exact size $k$ of the left subtree (all elements to the left of $r$) and the size $N - 1 - k$ of the right subtree (all elements to the right of $r$).</li>
-        <li><strong>Post-Order + In-Order (Uniquely Reconstructible in $O(N)$):</strong> Symmetric—the last element of Post-Order is the root $r$, and In-Order partitions the left and right subtrees.</li>
-        <li><strong>Pre-Order + Post-Order (Ambiguous for General Binary Trees!):</strong> Pre-Order gives $[r, \\text{Left}, \\text{Right}]$ and Post-Order gives $[\\text{Left}, \\text{Right}, r]$. If a node $u$ has only <em>one</em> child $v$, both Pre-Order ($[u, v]$) and Post-Order ($[v, u]$) are identical whether $v$ is a left child or a right child! However, if the tree is a <strong>Full (Strict) Binary Tree</strong>—where every node has either $0$ or $2$ children—then Pre-Order + Post-Order <em>does</em> uniquely reconstruct the tree because whenever $u$ is not a leaf, the element immediately following $u$ in Pre-Order is guaranteed to be $u$'s left child, and its position in Post-Order marks the exact end of the left subtree.</li>
+        <li><strong>Post-Order + In-Order (Uniquely Reconstructible in $O(N)$):</strong> Symmetric, the last element of Post-Order is the root $r$, and In-Order partitions the left and right subtrees.</li>
+        <li><strong>Pre-Order + Post-Order (Ambiguous for General Binary Trees!):</strong> Pre-Order gives $[r, \\text{Left}, \\text{Right}]$ and Post-Order gives $[\\text{Left}, \\text{Right}, r]$. If a node $u$ has only <em>one</em> child $v$, both Pre-Order ($[u, v]$) and Post-Order ($[v, u]$) are identical whether $v$ is a left child or a right child! However, if the tree is a <strong>Full (Strict) Binary Tree</strong>, where every node has either $0$ or $2$ children, then Pre-Order + Post-Order <em>does</em> uniquely reconstruct the tree because whenever $u$ is not a leaf, the element immediately following $u$ in Pre-Order is guaranteed to be $u$'s left child, and its position in Post-Order marks the exact end of the left subtree.</li>
       </ul>
 
       <table class="complexity-matrix">
@@ -508,7 +508,7 @@ flowchart TD
 
       <div class="hardware-box">
         <h4>Hardware Reality: Pointer-Free Succinct Trees (Jacobson LOUDS)</h4>
-        <p>A standard 64-bit pointer-based tree with $10^7$ nodes requires $10^7 \\times 24\\text{ B} = 240\\text{ MB}$ of RAM. Using Guy Jacobson's <strong>LOUDS (Level-Order Unary Degree Sequence)</strong> succinct encoding, the entire tree topology is stored in $2N + 1$ bits ($2.5\\text{ MB}$)—a <strong>$96\\times$ structural compression ratio</strong>! Child and parent navigation replace pointer dereferences with hardware <code>POPCNT</code>-accelerated $\\text{rank}_1(i)$ and $\\text{select}_0(i)$ bitvector queries that execute entirely inside L2/L3 cache.</p>
+        <p>A standard 64-bit pointer-based tree with $10^7$ nodes requires $10^7 \\times 24\\text{ B} = 240\\text{ MB}$ of RAM. Using Guy Jacobson's <strong>LOUDS (Level-Order Unary Degree Sequence)</strong> succinct encoding, the entire tree topology is stored in $2N + 1$ bits ($2.5\\text{ MB}$), a <strong>$96\\times$ structural compression ratio</strong>! Child and parent navigation replace pointer dereferences with hardware <code>POPCNT</code>-accelerated $\\text{rank}_1(i)$ and $\\text{select}_0(i)$ bitvector queries that execute entirely inside L2/L3 cache.</p>
       </div>
 
       <h2>Implementation: $O(N)$ Hash-Free Boundary Reconstruction &amp; Bitstream Codec</h2>
@@ -566,7 +566,7 @@ public:
       "A single Pre-Order walk augmented with 1/0 topology bits (2N + 1 bits total) reconstructs any tree in O(N) time even with duplicate keys."
     ],
     furtherReading: [
-      { title: "Jacobson, G. (1989): Space-Efficient Static Trees and Graphs (IEEE FOCS — LOUDS Succinct Trees)", url: "https://doi.org/10.1109/SFCS.1989.63533" },
+      { title: "Jacobson, G. (1989): Space-Efficient Static Trees and Graphs (IEEE FOCS - LOUDS Succinct Trees)", url: "https://doi.org/10.1109/SFCS.1989.63533" },
       { title: "Knuth, TAOCP Vol. 1 §2.3.1: Enumeration of Binary Trees & Catalan Numbers", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" }
     ]
   },
@@ -582,7 +582,7 @@ public:
       length: "15m",
       why: "Clear breakdown of the 0-child, 1-child, and 2-child Hibbard replacement cases and why the in-order successor has no left child."
     },
-    intuition: "<p>A Binary Search Tree (BST) strengthens a binary tree with a global structural invariant—for every node $x$, all keys in $x.\\text{left}$ are $\\le x.\\text{key}$ and all keys in $x.\\text{right}$ are $\\ge x.\\text{key}$—so that an In-Order walk always yields keys in non-decreasing sorted order. Every search, insertion, minimum/maximum query, and successor/predecessor lookup runs in $O(h)$ time, where $h$ is the tree height.</p><p>While insertion is a trivial leaf append, <strong>deletion of a two-child node (Hibbard Deletion, 1962)</strong> hides a famous mathematical pathology discovered by Jonassen &amp; Knuth (1975) and proven at scale by Culberson &amp; Munro (1989): always replacing a deleted node with its <em>in-order successor</em> (the minimum of its right subtree) systematically biases the tree leftward, degrading expected height from $O(\\log N)$ to $\\Theta(\\sqrt{N})$ over $O(N^2)$ random insert/delete cycles!</p>",
+    intuition: "<p>A Binary Search Tree (BST) strengthens a binary tree with a global structural invariant, for every node $x$, all keys in $x.\\text{left}$ are $\\le x.\\text{key}$ and all keys in $x.\\text{right}$ are $\\ge x.\\text{key}$, so that an In-Order walk always yields keys in non-decreasing sorted order. Every search, insertion, minimum/maximum query, and successor/predecessor lookup runs in $O(h)$ time, where $h$ is the tree height.</p><p>While insertion is a trivial leaf append, <strong>deletion of a two-child node (Hibbard Deletion, 1962)</strong> hides a famous mathematical pathology discovered by Jonassen &amp; Knuth (1975) and proven at scale by Culberson &amp; Munro (1989): always replacing a deleted node with its <em>in-order successor</em> (the minimum of its right subtree) systematically biases the tree leftward, degrading expected height from $O(\\log N)$ to $\\Theta(\\sqrt{N})$ over $O(N^2)$ random insert/delete cycles!</p>",
     content: `<div class="lesson-content">
       <h2>The Global BST Invariant, Successor Geometry &amp; Hibbard's Three Deletion Cases</h2>
       <p>Notice a critical distinction between the BST property and the Heap property: the BST property is a <strong>global subtree invariant</strong>, not merely a local parent-child condition. A node $y$ inside $x$'s left-right grandchild slot must satisfy $x.\\text{left}.\\text{key} &lt; y.\\text{key} &lt; x.\\text{key}$; merely checking parent vs. child locally fails to validate a BST.</p>
@@ -750,7 +750,7 @@ void treeDelete(BSTNode*&amp; root, BSTNode* z) {
     furtherReading: [
       { title: "Culberson, J. & Munro, J. I. (1989): Explaining the Behavior of Binary Search Trees Under Prolonged Updates (SIAM J. Comput.)", url: "https://doi.org/10.1137/0218061" },
       { title: "Knuth, TAOCP Vol. 3 §6.2.2: Binary Tree Searching & Jonassen-Knuth Hibbard Paradox", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 12: Binary Search Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 12: Binary Search Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -765,7 +765,7 @@ void treeDelete(BSTNode*&amp; root, BSTNode* z) {
       length: "81m",
       why: "CLRS co-author Charles Leiserson proves the exact bijection between Randomized QuickSort pivot comparisons and Randomly Built BST node depth, then derives the O(log N) expected height bound via convex exponential height variables (2^X_n) and Jensen's Inequality."
     },
-    intuition: "<p>Why does inserting $N$ distinct keys in a uniformly random permutation $\\pi \\in S_N$ into an ordinary, <strong>unbalanced</strong> BST produce a balanced tree with expected search depth $O(\\log N)$ and expected height $\\approx 4.311 \\ln N$, without performing a single tree rotation? Because a Randomly Built BST is the exact structural trace—the <strong>static execution tree</strong>—of Randomized QuickSort!</p><p>The first key $\\pi_1$ inserted into the BST becomes the root, partitioning all remaining $N - 1$ keys into $L = \\{x &lt; \\pi_1\\}$ (which route left) and $R = \\{x &gt; \\pi_1\\}$ (which route right). That is identical to QuickSort choosing $\\pi_1$ as the first pivot and comparing every other element against $\\pi_1$. Consequently, the total internal path length of a randomly built BST equals the exact number of key comparisons made by QuickSort.</p>",
+    intuition: "<p>Why does inserting $N$ distinct keys in a uniformly random permutation $\\pi \\in S_N$ into an ordinary, <strong>unbalanced</strong> BST produce a balanced tree with expected search depth $O(\\log N)$ and expected height $\\approx 4.311 \\ln N$, without performing a single tree rotation? Because a Randomly Built BST is the exact structural trace, the <strong>static execution tree</strong>, of Randomized QuickSort!</p><p>The first key $\\pi_1$ inserted into the BST becomes the root, partitioning all remaining $N - 1$ keys into $L = \\{x &lt; \\pi_1\\}$ (which route left) and $R = \\{x &gt; \\pi_1\\}$ (which route right). That is identical to QuickSort choosing $\\pi_1$ as the first pivot and comparing every other element against $\\pi_1$. Consequently, the total internal path length of a randomly built BST equals the exact number of key comparisons made by QuickSort.</p>",
     content: `<div class="lesson-content">
       <h2>The QuickSort–BST Bijection &amp; Indicator Random Variables</h2>
       <p>Let $z_1 &lt; z_2 &lt; \\dots &lt; z_N$ denote the $N$ keys in sorted order, and suppose we insert them into an initially empty BST according to a uniformly random permutation $\\pi$. In the resulting tree $T$, the depth $d(z_i)$ of node $z_i$ equals the number of strict ancestors of $z_i$. Using Linearity of Expectation and indicator random variables</p>
@@ -857,7 +857,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why $1.386 \\log_2 N$ Beats Rotation-Heavy Trees on Static Read-Mostly Workloads</h4>
-        <p>A strictly balanced AVL tree has worst-case height $\\le 1.44 \\log_2 N$ and average depth $\\approx 1.04 \\log_2 N$, whereas a Randomly Built BST has average depth $\\approx 1.386 \\log_2 N$—only <strong>34% more comparisons on average</strong>, while requiring zero balance-factor metadata bytes and zero pointer-modifying rotations! When building a BST offline from a known dataset, shuffling the input array with Fisher-Yates (or assigning random heap priorities as in a <strong>Treap</strong>, Module 08) guarantees $O(\\log N)$ expected height against any adversarial input order.</p>
+        <p>A strictly balanced AVL tree has worst-case height $\\le 1.44 \\log_2 N$ and average depth $\\approx 1.04 \\log_2 N$, whereas a Randomly Built BST has average depth $\\approx 1.386 \\log_2 N$ - only <strong>34% more comparisons on average</strong>, while requiring zero balance-factor metadata bytes and zero pointer-modifying rotations! When building a BST offline from a known dataset, shuffling the input array with Fisher-Yates (or assigning random heap priorities as in a <strong>Treap</strong>, Module 08) guarantees $O(\\log N)$ expected height against any adversarial input order.</p>
       </div>
 
       <h2>Implementation: Monte Carlo Verification of Ancestor Harmonic Law &amp; Fisher-Yates Pre-Shuffle</h2>
@@ -915,8 +915,8 @@ double expectedRandomBSTDepth(int n) {
     ],
     furtherReading: [
       { title: "Reed, B. (2003): The Height of a Random Binary Search Tree (Journal of the ACM, Vol. 50, Issue 3)", url: "https://doi.org/10.1145/765568.765571" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 12.4: Randomly Built Binary Search Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Open Data Structures (Pat Morin) — Chapter 7.1: Random Binary Search Trees", url: "https://opendatastructures.org/ods-cpp/7_1_Random_Binary_Search_Tr.html" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 12.4: Randomly Built Binary Search Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Open Data Structures (Pat Morin) - Chapter 7.1: Random Binary Search Trees", url: "https://opendatastructures.org/ods-cpp/7_1_Random_Binary_Search_Tr.html" }
     ]
   },
   "binary-d-ary-heaps": {
@@ -930,7 +930,7 @@ double expectedRandomBSTDepth(int n) {
       length: "51m",
       why: "Complete visual walkthrough of implicit array indexing, siftUp/siftDown invariants, and why bottom-up Floyd Heapify runs in O(N) linear time instead of O(N log N)."
     },
-    intuition: "<p>A binary heap abandons total ordering—which costs $\\Omega(N \\log N)$ to construct—in favor of a <strong>local partial ordering</strong> ($A[\\text{parent}(i)] \\le A[i]$ for a Min-Heap) mapped onto a <strong>complete binary tree</strong> packed densely into a flat array with zero pointers. Because a complete binary tree has no structural gaps, parent and child navigation reduce to single-cycle bit shifts: $\\text{parent}(i) = \\lfloor(i-1)/2\\rfloor$ and $\\text{children}(i) = 2i+1, 2i+2$.</p><p>More remarkably, Robert W. Floyd proved in 1964 that building a heap from an arbitrary unsorted array of $N$ elements does <em>not</em> require $N$ insertions of cost $O(\\log N)$ ($O(N \\log N)$ total). By running <code>siftDown</code> bottom-up from the last internal node $\\lfloor N/2 \\rfloor - 1$ down to $0$, the exponentially larger bottom levels do almost zero work: $\\lceil N/2 \\rceil$ leaves do $0$ swaps, $\\lceil N/4 \\rceil$ height-1 nodes do at most $1$ swap, and the entire series converges to strictly less than $2N$ comparisons ($O(N)$ linear time)!</p>",
+    intuition: "<p>A binary heap abandons total ordering, which costs $\\Omega(N \\log N)$ to construct, in favor of a <strong>local partial ordering</strong> ($A[\\text{parent}(i)] \\le A[i]$ for a Min-Heap) mapped onto a <strong>complete binary tree</strong> packed densely into a flat array with zero pointers. Because a complete binary tree has no structural gaps, parent and child navigation reduce to single-cycle bit shifts: $\\text{parent}(i) = \\lfloor(i-1)/2\\rfloor$ and $\\text{children}(i) = 2i+1, 2i+2$.</p><p>More remarkably, Robert W. Floyd proved in 1964 that building a heap from an arbitrary unsorted array of $N$ elements does <em>not</em> require $N$ insertions of cost $O(\\log N)$ ($O(N \\log N)$ total). By running <code>siftDown</code> bottom-up from the last internal node $\\lfloor N/2 \\rfloor - 1$ down to $0$, the exponentially larger bottom levels do almost zero work: $\\lceil N/2 \\rceil$ leaves do $0$ swaps, $\\lceil N/4 \\rceil$ height-1 nodes do at most $1$ swap, and the entire series converges to strictly less than $2N$ comparisons ($O(N)$ linear time)!</p>",
     content: `<div class="lesson-content">
       <h2>0-Indexed vs 1-Indexed Implicit Heap Arithmetic &amp; $d$-Ary Generalization</h2>
       <p>Every heap maintains two simultaneous invariants: the <strong>Shape Property</strong> (the tree is a complete $d$-ary tree filled left-to-right on the bottom level, mapping bijectively to contiguous indices $0 \\dots N-1$) and the <strong>Heap Order Property</strong> (every node's key is $\\le$ its children's keys in a Min-Heap, or $\\ge$ in a Max-Heap).</p>
@@ -1020,7 +1020,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why 4-Ary Heaps Outperform Binary Heaps by 1.5x–2x</h4>
-        <p>Notice a remarkable mathematical coincidence at $d = 4$: during <code>siftDown</code>, a binary heap compares 2 children per level across $\\log_2 N$ levels, performing $2 \\log_2 N$ comparisons. A 4-ary heap compares 4 children per level across $\\log_4 N = \\frac{1}{2}\\log_2 N$ levels, performing $4 \\cdot \\frac{1}{2}\\log_2 N = 2 \\log_2 N$ comparisons—<strong>the exact same number of comparisons as a binary heap</strong>, while cutting the number of vertical pointer-striding cache line misses in half! Furthermore, the 4 children $A[4i+1 \\dots 4i+4]$ sit contiguously in RAM, allowing a single 64-byte L1 cache line fetch and SIMD horizontal minimum instruction to pick the smallest child in one cycle.</p>
+        <p>Notice a remarkable mathematical coincidence at $d = 4$: during <code>siftDown</code>, a binary heap compares 2 children per level across $\\log_2 N$ levels, performing $2 \\log_2 N$ comparisons. A 4-ary heap compares 4 children per level across $\\log_4 N = \\frac{1}{2}\\log_2 N$ levels, performing $4 \\cdot \\frac{1}{2}\\log_2 N = 2 \\log_2 N$ comparisons - <strong>the exact same number of comparisons as a binary heap</strong>, while cutting the number of vertical pointer-striding cache line misses in half! Furthermore, the 4 children $A[4i+1 \\dots 4i+4]$ sit contiguously in RAM, allowing a single 64-byte L1 cache line fetch and SIMD horizontal minimum instruction to pick the smallest child in one cycle.</p>
       </div>
 
       <h2>Implementation: Zero-Swap Hole-Sinking Floyd Binary Heap</h2>
@@ -1073,8 +1073,8 @@ void floydBuildMinHeap(std::vector&lt;T&gt;&amp; a) {
     ],
     furtherReading: [
       { title: "Floyd, R. W. (1964): Algorithm 245: Treesort 3 (Communications of the ACM, Vol. 7, Issue 12)", url: "https://doi.org/10.1145/355588.365103" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 6: Heapsort & Linear-Time Build-Max-Heap", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "Princeton Algorithms (Sedgewick & Wayne) — §2.4 Priority Queues & Binary Heaps", url: "https://algs4.cs.princeton.edu/24pq/" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 6: Heapsort & Linear-Time Build-Max-Heap", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "Princeton Algorithms (Sedgewick & Wayne) - §2.4 Priority Queues & Binary Heaps", url: "https://algs4.cs.princeton.edu/24pq/" }
     ]
   },
 
@@ -1082,14 +1082,14 @@ void floydBuildMinHeap(std::vector&lt;T&gt;&amp; a) {
     title: "Mergeable Priority Queues: Leftist, Skew, Binomial & Fibonacci Heaps (O(1) Decrease-Key)",
     video: {
       youtubeId: "6JxvKfSV9Ns",
-      title: "Fibonacci Heaps — How to Invent an Extremely Clever Data Structure",
+      title: "Fibonacci Heaps - How to Invent an Extremely Clever Data Structure",
       channel: "SithDev",
       duration: "1:19:45",
       start: 0,
       length: "80m",
       why: "Complete derivation of Binomial Trees, lazy root-list consolidation, cascading cuts, potential function Φ = t(H) + 2m(H), and Golden Ratio degree bound."
     },
-    intuition: "<p>Why can't two array-backed binary heaps of size $N$ be merged (<code>meld(H₁, H₂)</code>) in better than $\\Theta(N)$ time? Because their rigid contiguous array layout forces copying and re-indexing an entire array. Furthermore, in graph algorithms like Dijkstra's shortest paths and Prim's MST on a graph with $V$ vertices and $E$ edges, we execute $V$ <code>extractMin</code> operations and up to $E$ <code>decreaseKey</code> operations—meaning if $E = \\Theta(V^2)$, a binary heap spends $O(E \\log V)$ time dominated by <code>decreaseKey</code>.</p><p><strong>Mergeable pointer heaps</strong> break both barriers. Leftist and Skew Heaps support $O(\\log N)$ merging via right-spine recursion; Binomial Heaps mimic binary integer addition across a forest of power-of-2 trees; and Fredman &amp; Tarjan's <strong>Fibonacci Heap (1987)</strong> defers consolidation until <code>extractMin</code> and uses <em>cascading cuts</em> to achieve $O(1)$ amortized <code>insert</code>, $O(1)$ <code>meld</code>, and $O(1)$ <code>decreaseKey</code>—reducing Dijkstra's complexity to the theoretical optimum $O(E + V \\log V)$!</p>",
+    intuition: "<p>Why can't two array-backed binary heaps of size $N$ be merged (<code>meld(H₁, H₂)</code>) in better than $\\Theta(N)$ time? Because their rigid contiguous array layout forces copying and re-indexing an entire array. Furthermore, in graph algorithms like Dijkstra's shortest paths and Prim's MST on a graph with $V$ vertices and $E$ edges, we execute $V$ <code>extractMin</code> operations and up to $E$ <code>decreaseKey</code> operations, meaning if $E = \\Theta(V^2)$, a binary heap spends $O(E \\log V)$ time dominated by <code>decreaseKey</code>.</p><p><strong>Mergeable pointer heaps</strong> break both barriers. Leftist and Skew Heaps support $O(\\log N)$ merging via right-spine recursion; Binomial Heaps mimic binary integer addition across a forest of power-of-2 trees; and Fredman &amp; Tarjan's <strong>Fibonacci Heap (1987)</strong> defers consolidation until <code>extractMin</code> and uses <em>cascading cuts</em> to achieve $O(1)$ amortized <code>insert</code>, $O(1)$ <code>meld</code>, and $O(1)$ <code>decreaseKey</code>, reducing Dijkstra's complexity to the theoretical optimum $O(E + V \\log V)$!</p>",
     content: `<div class="lesson-content">
       <h2>From Leftist/Skew Spine Merging to Binomial &amp; Fibonacci Forests</h2>
       <p>Let us compare the four classical mergeable priority queue families:</p>
@@ -1209,13 +1209,13 @@ flowchart TD
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why Fibonacci Heaps Lose to 4-Ary Heaps in Real-World Dijkstra</h4>
-        <p>Despite its optimal $O(E + V \\log V)$ asymptotic bound, a Fibonacci Heap node requires <strong>4 pointers</strong> (<code>parent</code>, <code>child</code>, <code>leftSibling</code>, <code>rightSibling</code>) plus <code>degree</code> and <code>marked</code> fields—totaling <strong>48 to 64 bytes of overhead per element</strong> and triggering 4–8 L3 cache misses per circular list splice. Moreover, on real road networks and sparse graphs, $E = O(V)$ and the vast majority of tentative distance relaxations do not even trigger <code>decreaseKey</code>. Consequently, a flat 4-ary heap (or radix heap) beats Fibonacci Heaps by <strong>$5\\times$ to $15\\times$ in wall-clock execution time</strong> on every graph fitting in RAM!</p>
+        <p>Despite its optimal $O(E + V \\log V)$ asymptotic bound, a Fibonacci Heap node requires <strong>4 pointers</strong> (<code>parent</code>, <code>child</code>, <code>leftSibling</code>, <code>rightSibling</code>) plus <code>degree</code> and <code>marked</code> fields, totaling <strong>48 to 64 bytes of overhead per element</strong> and triggering 4–8 L3 cache misses per circular list splice. Moreover, on real road networks and sparse graphs, $E = O(V)$ and the vast majority of tentative distance relaxations do not even trigger <code>decreaseKey</code>. Consequently, a flat 4-ary heap (or radix heap) beats Fibonacci Heaps by <strong>$5\\times$ to $15\\times$ in wall-clock execution time</strong> on every graph fitting in RAM!</p>
       </div>
 
       <h2>Implementation: Skew Heap $O(\\log N)$ Amortized Meld in 12 Lines of C++</h2>
       <p>When you genuinely need a pointer-based mergeable priority queue in production or competitive programming, the <strong>Skew Heap</strong> provides $O(\\log N)$ amortized <code>meld</code>, <code>push</code>, and <code>pop</code> in just a dozen lines of code with zero balance metadata fields:</p>
 
-      <pre><code class="language-cpp">// C++20: Skew Heap — Self-Adjusting Mergeable Priority Queue in O(log N) Amortized Time
+      <pre><code class="language-cpp">// C++20: Skew Heap - Self-Adjusting Mergeable Priority Queue in O(log N) Amortized Time
 #include &lt;utility&gt;
 
 struct SkewNode {
@@ -1261,8 +1261,8 @@ SkewNode* popMin(SkewNode* root) {
     ],
     furtherReading: [
       { title: "Fredman, M. L. & Tarjan, R. E. (1987): Fibonacci Heaps and Their Uses in Improved Network Optimization Algorithms (JACM)", url: "https://doi.org/10.1145/28869.28874" },
-      { title: "Sleator, D. D. & Tarjan, R. E. (1986): Self-Adjusting Heaps — Skew Heaps and Pairing Heaps (SIAM J. Comput.)", url: "https://doi.org/10.1137/0215004" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 19: Fibonacci Heaps (3rd Ed.) / Mergeable Heaps", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "Sleator, D. D. & Tarjan, R. E. (1986): Self-Adjusting Heaps - Skew Heaps and Pairing Heaps (SIAM J. Comput.)", url: "https://doi.org/10.1137/0215004" },
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 19: Fibonacci Heaps (3rd Ed.) / Mergeable Heaps", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1270,14 +1270,14 @@ SkewNode* popMin(SkewNode* root) {
     title: "Priority Queue Patterns: Running Median (Two Heaps), K-Way Merge & Top-K",
     video: {
       youtubeId: "itmhHWaHupI",
-      title: "Find Median from Data Stream — Heap & Priority Queue Pattern",
+      title: "Find Median from Data Stream - Heap & Priority Queue Pattern",
       channel: "NeetCode",
       duration: "11:51",
       start: 0,
       length: "12m",
       why: "Demonstrates the opposing Max-Heap + Min-Heap partition invariant for O(log N) streaming median updates and O(1) median queries."
     },
-    intuition: "<p>A single heap gives $O(1)$ access to only one extreme of a set (either the global minimum or the global maximum). What if you need to track an <strong>interior order statistic</strong>—such as the streaming median ($50\\text{th}$ percentile), the $99\\text{th}$ tail latency percentile, or the $K$ largest elements in an unbounded stream—or merge $K$ sorted SSTable runs in a database storage engine?</p><p>By coupling <strong>two opposing heaps</strong> (a Max-Heap holding the lower half of the stream and a Min-Heap holding the upper half) or maintaining a <strong>bounded frontier heap of capacity $K$</strong>, we reduce problems that naively require $O(N \\log N)$ sorting or $O(N \\cdot K)$ linear scans down to $O(\\log N)$ or $O(\\log K)$ per element with strictly bounded working set memory.</p>",
+    intuition: "<p>A single heap gives $O(1)$ access to only one extreme of a set (either the global minimum or the global maximum). What if you need to track an <strong>interior order statistic</strong>, such as the streaming median ($50\\text{th}$ percentile), the $99\\text{th}$ tail latency percentile, or the $K$ largest elements in an unbounded stream, or merge $K$ sorted SSTable runs in a database storage engine?</p><p>By coupling <strong>two opposing heaps</strong> (a Max-Heap holding the lower half of the stream and a Min-Heap holding the upper half) or maintaining a <strong>bounded frontier heap of capacity $K$</strong>, we reduce problems that naively require $O(N \\log N)$ sorting or $O(N \\cdot K)$ linear scans down to $O(\\log N)$ or $O(\\log K)$ per element with strictly bounded working set memory.</p>",
     content: `<div class="lesson-content">
       <h2>Three Canonical Systems Patterns Built on Priority Queues</h2>
       <h3>1. Dual Opposing Heaps for Streaming Order Statistics (Median &amp; $p$-th Quantile)</h3>
@@ -1336,7 +1336,7 @@ SkewNode* popMin(SkewNode* root) {
         <p><strong>Dual-Heap Partition Invariant:</strong> At the end of every insertion into the Running Median structure:</p>
         <p>$$\\text{(1) Order: } \\max(\\text{lo}) \\le \\min(\\text{hi}) \\qquad \\text{(2) Balance: } 0 \\le |\\text{lo}| - |\\text{hi}| \\le 1$$</p>
         <p>For any general quantile $q \\in (0, 1)$ (such as $p99$ where $q = 0.99$), replace the size balance invariant with $|\\text{lo}| = \\lceil q N \\rceil$ and $|\\text{hi}| = N - \\lceil q N \\rceil$; then <code>lo.top()</code> always holds the exact $q$-th order statistic!</p>
-        <p><strong>Random-Stream Top-$K$ Expected Complexity:</strong> If an $N$-element stream arrives in uniformly random order, the $i$-th element ($i &gt; K$) enters the Top-$K$ Min-Heap with probability $K / i$. Thus the expected number of $O(\\log K)$ heap updates across the entire stream is $\\sum_{i=K+1}^N \\frac{K}{i} = K(H_N - H_K) = O(K \\log(N/K))$, meaning total work is $O(N + K \\log K \\log(N/K))$—strictly linear $O(N)$ whenever $K = o(N / \\log N)$!</p>
+        <p><strong>Random-Stream Top-$K$ Expected Complexity:</strong> If an $N$-element stream arrives in uniformly random order, the $i$-th element ($i &gt; K$) enters the Top-$K$ Min-Heap with probability $K / i$. Thus the expected number of $O(\\log K)$ heap updates across the entire stream is $\\sum_{i=K+1}^N \\frac{K}{i} = K(H_N - H_K) = O(K \\log(N/K))$, meaning total work is $O(N + K \\log K \\log(N/K))$ - strictly linear $O(N)$ whenever $K = o(N / \\log N)$!</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-binary-dary-heap"></div>
@@ -1378,7 +1378,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Loser Trees in RocksDB Compaction</h4>
-        <p>During RocksDB LSM-tree compaction or external merge sort, an iterator merges $K$ sorted SSTable streams. In a standard binary Min-Heap of size $K$, <code>siftDown</code> must compare the two children against each other (<code>a[left] &lt; a[right]</code>) <em>and</em> then compare the smaller child against the parent at every level—costing $2 \\log_2 K$ string/slice key comparisons per row. In a <strong>Tournament Loser Tree</strong>, the replacement element walks upward from its leaf to the root, comparing itself only once per level against the stored loser of that match ($\log_2 K$ comparisons total) with deterministic bottom-up array indices that eliminate data-dependent sibling branches!</p>
+        <p>During RocksDB LSM-tree compaction or external merge sort, an iterator merges $K$ sorted SSTable streams. In a standard binary Min-Heap of size $K$, <code>siftDown</code> must compare the two children against each other (<code>a[left] &lt; a[right]</code>) <em>and</em> then compare the smaller child against the parent at every level, costing $2 \\log_2 K$ string/slice key comparisons per row. In a <strong>Tournament Loser Tree</strong>, the replacement element walks upward from its leaf to the root, comparing itself only once per level against the stored loser of that match ($\log_2 K$ comparisons total) with deterministic bottom-up array indices that eliminate data-dependent sibling branches!</p>
       </div>
 
       <h2>Implementation: Two-Heap Streaming Median &amp; $K$-Way Merge</h2>
@@ -1427,7 +1427,7 @@ public:
     ],
     furtherReading: [
       { title: "Knuth, TAOCP Vol. 3 §5.4.1: Multiway Merging and Replacement Selection (Loser Trees)", url: "https://www-cs-faculty.stanford.edu/~knuth/taocp.html" },
-      { title: "Princeton Algorithms (Sedgewick & Wayne) — §2.4 Multiway Heap Merge & Dynamic Median", url: "https://algs4.cs.princeton.edu/24pq/" }
+      { title: "Princeton Algorithms (Sedgewick & Wayne) - §2.4 Multiway Heap Merge & Dynamic Median", url: "https://algs4.cs.princeton.edu/24pq/" }
     ]
   },
 
@@ -1444,7 +1444,7 @@ public:
       length: "38m",
       why: "Explains George Varghese and Tony Lauck's SOSP '87 paper classifying timer algorithms and deriving O(1) Hierarchical Hashed Timing Wheels."
     },
-    intuition: "<p>Every network server, OS kernel, and language runtime manages hundreds of thousands of concurrent timers—TCP retransmission timeouts, HTTP request deadlines, Kafka delayed produce operations, and Go <code>time.After</code> channels. Crucially, <strong>99.9% of network request timeouts are cancelled before they ever fire</strong> because the RPC succeeds in milliseconds! If your timer subsystem uses a standard binary heap, every single RPC start and completion pays $O(\\log N)$ pointer-chasing heap operations under a lock.</p><p>In 1987, George Varghese and Tony Lauck introduced <strong>Hashed and Hierarchical Timing Wheels</strong>, trading fine-grained comparisons for bounded-resolution circular ring buffers to achieve <strong>strict $O(1)$ timer start, $O(1)$ cancellation, and $O(1)$ amortized tick advancement</strong>. Conversely, when nanosecond precision is mandatory and idle CPU wakeups must be zero, runtimes like <strong>Go (<code>runtime/time.go</code>)</strong> and <strong>libev</strong> deploy cache-aligned <strong>4-ary Min-Heaps</strong> with lazy deletion.</p>",
+    intuition: "<p>Every network server, OS kernel, and language runtime manages hundreds of thousands of concurrent timers - TCP retransmission timeouts, HTTP request deadlines, Kafka delayed produce operations, and Go <code>time.After</code> channels. Crucially, <strong>99.9% of network request timeouts are cancelled before they ever fire</strong> because the RPC succeeds in milliseconds! If your timer subsystem uses a standard binary heap, every single RPC start and completion pays $O(\\log N)$ pointer-chasing heap operations under a lock.</p><p>In 1987, George Varghese and Tony Lauck introduced <strong>Hashed and Hierarchical Timing Wheels</strong>, trading fine-grained comparisons for bounded-resolution circular ring buffers to achieve <strong>strict $O(1)$ timer start, $O(1)$ cancellation, and $O(1)$ amortized tick advancement</strong>. Conversely, when nanosecond precision is mandatory and idle CPU wakeups must be zero, runtimes like <strong>Go (<code>runtime/time.go</code>)</strong> and <strong>libev</strong> deploy cache-aligned <strong>4-ary Min-Heaps</strong> with lazy deletion.</p>",
     content: `<div class="lesson-content">
       <h2>Architectural Tradeoff: 4-Ary Min-Heap vs Hierarchical Timing Wheel</h2>
       <p>Why do the Linux kernel (<code>kernel/time/timer.c</code>), Netty (<code>HashedWheelTimer</code>), and Apache Kafka (<code>TimingWheel</code>) use Timing Wheels for network timeouts, whereas Go's runtime (<code>runtime/time.go</code>) and the Linux high-resolution timer subsystem (<code>hrtimer</code>) use 4-ary Heaps or Red-Black Trees?</p>
@@ -1524,7 +1524,7 @@ public:
         <rect class="tw-slot" x="132" y="38" width="52" height="34" rx="4"/><text class="tw-txt" x="158" y="55">40..59</text>
         <rect class="tw-slot" x="188" y="38" width="52" height="34" rx="4"/><text class="tw-txt" x="214" y="55">60..79</text>
 
-        <text class="tw-lbl" x="20" y="108" fill="#4ade80">Level 0 Wheel (Fine: 1ms/slot, Horizon 20ms) — Cascade Down ↓</text>
+        <text class="tw-lbl" x="20" y="108" fill="#4ade80">Level 0 Wheel (Fine: 1ms/slot, Horizon 20ms) - Cascade Down ↓</text>
         <rect class="tw-act" x="20" y="122" width="42" height="34" rx="4"/><text class="tw-txt" x="41" y="139">t=20</text>
         <rect class="tw-slot" x="66" y="122" width="42" height="34" rx="4"/><text class="tw-txt" x="87" y="139">t=21</text>
         <rect class="tw-act" x="112" y="122" width="42" height="34" rx="4"/><text class="tw-txt" x="133" y="139">t=22</text>
@@ -1551,7 +1551,7 @@ flowchart TD
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why Go Switched from a Global 4-Heap to Per-<code>P</code> 4-Heaps with Lazy Status Flags</h4>
-        <p>Prior to Go 1.10, all goroutines shared a single global 4-ary timer heap protected by one mutex—causing massive cross-core cache line bouncing whenever thousands of HTTP handlers called <code>context.WithTimeout</code>. Go first sharded into 64 heaps (Go 1.10) and then in Go 1.14 attached a 4-ary timer heap directly to each scheduler processor <code>P</code>, pairing it with atomic state transitions (<code>timerWaiting</code> $\\to$ <code>timerDeleted</code> / <code>timerModified</code>). When a goroutine cancels a timer on another <code>P</code>, it merely flips an atomic integer in $O(1)$ without locking or mutating the remote 4-ary heap; the owning <code>P</code> compacts deleted entries lazily when advancing its clock!</p>
+        <p>Prior to Go 1.10, all goroutines shared a single global 4-ary timer heap protected by one mutex, causing massive cross-core cache line bouncing whenever thousands of HTTP handlers called <code>context.WithTimeout</code>. Go first sharded into 64 heaps (Go 1.10) and then in Go 1.14 attached a 4-ary timer heap directly to each scheduler processor <code>P</code>, pairing it with atomic state transitions (<code>timerWaiting</code> $\\to$ <code>timerDeleted</code> / <code>timerModified</code>). When a goroutine cancels a timer on another <code>P</code>, it merely flips an atomic integer in $O(1)$ without locking or mutating the remote 4-ary heap; the owning <code>P</code> compacts deleted entries lazily when advancing its clock!</p>
       </div>
 
       <h2>Implementation: O(1) Intrusive Hierarchical Timing Wheel Level</h2>
@@ -1617,7 +1617,7 @@ public:
     furtherReading: [
       { title: "Varghese, G. & Lauck, T. (1987): Hashed and Hierarchical Timing Wheels (ACM SOSP '87 / IEEE/ACM Trans. Networking)", url: "https://doi.org/10.1145/41457.37504" },
       { title: "Linux Kernel Documentation: High-Resolution Timers (hrtimers) vs Low-Resolution Wheel Timers", url: "https://www.kernel.org/doc/html/latest/timers/hrtimers.html" },
-      { title: "Go Standard Library Source — runtime/time.go (4-Ary Timer Heap Implementation)", url: "https://github.com/golang/go/blob/master/src/runtime/time.go" }
+      { title: "Go Standard Library Source, runtime/time.go (4-Ary Timer Heap Implementation)", url: "https://github.com/golang/go/blob/master/src/runtime/time.go" }
     ]
   },
 
@@ -1683,7 +1683,7 @@ public:
         <h4>Formal Correctness Invariants: Bijection &amp; Dual-Direction Arbitrary Erase</h4>
         <p><strong>1. Permutation Bijection Invariant:</strong> At the end of every public method, for all $i \\in [0, N)$ and all $u \\in [0, M)$:</p>
         <p>$$\\text{pos}[\\text{heap}[i]] == i \\quad \\text{and} \\quad (\\text{pos}[u] \\ne -1 \\implies \\text{heap}[\\text{pos}[u]] == u)$$</p>
-        <p><strong>2. Why Arbitrary <code>erase(u)</code> Must Call BOTH <code>siftUp</code> and <code>siftDown</code>:</strong> When deleting an arbitrary internal node at index $i = \\text{pos}[u]$, we move the last leaf $v = \\text{heap}[N-1]$ into slot $i$. Unlike <code>popMin()</code>—where the root is guaranteed to be $\\le$ all elements so $v$ can only move <em>downward</em>—an arbitrary internal slot $i$ in one branch of the heap can have a parent in $i$'s branch whose key is strictly <em>larger</em> than $v$'s key from another deep branch! Therefore, <code>erase(u)</code> (and <code>changeKey(u, newKey)</code>) must invoke <code>siftUp(i)</code> followed by <code>siftDown(i)</code>.</p>
+        <p><strong>2. Why Arbitrary <code>erase(u)</code> Must Call BOTH <code>siftUp</code> and <code>siftDown</code>:</strong> When deleting an arbitrary internal node at index $i = \\text{pos}[u]$, we move the last leaf $v = \\text{heap}[N-1]$ into slot $i$. Unlike <code>popMin()</code>, where the root is guaranteed to be $\\le$ all elements so $v$ can only move <em>downward</em>, an arbitrary internal slot $i$ in one branch of the heap can have a parent in $i$'s branch whose key is strictly <em>larger</em> than $v$'s key from another deep branch! Therefore, <code>erase(u)</code> (and <code>changeKey(u, newKey)</code>) must invoke <code>siftUp(i)</code> followed by <code>siftDown(i)</code>.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-binary-dary-heap"></div>
@@ -1737,7 +1737,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Why Indexed PQ Saves $O(E)$ Memory in Dense Dijkstra</h4>
-        <p>The common competitive-programming workaround for missing <code>decreaseKey</code> is "lazy duplicate pushing"—pushing a new <code>(dist, u)</code> pair every time an edge relaxes and ignoring stale pairs on pop. On a dense graph with $V = 10^5$ vertices and $E = 5 \\times 10^6$ edges, lazy pushing bloats the heap to $5{,}000{,}000$ entries ($80\\text{ MB}$, spilling out of L3 cache into main DRAM) and increases heap height from $\\log_4(10^5) = 8.3$ to $\\log_4(5 \\times 10^6) = 11.1$. An Indexed 4-Ary PQ strictly caps the heap at $V = 10^5$ entries ($1.2\\text{ MB}$, <strong>100% resident in L2/L3 cache</strong>) for the entire execution!</p>
+        <p>The common competitive-programming workaround for missing <code>decreaseKey</code> is "lazy duplicate pushing", pushing a new <code>(dist, u)</code> pair every time an edge relaxes and ignoring stale pairs on pop. On a dense graph with $V = 10^5$ vertices and $E = 5 \\times 10^6$ edges, lazy pushing bloats the heap to $5{,}000{,}000$ entries ($80\\text{ MB}$, spilling out of L3 cache into main DRAM) and increases heap height from $\\log_4(10^5) = 8.3$ to $\\log_4(5 \\times 10^6) = 11.1$. An Indexed 4-Ary PQ strictly caps the heap at $V = 10^5$ entries ($1.2\\text{ MB}$, <strong>100% resident in L2/L3 cache</strong>) for the entire execution!</p>
       </div>
 
       <h2>Production Reference Implementation: Complete Indexed 4-Ary Min-PQ</h2>
@@ -1862,7 +1862,7 @@ public:
       "Compared to lazy duplicate pushing in Dijkstra, an Indexed 4-Ary PQ bounds memory strictly to O(V) instead of O(E), keeping the entire queue inside L2/L3 cache."
     ],
     furtherReading: [
-      { title: "Princeton Algorithms (Sedgewick & Wayne) — IndexMinPQ.java Reference Implementation", url: "https://algs4.cs.princeton.edu/24pq/IndexMinPQ.java.html" },
+      { title: "Princeton Algorithms (Sedgewick & Wayne) - IndexMinPQ.java Reference Implementation", url: "https://algs4.cs.princeton.edu/24pq/IndexMinPQ.java.html" },
       { title: "Tarjan, R. E. (1983): Data Structures and Network Algorithms (SIAM CBMS-NSF Regional Conference Series)", url: "https://doi.org/10.1137/1.9781611970265" }
     ]
   }

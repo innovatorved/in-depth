@@ -456,7 +456,7 @@ Object.assign(window.QUESTION_BANK, {
       title: "Asymptotic Crossover Between Floyd-Warshall and Johnson's Algorithm",
       prompt: "On a sparse graph with negative edge weights (no negative cycles) where $V = 4{,}000$ and $E = 12{,}000$, how do the operation counts of Floyd-Warshall ($O(V^3)$) and Johnson's Algorithm ($O(VE + V(V+E)\\log V)$) compare?",
       options: [
-        "Floyd-Warshall performs ~6.4 * 10^10 operations (~30 seconds), whereas Johnson's algorithm performs ~6 * 10^8 operations (< 0.4 seconds)—over 100x faster",
+        "Floyd-Warshall performs ~6.4 * 10^10 operations (~30 seconds), whereas Johnson's algorithm performs ~6 * 10^8 operations (< 0.4 seconds), over 100x faster",
         "Floyd-Warshall is faster because it has no priority queue",
         "Both take the same time because negative edges force O(V^3)",
         "Johnson's algorithm cannot handle negative edge weights"

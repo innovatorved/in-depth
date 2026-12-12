@@ -237,7 +237,7 @@ test('Empirical Challenger: Adversarial Stress Suite', async (t) => {
     const val1 = runCommand('node', ['tools/validate.js']);
     assert.strictEqual(val1.code, 0, 'tools/validate.js must pass with 0 errors and 0 warnings');
 
-    // Step 2: Idempotency test — re-running stamp-assets should find 0 stale files
+    // Step 2: Idempotency test, re-running stamp-assets should find 0 stale files
     const stamp2 = runCommand('node', ['tools/stamp-assets.js']);
     assert.strictEqual(stamp2.code, 0, 'Second run of stamp-assets should execute cleanly');
     assert.ok(stamp2.stdout.includes('0 file(s) stamped'), 'Second stamp must report 0 files stamped (idempotent)');

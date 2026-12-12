@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   In-Depth Engineering Series — Portable Shared Design Tokens (v1.3)
+   In-Depth Engineering Series - Portable Shared Design Tokens (v1.3)
    Compatible with: portal · sql-in-depth · system-design-in-depth · dsa-in-depth · cmdline-in-depth
    Unified Brand Palette: Monochrome Ink & Charcoal (#18181B light / #F4F4F5 dark)
    License: MIT
@@ -12,16 +12,16 @@
   --ds-font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ds-font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Consolas, monospace;
 
-  --ds-text-2xs: 0.6875rem; /* 11px — compact badges & mono counters */
-  --ds-text-xs:  0.75rem;   /* 12px — metadata, table labels */
-  --ds-text-sm:  0.8125rem; /* 13px — UI controls, sidebar items, dense code */
-  --ds-text-base: 0.9375rem;/* 15px — cards, compact UI copy */
-  --ds-text-prose: 0.9375rem;/* 15px — primary long-form lesson reading */
-  --ds-text-lg:  1.0625rem; /* 17px — lead copy, h3 */
-  --ds-text-xl:  1.25rem;   /* 20px — lesson h2 */
-  --ds-text-2xl: 1.5rem;    /* 24px — section headers */
-  --ds-text-3xl: 1.75rem;   /* 28px — lesson h1 */
-  --ds-text-4xl: 2.75rem;   /* 44px — hero display */
+  --ds-text-2xs: 0.6875rem; /* 11px, compact badges & mono counters */
+  --ds-text-xs:  0.75rem;   /* 12px, metadata, table labels */
+  --ds-text-sm:  0.8125rem; /* 13px - UI controls, sidebar items, dense code */
+  --ds-text-base: 0.9375rem;/* 15px, cards, compact UI copy */
+  --ds-text-prose: 0.9375rem;/* 15px, primary long-form lesson reading */
+  --ds-text-lg:  1.0625rem; /* 17px, lead copy, h3 */
+  --ds-text-xl:  1.25rem;   /* 20px, lesson h2 */
+  --ds-text-2xl: 1.5rem;    /* 24px, section headers */
+  --ds-text-3xl: 1.75rem;   /* 28px, lesson h1 */
+  --ds-text-4xl: 2.75rem;   /* 44px, hero display */
 
   --ds-leading-tight:   1.16;
   --ds-leading-snug:    1.32;
@@ -72,7 +72,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Light Theme — Warm Neutral Paper + Monochrome Ink (#18181B, Zero Blue)
+   Light Theme - Warm Neutral Paper + Monochrome Ink (#18181B, Zero Blue)
    ═══════════════════════════════════════════════════════════════════════════ */
 :root,
 [data-theme="light"] {
@@ -91,10 +91,10 @@
   --ds-ink:             #18181B; /* 17.7:1 */
   --ds-ink-prose:       #27272A; /* 14.8:1 */
   --ds-ink-muted:       #52525B; /* 7.9:1 */
-  --ds-ink-faint:       #6E6A64; /* 5.4:1 — passes AA even for 12px text */
+  --ds-ink-faint:       #6E6A64; /* 5.4:1, passes AA even for 12px text */
   --ds-ink-inverse:     #FFFFFF;
 
-  /* Semantic Status Palette (Light — neutral note, zero blue) */
+  /* Semantic Status Palette (Light, neutral note, zero blue) */
   --ds-success:         #067647;
   --ds-success-bg:      #ECFDF3;
   --ds-success-border:  #ABEFC6;
@@ -126,7 +126,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Dark Theme — Neutral Charcoal + Monochrome Crisp Ink (#F4F4F5, Zero Blue)
+   Dark Theme - Neutral Charcoal + Monochrome Crisp Ink (#F4F4F5, Zero Blue)
    ═══════════════════════════════════════════════════════════════════════════ */
 [data-theme="dark"] {
   --ds-canvas:          #0F0F10; /* Calm charcoal ground */
@@ -144,10 +144,10 @@
   --ds-ink:             #F4F4F5; /* 17.0:1 */
   --ds-ink-prose:       #D4D4D8; /* 12.6:1 */
   --ds-ink-muted:       #A1A1AA; /* 7.4:1 */
-  --ds-ink-faint:       #8E8E97; /* 5.6:1 — passes AA on dark cards */
+  --ds-ink-faint:       #8E8E97; /* 5.6:1, passes AA on dark cards */
   --ds-ink-inverse:     #0F0F10;
 
-  /* Semantic Status Palette (Dark — neutral note, zero blue) */
+  /* Semantic Status Palette (Dark, neutral note, zero blue) */
   --ds-success:         #34D399;
   --ds-success-bg:      rgba(16, 185, 129, 0.11);
   --ds-success-border:  rgba(52, 211, 153, 0.30);

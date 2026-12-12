@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Search Engine — Fast in-memory search across all topics
+   Search Engine - Fast in-memory search across all topics
    ═══════════════════════════════════════════════════════════════ */
 
 window.Search = (() => {

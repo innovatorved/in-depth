@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 5 visualizers (modules 13–15)
+   Command Line In Depth - Track 5 visualizers (modules 13–15)
    Scripting basics, functions and parameter expansion, robust
    scripts. Live commands run on the lab machine (bash 5.3).
    ═══════════════════════════════════════════════════════════════ */

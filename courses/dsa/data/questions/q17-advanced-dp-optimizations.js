@@ -558,9 +558,9 @@ Object.assign(window.QUESTION_BANK, {
       "prompt": "When inserting a domain-restricted line segment $y = m x + b$ valid only on $x \\in [x_L, x_R]$ into a Li Chao Segment Tree over $[-X, X]$, what is the worst-case time complexity of a single segment insertion?",
       "question": "When inserting a domain-restricted line segment $y = m x + b$ valid only on $x \\in [x_L, x_R]$ into a Li Chao Segment Tree over $[-X, X]$, what is the worst-case time complexity of a single segment insertion?",
       "options": [
-        "$O(\\log^2 X)$ — the range $[x_L, x_R]$ decomposes into $O(\\log X)$ canonical segment tree nodes, and pushing the line into each canonical node takes $O(\\log X)$",
-        "$O(\\log X)$ — identical to global line insertion",
-        "$O(X)$ — every leaf in $[x_L, x_R]$ must be visited",
+        "$O(\\log^2 X)$ - the range $[x_L, x_R]$ decomposes into $O(\\log X)$ canonical segment tree nodes, and pushing the line into each canonical node takes $O(\\log X)$",
+        "$O(\\log X)$ - identical to global line insertion",
+        "$O(X)$ - every leaf in $[x_L, x_R]$ must be visited",
         "$O(1)$ amortized"
       ],
       "answer": 0,

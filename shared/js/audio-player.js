@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Audio Player — Lesson audio narration playback, seek & speed
+   Audio Player - Lesson audio narration playback, seek & speed
    ═══════════════════════════════════════════════════════════════ */
 
 window.AudioPlayer = (() => {

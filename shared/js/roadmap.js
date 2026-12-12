@@ -1,5 +1,5 @@
 /**
- * System Design in Depth — Interactive Visual Roadmap Controller
+ * System Design in Depth - Interactive Visual Roadmap Controller
  * Handles /roadmap view: Interactive DAG graph, Career Paths, and Modules Explorer.
  */
 (function(root) {

@@ -315,7 +315,7 @@ window.QUESTION_BANK["http-rest-grpc"] = [
     "answer": 450,
     "tolerance": 0.2,
     "hint": "Per-response savings = 12 KB - 3 KB = 9 KB. Multiply by 50,000 req/s and divide by 1,000 KB/MB.",
-    "explanation": "Each RPC saves 9 KB of wire payload. Across 50,000 req/s, total bandwidth drops from 600 MB/s to 150 MB/s—saving 450 MB/s (3.6 Gbps) of east-west network throughput and dramatically cutting CPU serialization overhead.",
+    "explanation": "Each RPC saves 9 KB of wire payload. Across 50,000 req/s, total bandwidth drops from 600 MB/s to 150 MB/s, saving 450 MB/s (3.6 Gbps) of east-west network throughput and dramatically cutting CPU serialization overhead.",
     "tags": [
       "http-rest-grpc",
       "numeric",
@@ -910,7 +910,7 @@ window.QUESTION_BANK["event-contracts"] = [
     "answer": 4.5,
     "tolerance": 0.2,
     "hint": "Total events in 7 days = 5,000 × 600,000 = 3 × 10^9 events. Multiply by 500 bytes and by 3 replicas, then divide by 10^12.",
-    "explanation": "Over 600,000 seconds, 5,000 events/s produces 3 × 10^9 events. At 500 bytes/event, primary volume is 1.5 × 10^12 bytes (1.5 TB). With 3x replication, broker storage is 4.5 TB—saving 85.5 TB of fast NVMe broker storage compared to the 90 TB fat event.",
+    "explanation": "Over 600,000 seconds, 5,000 events/s produces 3 × 10^9 events. At 500 bytes/event, primary volume is 1.5 × 10^12 bytes (1.5 TB). With 3x replication, broker storage is 4.5 TB, saving 85.5 TB of fast NVMe broker storage compared to the 90 TB fat event.",
     "tags": [
       "event-contracts",
       "numeric",
@@ -1148,7 +1148,7 @@ window.QUESTION_BANK["batching"] = [
     "answer": 25000,
     "tolerance": 0.2,
     "hint": "Batch latency = 1.8 ms + (90 × 0.02 ms) = 1.8 + 1.8 = 3.6 ms. Throughput = 90 records / 0.0036 s.",
-    "explanation": "With B = 1, each write takes 1.82 ms (~549 records/s). With B = 90, total RPC time is 1.8 ms + (90 × 0.02 ms) = 3.6 ms. Processing 90 records every 3.6 ms yields 90 / 0.0036 = 25,000 records/second—a 45x throughput boost from a single thread.",
+    "explanation": "With B = 1, each write takes 1.82 ms (~549 records/s). With B = 90, total RPC time is 1.8 ms + (90 × 0.02 ms) = 3.6 ms. Processing 90 records every 3.6 ms yields 90 / 0.0036 = 25,000 records/second, a 45x throughput boost from a single thread.",
     "tags": [
       "batching",
       "numeric",
@@ -1518,7 +1518,7 @@ window.QUESTION_BANK["load-shedding"] = [
     "type": "tradeoff",
     "difficulty": "staff",
     "title": "Trade-Off Matrix: Priority-Aware CoDel/Concurrency Load Shedding vs FIFO Queueing Until Timeout",
-    "scenario": "When a downstream database slows down by 3x, your API servers queue incoming requests in FIFO order. Within seconds, every request sits in the queue for 2.1 seconds before being processed, but the upstream caller has a 2.0-second timeout—so your servers run at 100% CPU doing work whose responses are discarded by every caller (0% goodput).",
+    "scenario": "When a downstream database slows down by 3x, your API servers queue incoming requests in FIFO order. Within seconds, every request sits in the queue for 2.1 seconds before being processed, but the upstream caller has a 2.0-second timeout, so your servers run at 100% CPU doing work whose responses are discarded by every caller (0% goodput).",
     "prompt": "Which admission control and shedding strategy should you implement, and what is the primary justification?",
     "question": "Which admission control and shedding strategy should you implement, and what is the primary justification?",
     "options": [

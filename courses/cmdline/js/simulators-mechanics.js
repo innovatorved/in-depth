@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Command Line In Depth — Track 3 visualizers (modules 7–9)
+   Command Line In Depth - Track 3 visualizers (modules 7–9)
    Streams and redirection, expansion and quoting, environment and
    startup files. PIDs, fd numbers and dates are illustrative; the
    "Try it" command prints the real values on the lab machine.

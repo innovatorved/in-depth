@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   In-Depth Engineering Series — Unified Portal Runtime
+   In-Depth Engineering Series - Unified Portal Runtime
    Zero dependencies · Theme · Progress Hydration · Cmd+K Search ·
    Export/Import Progress (Unified + Legacy) · Smart 404 Matcher
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -847,7 +847,7 @@
         await navigator.clipboard.writeText(json);
         showToast('Progress JSON copied to clipboard');
       } catch {
-        showToast('Clipboard blocked — use Download JSON instead');
+        showToast('Clipboard blocked. Use Download JSON instead.');
       }
     });
 

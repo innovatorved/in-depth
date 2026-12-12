@@ -1,4 +1,4 @@
-// Data Structures & Algorithms In Depth — Master Curriculum v1.0 (6 Tracks, 18 Modules, 180 Units)
+// Data Structures & Algorithms In Depth - Master Curriculum v1.0 (6 Tracks, 18 Modules, 180 Units)
 window.CURRICULUM_DATA = {
   "stats": {
     "tracks": 6,

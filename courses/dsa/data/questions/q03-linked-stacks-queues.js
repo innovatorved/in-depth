@@ -404,7 +404,7 @@ Object.assign(window.QUESTION_BANK, {
         "Pair adjacent elements bottom-up like `std::make_heap` (Floyd's heap construction)."
       ],
       answer: 0,
-      explanation: "Because index $i$ is larger than all previously seen indices, node $i$ must lie on the rightmost path (right spine) of the Cartesian tree for $A[0..i]$. The right spine is strictly increasing from root to rightmost leaf—identical to a monotonic increasing stack. Popping nodes $> A[i]$ finds the split point where the popped sub-spine becomes $i$'s left subtree, and $i$ attaches as the right child of the remaining stack top."
+      explanation: "Because index $i$ is larger than all previously seen indices, node $i$ must lie on the rightmost path (right spine) of the Cartesian tree for $A[0..i]$. The right spine is strictly increasing from root to rightmost leaf, identical to a monotonic increasing stack. Popping nodes $> A[i]$ finds the split point where the popped sub-spine becomes $i$'s left subtree, and $i$ attaches as the right child of the remaining stack top."
     }
   ],
 

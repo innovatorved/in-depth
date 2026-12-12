@@ -1,7 +1,7 @@
 {
   "name": "in-depth",
   "version": "2.0.0",
-  "description": "In-Depth Engineering Series — Unified open-source interactive platform covering System Design, Data Structures & Algorithms, SQL & Database Internals, and the Linux Command Line.",
+  "description": "In-Depth Engineering Series - Unified open-source interactive platform covering System Design, Data Structures & Algorithms, SQL & Database Internals, and the Linux Command Line.",
   "homepage": "https://in-depth.vedgupta.in",
   "engines": {
     "node": ">=20"

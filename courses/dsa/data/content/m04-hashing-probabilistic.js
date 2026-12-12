@@ -4,7 +4,7 @@ window.MODULE_CONTENT["m04"] = {
     title: "Hash Functions: Division, Multiplicative, Universal & k-Independent Families",
     video: {
       youtubeId: "0M_kIqhwbFo",
-      title: "MIT 6.006 Lecture 8: Hashing with Chaining — Division, Multiplication & Universal Hashing",
+      title: "MIT 6.006 Lecture 8: Hashing with Chaining - Division, Multiplication & Universal Hashing",
       channel: "MIT OpenCourseWare (Erik Demaine)",
       duration: "51:15",
       start: 0,
@@ -205,7 +205,7 @@ public:
       length: "49m",
       why: "Srini Devadas derives the probe sequence invariants of open addressing, explains why deletions require tombstones, and contrasts primary clustering in linear probing against double hashing."
     },
-    intuition: "<p>When two distinct keys collide at bucket $h(k)$, a hash table must choose between two memory topologies: <strong>Separate Chaining</strong> allocates auxiliary linked nodes outside the bucket array, whereas <strong>Open Addressing</strong> stores all keys directly inside a flat contiguous array and probes alternative slots $h(k, i)$ for $i = 0, 1, \\dots, m-1$ until an empty slot is found.</p><p>In the theoretical RAM model, Double Hashing ($1/(1-\\alpha)$ probes) strictly dominates Linear Probing ($\\frac{1}{2}(1 + 1/(1-\\alpha)^2)$ probes) because Linear Probing suffers from <strong>primary clustering</strong>—long runs of occupied slots snow-ball as wider targets for new insertions. On physical CPUs, however, Linear Probing scans 8 consecutive 8-byte slots inside a single <strong>64-byte L1 cache line</strong> up to $\\alpha \\le 0.75$, outperforming pointer-chased Separate Chaining and cache-missing Double Hashing by $3\\times$ to $8\\times$.</p>",
+    intuition: "<p>When two distinct keys collide at bucket $h(k)$, a hash table must choose between two memory topologies: <strong>Separate Chaining</strong> allocates auxiliary linked nodes outside the bucket array, whereas <strong>Open Addressing</strong> stores all keys directly inside a flat contiguous array and probes alternative slots $h(k, i)$ for $i = 0, 1, \\dots, m-1$ until an empty slot is found.</p><p>In the theoretical RAM model, Double Hashing ($1/(1-\\alpha)$ probes) strictly dominates Linear Probing ($\\frac{1}{2}(1 + 1/(1-\\alpha)^2)$ probes) because Linear Probing suffers from <strong>primary clustering</strong>, long runs of occupied slots snow-ball as wider targets for new insertions. On physical CPUs, however, Linear Probing scans 8 consecutive 8-byte slots inside a single <strong>64-byte L1 cache line</strong> up to $\\alpha \\le 0.75$, outperforming pointer-chased Separate Chaining and cache-missing Double Hashing by $3\\times$ to $8\\times$.</p>",
     content: `<div class="lesson-content">
       <h2>Separate Chaining vs Open Addressing Probe Sequences</h2>
       <p>Define the <strong>load factor</strong> $\\alpha = n / m$, where $n$ is the number of stored elements and $m$ is the number of bucket slots:</p>
@@ -434,12 +434,12 @@ public:
       <p>$$\\text{PSL}(k, i) = (i - h(k)) \\bmod m$$</p>
       <p>During <code>insert(k)</code>, we track <code>curr_psl = 0</code> starting at <code>idx = h(k)</code>. At each occupied slot <code>idx</code>, we compare <code>curr_psl</code> against <code>occupant_psl</code>. Whenever <code>curr_psl > occupant_psl</code>, we <strong>swap</strong> the incoming key with the occupant and continue probing with the displaced occupant. This maintains two powerful invariants:</p>
       <ul>
-        <li><strong>Early-Exit Lookup Bound:</strong> Because keys along any contiguous cluster are ordered monotonically by their home buckets, if a lookup for <code>target</code> reaches a slot where <code>search_psl > occupant_psl</code>, <code>target</code> <strong>cannot exist anywhere further in the table</strong>—if it did, it would have stolen <code>occupant</code>'s slot during insertion! Thus unsuccessful searches terminate early without scanning to an <code>EMPTY</code> slot.</li>
+        <li><strong>Early-Exit Lookup Bound:</strong> Because keys along any contiguous cluster are ordered monotonically by their home buckets, if a lookup for <code>target</code> reaches a slot where <code>search_psl > occupant_psl</code>, <code>target</code> <strong>cannot exist anywhere further in the table</strong>, if it did, it would have stolen <code>occupant</code>'s slot during insertion! Thus unsuccessful searches terminate early without scanning to an <code>EMPTY</code> slot.</li>
         <li><strong>Tombstone-Free Backward-Shift Deletion:</strong> Instead of leaving a <code>TOMBSTONE</code> when deleting slot <code>idx</code>, Robin Hood inspects <code>next = (idx + 1) % m</code>. While <code>table[next]</code> is occupied and has <code>PSL > 0</code>, it shifts <code>table[next]</code> backward into <code>table[idx]</code> (decrementing its <code>PSL</code> by 1) and advances <code>idx = next</code>. Once it encounters an <code>EMPTY</code> slot or a key sitting at its home bucket (<code>PSL == 0</code>), it marks <code>table[idx] = EMPTY</code>, keeping the table 100% free of tombstones forever.</li>
       </ul>
 
       <h2>Cuckoo Hashing: Bipartite Eviction Graphs</h2>
-      <p>In Cuckoo Hashing, two tables $T_1, T_2$ of size $m$ (or one table of size $2m$) use independent hash functions $h_1, h_2$. Every key $x$ resides <strong>exclusively</strong> at $T_1[h_1(x)]$ or $T_2[h_2(x)]$. Lookups and deletions check only those two slots in parallel—requiring at most 2 cache line reads in the worst case.</p>
+      <p>In Cuckoo Hashing, two tables $T_1, T_2$ of size $m$ (or one table of size $2m$) use independent hash functions $h_1, h_2$. Every key $x$ resides <strong>exclusively</strong> at $T_1[h_1(x)]$ or $T_2[h_2(x)]$. Lookups and deletions check only those two slots in parallel, requiring at most 2 cache line reads in the worst case.</p>
       <p>To insert $x$, if $T_1[h_1(x)]$ is occupied by $y$, we place $x$ at $T_1[h_1(x)]$ and evict $y$ to its alternate home $T_2[h_2(y)]$, chaining evictions up to $\\text{MaxLoop} = \lceil 6 \\log_{1/(2\\alpha)} n \\rceil$ steps before triggering a rehash with fresh hash seeds.</p>
 
       <table class="complexity-matrix">
@@ -641,7 +641,7 @@ public:
       youtubeId: "Vdrab3sB7MU",
       id: "Vdrab3sB7MU",
       url: "https://www.youtube.com/embed/Vdrab3sB7MU",
-      title: "29C3: Hash-Flooding DoS Reloaded — Algorithmic Complexity Attacks & SipHash Defense",
+      title: "29C3: Hash-Flooding DoS Reloaded - Algorithmic Complexity Attacks & SipHash Defense",
       channel: "Christiaan008 (29C3)",
       duration: "57:10",
       start: 0,
@@ -653,7 +653,7 @@ public:
       <h2>Anatomy of a HashDoS Attack: Equivalent Substrings &amp; Meet-in-the-Middle</h2>
       <p>How does an attacker generate $2^{16} = 65{,}536$ colliding strings in milliseconds?</p>
       <ul>
-        <li><strong>Equivalent Two-Char Blocks (Java <code>hashCode</code> / DJB2):</strong> In Java's polynomial hash $h(s) = \\sum s[i] \\cdot 31^{L-1-i} \\bmod 2^{32}$, any two-character block $c_1 c_2$ contributes $31 c_1 + c_2$. Since <code>'A' * 31 + 'a' = 65 * 31 + 97 = 2112</code> and <code>'B' * 31 + 'B' = 66 * 31 + 66 = 2112</code>, the substrings <code>"Aa"</code> and <code>"BB"</code> have the <strong>exact same hash value</strong>! Concatenating $k = 16$ choices of <code>{"Aa", "BB"}</code> produces $2^{16} = 65{,}536$ distinct 32-byte strings with identical hash codes in $O(1)$ effort—and because every character comparison checks the full string prefix before failing, total comparison work reaches $\\Theta(N^2 \\cdot L)$!</li>
+        <li><strong>Equivalent Two-Char Blocks (Java <code>hashCode</code> / DJB2):</strong> In Java's polynomial hash $h(s) = \\sum s[i] \\cdot 31^{L-1-i} \\bmod 2^{32}$, any two-character block $c_1 c_2$ contributes $31 c_1 + c_2$. Since <code>'A' * 31 + 'a' = 65 * 31 + 97 = 2112</code> and <code>'B' * 31 + 'B' = 66 * 31 + 66 = 2112</code>, the substrings <code>"Aa"</code> and <code>"BB"</code> have the <strong>exact same hash value</strong>! Concatenating $k = 16$ choices of <code>{"Aa", "BB"}</code> produces $2^{16} = 65{,}536$ distinct 32-byte strings with identical hash codes in $O(1)$ effort, and because every character comparison checks the full string prefix before failing, total comparison work reaches $\\Theta(N^2 \\cdot L)$!</li>
         <li><strong>Seed-Independent Differential Multicollisions (MurmurHash / CityHash):</strong> Non-cryptographic hashes like MurmurHash3 and CityHash64 were designed for statistical uniformity (passing SMHasher avalanche tests), not adversarial preimage resistance. Using internal state differentials, attackers construct pairs of blocks $(\\Delta_1, \\Delta_2)$ that cancel each other inside the mixing rounds <strong>regardless of the 32-bit/64-bit startup seed</strong>.</li>
       </ul>
 
@@ -821,7 +821,7 @@ public:
     furtherReading: [
       { title: "Crosby & Wallach (2003): Denial of Service via Algorithmic Complexity Attacks (USENIX Security)", url: "https://www.usenix.org/conference/12th-usenix-security-symposium/denial-service-algorithmic-complexity-attacks" },
       { title: "Aumasson & Bernstein (2012): SipHash: a fast short-input PRF (INDOCRYPT)", url: "https://cr.yp.to/siphash/siphash-20120918.pdf" },
-      { title: "Rust std::collections::HashMap Documentation — SipHash-1-3 & DoS Resistance", url: "https://docs.rs/hashbrown/latest/hashbrown/" }
+      { title: "Rust std::collections::HashMap Documentation - SipHash-1-3 & DoS Resistance", url: "https://docs.rs/hashbrown/latest/hashbrown/" }
     ]
   },
 
@@ -951,7 +951,7 @@ flowchart LR
 
       <div class="hardware-box">
         <h4>Hardware Reality: Contiguous Sorted Array vs <code>std::map</code> for VNode Rings</h4>
-        <p>With $N = 1{,}000$ backend servers and $V = 160$ virtual nodes per server, the ring contains $160{,}000$ tokens. Storing the ring in a pointer-based <code>std::map</code> (Red-Black Tree) incurs $\\approx 18$ pointer-chasing hops across 7.6 MB of heap memory, costing ~1,200 ns per packet routed. Storing the $160{,}000$ <code>(token_u64, node_id_u32)</code> pairs in a <strong>flat contiguous sorted <code>std::vector</code></strong> (1.9 MB, fitting entirely inside L3 cache) allows <code>std::lower_bound</code> (or Eytzinger binary search) to route packets in ~45 ns—a $25\\times$ speedup in L4/L7 load balancers like Envoy and Katran.</p>
+        <p>With $N = 1{,}000$ backend servers and $V = 160$ virtual nodes per server, the ring contains $160{,}000$ tokens. Storing the ring in a pointer-based <code>std::map</code> (Red-Black Tree) incurs $\\approx 18$ pointer-chasing hops across 7.6 MB of heap memory, costing ~1,200 ns per packet routed. Storing the $160{,}000$ <code>(token_u64, node_id_u32)</code> pairs in a <strong>flat contiguous sorted <code>std::vector</code></strong> (1.9 MB, fitting entirely inside L3 cache) allows <code>std::lower_bound</code> (or Eytzinger binary search) to route packets in ~45 ns, a $25\\times$ speedup in L4/L7 load balancers like Envoy and Katran.</p>
       </div>
 
       <h2>Production C++20 Implementation: Bounded-Load Consistent Ring &amp; Rendezvous (HRW) Router</h2>
@@ -1032,7 +1032,7 @@ public:
       <div class="callout callout-warning">
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
-          <li><strong>Correlated Key Hash and VNode Hash Functions:</strong> If you use the exact same unseeded hash function to map keys onto the ring AND to shard keys inside the local hash table on the target server, every key assigned to virtual node $v$ falls into a narrow sub-interval of the 64-bit hash space—causing severe clustering inside the server's local hash table! Always use independent seeds for ring routing vs local bucket indexing.</li>
+          <li><strong>Correlated Key Hash and VNode Hash Functions:</strong> If you use the exact same unseeded hash function to map keys onto the ring AND to shard keys inside the local hash table on the target server, every key assigned to virtual node $v$ falls into a narrow sub-interval of the 64-bit hash space, causing severe clustering inside the server's local hash table! Always use independent seeds for ring routing vs local bucket indexing.</li>
           <li><strong>Forgetting Wrap-Around when <code>lower_bound</code> Returns <code>ring.end()</code>:</strong> Any key whose hash exceeds the largest token on the ring belongs to <code>ring[0]</code>, closing the circle $[0, 2^{64}-1]$.</li>
         </ul>
       </div>
@@ -1060,7 +1060,7 @@ public:
       length: "1h 19m",
       why: "Srini Devadas derives the false positive probability (1 - e^{-kn/m})^k, solves for the optimal number of hash functions k = (m/n) ln 2, and analyzes space-error tradeoffs."
     },
-    intuition: "<p>Suppose an LSM-tree storage engine (RocksDB / Cassandra) must check whether a key $q$ exists across $20$ immutable on-disk SSTables. Storing an exact key index in RAM for $10^9$ keys requires $\\ge 16\\text{ GB}$, whereas reading disk costs milliseconds per SSTable. A <strong>Bloom Filter</strong> (Burton Bloom, 1970) sacrifices a tiny, tunable <strong>one-sided error</strong> (false positive rate $\\varepsilon$, zero false negatives) to compress set membership down to $1.44 \\log_2(1/\\varepsilon)$ bits per element—requiring just <strong>9.6 bits per key</strong> ($1.2\\text{ GB}$ for $10^9$ keys) for a $1\\%$ false positive rate!</p><p>Modern filter engineering pushes past classic Bloom filters in two directions: <strong>Cuckoo Filters</strong> (Fan et al., 2014) store compact $f$-bit fingerprints inside a bucketized Cuckoo table to support <strong>$O(1)$ deletions</strong> and 2-cache-line locality, while <strong>Xor Filters</strong> (Graf &amp; Lemire, 2020) solve a random 3-hypergraph peeling system over static sets to reach $1.23 \\log_2(1/\\varepsilon)$ bits per key with <strong>strictly 3 parallel memory reads</strong>.</p>",
+    intuition: "<p>Suppose an LSM-tree storage engine (RocksDB / Cassandra) must check whether a key $q$ exists across $20$ immutable on-disk SSTables. Storing an exact key index in RAM for $10^9$ keys requires $\\ge 16\\text{ GB}$, whereas reading disk costs milliseconds per SSTable. A <strong>Bloom Filter</strong> (Burton Bloom, 1970) sacrifices a tiny, tunable <strong>one-sided error</strong> (false positive rate $\\varepsilon$, zero false negatives) to compress set membership down to $1.44 \\log_2(1/\\varepsilon)$ bits per element, requiring just <strong>9.6 bits per key</strong> ($1.2\\text{ GB}$ for $10^9$ keys) for a $1\\%$ false positive rate!</p><p>Modern filter engineering pushes past classic Bloom filters in two directions: <strong>Cuckoo Filters</strong> (Fan et al., 2014) store compact $f$-bit fingerprints inside a bucketized Cuckoo table to support <strong>$O(1)$ deletions</strong> and 2-cache-line locality, while <strong>Xor Filters</strong> (Graf &amp; Lemire, 2020) solve a random 3-hypergraph peeling system over static sets to reach $1.23 \\log_2(1/\\varepsilon)$ bits per key with <strong>strictly 3 parallel memory reads</strong>.</p>",
     content: `<div class="lesson-content">
       <h2>Deriving the Optimal Bloom Filter Parameters ($m, n, k, \\varepsilon$)</h2>
       <p>A standard Bloom filter consists of a bit array $B[0..m-1]$ initialized to $0$ and $k$ hash functions $h_1, \\dots, h_k: \\mathcal{U} \\to \\{0, \\dots, m-1\\}$. To insert $x$, set $B[h_i(x)] \\gets 1$ for all $1 \\le i \\le k$. To query $q$, return <code>PossiblyInSet</code> iff $\\bigwedge_{i=1}^k B[h_i(q)] == 1$; if any bit is $0$, $q$ is <strong>definitely not in the set</strong>.</p>
@@ -1693,7 +1693,7 @@ public:
     title: "Production Case Study: Google Abseil SwissTable & Rust hashbrown SIMD Probing",
     video: {
       youtubeId: "ncHmEUmJZf4",
-      title: "CppCon 2017: Matt Kulukundis — Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step",
+      title: "CppCon 2017: Matt Kulukundis - Designing a Fast, Efficient, Cache-friendly Hash Table, Step by Step",
       channel: "CppCon",
       duration: "1:02:18",
       start: 0,
@@ -1710,9 +1710,9 @@ public:
       </ul>
       <p>Look at the cleverness of the three sentinel byte encodings in <code>hashbrown</code> / Abseil:</p>
       <ul>
-        <li><strong><code>OCCUPIED</code>:</strong> <code>0b0xxxxxxx</code> (<code>0x00</code> to <code>0x7F</code>) — Bit 7 is <code>0</code>, bits <code>[6..0]</code> hold the 7-bit <code>H2</code> hash tag.</li>
-        <li><strong><code>EMPTY</code>:</strong> <code>0b11111111</code> (<code>0xFF</code>, signed <code>-1</code>, or <code>0x80</code> <code>-128</code> in Abseil) — Bit 7 is <code>1</code>.</li>
-        <li><strong><code>DELETED</code> (Tombstone):</strong> <code>0b10000000</code> (<code>0x80</code> in <code>hashbrown</code> / <code>0xFE</code> <code>-2</code> in Abseil) — Bit 7 is <code>1</code>.</li>
+        <li><strong><code>OCCUPIED</code>:</strong> <code>0b0xxxxxxx</code> (<code>0x00</code> to <code>0x7F</code>) - Bit 7 is <code>0</code>, bits <code>[6..0]</code> hold the 7-bit <code>H2</code> hash tag.</li>
+        <li><strong><code>EMPTY</code>:</strong> <code>0b11111111</code> (<code>0xFF</code>, signed <code>-1</code>, or <code>0x80</code> <code>-128</code> in Abseil) - Bit 7 is <code>1</code>.</li>
+        <li><strong><code>DELETED</code> (Tombstone):</strong> <code>0b10000000</code> (<code>0x80</code> in <code>hashbrown</code> / <code>0xFE</code> <code>-2</code> in Abseil) - Bit 7 is <code>1</code>.</li>
       </ul>
       <p>Because both <code>EMPTY</code> and <code>DELETED</code> have their sign bit (bit 7) set to <code>1</code>, a single x86 SSE2 instruction <code>_mm_movemask_epi8(ctrl_group)</code> extracts the MSB of all 16 control bytes simultaneously into a 16-bit integer mask of all non-occupied slots!</p>
 
@@ -1780,7 +1780,7 @@ public:
             .sw-sub { fill: #94a3b8; font-family: monospace; font-size: 11px; }
           </style>
         </defs>
-        <text class="sw-sub" x="20" y="22" fill="#cbd5e1">16-Byte Control Group (128-bit XMM Register) — Searching for Target H2 = 0x5A:</text>
+        <text class="sw-sub" x="20" y="22" fill="#cbd5e1">16-Byte Control Group (128-bit XMM Register) - Searching for Target H2 = 0x5A:</text>
         <rect class="sw-hit" x="20" y="34" width="40" height="36"/><text class="sw-txt" x="40" y="56" fill="#4ade80">5A</text>
         <rect class="sw-ctrl" x="63" y="34" width="40" height="36"/><text class="sw-txt" x="83" y="56">12</text>
         <rect class="sw-emp" x="106" y="34" width="40" height="36"/><text class="sw-txt" x="126" y="56" fill="#38bdf8">FF</text>
@@ -1883,7 +1883,7 @@ struct Sse2Group16 {
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
           <li><strong>Pointer/Reference Invalidation on <code>flat_hash_map</code> Insert:</strong> Unlike <code>std::unordered_map</code>, where node pointers remain valid across rehashes, <code>absl::flat_hash_map</code> and <code>hashbrown::HashMap</code> store <code>(K, V)</code> inline. Any insertion that triggers a resize invalidates all existing pointers and references! When pointer stability or large value types ($> 64$ bytes) are required, use <code>absl::node_hash_map</code>.</li>
-          <li><strong>Poor Low/High Bit Entropy in Custom Hash Functions:</strong> Because SwissTable uses the upper 57 bits (<code>H1</code>) for bucket selection and the lowest 7 bits (<code>H2</code>) for the SIMD control byte, a custom hash function whose lowest 7 bits are constant (e.g., an unmixed aligned pointer <code>reinterpret_cast&lt;uintptr_t&gt;(ptr)</code>) sets <code>H2 = 0</code> for every single key—turning all 16 SIMD lanes into $100\\%$ false positives! Always pass custom hashes through a finalizer mixer.</li>
+          <li><strong>Poor Low/High Bit Entropy in Custom Hash Functions:</strong> Because SwissTable uses the upper 57 bits (<code>H1</code>) for bucket selection and the lowest 7 bits (<code>H2</code>) for the SIMD control byte, a custom hash function whose lowest 7 bits are constant (e.g., an unmixed aligned pointer <code>reinterpret_cast&lt;uintptr_t&gt;(ptr)</code>) sets <code>H2 = 0</code> for every single key, turning all 16 SIMD lanes into $100\\%$ false positives! Always pass custom hashes through a finalizer mixer.</li>
         </ul>
       </div>
     </div>`,
@@ -1894,8 +1894,8 @@ struct Sse2Group16 {
       "Mirroring the first 16 control bytes at the end of the control array (ctrl[m..m+15] = ctrl[0..15]) eliminates wrap-around branches during unaligned 16-byte SIMD loads."
     ],
     furtherReading: [
-      { title: "Rust hashbrown Documentation — SwissTable Implementation Details", url: "https://docs.rs/hashbrown/latest/hashbrown/" },
-      { title: "Abseil C++ Container Documentation — Swiss Tables Design Notes", url: "https://abseil.io/about/design/swisstables" }
+      { title: "Rust hashbrown Documentation - SwissTable Implementation Details", url: "https://docs.rs/hashbrown/latest/hashbrown/" },
+      { title: "Abseil C++ Container Documentation - Swiss Tables Design Notes", url: "https://abseil.io/about/design/swisstables" }
     ]
   },
 
@@ -2149,7 +2149,7 @@ public:
     ],
     furtherReading: [
       { title: "Celis, Larson & Munro (1985): Robin Hood Hashing (University of Waterloo TR CS-86-14)", url: "https://cs.uwaterloo.ca/research/tr/1986/CS-86-14.pdf" },
-      { title: "Pat Morin, Open Data Structures — Chapter 5: Hash Tables", url: "https://opendatastructures.org/" }
+      { title: "Pat Morin, Open Data Structures - Chapter 5: Hash Tables", url: "https://opendatastructures.org/" }
     ]
   }
 };

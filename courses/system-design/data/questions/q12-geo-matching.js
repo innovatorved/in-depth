@@ -77,7 +77,7 @@ window.QUESTION_BANK["nearby-geospatial-search-system-design"] = [
     "answer": 500,
     "tolerance": 0.25,
     "hint": "Divide 2,000,000 active drivers by 4 seconds per ping, and express in thousands (k req/s).",
-    "explanation": "2,000,000 drivers ÷ 4 seconds = 500,000 location pings/sec = 500 k req/s of continuous mutable coordinate writes—far too high for unsharded disk-backed B+Tree updates.",
+    "explanation": "2,000,000 drivers ÷ 4 seconds = 500,000 location pings/sec = 500 k req/s of continuous mutable coordinate writes, far too high for unsharded disk-backed B+Tree updates.",
     "tags": [
       "nearby-geospatial-search-system-design",
       "numeric",
@@ -672,7 +672,7 @@ window.QUESTION_BANK["ray-casting-point-in-polygon"] = [
     "answer": 1.6,
     "tolerance": 0.2,
     "hint": "90% of queries do 0 edge checks and 10% do 16 edge checks: 0.10 × 16.",
-    "explanation": "Pre-classifying interior and exterior grid cells answers 90% of queries in O(1) hash lookup (0 edge checks), while the remaining 10% near the border test against a clipped 16-edge fragment—averaging `0.1 × 16 = 1.6` edge checks instead of 4,000 (a 2,500x speedup).",
+    "explanation": "Pre-classifying interior and exterior grid cells answers 90% of queries in O(1) hash lookup (0 edge checks), while the remaining 10% near the border test against a clipped 16-edge fragment, averaging `0.1 × 16 = 1.6` edge checks instead of 4,000 (a 2,500x speedup).",
     "tags": [
       "ray-casting-point-in-polygon",
       "numeric",
@@ -791,7 +791,7 @@ window.QUESTION_BANK["seen-filtering-bloom-vs-exact-sets"] = [
     "answer": 1200,
     "tolerance": 0.25,
     "hint": "Multiply 20,000,000 users × 60 KB/user and divide by 1,000,000 KB/GB.",
-    "explanation": "20,000,000 × 60 KB = 1,200,000,000 KB = 1,200 GB (1.2 TB), compared to 8 TB for raw 64-bit integer arrays—savingnearly 7 TB of cluster memory.",
+    "explanation": "20,000,000 × 60 KB = 1,200,000,000 KB = 1,200 GB (1.2 TB), compared to 8 TB for raw 64-bit integer arrays, savingnearly 7 TB of cluster memory.",
     "tags": [
       "seen-filtering-bloom-vs-exact-sets",
       "numeric",
@@ -824,7 +824,7 @@ window.QUESTION_BANK["seen-filtering-bloom-vs-exact-sets"] = [
       "reason": 1
     },
     "hint": "In a seen-filter, what does a false positive ('filter says seen when actually unseen') do to the user experience?",
-    "explanation": "Bloom filters have zero false negatives (so a watched video is never re-shown). A 1% false positive simply hides 1% of unseen candidate videos—invisible to the user when the catalog has millions of videos. Rotating time-bucketed filters retires old epochs before bit density saturates.",
+    "explanation": "Bloom filters have zero false negatives (so a watched video is never re-shown). A 1% false positive simply hides 1% of unseen candidate videos, invisible to the user when the catalog has millions of videos. Rotating time-bucketed filters retires old epochs before bit density saturates.",
     "tags": [
       "seen-filtering-bloom-vs-exact-sets",
       "tradeoff",

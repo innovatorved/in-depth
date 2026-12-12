@@ -11,7 +11,7 @@ window.MODULE_CONTENT["m08"] = {
       length: "43m",
       why: "Traces height-balance factor updates and demonstrates every single and double rotation (LL, RR, LR, RL) required to restore the |bf| <= 1 invariant in O(1) time."
     },
-    intuition: "<p>How can you alter the height of a Binary Search Tree in $O(1)$ pointer assignments without ever violating its global sorted In-Order sequence? The universal primitive of all self-balancing binary trees is the <strong>tree rotation</strong> (<code>rotateLeft</code> and <code>rotateRight</code>). For any edge $(x, y)$ where $y = x.\\text{right}$, we can partition the local subtree into $x$, $y$, and three open subtrees $\\alpha &lt; x &lt; \\beta &lt; y &lt; \\gamma$. Promoting $y$ above $x$ and handing the middle subtree $\\beta$ from $y.\\text{left}$ across to $x.\\text{right}$ preserves the exact In-Order sequence $\\alpha, x, \\beta, y, \\gamma$ while decreasing the depth of $\\gamma$ by $1$ and increasing the depth of $\\alpha$ by $1$.</p><p>Invented in 1962 by Georgy Adelson-Velsky and Evgenii Landis, the <strong>AVL Tree</strong> is the oldest self-balancing BST. By enforcing that every node's left and right subtree heights differ by at most $1$ ($|\\text{bf}(u)| = |h(u.\\text{left}) - h(u.\\text{right})| \\le 1$), an AVL tree guarantees a worst-case height of $h &lt; 1.4404 \\log_2(N + 2)$—making it significantly shallower and faster for read-heavy lookup workloads than Red-Black Trees ($h \\le 2 \\log_2(N + 1)$).</p>",
+    intuition: "<p>How can you alter the height of a Binary Search Tree in $O(1)$ pointer assignments without ever violating its global sorted In-Order sequence? The universal primitive of all self-balancing binary trees is the <strong>tree rotation</strong> (<code>rotateLeft</code> and <code>rotateRight</code>). For any edge $(x, y)$ where $y = x.\\text{right}$, we can partition the local subtree into $x$, $y$, and three open subtrees $\\alpha &lt; x &lt; \\beta &lt; y &lt; \\gamma$. Promoting $y$ above $x$ and handing the middle subtree $\\beta$ from $y.\\text{left}$ across to $x.\\text{right}$ preserves the exact In-Order sequence $\\alpha, x, \\beta, y, \\gamma$ while decreasing the depth of $\\gamma$ by $1$ and increasing the depth of $\\alpha$ by $1$.</p><p>Invented in 1962 by Georgy Adelson-Velsky and Evgenii Landis, the <strong>AVL Tree</strong> is the oldest self-balancing BST. By enforcing that every node's left and right subtree heights differ by at most $1$ ($|\\text{bf}(u)| = |h(u.\\text{left}) - h(u.\\text{right})| \\le 1$), an AVL tree guarantees a worst-case height of $h &lt; 1.4404 \\log_2(N + 2)$ - making it significantly shallower and faster for read-heavy lookup workloads than Red-Black Trees ($h \\le 2 \\log_2(N + 1)$).</p>",
     content: `<div class="lesson-content">
       <h2>Local Algebra of Rotations &amp; The Four AVL Rebalancing Cases</h2>
       <p>Define the height of a <code>null</code> subtree as $-1$ and a leaf as $0$, so $h(u) = 1 + \\max(h(u.\\text{left}), h(u.\\text{right}))$. The <strong>balance factor</strong> is $\\text{bf}(u) = h(u.\\text{left}) - h(u.\\text{right}) \\in \\{-1, 0, +1\\}$. When an insertion or deletion pushes $\\text{bf}(z)$ to $+2$ (left-heavy) or $-2$ (right-heavy) at the lowest unbalanced ancestor $z$, let $y$ be the taller child of $z$ and $x$ be the taller child of $y$:</p>
@@ -59,7 +59,7 @@ window.MODULE_CONTENT["m08"] = {
         <p>$$N_0 = 1, \\quad N_1 = 2, \\quad N_h = 1 + N_{h-1} + N_{h-2}$$</p>
         <p>Adding $1$ to both sides yields $(N_h + 1) = (N_{h-1} + 1) + (N_{h-2} + 1)$, which is the exact Fibonacci recurrence! Since $N_0 + 1 = 2 = F_3$ and $N_1 + 1 = 3 = F_4$, we have the exact identity:</p>
         <p>$$N \\ge N_h = F_{h+3} - 1 &gt; \\frac{\\phi^{h+3}}{\\sqrt{5}} - 2 \\implies h &lt; \\frac{1}{\\log_2 \\phi} \\log_2(N + 2) - 0.3277 \\approx 1.4404 \\log_2(N + 2)$$</p>
-        <p><strong>Crucial Insert vs. Delete Asymmetry:</strong> On AVL <code>insert</code>, the first unbalanced ancestor $z$ had height $k+1$ before insertion, grew to $k+2$, and after 1 single or double rotation shrinks back to $k+1$—so <strong>at most 1 rebalancing event ever occurs on insertion</strong>! On AVL <code>delete</code>, shrinking $z$ from $k+2$ to $k+1$ via rotation reduces the subtree's height as seen by $z$'s parent, which can cascade $O(\\log N)$ rotations all the way to the root.</p>
+        <p><strong>Crucial Insert vs. Delete Asymmetry:</strong> On AVL <code>insert</code>, the first unbalanced ancestor $z$ had height $k+1$ before insertion, grew to $k+2$, and after 1 single or double rotation shrinks back to $k+1$ - so <strong>at most 1 rebalancing event ever occurs on insertion</strong>! On AVL <code>delete</code>, shrinking $z$ from $k+2$ to $k+1$ via rotation reduces the subtree's height as seen by $z$'s parent, which can cascade $O(\\log N)$ rotations all the way to the root.</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-avl-red-black-tree"></div>
@@ -188,7 +188,7 @@ AVLNode* rebalance(AVLNode* u) noexcept {
     title: "2-3-4 Trees, Red-Black Trees & Sedgewick's Left-Leaning Red-Black (LLRB) Isomorphism",
     video: {
       youtubeId: "qvZGUFHWChY",
-      title: "Red-Black Trees in 4 Minutes — Color Invariants & Rebalancing",
+      title: "Red-Black Trees in 4 Minutes - Color Invariants & Rebalancing",
       channel: "Michael Sambol",
       duration: "54:12",
       start: 0,
@@ -207,9 +207,9 @@ AVLNode* rebalance(AVLNode* u) noexcept {
       </ol>
       <p><strong>Sedgewick's Left-Leaning (LLRB 2-3) Simplification:</strong> If we forbid 4-nodes from persisting at rest and force every 3-node's red glue edge to lean left, then right-leaning red links are illegal and two consecutive left-leaning red links represent a temporary 4-node awaiting a split (<code>flipColors</code>). Every LLRB insertion ascending the recursion stack runs the exact same 3 <code>if</code>-statements:</p>
       <ol>
-        <li><code>if (isRed(h.right) &amp;&amp; !isRed(h.left)) h = rotateLeft(h);</code> — Lean a right-leaning 3-node to the left.</li>
-        <li><code>if (isRed(h.left) &amp;&amp; isRed(h.left.left)) h = rotateRight(h);</code> — Balance a skewed temporary 4-node so its two children are both red.</li>
-        <li><code>if (isRed(h.left) &amp;&amp; isRed(h.right)) flipColors(h);</code> — Split the temporary 4-node into two 2-nodes and pass the middle key up to the parent as a red link!</li>
+        <li><code>if (isRed(h.right) &amp;&amp; !isRed(h.left)) h = rotateLeft(h);</code> - Lean a right-leaning 3-node to the left.</li>
+        <li><code>if (isRed(h.left) &amp;&amp; isRed(h.left.left)) h = rotateRight(h);</code> - Balance a skewed temporary 4-node so its two children are both red.</li>
+        <li><code>if (isRed(h.left) &amp;&amp; isRed(h.right)) flipColors(h);</code> - Split the temporary 4-node into two 2-nodes and pass the middle key up to the parent as a red link!</li>
       </ol>
 
       <table class="complexity-matrix">
@@ -379,7 +379,7 @@ LLRBNode* insertNode(LLRBNode* h, int key) {
     furtherReading: [
       { title: "Sedgewick, R. (2008): Left-Leaning Red-Black Trees (Princeton University Technical Report)", url: "https://sedgewick.io/wp-content/themes/sedgewick/papers/2008LLRB.pdf" },
       { title: "Guibas, L. J. & Sedgewick, R. (1978): A Dichromatic Framework for Balanced Trees (IEEE FOCS)", url: "https://doi.org/10.1109/SFCS.1978.3" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 13: Red-Black Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 13: Red-Black Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -394,7 +394,7 @@ LLRBNode* insertNode(LLRBNode* h, int key) {
       length: "38m",
       why: "Matt Fontaine demonstrates how split and merge replace rotations and how Implicit Treaps support O(log N) subarray reversal and range cuts."
     },
-    intuition: "<p>We proved in Module 07 that if keys are inserted in a uniformly random permutation, a plain BST has expected depth $1.386 \\log_2 N$ and expected height $O(\\log N)$. What if an adversary feeds keys in sorted order online? In 1989, Cecilia Aragon and Raimund Seidel invented the <strong>Treap (Tree + Heap)</strong>: assign each node a 64-bit uniformly random priority $p(u)$ upon creation, and maintain <strong>BST order on keys $k(u)$ simultaneously with Max-Heap order on priorities $p(u)$</strong>!</p><p>By the uniqueness theorem of Cartesian Trees (Vuillemin 1980), for any set of nodes with distinct keys and distinct priorities, there exists <strong>one and only one</strong> binary tree that is simultaneously a BST on keys and a Heap on priorities—namely, the exact BST that would be produced if the keys were inserted in decreasing order of their random priorities! Even better, in 1998 Guy Blelloch and Margaret Reid-Miller showed that we can discard rotations entirely and express every operation using two 10-line functional primitives: <code>split(T, k)</code> and <code>merge(L, R)</code>.</p>",
+    intuition: "<p>We proved in Module 07 that if keys are inserted in a uniformly random permutation, a plain BST has expected depth $1.386 \\log_2 N$ and expected height $O(\\log N)$. What if an adversary feeds keys in sorted order online? In 1989, Cecilia Aragon and Raimund Seidel invented the <strong>Treap (Tree + Heap)</strong>: assign each node a 64-bit uniformly random priority $p(u)$ upon creation, and maintain <strong>BST order on keys $k(u)$ simultaneously with Max-Heap order on priorities $p(u)$</strong>!</p><p>By the uniqueness theorem of Cartesian Trees (Vuillemin 1980), for any set of nodes with distinct keys and distinct priorities, there exists <strong>one and only one</strong> binary tree that is simultaneously a BST on keys and a Heap on priorities, namely, the exact BST that would be produced if the keys were inserted in decreasing order of their random priorities! Even better, in 1998 Guy Blelloch and Margaret Reid-Miller showed that we can discard rotations entirely and express every operation using two 10-line functional primitives: <code>split(T, k)</code> and <code>merge(L, R)</code>.</p>",
     content: `<div class="lesson-content">
       <h2>The <code>split</code> and <code>merge</code> Paradigm &amp; Implicit Treaps (Dynamic Rope Arrays)</h2>
       <p>Instead of bottom-up rotations, every Treap operation reduces to two recursive primitives that run in $O(\\log N)$ expected time:</p>
@@ -453,7 +453,7 @@ LLRBNode* insertNode(LLRBNode* h, int key) {
           <li>By the Max-Heap property on priorities, the root of any non-empty subset $S$ <strong>must</strong> be the unique element $u^* = \\arg\\max_{u \\in S} p(u)$.</li>
           <li>By the BST property on keys, the left subtree must contain $S_{&lt;} = \\{u \\in S : k(u) &lt; k(u^*)\\}$ and the right subtree must contain $S_{&gt;} = \\{u \\in S : k(u) &gt; k(u^*)\\}$.</li>
         </ol>
-        <p>By induction on $|S|$, the tree is uniquely determined and is identical to inserting the keys in decreasing order of $p_i$. Since $p_i$ are independent uniform random variables, their rank order is a uniformly random permutation $\\pi \\in S_N$—forcing $\\mathbb{E}[\\text{depth}] = 2 \\ln N \\approx 1.386 \\log_2 N$ even when an attacker inserts keys in sorted order $1, 2, \\dots, N$!</p>
+        <p>By induction on $|S|$, the tree is uniquely determined and is identical to inserting the keys in decreasing order of $p_i$. Since $p_i$ are independent uniform random variables, their rank order is a uniformly random permutation $\\pi \\in S_N$ - forcing $\\mathbb{E}[\\text{depth}] = 2 \\ln N \\approx 1.386 \\log_2 N$ even when an attacker inserts keys in sorted order $1, 2, \\dots, N$!</p>
       </div>
 
       <div class="simulator-mount" data-sim="sim-treap-splay-tree"></div>
@@ -579,7 +579,7 @@ ImplicitTreapNode* reverseRange(ImplicitTreapNode* root, int l, int r) {
       <div class="callout callout-warning">
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
-          <li><strong>Violating <code>merge(L, R)</code> Precondition ($\max(L) \le \min(R)$):</strong> <code>merge(L, R)</code> is NOT a general set-union operation—it strictly requires that every key in $L$ is $\le$ every key in $R$! Calling <code>merge</code> on overlapping key ranges silently destroys the BST invariant. (To union two overlapping Treaps in $O(M \log(N/M))$, split the lower-priority root's tree by the higher-priority root's key and recursively union both sides.)</li>
+          <li><strong>Violating <code>merge(L, R)</code> Precondition ($\max(L) \le \min(R)$):</strong> <code>merge(L, R)</code> is NOT a general set-union operation, it strictly requires that every key in $L$ is $\le$ every key in $R$! Calling <code>merge</code> on overlapping key ranges silently destroys the BST invariant. (To union two overlapping Treaps in $O(M \log(N/M))$, split the lower-priority root's tree by the higher-priority root's key and recursively union both sides.)</li>
           <li><strong>Using 16-Bit <code>std::rand()</code> on Windows (<code>RAND_MAX = 32767</code>):</strong> On MSVC/Windows, C's <code>rand()</code> only returns a 15-bit integer ($0 \dots 32767$). In a Treap of $N = 10^5$ nodes, thousands of nodes collide on the exact same priority, causing subtree degeneration! Always use a 64-bit PRNG (<code>mt19937_64</code> or <code>SplitMix64</code>).</li>
         </ul>
       </div>
@@ -593,7 +593,7 @@ ImplicitTreapNode* reverseRange(ImplicitTreapNode* root, int l, int r) {
     furtherReading: [
       { title: "Seidel, R. & Aragon, C. R. (1996): Randomized Search Trees (Algorithmica, Vol. 16, pp. 464–497)", url: "https://doi.org/10.1007/BF01940876" },
       { title: "CP-Algorithms: Treap and Implicit Treap (Cartesian Tree Split/Merge)", url: "https://cp-algorithms.com/data_structures/treap.html" },
-      { title: "Open Data Structures (Pat Morin) — Chapter 7.2: Treap (A Randomized Binary Search Tree)", url: "https://opendatastructures.org/ods-cpp/7_2_Treap_Randomized_Binary.html" }
+      { title: "Open Data Structures (Pat Morin) - Chapter 7.2: Treap (A Randomized Binary Search Tree)", url: "https://opendatastructures.org/ods-cpp/7_2_Treap_Randomized_Binary.html" }
     ]
   },
 
@@ -614,8 +614,8 @@ ImplicitTreapNode* reverseRange(ImplicitTreapNode* root, int l, int r) {
       <p>To splay node $x$ to the root, we repeat two-level steps according to the geometry of $x$, its parent $p$, and its grandparent $g$ until $x$ is the root:</p>
       <ol>
         <li><strong>Zig (Terminal Single Step, $p$ is the root):</strong> Rotate the edge $(p, x)$ once so $x$ becomes the new root. Occurs at most once at the very end of <code>splay(x)</code>.</li>
-        <li><strong>Zig-Zag ($x$ and $p$ lean in opposite directions—e.g., $p = g.\\text{left}$ and $x = p.\\text{right}$):</strong> Rotate $x$ above $p$, then rotate $x$ above $g$ (identical to an AVL LR/RL double rotation).</li>
-        <li><strong>Zig-Zig ($x$ and $p$ lean in the SAME direction—e.g., $p = g.\\text{left}$ and $x = p.\\text{left}$):</strong> <strong>Rotate $p$ above $g$ FIRST</strong>, and then rotate $x$ above $p$! Notice how this differs from Move-to-Root (which would rotate $x$ above $p$ first and then $x$ above $g$). By rotating $g$ first, $g$ is pushed down two levels, folding the long path in half!</li>
+        <li><strong>Zig-Zag ($x$ and $p$ lean in opposite directions, e.g., $p = g.\\text{left}$ and $x = p.\\text{right}$):</strong> Rotate $x$ above $p$, then rotate $x$ above $g$ (identical to an AVL LR/RL double rotation).</li>
+        <li><strong>Zig-Zig ($x$ and $p$ lean in the SAME direction, e.g., $p = g.\\text{left}$ and $x = p.\\text{left}$):</strong> <strong>Rotate $p$ above $g$ FIRST</strong>, and then rotate $x$ above $p$! Notice how this differs from Move-to-Root (which would rotate $x$ above $p$ first and then $x$ above $g$). By rotating $g$ first, $g$ is pushed down two levels, folding the long path in half!</li>
       </ol>
 
       <table class="complexity-matrix">
@@ -788,7 +788,7 @@ SplayNode* splay(SplayNode* x) noexcept {
       length: "14m",
       why: "Robert Sedgewick explains how augmenting each BST node with the maximum right endpoint in its subtree enables O(log N) interval overlap queries."
     },
-    intuition: "<p>A standard balanced BST only answers predecessor/successor and key membership queries in $O(\\log N)$ time; it cannot directly answer positional array queries like <em>\"what is the $k$-th smallest element?\"</em> (<code>select(k)</code>) or <em>\"how many elements are strictly less than $x$?\"</em> (<code>rank(x)</code>), nor geometric overlap queries like <em>\"which scheduled reservation overlaps $[lo, hi]$?\"</em>. Instead of inventing a brand-new data structure from scratch for every domain, we <strong>augment</strong> an existing balanced BST (AVL, Red-Black, or Treap) by storing extra cached summary fields inside each node.</p><p>By the <strong>CLRS Augmentation Theorem (Theorem 14.1)</strong>, any node attribute $f(u)$ that can be computed in $O(1)$ time solely from $u$'s own key and the attributes of $u$'s immediate children—$f(u) = g(u.\\text{key}, f(u.\\text{left}), f(u.\\text{right}))$—can be maintained across all BST insertions, deletions, and rotations in $O(\\log N)$ time without increasing asymptotic complexity!</p>",
+    intuition: "<p>A standard balanced BST only answers predecessor/successor and key membership queries in $O(\\log N)$ time; it cannot directly answer positional array queries like <em>\"what is the $k$-th smallest element?\"</em> (<code>select(k)</code>) or <em>\"how many elements are strictly less than $x$?\"</em> (<code>rank(x)</code>), nor geometric overlap queries like <em>\"which scheduled reservation overlaps $[lo, hi]$?\"</em>. Instead of inventing a brand-new data structure from scratch for every domain, we <strong>augment</strong> an existing balanced BST (AVL, Red-Black, or Treap) by storing extra cached summary fields inside each node.</p><p>By the <strong>CLRS Augmentation Theorem (Theorem 14.1)</strong>, any node attribute $f(u)$ that can be computed in $O(1)$ time solely from $u$'s own key and the attributes of $u$'s immediate children, $f(u) = g(u.\\text{key}, f(u.\\text{left}), f(u.\\text{right}))$, can be maintained across all BST insertions, deletions, and rotations in $O(\\log N)$ time without increasing asymptotic complexity!</p>",
     content: `<div class="lesson-content">
       <h2>The CLRS Augmentation Theorem &amp; Two Canonical Augmented Trees</h2>
       <p>Why do rotations preserve local subtree summaries in $O(1)$ time? Because a rotation (<code>rotateLeft</code> or <code>rotateRight</code>) on edge $(x, y)$ only changes the descendant sets of <strong>two nodes</strong>: $x$ and $y$! The entire subtree rooted at the new top node contains the exact same set of nodes as before the rotation, so no ancestor above the rotated pair needs its associative summary recomputed from scratch (though ancestor updates along the $O(\\log N)$ insertion/deletion path take $O(\\log N)$ total time anyway).</p>
@@ -877,7 +877,7 @@ SplayNode* splay(SplayNode* x) noexcept {
         <rect class="ag-node" x="5" y="178" width="82" height="32" rx="5"/><text class="ag-lbl" x="46" y="194">[5,8] m=8</text>
         <rect class="ag-hit" x="95" y="178" width="92" height="32" rx="5"/><text class="ag-lbl" x="141" y="194">[15,23] m=23</text>
 
-        <text class="ag-txt" x="355" y="45" fill="#4ade80">Query Q = [22, 24] — Single-Path O(log N) Trace:</text>
+        <text class="ag-txt" x="355" y="45" fill="#4ade80">Query Q = [22, 24] - Single-Path O(log N) Trace:</text>
         <text class="ag-txt" x="355" y="72">1. At root [16,21]: no overlap (21 &lt; 22).</text>
         <text class="ag-txt" x="355" y="95">   Check left.maxEnd = 23 ≥ q_lo (22) ⇒ GO LEFT!</text>
         <text class="ag-txt" x="355" y="122">2. At [8,9]: no overlap (9 &lt; 22).</text>
@@ -902,7 +902,7 @@ flowchart TD
       </div>
 
       <h2>Implementation: Interval Tree Overlap Search &amp; Order-Statistic Select/Rank</h2>
-      <pre><code class="language-cpp">// C++20: Augmented BST Primitives — Interval Overlap Search + Order-Statistic Select &amp; Rank
+      <pre><code class="language-cpp">// C++20: Augmented BST Primitives - Interval Overlap Search + Order-Statistic Select &amp; Rank
 #include &lt;algorithm&gt;
 #include &lt;cstdint&gt;
 
@@ -968,15 +968,15 @@ const AugmentedNode* selectKth(const AugmentedNode* u, int32_t k) noexcept {
       "Searching for any overlapping interval follows a single O(log N) path: if maxEnd(u.left) >= q_lo, going left is guaranteed safe because if the left witness lo* > q_hi, then every interval in u.right has lo >= lo* > q_hi and cannot overlap either."
     ],
     furtherReading: [
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 17 (3rd Ed. Ch. 14): Augmenting Data Structures", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
-      { title: "GCC libstdc++ Documentation — Policy-Based Data Structures (tree_order_statistics_node_update)", url: "https://gcc.gnu.org/onlinedocs/libstdc++/ext/pb_ds/tree_based_containers.html" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 17 (3rd Ed. Ch. 14): Augmenting Data Structures", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+      { title: "GCC libstdc++ Documentation - Policy-Based Data Structures (tree_order_statistics_node_update)", url: "https://gcc.gnu.org/onlinedocs/libstdc++/ext/pb_ds/tree_based_containers.html" }
     ]
   },
   "b-trees-bplus-trees-disk-pages": {
     title: "B-Trees & B+ Trees: Page Fanout, Proactive Splitting & Leaf Sibling Chains",
     video: {
       youtubeId: "aZjYr87r1b8",
-      title: "B-Trees and B+ Trees — Disk Pages & Database Indexing",
+      title: "B-Trees and B+ Trees - Disk Pages & Database Indexing",
       channel: "Abdul Bari",
       duration: "1:15:30",
       start: 0,
@@ -1132,7 +1132,7 @@ void splitChild(BTreeNode&lt;Key, T&gt;* parent, int idx) {
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
           <li><strong>Random-Insertion Page Space Utilisation (~69% = $\ln 2$) vs Right-Edge Sequential Inserts:</strong> Under random insertions, B+ Tree pages split into two $50\\%$ full pages and average $\\ln 2 \\approx 69\\%$ space utilization. If keys are inserted in strictly increasing order (e.g., <code>AUTO_INCREMENT</code> IDs) and pages split $50/50$, the left half is never touched again, wasting $50\\%$ of disk space! Production engines (InnoDB, SQLite) detect right-edge monotonic inserts and perform <strong>fast $90/10$ or $100/0$ right-leaning splits</strong> to achieve $>95\\%$ page packing.</li>
-          <li><strong>Write Amplification on Small Random Updates:</strong> Updating a single 8-byte integer inside a $16\\text{ KB}$ B+ Tree leaf page forces the storage engine to flush the entire $16\\text{ KB}$ dirty page (plus WAL record) back to SSD—a $2000\\times$ raw write amplification that motivates LSM-Trees!</li>
+          <li><strong>Write Amplification on Small Random Updates:</strong> Updating a single 8-byte integer inside a $16\\text{ KB}$ B+ Tree leaf page forces the storage engine to flush the entire $16\\text{ KB}$ dirty page (plus WAL record) back to SSD, a $2000\\times$ raw write amplification that motivates LSM-Trees!</li>
         </ul>
       </div>
     </div>`,
@@ -1145,7 +1145,7 @@ void splitChild(BTreeNode&lt;Key, T&gt;* parent, int idx) {
     furtherReading: [
       { title: "Comer, D. (1979): The Ubiquitous B-Tree (ACM Computing Surveys, Vol. 11, Issue 2)", url: "https://doi.org/10.1145/356770.356776" },
       { title: "Bayer, R. & McCreight, E. M. (1972): Organization and Maintenance of Large Ordered Indexes (Acta Informatica)", url: "https://doi.org/10.1007/BF00288683" },
-      { title: "CLRS Introduction to Algorithms (4th Ed.) — Chapter 18: B-Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
+      { title: "CLRS Introduction to Algorithms (4th Ed.) - Chapter 18: B-Trees", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" }
     ]
   },
 
@@ -1174,8 +1174,8 @@ void splitChild(BTreeNode&lt;Key, T&gt;* parent, int idx) {
           <tr>
             <th>Storage Metric</th>
             <th>B+ Tree (In-Place Page Updates)</th>
-            <th>LSM: Size-Tiered Compaction (STCS — Cassandra)</th>
-            <th>LSM: Leveled Compaction (LCS — RocksDB)</th>
+            <th>LSM: Size-Tiered Compaction (STCS - Cassandra)</th>
+            <th>LSM: Leveled Compaction (LCS - RocksDB)</th>
           </tr>
         </thead>
         <tbody>
@@ -1204,7 +1204,7 @@ void splitChild(BTreeNode&lt;Key, T&gt;* parent, int idx) {
         <h4>The RUM Conjecture (Athanassoulis et al., Harvard DASlab 2016) &amp; Leveled WA Math</h4>
         <p>Define the three fundamental amplification factors of any index structure:</p>
         <p>$$\\text{WA} = \\frac{\\text{Bytes Written to Storage}}{\\text{Logical Bytes Inserted}}, \\quad \\text{RA} = \\frac{\\text{Bytes Read from Storage}}{\\text{Logical Bytes Queried}}, \\quad \\text{SA} = \\frac{\\text{Total Storage Footprint}}{\\text{Logical Dataset Size}}$$</p>
-        <p><strong>The RUM Conjecture:</strong> No access method can simultaneously optimize <strong>R</strong>ead overhead, <strong>U</strong>pdate (Write) overhead, and <strong>M</strong>emory (Space) overhead—minimizing any two necessarily degrades the third! Specifically, for an LSM-Tree with level size multiplier $T$ (typically $T = 10$, so $L_k = 10^k \\cdot L_0$) and $L = \\log_T(N / M_{\\text{mem}})$ levels:</p>
+        <p><strong>The RUM Conjecture:</strong> No access method can simultaneously optimize <strong>R</strong>ead overhead, <strong>U</strong>pdate (Write) overhead, and <strong>M</strong>emory (Space) overhead, minimizing any two necessarily degrades the third! Specifically, for an LSM-Tree with level size multiplier $T$ (typically $T = 10$, so $L_k = 10^k \\cdot L_0$) and $L = \\log_T(N / M_{\\text{mem}})$ levels:</p>
         <ul>
           <li>In <strong>Size-Tiered Compaction (STCS)</strong>, $T$ runs of equal size are merged together only when all $T$ accumulate: each byte is rewritten once per level, giving $\\text{WA} = O(\\log_T N)$, but up to $T$ overlapping runs exist per level ($\\text{SA} = O(T)$).</li>
           <li>In <strong>Leveled Compaction (LCS)</strong>, each level $L_i$ ($i \\ge 1$) is kept strictly sorted with non-overlapping SSTables. Merging a file from $L_{i-1}$ into $L_i$ rewrites up to $T$ overlapping files in $L_i$, yielding $\\text{WA} = O(T \\log_T N)$, while bounding stale duplicate space to $\\sum_{i=1}^{L-1} T^{-i} \\approx \\frac{1}{T - 1} \\approx 11.1\\%$ for $T=10$!</li>
@@ -1228,7 +1228,7 @@ void splitChild(BTreeNode&lt;Key, T&gt;* parent, int idx) {
         <rect class="ls-mem" x="20" y="34" width="210" height="36" rx="5"/><text class="ls-txt" x="125" y="52">MemTable (64MB SkipList)</text>
         <rect class="ls-bf" x="255" y="34" width="220" height="36" rx="5"/><text class="ls-txt" x="365" y="52">RAM Bloom Filters (10b/key)</text>
 
-        <text class="ls-lbl" x="20" y="96" fill="#fbbf24">Disk L0 (Overlapping Key Ranges — Flushed directly from MemTable):</text>
+        <text class="ls-lbl" x="20" y="96" fill="#fbbf24">Disk L0 (Overlapping Key Ranges - Flushed directly from MemTable):</text>
         <rect class="ls-l0" x="20" y="106" width="140" height="30" rx="4"/><text class="ls-txt" x="90" y="121">SST [A .. Z]</text>
         <rect class="ls-l0" x="170" y="106" width="140" height="30" rx="4"/><text class="ls-txt" x="240" y="121">SST [C .. W]</text>
         <rect class="ls-l0" x="320" y="106" width="140" height="30" rx="4"/><text class="ls-txt" x="390" y="121">SST [B .. M]</text>
@@ -1302,7 +1302,7 @@ std::vector&lt;LSMRecord&gt; compactSortedStream(
         <h4>Failure Modes &amp; Adversarial Pitfalls</h4>
         <ul>
           <li><strong>Dropping Tombstones Above the Bottommost Level Resurrects Deleted Data ("Zombie Keys"):</strong> If Compaction merges $L_1$ and $L_2$ and discards a Tombstone for key $K$ while an older version of $K$ still sits in $L_3$, subsequent reads will fall through $L_1$ and $L_2$ and return the deleted value from $L_3$! A tombstone can <em>only</em> be physically dropped when it reaches the bottommost level (or when Bloom/range metadata proves no SSTable at any deeper level contains $K$).</li>
-          <li><strong>RocksDB Tombstone Scan Degradation ("Delete-Heavy Queue Anti-Pattern"):</strong> Using an LSM-Tree as a FIFO queue (<code>insert</code> at tail, <code>delete</code> at head, then <code>seekToFirst()</code>) accumulates millions of consecutive tombstones at the start of the keyspace before compaction catches up—causing <code>seekToFirst()</code> to scan past millions of dead tombstones in $O(N)$ time!</li>
+          <li><strong>RocksDB Tombstone Scan Degradation ("Delete-Heavy Queue Anti-Pattern"):</strong> Using an LSM-Tree as a FIFO queue (<code>insert</code> at tail, <code>delete</code> at head, then <code>seekToFirst()</code>) accumulates millions of consecutive tombstones at the start of the keyspace before compaction catches up, causing <code>seekToFirst()</code> to scan past millions of dead tombstones in $O(N)$ time!</li>
         </ul>
       </div>
     </div>`,
@@ -1315,7 +1315,7 @@ std::vector&lt;LSMRecord&gt; compactSortedStream(
     furtherReading: [
       { title: "O'Neil, P., Cheng, E., Gawlick, D., & O'Neil, E. (1996): The Log-Structured Merge-Tree (LSM-Tree) (Acta Informatica)", url: "https://doi.org/10.1007/s002360050048" },
       { title: "Athanassoulis, M. et al. (2016): Designing Access Methods: The RUM Conjecture (EDBT / Harvard DASlab)", url: "https://doi.org/10.5441/002/edbt.2016.42" },
-      { title: "RocksDB Wiki (Meta Engineering) — Leveled vs Universal / Size-Tiered Compaction", url: "https://github.com/facebook/rocksdb/wiki/Compaction" }
+      { title: "RocksDB Wiki (Meta Engineering) - Leveled vs Universal / Size-Tiered Compaction", url: "https://github.com/facebook/rocksdb/wiki/Compaction" }
     ]
   },
 
@@ -1335,7 +1335,7 @@ std::vector&lt;LSMRecord&gt; compactSortedStream(
       <h2>Path Copying vs Fat Nodes vs Sleator–Tarjan Node-Splitting Method</h2>
       <p>Driscoll, Sarnak, Sleator, and Tarjan (1989) formalized four levels of persistence and three structural implementation techniques:</p>
       <ol>
-        <li><strong>Path Copying (Functional / Purely Immutable Persistence — Okasaki 1998):</strong> Every node is strictly immutable. Modifying a leaf allocates a new leaf and recursively allocates a new copy of each ancestor up to a new root <code>roots[version]</code>, sharing all unmodified sibling subtrees. Achieves <strong>Full Persistence</strong> with $O(\\log N)$ time and $O(\\log N)$ space per update, and zero synchronization locks across concurrent reader threads!</li>
+        <li><strong>Path Copying (Functional / Purely Immutable Persistence - Okasaki 1998):</strong> Every node is strictly immutable. Modifying a leaf allocates a new leaf and recursively allocates a new copy of each ancestor up to a new root <code>roots[version]</code>, sharing all unmodified sibling subtrees. Achieves <strong>Full Persistence</strong> with $O(\\log N)$ time and $O(\\log N)$ space per update, and zero synchronization locks across concurrent reader threads!</li>
         <li><strong>Fat Nodes:</strong> Instead of copying ancestor nodes, allow each node to store an arbitrarily long version-stamped modification history <code>mods = [(v₁, field, val₁), (v₂, field, val₂), ...]</code>. Uses $O(1)$ space per update, but looking up a pointer at version $v$ requires binary searching the node's modification log, slowing down every pointer dereference by $O(\\log M)$!</li>
         <li><strong>Sleator–Tarjan Bounded In-Degree Node Splitting (1989):</strong> Combines the $O(1)$ space of Fat Nodes with the $O(1)$ pointer traversal of Path Copying! For any pointer-based data structure where every node has <strong>bounded in-degree $\\le k$</strong> (for a tree without parent pointers, in-degree is $1$), give each node $2k$ extra modification slots (<code>mods</code>). As long as a node has a free mod slot, updates take $O(1)$ space without copying; when a node overflows its $2k$ slots, split (clone) the node and propagate pointer updates to its $\\le k$ predecessors. By potential analysis with $\\Phi$ proportional to full mod slots, this achieves <strong>$O(1)$ amortized space and $O(1)$ slowdown per pointer step</strong>!</li>
       </ol>
@@ -1520,14 +1520,14 @@ public:
       length: "15m",
       why: "Explains how the Linux kernel Completely Fair Scheduler indexes runnable tasks by virtual runtime (vruntime) inside an augmented Red-Black Tree with an O(1) leftmost cache."
     },
-    intuition: "<p>Inside an operating system kernel—specifically inside the CPU scheduler (<code>kernel/sched/fair.c</code>) and the virtual memory allocator (<code>mm/mmap.c</code>)—you <strong>cannot call <code>malloc()</code> or <code>kmalloc()</code> to allocate a tree node wrapper</strong> when scheduling a thread or handling a page fault! Allocating memory inside the scheduler or memory manager itself would trigger circular deadlocks, memory exhaustion panics, and double pointer-indirection cache misses.</p><p>The Linux kernel solves this with <strong>Intrusive Augmented Red-Black Trees (<code>include/linux/rbtree.h</code> and <code>rbtree_augmented.h</code>)</strong>. Instead of a tree node owning a pointer to your struct (<code>Node&lt;Task*&gt;</code>), your <code>struct task_struct</code> or <code>struct vm_area_struct</code> <strong>physically embeds <code>struct rb_node</code> as a member field</strong>, recovers the enclosing struct address at compile time via pointer offset subtraction (<code>container_of</code> / <code>rb_entry</code>), packs the Red/Black color bit into bit 0 of the 8-byte aligned parent pointer (<code>__rb_parent_color</code>), and caches the leftmost node pointer (<code>rb_root_cached</code>) for $O(1)$ minimum retrieval!</p>",
+    intuition: "<p>Inside an operating system kernel, specifically inside the CPU scheduler (<code>kernel/sched/fair.c</code>) and the virtual memory allocator (<code>mm/mmap.c</code>), you <strong>cannot call <code>malloc()</code> or <code>kmalloc()</code> to allocate a tree node wrapper</strong> when scheduling a thread or handling a page fault! Allocating memory inside the scheduler or memory manager itself would trigger circular deadlocks, memory exhaustion panics, and double pointer-indirection cache misses.</p><p>The Linux kernel solves this with <strong>Intrusive Augmented Red-Black Trees (<code>include/linux/rbtree.h</code> and <code>rbtree_augmented.h</code>)</strong>. Instead of a tree node owning a pointer to your struct (<code>Node&lt;Task*&gt;</code>), your <code>struct task_struct</code> or <code>struct vm_area_struct</code> <strong>physically embeds <code>struct rb_node</code> as a member field</strong>, recovers the enclosing struct address at compile time via pointer offset subtraction (<code>container_of</code> / <code>rb_entry</code>), packs the Red/Black color bit into bit 0 of the 8-byte aligned parent pointer (<code>__rb_parent_color</code>), and caches the leftmost node pointer (<code>rb_root_cached</code>) for $O(1)$ minimum retrieval!</p>",
     content: `<div class="lesson-content">
       <h2>Three Kernel Engineering Breakthroughs in Linux <code>rbtree.h</code></h2>
       <h3>1. Intrusive Embedding &amp; <code>container_of(ptr, type, member)</code></h3>
       <p>In C++ <code>std::map</code> or Java <code>TreeMap</code>, inserting an object allocates a heap wrapper containing <code>left</code>, <code>right</code>, <code>parent</code>, <code>color</code>, and a pointer/copy of the payload. In Linux, <code>struct rb_node</code> contains <strong>only three <code>unsigned long</code> words (24 bytes)</strong>: <code>__rb_parent_color</code>, <code>rb_right</code>, and <code>rb_left</code>. It is embedded directly inside the domain struct (and a single domain struct can embed <em>multiple</em> <code>rb_node</code> fields to participate in multiple trees simultaneously with zero heap allocations!). Given a <code>struct rb_node *node</code>, the macro <code>rb_entry(node, struct task_struct, run_node)</code> subtracts the compile-time <code>offsetof(struct task_struct, run_node)</code> in <strong>zero CPU instructions</strong> (folded into the base-displacement addressing mode <code>mov rax, [rdi - 0x48]</code>)!</p>
 
       <h3>2. <code>rb_root_cached</code>: $O(1)$ <code>rb_first()</code> for the CFS <code>vruntime</code> Scheduler</h3>
-      <p>The Linux Completely Fair Scheduler (CFS, introduced in 2.6.23 by Ingo Molnar) orders runnable tasks by their virtual runtime (<code>vruntime</code> in nanoseconds). On every context switch (thousands of times per second per core), CFS must pick the task with the smallest <code>vruntime</code>. Walking down the left spine in $O(\\log N)$ on every context switch would waste precious cycles. Instead, Linux uses <code>struct rb_root_cached</code>, which stores <code>rb_root</code> alongside a cached pointer <code>rb_leftmost</code>. Whenever a new node is inserted and never branches right on its way down, <code>rb_leftmost</code> is updated in $O(1)$—making <code>pick_next_task_fair()</code> a <strong>single $O(1)$ pointer read</strong>!</p>
+      <p>The Linux Completely Fair Scheduler (CFS, introduced in 2.6.23 by Ingo Molnar) orders runnable tasks by their virtual runtime (<code>vruntime</code> in nanoseconds). On every context switch (thousands of times per second per core), CFS must pick the task with the smallest <code>vruntime</code>. Walking down the left spine in $O(\\log N)$ on every context switch would waste precious cycles. Instead, Linux uses <code>struct rb_root_cached</code>, which stores <code>rb_root</code> alongside a cached pointer <code>rb_leftmost</code>. Whenever a new node is inserted and never branches right on its way down, <code>rb_leftmost</code> is updated in $O(1)$ - making <code>pick_next_task_fair()</code> a <strong>single $O(1)$ pointer read</strong>!</p>
 
       <h3>3. Augmented Interval Gap Tree (<code>rb_subtree_gap</code>) in <code>vm_area_struct</code></h3>
       <p>When a process calls <code>mmap()</code> to allocate an unmapped virtual address region of length $L$, the kernel used to scan the linked list of Virtual Memory Areas (VMAs) in $O(N)$ time. Since Linux 3.6, <code>struct vm_area_struct</code> embeds an <strong>Augmented Red-Black Tree</strong> (<code>rbtree_augmented.h</code>) where each VMA node maintains <code>rb_subtree_gap</code>: the maximum contiguous free virtual address gap anywhere in its subtree, computed via custom rotation callbacks (<code>RB_DECLARE_CALLBACKS_MAX</code>) to find a suitable address hole in $O(\\log N)$ time! *(Note: In Linux 6.1+, VMA tracking has also introduced the RCU-safe B-tree-like Maple Tree alongside <code>rbtree_augmented</code> used in DRM/interval-tree subsystems.)*</p>
@@ -1672,8 +1672,8 @@ inline TaskEntity* pickNextTaskO1(const rb_root_cached&amp; rq) noexcept {
       "Linux's rb_root_cached maintains a direct pointer to rb_leftmost, turning CFS scheduler minimum-vruntime selection into an O(1) pointer read."
     ],
     furtherReading: [
-      { title: "Linux Kernel Documentation — Red-Black Trees (rbtree) and Augmented rbtrees in Linux", url: "https://www.kernel.org/doc/html/latest/core-api/rbtree.html" },
-      { title: "Linux Kernel Source — include/linux/rbtree_augmented.h (Augmented RB-Tree Rotation Callbacks)", url: "https://github.com/torvalds/linux/blob/master/include/linux/rbtree_augmented.h" }
+      { title: "Linux Kernel Documentation - Red-Black Trees (rbtree) and Augmented rbtrees in Linux", url: "https://www.kernel.org/doc/html/latest/core-api/rbtree.html" },
+      { title: "Linux Kernel Source, include/linux/rbtree_augmented.h (Augmented RB-Tree Rotation Callbacks)", url: "https://github.com/torvalds/linux/blob/master/include/linux/rbtree_augmented.h" }
     ]
   },
 
@@ -1690,13 +1690,13 @@ inline TaskEntity* pickNextTaskO1(const rb_root_cached&amp; rq) noexcept {
       length: "21m",
       why: "Synthesizes Sedgewick's LLRB 2-3 rotation invariants with subtree size augmentation to support O(log N) rank, select, and range count queries."
     },
-    intuition: "<p>Standard C++ (<code>std::set</code>, <code>std::map</code>), Java (<code>TreeSet</code>, <code>TreeMap</code>), and Go/Rust collections share a frustrating limitation: even though their keys are stored in a balanced search tree, they only expose bidirectional iterators—so computing the index of a key (<code>rank(key)</code>), looking up the $k$-th smallest key by index (<code>select(k)</code>), or counting how many elements fall in $[lo, hi]$ (<code>rangeCount(lo, hi)</code>) degrades to an $O(N)$ linear iterator walk!</p><p>In this Build Lab, you will combine Sedgewick's <strong>Left-Leaning Red-Black (LLRB) Tree</strong> with the <strong>CLRS Order-Statistic Augmentation (<code>sz = 1 + sz(left) + sz(right)</code>)</strong>. Because LLRB encapsulates all structural rebalancing into <code>rotateLeft</code>, <code>rotateRight</code>, and <code>flipColors</code>, maintaining exact subtree sizes requires only <strong>two lines of size transfer inside the rotation helpers</strong>—giving you a complete, self-contained $O(\\log N)$ Order-Statistic Set in under 95 lines of production C++!</p>",
+    intuition: "<p>Standard C++ (<code>std::set</code>, <code>std::map</code>), Java (<code>TreeSet</code>, <code>TreeMap</code>), and Go/Rust collections share a frustrating limitation: even though their keys are stored in a balanced search tree, they only expose bidirectional iterators, so computing the index of a key (<code>rank(key)</code>), looking up the $k$-th smallest key by index (<code>select(k)</code>), or counting how many elements fall in $[lo, hi]$ (<code>rangeCount(lo, hi)</code>) degrades to an $O(N)$ linear iterator walk!</p><p>In this Build Lab, you will combine Sedgewick's <strong>Left-Leaning Red-Black (LLRB) Tree</strong> with the <strong>CLRS Order-Statistic Augmentation (<code>sz = 1 + sz(left) + sz(right)</code>)</strong>. Because LLRB encapsulates all structural rebalancing into <code>rotateLeft</code>, <code>rotateRight</code>, and <code>flipColors</code>, maintaining exact subtree sizes requires only <strong>two lines of size transfer inside the rotation helpers</strong>, giving you a complete, self-contained $O(\\log N)$ Order-Statistic Set in under 95 lines of production C++!</p>",
     content: `<div class="lesson-content">
       <h2>Architectural Synthesis: LLRB Rebalancing + Subtree Size Invariant</h2>
       <p>Let us trace how <code>sz</code> (subtree node count) interacts with the three LLRB primitive transformations:</p>
       <ol>
         <li><strong><code>rotateLeft(h)</code> (promotes $x = h.\\text{right}$ above $h$):</strong> Before rotation, $h$ was the root of the local subtree; after rotation, $x$ is the root of the exact same set of nodes! Therefore, we set <code>x-&gt;sz = h-&gt;sz</code> and recompute <code>h-&gt;sz = 1 + size(h-&gt;left) + size(h-&gt;right)</code> in $O(1)$ time.</li>
-        <li><strong><code>rotateRight(h)</code> (promotes $x = h.\\text{left}$ above $h$):</strong> Symmetric—set <code>x-&gt;sz = h-&gt;sz</code> and recompute <code>h-&gt;sz = 1 + size(h-&gt;left) + size(h-&gt;right)</code>.</li>
+        <li><strong><code>rotateRight(h)</code> (promotes $x = h.\\text{left}$ above $h$):</strong> Symmetric, set <code>x-&gt;sz = h-&gt;sz</code> and recompute <code>h-&gt;sz = 1 + size(h-&gt;left) + size(h-&gt;right)</code>.</li>
         <li><strong><code>flipColors(h)</code>:</strong> Only flips boolean color bits without changing any parent-child links, so all <code>sz</code> fields remain untouched!</li>
       </ol>
       <p>With <code>sz</code> maintained at every node, we unlock three $O(\\log N)$ analytical queries:</p>
@@ -1939,7 +1939,7 @@ public:
       "Using rank(key) (strictly less than key), closed-interval range counts [lo, hi] equal rank(hi) - rank(lo) + (contains(hi) ? 1 : 0) in O(log N) time."
     ],
     furtherReading: [
-      { title: "Princeton Algorithms (Sedgewick & Wayne) — §3.3 Balanced Search Trees (RedBlackBST.java with rank & select)", url: "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html" },
+      { title: "Princeton Algorithms (Sedgewick & Wayne) - §3.3 Balanced Search Trees (RedBlackBST.java with rank & select)", url: "https://algs4.cs.princeton.edu/33balanced/RedBlackBST.java.html" },
       { title: "Sedgewick, R. (2008): Left-Leaning Red-Black Trees", url: "https://sedgewick.io/wp-content/themes/sedgewick/papers/2008LLRB.pdf" }
     ]
   }

@@ -196,7 +196,7 @@ window.QUESTION_BANK["video-platform-system-design"] = [
     "answer": 120,
     "tolerance": 0.2,
     "hint": "Each 60-second segment encodes at 0.5× real-time (`60 / 0.5 = 120 seconds`), and all 60 segments run concurrently.",
-    "explanation": "Splitting at GOP keyframe boundaries allows all 60 1-minute segments to encode concurrently in `60 / 0.5 = 120 seconds` (2 minutes instead of 2 hours—a 60× latency reduction!).",
+    "explanation": "Splitting at GOP keyframe boundaries allows all 60 1-minute segments to encode concurrently in `60 / 0.5 = 120 seconds` (2 minutes instead of 2 hours, a 60× latency reduction!).",
     "tags": [
       "video-platform-system-design",
       "numeric",
