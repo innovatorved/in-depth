@@ -17,6 +17,8 @@ package-lock.json
 __pycache__/
 *.pyc
 .env
+.env.local
+.dev.vars
 
 # Temp & Local Tooling
 /tmp/

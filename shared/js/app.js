@@ -116,6 +116,15 @@ window.App = (() => {
       renderCurrentView();
       updateSidebarActive();
     });
+
+    // Re-hydrate UI when cloud progress syncs
+    window.addEventListener('indepth:progress-hydrated', () => {
+      if (typeof renderSidebar === 'function') renderSidebar();
+      if (typeof updateSidebarActive === 'function') updateSidebarActive();
+      if (currentView === 'dashboard' && window.DashboardController && typeof window.DashboardController.render === 'function') {
+        window.DashboardController.render();
+      }
+    });
   }
 
   // ── Course-aware URL & context helpers ────────────────────

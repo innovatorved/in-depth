@@ -165,6 +165,11 @@ window.Progress = (() => {
   function save() {
     try {
       localStorage.setItem(getStorageKey(), JSON.stringify(state));
+      if (typeof window !== 'undefined' && !window.__INDEPTH_HYDRATING__ && typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('indepth:progress-changed', {
+          detail: { courseId: getCourseId(), mode: 'replace' }
+        }));
+      }
     } catch {}
   }
 
@@ -625,6 +630,13 @@ window.Progress = (() => {
 
   // Initialize
   load();
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('indepth:progress-hydrated', () => {
+      load();
+      updateProgressUI();
+    });
+  }
 
   return {
     // v1 API (backward compatible)

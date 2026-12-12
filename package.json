@@ -19,7 +19,9 @@
     "sitemap": "node tools/generate-sitemap.js",
     "og": "node tools/generate-og.js",
     "dev": "node tools/dev-server.js",
+    "dev:pages": "wrangler pages dev dist --compatibility-date=2025-01-01",
     "serve": "node tools/dev-server.js",
+    "db:migrate": "node tools/migrate-turso.js",
     "e2e:system-design": "node tests/system-design/e2e/run-all.js",
     "e2e:sql": "node tests/sql/e2e-test.js",
     "e2e:cmdline": "node tests/cmdline/e2e/visualizers.mjs && node tests/cmdline/e2e/a11y.mjs && node tests/cmdline/e2e/labs.mjs live && node tests/cmdline/e2e/labs.mjs challenges && node tests/cmdline/e2e/labs.mjs guided"

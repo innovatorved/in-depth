@@ -112,6 +112,8 @@
           <kbd class="kbd" aria-hidden="true">⌘K</kbd>
         </button>
 
+        <div id="auth-slot" class="auth-slot"></div>
+
         <a
           class="icon-btn"
           href="https://github.com/innovatorved/in-depth"
@@ -391,11 +393,12 @@
         <div>
           <h2 id="progress-strip-title" class="progress-strip__title">Cross-Course Progress</h2>
           <p class="progress-strip__desc">
-            Stored locally in your browser. Export a unified backup or import legacy progress from individual subdomains.
+            Saved locally in your browser — optionally sign in to sync across devices, or export/import JSON.
           </p>
         </div>
 
         <div class="progress-strip__controls">
+          <div class="auth-sync-inline" data-auth-portal-sync></div>
           <button type="button" class="btn btn--secondary" id="open-progress-modal">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -448,7 +451,7 @@
       </div>
 
       <div class="ds-footer__meta">
-        Built by <a href="https://github.com/innovatorved" target="_blank" rel="noopener noreferrer">Ved Gupta</a> · Open-source under MIT License · Zero backend, zero tracking paywalls — progress stays in your browser.
+        Built by <a href="https://github.com/innovatorved" target="_blank" rel="noopener noreferrer">Ved Gupta</a> · Open-source under MIT License · Progress stays in your browser by default — optional VedGupta SSO sync available.
       </div>
     </div>
   </footer>
@@ -577,6 +580,7 @@
   <!-- Toast Notification -->
   <div class="ds-toast" id="portal-toast" role="status" aria-live="polite"></div>
 
+  <script src="/shared/js/auth-sync.js" defer></script>
   <script src="/portal.js" defer></script>
 </body>
 </html>

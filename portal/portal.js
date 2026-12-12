@@ -876,11 +876,13 @@
       if (!parsedPayload || !parsedPayload.ok) return;
       const mode = modeSelect?.value === 'replace' ? 'replace' : 'merge';
 
+      let changedCourses = [];
       if (parsedPayload.kind === 'unified') {
         for (const [courseId, incoming] of Object.entries(parsedPayload.courses)) {
           const existing = readCourseProgress(courseId);
           const next = mode === 'merge' && existing ? mergeProgressStates(existing, incoming) : incoming;
           writeCourseProgress(courseId, next);
+          changedCourses.push(courseId);
         }
         if (parsedPayload.lastActive && COURSE_MAP[parsedPayload.lastActive.course]) {
           safeSetStorage('indepth:last-active', JSON.stringify(parsedPayload.lastActive));
@@ -893,6 +895,13 @@
           ? mergeProgressStates(existing, parsedPayload.state)
           : parsedPayload.state;
         writeCourseProgress(targetId, next);
+        changedCourses.push(targetId);
+      }
+
+      if (changedCourses.length && typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('indepth:progress-changed', {
+          detail: { courses: changedCourses, mode: mode === 'replace' ? 'replace' : 'merge' }
+        }));
       }
 
       hydrateProgressUI();
@@ -1036,5 +1045,9 @@
     initSearchModal();
     initProgressModal();
     initNotFoundPage();
+  });
+
+  window.addEventListener('indepth:progress-hydrated', () => {
+    hydrateProgressUI();
   });
 })();

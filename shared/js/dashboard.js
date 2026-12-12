@@ -170,6 +170,10 @@
             this._renderTabBody() +
           '</main>' +
         '</div>';
+
+      if (root.InDepthAuth && typeof root.InDepthAuth.refreshSlots === 'function') {
+        root.InDepthAuth.refreshSlots();
+      }
     },
 
     _renderTabBody: function() {
@@ -439,6 +443,7 @@
           '<section class="eco-card">' +
             '<h2 class="eco-card__title">Data Portability (JSON Export / Import)</h2>' +
             '<p class="eco-card__desc">Back up your entire learning state (completed units, XP, SRS schedule, streak, and notes) or restore from a JSON snapshot.</p>' +
+            '<div class="auth-sync-card" data-auth-dashboard-sync hidden></div>' +
             (this._importFeedback ? (
               '<div class="exam-field-feedback ' + (this._importFeedback.success ? 'fb--correct' : 'fb--wrong') + '" id="dash-import-feedback">' +
                 escapeHtml(this._importFeedback.message) +

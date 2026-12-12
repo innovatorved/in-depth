@@ -133,6 +133,14 @@
     }
   }
 
+  function emitProgressChanged(detail) {
+    try {
+      if (!root.__INDEPTH_HYDRATING__ && typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
+        root.dispatchEvent(new root.CustomEvent('indepth:progress-changed', { detail: detail }));
+      }
+    } catch (_) {}
+  }
+
   function recordLastActive(entry) {
     if (!entry || !entry.slug) return false;
     var payload = {
@@ -141,7 +149,11 @@
       title: String(entry.title || entry.slug),
       ts: Date.now()
     };
-    return setJSON(GLOBAL_KEYS.LAST_ACTIVE, payload);
+    var ok = setJSON(GLOBAL_KEYS.LAST_ACTIVE, payload);
+    if (ok) {
+      emitProgressChanged({ lastActiveOnly: true });
+    }
+    return ok;
   }
 
   function getLastActive() {
@@ -222,6 +234,9 @@
         setJSON(key, merged);
         importedCourses.push(cid);
       });
+      if (importedCourses.length) {
+        emitProgressChanged({ courses: importedCourses, mode: 'merge' });
+      }
       return { courses: importedCourses };
     }
 
@@ -234,6 +249,7 @@
     var mergedSingle = mergeProgressObjects(getJSON(singleKey, {}), normSingle);
     setJSON(singleKey, mergedSingle);
     importedCourses.push(cid);
+    emitProgressChanged({ courses: importedCourses, mode: 'merge' });
     return { courses: importedCourses, progress: mergedSingle };
   }
 

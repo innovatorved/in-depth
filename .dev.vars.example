@@ -1,0 +1,16 @@
+# Copy to .dev.vars for local `bun run dev:pages` testing, and configure the same
+# secrets in Cloudflare Pages (Settings -> Environment variables) for production.
+
+# VedGupta SSO (https://sso.vedgupta.in) OIDC client credentials
+SSO_ISSUER=https://sso.vedgupta.in/api/auth
+SSO_CLIENT_ID=your-oauth-client-id
+SSO_CLIENT_SECRET=your-oauth-client-secret
+# Optional explicit override (defaults to <origin>/api/auth/callback)
+# SSO_REDIRECT_URI=https://in-depth.vedgupta.in/api/auth/callback
+
+# Random 32+ byte secret used to sign HttpOnly session and OAuth state cookies
+SESSION_SECRET=replace-with-random-64-char-hex-secret
+
+# Turso (libSQL) database credentials
+TURSO_DATABASE_URL=libsql://your-db-name.turso.io
+TURSO_AUTH_TOKEN=your-turso-auth-token
