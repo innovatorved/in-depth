@@ -588,16 +588,15 @@
   height: 34px;
   padding: 0;
   border-radius: var(--ds-radius-md);
-  border: 1px solid var(--ds-border);
-  background: var(--ds-surface);
+  border: none;
+  background: transparent;
   color: var(--ds-ink-muted);
   cursor: pointer;
-  transition: border-color var(--ds-dur-fast), background var(--ds-dur-fast), color var(--ds-dur-fast);
+  transition: background var(--ds-dur-fast), color var(--ds-dur-fast);
 }
 
 .auth-icon-btn:hover,
 .auth-icon-btn:focus-visible {
-  border-color: var(--ds-border-strong);
   background: var(--ds-surface-hover);
   color: var(--ds-ink);
 }
@@ -653,8 +652,8 @@
   height: 34px;
   padding: 0 10px;
   border-radius: var(--ds-radius-sm);
-  border: 1px solid var(--ds-border);
-  background: var(--ds-surface);
+  border: none;
+  background: transparent;
   color: var(--ds-ink-muted);
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-xs);
@@ -662,18 +661,17 @@
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--ds-dur-fast), background var(--ds-dur-fast), color var(--ds-dur-fast);
+  transition: background var(--ds-dur-fast), color var(--ds-dur-fast);
 }
 
 .auth-user-btn {
-  padding: 0 9px 0 6px;
+  padding: 0 8px 0 6px;
   color: var(--ds-ink);
 }
 
 .auth-btn:hover,
 .auth-user-btn:hover,
 .auth-user-btn[aria-expanded="true"] {
-  border-color: var(--ds-border-strong);
   background: var(--ds-surface-hover);
   color: var(--ds-ink);
 }
