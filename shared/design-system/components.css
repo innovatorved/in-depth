@@ -586,6 +586,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
+  padding: 0;
   border-radius: var(--ds-radius-md);
   border: 1px solid var(--ds-border);
   background: var(--ds-surface);
@@ -608,7 +609,7 @@
 
 .auth-tooltip {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 9px);
   right: 0;
   white-space: nowrap;
   padding: 6px 10px;
@@ -618,13 +619,24 @@
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-xs);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.25;
   box-shadow: var(--ds-shadow-pop);
   opacity: 0;
   transform: translateY(-2px);
   pointer-events: none;
   transition: opacity var(--ds-dur-fast), transform var(--ds-dur-fast);
   z-index: 140;
+}
+
+.auth-tooltip::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: var(--ds-ink);
+  transform: rotate(45deg);
 }
 
 .auth-trigger-wrap:hover .auth-tooltip,
