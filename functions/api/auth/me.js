@@ -1,12 +1,11 @@
+import { isHttpsRequest, jsonResponse } from '../../lib/http.js';
 import {
   HINT_COOKIE_NAME,
   buildHintCookie,
   getSession,
   isAuthConfigured,
-  isHttpsRequest,
-  jsonResponse,
   parseCookies
-} from '../../lib/auth.js';
+} from '../../lib/session.js';
 import { isDbConfigured } from '../../lib/turso.js';
 
 export async function onRequestGet(context) {
@@ -14,11 +13,8 @@ export async function onRequestGet(context) {
   const session = await getSession(request, env);
 
   const extraHeaders = [];
-  if (!session) {
-    const cookies = parseCookies(request);
-    if (cookies[HINT_COOKIE_NAME]) {
-      extraHeaders.push(['Set-Cookie', buildHintCookie(false, isHttpsRequest(request))]);
-    }
+  if (!session && parseCookies(request)[HINT_COOKIE_NAME]) {
+    extraHeaders.push(['Set-Cookie', buildHintCookie(false, isHttpsRequest(request))]);
   }
 
   return jsonResponse(
@@ -27,12 +23,7 @@ export async function onRequestGet(context) {
       configured: isAuthConfigured(env),
       dbConfigured: isDbConfigured(env),
       user: session
-        ? {
-            sub: session.sub,
-            email: session.email,
-            name: session.name,
-            picture: session.picture
-          }
+        ? { sub: session.sub, email: session.email, name: session.name, picture: session.picture }
         : null
     },
     200,

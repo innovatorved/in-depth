@@ -1,29 +1,8 @@
-import {
-  SESSION_COOKIE_NAME,
-  buildHintCookie,
-  buildSetCookie,
-  isHttpsRequest,
-  jsonResponse,
-  redirectResponse,
-  sanitizeReturnTo
-} from '../../lib/auth.js';
-
-function clearAuthCookies(request) {
-  const secure = isHttpsRequest(request);
-  return [
-    buildSetCookie(SESSION_COOKIE_NAME, '', {
-      maxAge: 0,
-      httpOnly: true,
-      sameSite: 'Lax',
-      path: '/',
-      secure
-    }),
-    buildHintCookie(false, secure)
-  ];
-}
+import { jsonResponse, redirectResponse } from '../../lib/http.js';
+import { clearSessionCookies, sanitizeReturnTo } from '../../lib/session.js';
 
 export async function onRequestPost(context) {
-  const cookies = clearAuthCookies(context.request);
+  const cookies = clearSessionCookies(context.request);
   return jsonResponse(
     { ok: true },
     200,
@@ -34,5 +13,5 @@ export async function onRequestPost(context) {
 export async function onRequestGet(context) {
   const reqUrl = new URL(context.request.url);
   const returnTo = sanitizeReturnTo(reqUrl.searchParams.get('returnTo'));
-  return redirectResponse(returnTo, 302, clearAuthCookies(context.request));
+  return redirectResponse(returnTo, 302, clearSessionCookies(context.request));
 }

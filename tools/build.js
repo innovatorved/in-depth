@@ -100,7 +100,7 @@ function main() {
   }
 
   // Copy root Cloudflare & metadata files
-  const rootFiles = ['_headers', '_redirects', 'CNAME', 'preview-sw.js', 'favicon.svg', '.well-known'];
+  const rootFiles = ['_headers', '_redirects', '_routes.json', 'CNAME', 'preview-sw.js', 'favicon.svg', '.well-known'];
   for (const item of rootFiles) {
     const src = path.join(ROOT, item);
     if (fs.existsSync(src)) {

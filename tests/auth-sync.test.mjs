@@ -2,15 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  computeCodeChallenge,
+  signToken,
+  verifyToken
+} from '../functions/lib/crypto.js';
+import {
   HINT_COOKIE_NAME,
   OAUTH_TX_COOKIE_NAME,
   SESSION_COOKIE_NAME,
-  computeCodeChallenge,
   parseCookies,
-  sanitizeReturnTo,
-  signToken,
-  verifyToken
-} from '../functions/lib/auth.js';
+  sanitizeReturnTo
+} from '../functions/lib/session.js';
+import { onRequest as middlewareOnRequest } from '../functions/api/_middleware.js';
 import {
   mergeProgressStates,
   sanitizeExtras,
@@ -484,4 +487,44 @@ test('end-to-end auth flow (login -> callback -> me -> progress GET/POST -> logo
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('api middleware enforces same-origin on mutations, security headers, and error boundary', async () => {
+  // 1. Cross-origin mutating POST is blocked with 403
+  const crossOriginRes = await middlewareOnRequest({
+    request: new Request('https://in-depth.vedgupta.in/api/progress', {
+      method: 'POST',
+      headers: { Origin: 'https://evil.example' }
+    }),
+    next: async () => new Response('should-not-run')
+  });
+  assert.equal(crossOriginRes.status, 403);
+  assert.deepEqual(await crossOriginRes.json(), { error: 'forbidden_origin' });
+  assert.equal(crossOriginRes.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(crossOriginRes.headers.get('Referrer-Policy'), 'no-referrer');
+  assert.equal(crossOriginRes.headers.get('Cache-Control'), 'no-store, private');
+
+  // 2. Same-origin POST succeeds and gets security headers
+  const sameOriginRes = await middlewareOnRequest({
+    request: new Request('https://in-depth.vedgupta.in/api/progress', {
+      method: 'POST',
+      headers: { Origin: 'https://in-depth.vedgupta.in' }
+    }),
+    next: async () => new Response(JSON.stringify({ ok: true }), { status: 200 })
+  });
+  assert.equal(sameOriginRes.status, 200);
+  assert.equal(sameOriginRes.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(sameOriginRes.headers.get('Referrer-Policy'), 'no-referrer');
+  assert.equal(sameOriginRes.headers.get('Cache-Control'), 'no-store, private');
+
+  // 3. Uncaught error in downstream handler returns 500 JSON with security headers
+  const errorRes = await middlewareOnRequest({
+    request: new Request('https://in-depth.vedgupta.in/api/progress'),
+    next: async () => {
+      throw new Error('boom');
+    }
+  });
+  assert.equal(errorRes.status, 500);
+  assert.deepEqual(await errorRes.json(), { error: 'internal_error' });
+  assert.equal(errorRes.headers.get('X-Content-Type-Options'), 'nosniff');
 });

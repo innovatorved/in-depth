@@ -148,6 +148,10 @@ export const SCHEMA_STATEMENTS = [
   `CREATE INDEX IF NOT EXISTS idx_user_progress_updated ON user_progress(user_sub, updated_at)`
 ];
 
+export function isSchemaOrFkError(err) {
+  return /no such table|FOREIGN KEY constraint failed/i.test(String(err?.message || ''));
+}
+
 export async function ensureSchema(env) {
   if (!isDbConfigured(env)) return false;
   const key = env.TURSO_DATABASE_URL.trim();
