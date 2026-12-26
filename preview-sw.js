@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * @innovatorved/code-lab v0.8.2 — Standalone Browser Code IDE & Virtual Runtime
+ * @innovatorved/code-lab v0.9.0 — Standalone Browser Code IDE & Virtual Runtime
  * ============================================================
  * Features:
  *   - Sandboxed Web Worker Execution Engine with Multi-Instance Isolation & Watchdog Timer
@@ -15,7 +15,7 @@
  * ============================================================
  */
 
-var CodeLabCsp=(()=>{var u=Object.defineProperty;var O=Object.getOwnPropertyDescriptor;var C=Object.getOwnPropertyNames;var P=Object.prototype.hasOwnProperty;var E=(e,t)=>{for(var r in t)u(e,r,{get:t[r],enumerable:!0})},A=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of C(t))!P.call(e,o)&&o!==r&&u(e,o,{get:()=>t[o],enumerable:!(n=O(t,o))||n.enumerable});return e};var I=e=>A(u({},"__esModule",{value:!0}),e);var L={};E(L,{PREVIEW_SHIM_MARKER:()=>f,buildPreviewPolicy:()=>S,buildPreviewShims:()=>k,default:()=>U,describePreviewNetwork:()=>x,normalizeOrigin:()=>v,normalizePreviewCspConfig:()=>m});var y=["https://cdn.jsdelivr.net","https://esm.sh"],j=["https://cdn.jsdelivr.net","https://fonts.gstatic.com"],b={strict:{},balanced:{scriptSrc:y.slice(),styleSrc:["https://cdn.jsdelivr.net","https://fonts.googleapis.com"],fontSrc:j.slice(),connectSrc:y.slice(),imgSrc:["https://cdn.jsdelivr.net"]}},R=["scriptSrc","styleSrc","imgSrc","fontSrc","connectSrc","mediaSrc","workerSrc","frameSrc"],_=64,N=512,f="data-codelab-preview-shims";function v(e){if(e==null||e==="")return null;try{let t=new URL(String(e));return t.protocol!=="http:"&&t.protocol!=="https:"?null:t.origin}catch{return null}}function p(e){return e==="strict"||e==="custom"?e:"balanced"}var T=["'self'","'none'","'unsafe-inline'","'unsafe-eval'","'wasm-unsafe-eval'","'strict-dynamic'","'unsafe-hashes'"],H=/^(?:https?:\/\/[A-Za-z0-9._~%-]+(?::\d{1,5})?(?:\/[^\s;,'"]*)?|data:|blob:|filesystem:)$/;function M(e){return T.indexOf(e)!==-1||H.test(e)}function g(e){if(!Array.isArray(e))return[];let t=[];for(let r of e.slice(0,_)){if(typeof r!="string")continue;let n=r.trim();!n||n.length>N||M(n)&&t.indexOf(n)===-1&&t.push(n)}return t}function h(...e){let t=[];for(let r of e)if(r)for(let n of r)n&&t.indexOf(n)===-1&&t.push(n);return t}function m(e){if(typeof e=="string")return{mode:p(e),allow:{}};if(!e||typeof e!="object"||Array.isArray(e))return{mode:"balanced",allow:{}};let t=e,r=t.allow,n=r&&typeof r=="object"&&!Array.isArray(r)?r:t,o={};for(let i of R){let a=g(n[i]);a.length&&(o[i]=a)}return{mode:p(t.mode),allow:o}}function c(e,t,r){let n=e==="custom"?{}:b[e];return h(n[r],g(t[r]))}function S(e={}){let t=p(e.mode),r=e,o=v(e.hostOrigin)||"'self'",i=(s,d)=>`${s} ${h(d).join(" ")}`,a=()=>[o,"data:","blob:","'unsafe-inline'","'unsafe-eval'"].concat(c(t,r,"scriptSrc")),w=()=>[o,"'unsafe-inline'"].concat(c(t,r,"styleSrc")),l=s=>[o,"data:","blob:"].concat(c(t,r,s));return[i("default-src",[o,"data:","blob:"]),i("base-uri",[o]),"object-src 'none'",i("script-src",a()),i("style-src",w()),i("img-src",l("imgSrc")),i("font-src",[o,"data:"].concat(c(t,r,"fontSrc"))),i("connect-src",l("connectSrc")),i("media-src",l("mediaSrc")),i("worker-src",[o,"blob:"].concat(c(t,r,"workerSrc"))),i("frame-src",l("frameSrc")),i("form-action",[o]),i("frame-ancestors",(()=>{let s=typeof e.frameAncestors=="string"?e.frameAncestors.trim():"";if(!s)return["'self'"];let d=g(s.split(/\s+/));return d.length>0?d:["'self'"]})())].join("; ")}function x(e){let t=m(e);if(t.mode==="strict")return[];let r=t.mode==="custom"?{}:b[t.mode],n=[];for(let o of["scriptSrc","connectSrc","imgSrc","styleSrc","fontSrc"])for(let i of h(r[o],t.allow[o])){if(!/^https?:\/\//i.test(i))continue;let a;try{a=new URL(i).host}catch{continue}n.indexOf(a)===-1&&n.push(a)}return n}function k(){return`<script ${f}>
+var CodeLabCsp=(()=>{var p=Object.defineProperty;var A=Object.getOwnPropertyDescriptor;var I=Object.getOwnPropertyNames;var T=Object.prototype.hasOwnProperty;var R=(e,r)=>{for(var t in r)p(e,t,{get:r[t],enumerable:!0})},H=(e,r,t,n)=>{if(r&&typeof r=="object"||typeof r=="function")for(let i of I(r))!T.call(e,i)&&i!==t&&p(e,i,{get:()=>r[i],enumerable:!(n=A(r,i))||n.enumerable});return e};var _=e=>H(p({},"__esModule",{value:!0}),e);var D={};R(D,{PREVIEW_SHIM_MARKER:()=>v,buildPreviewPolicy:()=>x,buildPreviewShims:()=>C,default:()=>B,describePreviewNetwork:()=>k,insertIntoHtmlHead:()=>E,normalizeOrigin:()=>h,normalizePreviewCspConfig:()=>y,stripHtmlComments:()=>O});var b=["https://cdn.jsdelivr.net","https://esm.sh"],j=["https://cdn.jsdelivr.net","https://fonts.gstatic.com"],S={strict:{},balanced:{scriptSrc:b.slice(),styleSrc:["https://cdn.jsdelivr.net","https://fonts.googleapis.com"],fontSrc:j.slice(),connectSrc:b.slice(),imgSrc:["https://cdn.jsdelivr.net"]}},M=["scriptSrc","styleSrc","imgSrc","fontSrc","connectSrc","mediaSrc","workerSrc","frameSrc"],N=64,L=512,v="data-codelab-preview-shims";function h(e){if(e==null||e==="")return null;try{let r=new URL(String(e));return r.protocol!=="http:"&&r.protocol!=="https:"?null:r.origin}catch{return null}}function g(e){return e==="strict"||e==="custom"?e:"balanced"}var U=["'self'","'none'","'unsafe-inline'","'unsafe-eval'","'wasm-unsafe-eval'","'strict-dynamic'","'unsafe-hashes'"],q=/^(?:https?:\/\/[A-Za-z0-9._~%-]+(?::\d{1,5})?(?:\/[^\s;,'"]*)?|data:|blob:|filesystem:)$/;function F(e){return U.indexOf(e)!==-1||q.test(e)}function m(e){if(!Array.isArray(e))return[];let r=[];for(let t of e.slice(0,N)){if(typeof t!="string")continue;let n=t.trim();!n||n.length>L||F(n)&&r.indexOf(n)===-1&&r.push(n)}return r}function w(...e){let r=[];for(let t of e)if(t)for(let n of t)n&&r.indexOf(n)===-1&&r.push(n);return r}function y(e){if(typeof e=="string")return{mode:g(e),allow:{}};if(!e||typeof e!="object"||Array.isArray(e))return{mode:"balanced",allow:{}};let r=e,t=r.allow,n=t&&typeof t=="object"&&!Array.isArray(t)?t:r,i={};for(let o of M){let s=m(n[o]);s.length&&(i[o]=s)}return{mode:g(r.mode),allow:i}}function l(e,r,t){let n=e==="custom"?{}:S[e];return w(n[t],m(r[t]))}function x(e={}){let r=g(e.mode),t=e,i=h(e.hostOrigin)||"'self'",o=(c,u)=>`${c} ${w(u).join(" ")}`,s=()=>[i,"data:","blob:","'unsafe-inline'","'unsafe-eval'"].concat(l(r,t,"scriptSrc")),a=()=>[i,"'unsafe-inline'"].concat(l(r,t,"styleSrc")),d=c=>[i,"data:","blob:"].concat(l(r,t,c));return[o("default-src",[i,"data:","blob:"]),o("base-uri",[i]),"object-src 'none'",o("script-src",s()),o("style-src",a()),o("img-src",d("imgSrc")),o("font-src",[i,"data:"].concat(l(r,t,"fontSrc"))),o("connect-src",d("connectSrc")),o("media-src",d("mediaSrc")),o("worker-src",[i,"blob:"].concat(l(r,t,"workerSrc"))),o("frame-src",d("frameSrc")),o("form-action",[i]),o("frame-ancestors",(()=>{let c=typeof e.frameAncestors=="string"?e.frameAncestors.trim():"";if(!c)return["'self'"];let u=m(c.split(/\s+/));return u.length>0?u:["'self'"]})())].join("; ")}function k(e){let r=y(e);if(r.mode==="strict")return[];let t=r.mode==="custom"?{}:S[r.mode],n=[];for(let i of["scriptSrc","connectSrc","imgSrc","styleSrc","fontSrc"])for(let o of w(t[i],r.allow[i])){if(!/^https?:\/\//i.test(o))continue;let s;try{s=new URL(o).host}catch{continue}n.indexOf(s)===-1&&n.push(s)}return n}function C(){return`<script ${v}>
 (function () {
   'use strict';
   function memoryStorage() {
@@ -329,7 +329,7 @@ var CodeLabCsp=(()=>{var u=Object.defineProperty;var O=Object.getOwnPropertyDesc
     });
   } catch (e) { void e; }
 })();
-<\/script>`}var U={buildPreviewPolicy:S,buildPreviewShims:k,describePreviewNetwork:x,normalizePreviewCspConfig:m,normalizeOrigin:v,PREVIEW_SHIM_MARKER:f};return I(L);})();
+<\/script>`}function O(e){return e.replace(/<!--[\s\S]*?(?:--!?>|$)/g,"")}function P(e,r){let t="";for(let n=r+1;n<e.length;n++){let i=e[n];if(t)i===t&&(t="");else if(i==='"'||i==="'")t=i;else if(i===">")return n+1}return-1}function z(e,r){let t=r;for(;t<e.length;){for(;t<e.length&&/\s/.test(e[t]);)t++;if(e.startsWith("<!--",t)){let n=/--!?>/g;n.lastIndex=t+4;let i=n.exec(e);if(!i)return e.length;t=i.index+i[0].length;continue}break}return t}function f(e,r,t){let n="<"+t;if(e.slice(r,r+n.length).toLowerCase()!==n)return-1;let i=e[r+n.length];return i&&!/[\s/>]/.test(i)?-1:P(e,r)}function E(e,r){if(!r)return e;let t=0,n=0;for(e.charCodeAt(0)===65279&&(t=1,n=1);t<e.length;){for(;t<e.length&&/\s/.test(e[t]);)t++;if(e.startsWith("<!--",t)){let s=/--!?>/g;s.lastIndex=t+4;let a=s.exec(e);if(!a)return e.slice(0,n)+`<head>${r}</head>`+e.slice(n);t=a.index+a[0].length;continue}if(e.startsWith("<?",t)){let s=e.indexOf("?>",t+2);if(s===-1)break;t=s+2,n=t;continue}if(/^<!doctype\b/i.test(e.slice(t,t+10))){let s=P(e,t);if(s===-1)break;t=s,n=t;continue}break}let i=f(e,t,"html");if(i!==-1){let s=z(e,i),a=f(e,s,"head");return a!==-1?e.slice(0,a)+r+e.slice(a):e.slice(0,i)+`<head>${r}</head>`+e.slice(i)}let o=f(e,t,"head");return o!==-1?e.slice(0,o)+r+e.slice(o):e.slice(0,n)+`<head>${r}</head>`+e.slice(n)}var B={buildPreviewPolicy:x,buildPreviewShims:C,describePreviewNetwork:k,insertIntoHtmlHead:E,normalizePreviewCspConfig:y,normalizeOrigin:h,PREVIEW_SHIM_MARKER:v,stripHtmlComments:O};return _(D);})();
 
 /**
  * @innovatorved/code-lab — Web Preview Virtual Loopback Service Worker (Milestone 3)
@@ -355,9 +355,81 @@ const PREVIEW_PREFIX = '/__preview/';
 const DISPATCH_TIMEOUT_MS = 15000;
 const MAX_CONFIG_LENGTH = 8192;
 
-// Policy configured by the workbench via postMessage. The worker cannot read the
-// host's options, so the host pushes the resolved policy after registering.
+// Policy configured by the workbench via authenticated handshake / postMessage.
+// The worker cannot read the host's options, so the host pushes the resolved
+// policy after registering.
 let configuredCsp = null;
+
+// Verified workbench WindowClient IDs that completed the registration handshake.
+const verifiedWorkbenchIds = new Set();
+
+// Client IDs observed receiving `/__preview/` documents or referrer-routed
+// preview subresources. Permanently disqualified from impersonating a workbench
+// even if the preview tab rewrites its URL via history.replaceState.
+const previewClientIds = new Set();
+
+// Dedicated MessagePorts bound by verified workbenches during handshake.
+const boundWorkbenchPorts = new Set();
+
+function isValidWorkbenchUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !rawUrl) return false;
+  if (/^(?:blob:|data:|about:srcdoc)/i.test(rawUrl)) return false;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch (err) {
+    console.warn('[code-lab] preview-sw: invalid client URL', err);
+    return false;
+  }
+  if (parsed.origin !== self.location.origin) return false;
+  if (/\/__preview\//.test(parsed.pathname) || /\/__preview\//.test(rawUrl)) return false;
+  return true;
+}
+
+function isValidWorkbenchSource(source) {
+  if (!source || typeof source !== 'object') return false;
+  if (!isValidWorkbenchUrl(source.url)) return false;
+  if (typeof source.id === 'string' && source.id && previewClientIds.has(source.id)) {
+    return false;
+  }
+  return true;
+}
+
+function applyCspConfig(cspValue, replyPort, fallbackSource) {
+  const csp = typeof cspValue === 'string' ? cspValue.trim() : '';
+  if (!csp || csp.length > MAX_CONFIG_LENGTH || /[\r\n]/.test(csp)) return false;
+  configuredCsp = csp;
+  // Acknowledge so the host can wait for confirmation before loading a frame.
+  try {
+    if (replyPort && typeof replyPort.postMessage === 'function') {
+      replyPort.postMessage({ type: 'codelab:config-ready' });
+    } else if (fallbackSource && typeof fallbackSource.postMessage === 'function') {
+      fallbackSource.postMessage({ type: 'codelab:config-ready' });
+    }
+  } catch (err) {
+    // The client may have navigated away between postMessage and reply.
+    console.warn('[code-lab] preview-sw: config acknowledgement failed', err);
+  }
+  return true;
+}
+
+function bindWorkbenchPort(port) {
+  if (!port || boundWorkbenchPorts.has(port)) return;
+  boundWorkbenchPorts.add(port);
+  port.onmessage = (portEvent) => {
+    const msg = portEvent && portEvent.data;
+    if (!msg || msg.type !== 'codelab:config') return;
+    const ackPort = (portEvent.ports && portEvent.ports[0]) || port;
+    applyCspConfig(msg.csp, ackPort, null);
+  };
+  if (typeof port.start === 'function') {
+    try {
+      port.start();
+    } catch (err) {
+      console.debug('[code-lab] preview-sw: workbench port.start failed', err);
+    }
+  }
+}
 
 function cspModule() {
   // `CodeLabCsp` is declared by the prepended csp bundle (src/csp.ts).
@@ -390,30 +462,46 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   const data = event && event.data;
-  if (!data || data.type !== 'codelab:config') return;
-  // Reject configuration attempts originating from preview tabs/frames or opaque/blob frames.
-  if (event.source && typeof event.source.url === 'string') {
-    if (
-      /\/__preview\//.test(event.source.url) ||
-      /^(?:blob:|data:|about:srcdoc)/i.test(event.source.url)
-    ) {
+  if (!data || typeof data.type !== 'string') return;
+
+  if (data.type === 'codelab:workbench-handshake') {
+    // Fail closed: require a valid same-origin non-preview WindowClient with an ID.
+    if (!isValidWorkbenchSource(event.source)) return;
+    const clientId = typeof event.source.id === 'string' ? event.source.id : '';
+    if (!clientId) return;
+
+    verifiedWorkbenchIds.add(clientId);
+    const port = event.ports && event.ports[0] ? event.ports[0] : null;
+    if (port) {
+      bindWorkbenchPort(port);
+    }
+
+    if (typeof data.csp === 'string') {
+      applyCspConfig(data.csp, port, event.source);
       return;
     }
-  }
-  const csp = typeof data.csp === 'string' ? data.csp.trim() : '';
-  if (!csp || csp.length > MAX_CONFIG_LENGTH || /[\r\n]/.test(csp)) return;
-  configuredCsp = csp;
-  // Acknowledge so the host can wait for confirmation before loading a frame.
-  try {
-    if (event.ports && event.ports[0]) {
-      event.ports[0].postMessage({ type: 'codelab:config-ready' });
-    } else if (event.source && typeof event.source.postMessage === 'function') {
-      event.source.postMessage({ type: 'codelab:config-ready' });
+
+    try {
+      if (port && typeof port.postMessage === 'function') {
+        port.postMessage({ type: 'codelab:workbench-ready' });
+      } else if (typeof event.source.postMessage === 'function') {
+        event.source.postMessage({ type: 'codelab:workbench-ready' });
+      }
+    } catch (err) {
+      console.warn('[code-lab] preview-sw: handshake acknowledgement failed', err);
     }
-  } catch (err) {
-    // The client may have navigated away between postMessage and reply.
-    console.warn('[code-lab] preview-sw: config acknowledgement failed', err);
+    return;
   }
+
+  if (data.type !== 'codelab:config') return;
+
+  // Fail closed: reject null/url-less/cross-origin/preview/unverified sources.
+  if (!isValidWorkbenchSource(event.source)) return;
+  const clientId = typeof event.source.id === 'string' ? event.source.id : '';
+  if (!clientId || !verifiedWorkbenchIds.has(clientId)) return;
+
+  const replyPort = event.ports && event.ports[0] ? event.ports[0] : null;
+  applyCspConfig(data.csp, replyPort, event.source);
 });
 
 function parsePreviewPath(pathname) {
@@ -423,13 +511,18 @@ function parsePreviewPath(pathname) {
 }
 
 function escapeMetaAttr(val) {
-  return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(val || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 function previewErrorResponse(status, title, message) {
   const csp = previewPolicy();
   const safeCsp = escapeMetaAttr(csp);
-  const body = `<!doctype html><meta charset="utf-8">` +
+  const body =
+    `<!doctype html><meta charset="utf-8">` +
     `<meta http-equiv="Content-Security-Policy" content="${safeCsp}">` +
     `<title>${title}</title>` +
     `<body style="font-family:system-ui,-apple-system,sans-serif;padding:32px;color:#666;background:#0a0a0a">` +
@@ -449,29 +542,43 @@ function injectPreviewHead(html, port) {
   const csp = previewPolicy();
   const safeCsp = escapeMetaAttr(csp);
   const shims = previewShims();
+  const cspMod = cspModule();
   const tags = [];
-  const hasCsp = /<meta[^>]+http-equiv=["']?content-security-policy/i.test(html);
-  const hasBase = /<base\b/i.test(html);
-  const hasShims = html.indexOf('data-codelab-preview-shims') !== -1;
+  // Always inject the workbench CSP <meta>: browsers intersect multiple
+  // policies, so untrusted or empty page-supplied CSP tags can never weaken
+  // or suppress the host policy.
+  tags.push(`<meta http-equiv="Content-Security-Policy" content="${safeCsp}">`);
 
-  if (!hasCsp) tags.push(`<meta http-equiv="Content-Security-Policy" content="${safeCsp}">`);
+  const uncommented =
+    cspMod && typeof cspMod.stripHtmlComments === 'function'
+      ? cspMod.stripHtmlComments(html)
+      : html.replace(/<!--[\s\S]*?(?:--!?>|$)/g, '');
+  const hasBase = /<base\b/i.test(uncommented);
+  const hasShims = /<script\b[^>]*\bdata-codelab-preview-shims\b/i.test(uncommented);
+
   if (!hasBase) tags.push(`<base href="${PREVIEW_PREFIX}${Number(port) || 3000}/">`);
   if (!hasShims && shims) tags.push(shims);
   if (tags.length === 0) return html;
 
   const injection = tags.join('');
-  if (/<head\b[^>]*>/i.test(html)) {
-    return html.replace(/<head\b[^>]*>/i, (match) => match + injection);
-  }
-  if (/<html\b[^>]*>/i.test(html)) {
-    return html.replace(/<html\b[^>]*>/i, (match) => `${match}<head>${injection}</head>`);
+  if (cspMod && typeof cspMod.insertIntoHtmlHead === 'function') {
+    return cspMod.insertIntoHtmlHead(html, injection);
   }
   return `<head>${injection}</head>${html}`;
 }
 
 async function proxyVirtualRequest(event, port, targetPath) {
   const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-  const workbenchClients = (clients || []).filter((c) => !c.url || !/\/__preview\//.test(c.url));
+  const validClients = (clients || []).filter((c) => isValidWorkbenchSource(c));
+  const verifiedClients = validClients.filter(
+    (c) => typeof c.id === 'string' && c.id && verifiedWorkbenchIds.has(c.id)
+  );
+  // Once at least one workbench has authenticated, only dispatch to verified
+  // workbench clients so a preview tab that rewrote its URL via
+  // history.replaceState cannot hijack dispatch. Before any handshake arrives
+  // (e.g., right after a worker restart), fall back to strictly validated
+  // same-origin non-preview clients (never matching missing c.url).
+  const workbenchClients = verifiedWorkbenchIds.size > 0 ? verifiedClients : validClients;
   if (!workbenchClients.length) {
     return previewErrorResponse(
       503,
@@ -603,6 +710,10 @@ self.addEventListener('fetch', (event) => {
 
   const direct = parsePreviewPath(url.pathname);
   if (direct) {
+    if (typeof event.resultingClientId === 'string' && event.resultingClientId) {
+      previewClientIds.add(event.resultingClientId);
+      verifiedWorkbenchIds.delete(event.resultingClientId);
+    }
     const targetPath = (direct.path || '/') + (url.search || '');
     event.respondWith(proxyVirtualRequest(event, direct.port, targetPath));
     return;
@@ -614,16 +725,36 @@ self.addEventListener('fetch', (event) => {
   // redirected back under `/__preview/:port/` so no preview document ever runs
   // at a non-`/__preview/` URL on the host origin.
   const referrer = event.request.referrer || '';
-  const refMatch = referrer.match(/\/__preview\/(\d+)/);
-  if (refMatch) {
-    const refPort = Number(refMatch[1]);
+  if (!referrer) return;
+
+  let refUrl;
+  try {
+    refUrl = new URL(referrer);
+  } catch {
+    // Opaque or malformed referrer; let the network handle the request.
+    return;
+  }
+  if (refUrl.origin !== self.location.origin) return;
+
+  const refPreview = parsePreviewPath(refUrl.pathname);
+  if (refPreview) {
+    if (typeof event.resultingClientId === 'string' && event.resultingClientId) {
+      previewClientIds.add(event.resultingClientId);
+      verifiedWorkbenchIds.delete(event.resultingClientId);
+    }
+    if (
+      typeof event.clientId === 'string' &&
+      event.clientId &&
+      !verifiedWorkbenchIds.has(event.clientId)
+    ) {
+      previewClientIds.add(event.clientId);
+    }
+    const refPort = refPreview.port;
     if (event.request.mode === 'navigate') {
       const redirectUrl = `${url.origin}${PREVIEW_PREFIX}${refPort}${url.pathname}${url.search || ''}`;
       event.respondWith(Response.redirect(redirectUrl, 302));
       return;
     }
-    event.respondWith(
-      proxyVirtualRequest(event, refPort, url.pathname + (url.search || ''))
-    );
+    event.respondWith(proxyVirtualRequest(event, refPort, url.pathname + (url.search || '')));
   }
 });

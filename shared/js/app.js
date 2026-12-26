@@ -1080,12 +1080,12 @@ window.App = (() => {
           link.onerror = function () {
             this.onerror = null;
             this.crossOrigin = 'anonymous';
-            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
+            this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.9.0/dist/code-lab.css';
           };
           document.head.appendChild(link);
         }
         if (!window.CodeLab) {
-          neededBuildScripts.push([su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js']);
+          neededBuildScripts.push([su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.9.0/dist/code-lab.js']);
         }
 
         if (neededBuildScripts.length > 0 && window.loadScript) {
@@ -2232,13 +2232,13 @@ window.App = (() => {
       link.onerror = function () {
         this.onerror = null;
         this.crossOrigin = 'anonymous';
-        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.css';
+        this.href = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.9.0/dist/code-lab.css';
       };
       document.head.appendChild(link);
     }
     if (window.CodeLab) return Promise.resolve(window.CodeLab);
     if (window.loadScript) {
-      return window.loadScript(su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/code-lab.js')
+      return window.loadScript(su('/vendor/code-lab.js'), 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.9.0/dist/code-lab.js')
         .then(() => window.CodeLab);
     }
     return Promise.resolve(null);
@@ -3496,7 +3496,7 @@ window.App = (() => {
       globalCodeLabInstance = null;
     }
     if (mountEl) {
-      mountEl.innerHTML = '<div style="padding:2rem;color:var(--fg-muted);font-family:var(--font-mono);">Loading @innovatorved/code-lab@0.7.4 C++20 Workbench...</div>';
+      mountEl.innerHTML = '<div style="padding:2rem;color:var(--fg-muted);font-family:var(--font-mono);">Loading @innovatorved/code-lab@0.9.0 C++20 Workbench...</div>';
     }
 
     return ensureCodeLabLoaded().then((CodeLab) => {

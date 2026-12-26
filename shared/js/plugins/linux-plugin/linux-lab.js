@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 window.LinuxLab = (() => {
-  const CDN = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.8.0/dist/';
+  const CDN = 'https://cdn.jsdelivr.net/npm/@innovatorved/code-lab@0.9.0/dist/';
   const DEFAULT_IMAGE_URL = 'https://media.in-depth.vedgupta.in/linux/cmdline-9b07604598c1.erofs';
   const image = () => window.LINUX_IMAGE || { url: DEFAULT_IMAGE_URL, path: DEFAULT_IMAGE_URL, version: '9b07604598c1' };
 

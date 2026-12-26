@@ -1,6 +1,6 @@
 /**
  * Topic Guided CodeLab Controller - In-Depth Engineering Series
- * Connects topic guided lab cards to @innovatorved/code-lab@0.8.0 workbench
+ * Connects topic guided lab cards to @innovatorved/code-lab@0.9.0 workbench
  * with course-scoped storagePrefix (`indepth:<course>:codelab:`).
  */
 (function () {
