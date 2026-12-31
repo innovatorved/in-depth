@@ -27,3 +27,10 @@ __pycache__/
 .impeccable/
 scratch/
 dist/
+
+# Video Production & Rendered Media
+*.mp4
+*.mov
+*.webm
+*.mkv
+video-studio/out/
